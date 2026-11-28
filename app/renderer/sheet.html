@@ -1099,7 +1099,8 @@ async function buildGuide(){if(gReady||gBusy||!window.GSAMP||!ac)return;gBusy=tr
 const GRATE=1.18;// voix un peu accélérée : l'annonce tient dans le début de la dernière mesure
 var GACT=[];function gTrack(src){GACT.push(src);src.onended=()=>{const i=GACT.indexOf(src);if(i>=0)GACT.splice(i,1)}}
 function gHush(){GACT.splice(0).forEach(x=>{try{x.stop()}catch(e){}})}
-function say(k,t,r){r=r||1;if(SCH.mute)return 0;const B=GBUF[GUIDE.voice]&&GBUF[GUIDE.voice][k];if(window.__gdLog)__gdLog.push([k,+(t-ac.currentTime).toFixed(2)]);if(!B||!ac)return 0;const src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=r;src.connect(bus('gd'));gTrack(src);src.start(Math.max(t,ac.currentTime+.01),B.off);return (B.buf.duration-B.off)/r}
+var GDRY=false;
+function say(k,t,r){r=r||1;if(GDRY){const B=GBUF[GUIDE.voice]&&GBUF[GUIDE.voice][k];return B?(B.buf.duration-B.off)/r:0}if(SCH.mute)return 0;const B=GBUF[GUIDE.voice]&&GBUF[GUIDE.voice][k];if(window.__gdLog)__gdLog.push([k,+(t-ac.currentTime).toFixed(2)]);if(!B||!ac)return 0;const src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=r;src.connect(bus('gd'));gTrack(src);src.start(Math.max(t,ac.currentTime+.01),B.off);return (B.buf.duration-B.off)/r}
 function sayList(keys,t,r){let x=t;for(const k of keys){x+=say(k,x,r)*.92}return x+.04}
 // notes MD (même voix que le guide : enregistrée si dispo, sinon voix du navigateur du même genre, sinon rien)
 const NTYPE=/^\s*(pr[ée][- ]?refrain|pr[ée]|refrain|couplet|pont|bridge|intro|instrumental|instru|tag|vamp|turnaround|transition|interlude|outro|fin)(?=[\s·:\-–]|$)\s*(n°\s*)?\d*\s*[·:\-–]?\s*/i;
@@ -1111,7 +1112,7 @@ async function noteBuf(v,k){const id=v+':'+k;if(NBUF[id]!==undefined)return NBUF
 const FEM=/denise|julie|hortense|am[ée]lie|marie|audrey|aur[ée]lie|virginie|c[ée]line|chantal|sylvie|eloise|[ée]lo[ïi]se|yvette|brigitte|coralie|jacqueline|vivienne|female|femme|google fran/i,MAS=/henri|paul|claude|thomas|nicolas|daniel|guillaume|j[ée]r[ôo]me|alain|antoine|fabrice|jean|male\b|homme/i;
 function ttsVoice(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices()||[]).filter(v=>/^fr/i.test(v.lang));return GUIDE.voice==='siwis'?vs.find(v=>FEM.test(v.name)&&!MAS.test(v.name)):vs.find(v=>MAS.test(v.name)&&!FEM.test(v.name))}
 function speakTxt(t,v){try{const u=new SpeechSynthesisUtterance(t.replace(/[«»]/g,'').replace(/·/g,',').toLowerCase());u.lang='fr-FR';u.rate=1.25;u.volume=Math.min(1,GUIDE.vol);u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-function sayNote(q,x){if(SCH.mute)return x;if(!GUIDE.notes||!q)return x;const t=noteTxt(q);if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(window.__gdLog)__gdLog.push(['note:'+t,B?'clip':nSrc(v,k)?'decode':'tts']);
+function sayNote(q,x){if(SCH.mute&&!GDRY)return x;if(!GUIDE.notes||!q)return x;const t=noteTxt(q);if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(GDRY)return B?x+(B.buf.duration-B.off)/GRATE+.04:x;if(window.__gdLog)__gdLog.push(['note:'+t,B?'clip':nSrc(v,k)?'decode':'tts']);
  if(B){const src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=GRATE;src.connect(bus('gd'));gTrack(src);const st=Math.max(x,ac.currentTime+.01);src.start(st,B.off);return st+(B.buf.duration-B.off)/GRATE+.04}
  if(nSrc(v,k)){noteBuf(v,k);return x}
  genMissing();return x}
@@ -1135,9 +1136,10 @@ function gNext(s,si,sec){const q=s.sections[sec],L=live.loops[s.id+':'+sec],n=st
  if(live.glideEnd&&n)return{q:n.sections[0],song:n};if(live.jumpTo!=null)return{q:s.sections[live.jumpTo]};if(L)return{q,rep:1};
  if(q.toNext&&n)return{q:n.sections[clamp(+q.toNextSec||0,0,n.sections.length-1)],song:n};return{q:s.sections[sec+1]||null}}
 // tout se passe dans la dernière mesure : sur le 1 on annonce vite ce qui vient (+ indication MD), puis le décompte continue sur les temps libres
-function gAnnounce(t,N){const T=N.q;let x=t;if(N.song){x=sayList(['next'],x,GRATE);x=sayText(N.song.title,x)}x=sayList(N.rep?['encore']:[...gKeys(T),...(T&&isDrop(T)?['drop']:T&&T.mark==='stop'?['stop']:[])],x,GRATE);if(!N.rep)x=sayNote(T,x);live.gEnd=x}
+function gAnnounce(t,N){const T=N.q;let x=t;if(N.song){x=sayList(['next'],x,GRATE);x=sayText(N.song.title,x)}x=sayList(N.rep?['encore']:[...gKeys(T),...(T&&isDrop(T)?['drop']:T&&T.mark==='stop'?['stop']:[])],x,GRATE);if(!N.rep)x=sayNote(T,x);live.gEnd=x;return x}
+function gDry(f){const g=live.gEnd;GDRY=true;let d=0;try{d=f()}catch(e){}finally{GDRY=false;live.gEnd=g}return d}
 // texte libre (titre du chant…) : voix enregistrée ou générée, même voix que le guide
-function sayText(t,x){if(SCH.mute)return x;t=String(t||'').trim();if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(window.__gdLog)__gdLog.push(['text:'+t,B?'clip':nSrc(v,k)?'decode':'gen']);
+function sayText(t,x){if(SCH.mute&&!GDRY)return x;t=String(t||'').trim();if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(GDRY)return B?x+(B.buf.duration-B.off)/GRATE+.04:x;if(window.__gdLog)__gdLog.push(['text:'+t,B?'clip':nSrc(v,k)?'decode':'gen']);
  if(B){const src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=GRATE;src.connect(bus('gd'));gTrack(src);const st=Math.max(x,ac.currentTime+.01);src.start(st,B.off);return st+(B.buf.duration-B.off)/GRATE+.04}
  if(nSrc(v,k))noteBuf(v,k);else{const id=v+':'+k;if(!genQ.some(j=>j.id===id)){genQ.push({id,v,k,t});genRun()}}return x}
 // ---------- Subdrop (gros « baouum ») : sur le drop de la section si elle a un drop, sinon sur son 1 ----------
@@ -1178,15 +1180,19 @@ function padToggle(){PAD.on=!PAD.on;LS.set('pad',PAD);if(PAD.on){ensureAC();cons
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pad="on"]');if(b)padToggle()});
 document.addEventListener('change',e=>{const b=e.target.closest('[data-pad="when"]');if(!b)return;PAD.when=b.value;LS.set('pad',PAD)});
 document.addEventListener('input',e=>{const b=e.target.closest('[data-pad="vol"],[data-pad="bright"]');if(!b)return;PAD[b.dataset.pad]=+b.value;LS.set('pad',PAD);if(ac&&BUS.pad)BUS.pad.g.gain.value=PAD.vol;if(b.dataset.pad==='bright')padBright(padCur)});
-function guideBeat(t,s,si,sec,bar,beat){if(!GUIDE.on||!gReady)return;const q=s.sections[sec],bars=+q.bars||1,bpb=live.bpb;if(bar!==bars-1)return;
+function guideBeat(t,s,si,sec,bar,beat){if(!GUIDE.on||!gReady)return;const q=s.sections[sec],bars=+q.bars||1,bpb=live.bpb;if(bar===0&&beat===0&&bars>1)live.gSaid=null;
+ const early=GUIDE.vcAll&&bars>=2;
+ if(early&&bar===bars-2){const N=gNext(s,si,sec);if(!N.q&&!N.song)return;const key=[si,sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|');if(live.gSaid===key)return;
+  const per=live.per,tL=t+(bpb-beat)*per,d=gDry(()=>gAnnounce(0,N)),ts=tL-d-.03;if(ts<t+per-1e-3){live.gSaid=key;gAnnounce(Math.max(t,ts),N)}return}
+ if(bar!==bars-1)return;
  const N=gNext(s,si,sec),key=[si,sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|');
- if(beat===0){live.gSaid=key;gAnnounce(t,N);return}
+ if(beat===0&&!(early&&live.gSaid===key&&(N.q||N.song))){live.gSaid=key;gAnnounce(t,N);return}
  if(live.gSaid!==key&&bpb-beat>1){live.gSaid=key;gAnnounce(t,N);return}// changement en cours de mesure : on annonce tout de suite la nouvelle destination
  if(GUIDE.vcAll&&N.q&&beat<6&&t>=(live.gEnd||0)-.03)say('n'+(beat+1),t)}
-function guideCount(t,e){if(!GUIDE.on||!gReady)return;const bpb=live.bpb,cb=Math.floor(e/bpb),b=e%bpb,cN=Math.round((live.countN-(live.slideN||0))/bpb),s=state.songs[live.si],q0=s&&s.sections[live.sec];
+function guideCount(t,e){if(e===0)live.cAnn=0;if(!GUIDE.on||!gReady)return;const bpb=live.bpb,cb=Math.floor(e/bpb),b=e%bpb,cN=Math.round((live.countN-(live.slideN||0))/bpb),s=state.songs[live.si],q0=s&&s.sections[live.sec];
  // décompte de 2 mesures : 1re mesure = annonce de la section (+ indication MD), 2e mesure = « 1, 2, 3, 4 » ; 1 mesure : annonce puis la fin du décompte
  const ann=()=>{live.gEnd=sayNote(q0,sayList([...gKeys(q0),...(q0&&isDrop(q0)?['drop']:[])],t,GRATE))};
- if(cN>=2){if(cb===cN-2&&b===0)ann();else if(cb===cN-1&&GUIDE.cnt&&b<6)say('n'+(b+1),t)}
+ if(cN>=2){if(cb===cN-2){const per=live.per,tL=t+(bpb-b)*per,d=gDry(()=>sayNote(q0,sayList([...gKeys(q0),...(q0&&isDrop(q0)?['drop']:[])],0,GRATE))),ts=tL-d-.03;if(!live.cAnn&&(ts<t+per-1e-3)){live.cAnn=1;live.gEnd=sayNote(q0,sayList([...gKeys(q0),...(q0&&isDrop(q0)?['drop']:[])],Math.max(t,ts),GRATE))}}else if(cb===cN-1){live.cAnn=0;if(GUIDE.cnt&&b<6)say('n'+(b+1),t)}}
  else{if(b===0){ann();return}if(GUIDE.cnt&&b<6&&t>=(live.gEnd||0)-.03)say('n'+(b+1),t)}}
 function guideUI(){return `<span class="clk gd"><button data-gd="on" class="${GUIDE.on?'on':''}" title="Voix qui annonce la section suivante 1 mesure avant (comme MultiTracks)">${GUIDE.on?'🗣 Guide : oui':'🗣 Guide : non'}</button>${GUIDE.on?`<select data-gd="voice" title="Voix"><option value="tom" ${GUIDE.voice==='tom'?'selected':''}>Voix homme</option><option value="siwis" ${GUIDE.voice==='siwis'?'selected':''}>Voix femme</option></select><button data-gd="cnt" class="${GUIDE.cnt?'on':''}" title="Décompte vocal 1-2-3-4 au début des chants">${GUIDE.cnt?'1-2-3-4 début : oui':'1-2-3-4 début : non'}</button><button data-gd="vcAll" class="${GUIDE.vcAll?'on':''}" title="1-2-3-4 dans la dernière mesure avant chaque section (le nom est annoncé une mesure plus tôt)">${GUIDE.vcAll?'1-2-3-4 sections : oui':'1-2-3-4 sections : non'}</button><button data-gd="notes" class="${GUIDE.notes?'on':''}" title="Lire aussi les notes MD de la section qui arrive">${GUIDE.notes?'💬 Indications MD : oui':'💬 Indications MD : non'}</button><input data-gd="vol" type="range" min="0.1" max="1.5" step="0.05" value="${GUIDE.vol}" title="Volume de la voix">`:''}</span>`}
 function previewGuide(k){if(live.on||SCH.fn)return;ensureAC();const go=()=>{if(!gReady)return setTimeout(go,80);sayList(k||['refrain','n2'],ac.currentTime+.05)};go()}
@@ -1373,7 +1379,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=88;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=89;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
