@@ -931,7 +931,7 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-live],[data-loop],[data-act],[data-metro],[data-arcsel],[data-pk],.blk');if(!t||(viewer&&!rep))return;if(viewer&&(t.dataset.act||t.dataset.pk||t.dataset.metro))return;
  if(t.dataset.live){live.on&&live.id===t.dataset.live?liveStop():liveStart(t.dataset.live);return}
  if(t.dataset.loop){const[id,i,m]=t.dataset.loop.split(':');setLoop(id,+i,m);return}
- if(live.on&&!live.follow&&!editing){const sec=t.closest('section.song');const i=t.dataset.arcsel??t.closest('.blk')?.dataset.i;if(sec&&sec.id===live.id&&i!=null){live.sb?sbTarget(+i):queueJump(+i);return}}
+ if(live.on&&!live.follow&&!editing){const sec=t.closest('section.song');const i=t.dataset.arcsel??t.closest('.blk')?.dataset.i;if(sec&&sec.id===live.id&&i!=null){live.sb?sbTarget(+i,true):queueJump(+i);return}}
  if(t.dataset.metro){toggleMetro(t.dataset.metro);return}
  if(t.dataset.pk){pushUndo();const[si,k]=t.dataset.pk.split(':').map(Number);const P=state.songs[si].intro;const b=Math.floor(k/16)+1,p=k%16;const ix=P.hits.findIndex(h=>h[0]===b&&h[1]===p);if(ix>=0)P.hits.splice(ix,1);else P.hits.push([b,p]);commit();renderSong(si);return}
  if(t.dataset.arcsel!=null&&!editing){if(!live.on)selectSec(+t.dataset.arcsel);return}
@@ -1379,7 +1379,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=90;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=91;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1418,7 +1418,8 @@ function sbExit(){const tg=live.sb.target;
  if(live.sb.mode==='panic'){live.sb=null;live.sbPending=null;live.sec=tg;live.bar=0;live.beat=0;live.ended=false;live.countN=0;live.count=0;sbClear();schedStart(liveBeat);flash();return}
  const now=ac.currentTime-outLat(),g=.25*live.per,ok=d=>d!=null&&now>=d&&now-d<g;
  live.sbPending=tg;paintSb();liveDraw(true);leadEmitSb();flash()}
-function sbTarget(i){const S=state.songs[live.si].sections;live.sb.target=clamp(i,0,S.length-1);if(live.sbPending!=null)live.sbPending=live.sb.target;liveDraw(true);leadEmitSb()}
+function sbTarget(i,fromClick){const S=state.songs[live.si].sections;i=clamp(i,0,S.length-1);if(live.sb.t0==null)live.sb.t0=live.sb.target;
+ if(fromClick&&live.sb.picked&&i===live.sb.target){live.sb.picked=false;i=live.sb.t0;toast('Sélection annulée · reprise sur « '+SN(S[i])+' »')}else live.sb.picked=fromClick?true:i!==live.sb.t0;live.sb.target=i;if(live.sbPending!=null)live.sbPending=live.sb.target;liveDraw(true);leadEmitSb()}
 function sbClear(){impOpen(false);if(live.impro)impSet([]);document.body.classList.remove('standby','panic');document.querySelectorAll('.blk.target').forEach(b=>b.classList.remove('target'));paintSb();lastSec=-1;liveDraw(true);if(live.view)leadEmit({sec:live.sec,bar:0})}
 function paintSb(){const a=$('#hSb'),b=$('#hPanic');if(!a)return;const sb=live.sb;
  a.textContent=!sb?'⏸ Standby':sb.mode==='panic'?'⏸ Clic seul':live.sbPending!=null?'⏳ fin de mesure…':'▶ Repartir';a.classList.toggle('on',!!sb&&sb.mode!=='panic');
