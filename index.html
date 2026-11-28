@@ -667,7 +667,7 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
   <div class="card"><h3>À trancher à la répé</h3><div id="decide"></div></div>
   <div class="card"><h3>Signes de main</h3><div class="sig" id="sig"></div>
    <div class="scale" id="scale"></div>
-   <p class="kbd" style="margin:10px 0 0">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (le clic continue, clique la section de reprise, F pour repartir) · <b>X = panic</b> (clic coupé) · <b>I = impro</b> (en standby : degrés envoyés en direct) · fin de chant : le clic continue, <b>N</b> = chant suivant · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></div>
+   <p class="kbd" style="margin:10px 0 0">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (le clic continue, clique la section de reprise, F pour repartir) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · fin de chant : le clic continue, <b>N</b> = chant suivant · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></div>
  </div>
  <div id="songs"></div>
  <div class="legend" id="legend"></div>
@@ -1371,7 +1371,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=94;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=95;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1402,6 +1402,8 @@ function followStop(msg){fol.sb=null;fol.jt=null;fol.ns=false;fol.a=null;documen
 // ---------- STANDBY (clic continue) / PANIC (clic coupé) ----------
 function standby(mode){if(!live.on||live.follow)return;
  if(live.sb){if(live.sb.mode===mode){sbExit();return}
+  // standby (le clic tourne) + section choisie + X : on repart tout de suite sur cette section, le 1 tombe sur ton appui
+  if(mode==='panic'&&live.sb.mode==='click'&&live.sb.picked){const tg=live.sb.target;live.sb=null;live.sbPending=null;live.sec=tg;live.bar=0;live.beat=0;live.ended=false;live.countN=0;live.count=0;live.slideN=0;live.jumpTo=null;sbClear();schedStart(liveBeat,true);try{const S=state.songs[live.si].sections;jumpFlash(SN(S[tg]))}catch(e){}flash();return}
   if(mode==='panic'){live.sb.mode='panic';live.sbPending=null;schedStop()}else{live.sb.mode='click';live.beat=0;schedStart(liveBeat)}
   document.body.classList.toggle('panic',live.sb.mode==='panic');paintSb();liveDraw(true);leadEmitSb();flash();return}
  live.sb={mode,target:clamp(live.pend?(live.jumpTo!=null?live.jumpTo:live.loops[live.id+':'+live.sec]?live.sec:live.sec+1):live.sec,0,state.songs[live.si].sections.length-1)};live.lastEnd=null;live.rewound=null;if(live.jumpTo!=null||live.glideEnd||live.glideReq){live.jumpTo=null;live.glideEnd=false;live.glideReq=false;live.glideManual=false;try{paintJump();paintGlide();if(room&&!viewer)room.emit('jump',{id:live.id,jt:-1,ns:0})}catch(e){}}live.sbPending=null;live.count=0;live.down=null;live.prevDown=null;if(mode==='panic')schedStop();
@@ -1423,7 +1425,7 @@ function sbDraw(){const s=state.songs[live.si];if(!s)return;const S=s.sections,s
  $('#hBar').textContent=panic?'clic coupé':pend?'reprise au prochain 1':'le clic continue';
  const V=live.view;$('#hBeats').innerHTML=panic||live.follow?'':Array.from({length:live.bpb},(_,k)=>`<i class="${V&&V.sb&&k===V.beat?'on':''}${k===0?' one':''}"></i>`).join('');
  $('#hCall').textContent=`Reprise : ${SN(tq)}${tq.call?' · '+tq.call:''}`;{const nh=$('#hNash');if(nh){nh.hidden=false;nh.innerHTML='<b class="sbfollow">👁 Suivre MD / Leader</b>'}const hj=$('#hJump'),hd=$('#hDrop');if(hj)hj.hidden=true;if(hd)hd.hidden=true}
- $('#hNext').innerHTML=live.follow?(pend?'<b>Décompte au prochain 1, puis on repart</b>':'Le MD a mis en pause · attends son signe'):panic?'Clique la section de reprise (ou ← →) · <b>X</b> = repartir sur ton appui (ou F = remettre le clic)':pend?`Décompte à la fin de la mesure, puis <b>${esc(SN(tq))}</b>`:'Clique la section de reprise · <b>Entrée</b> = repartir à la fin de la mesure';
+ $('#hNext').innerHTML=live.follow?(pend?'<b>Décompte au prochain 1, puis on repart</b>':'Le MD a mis en pause · attends son signe'):panic?'Clique la section de reprise (ou ← →) · <b>X</b> = repartir sur ton appui (ou F = remettre le clic)':pend?`Décompte à la fin de la mesure, puis <b>${esc(SN(tq))}</b>`:(sb.picked?'<b>Entrée</b> = décompte puis reprise · <b>X</b> = repartir tout de suite, le 1 sur ton appui':'Clique la section de reprise · <b>Entrée</b> = repartir à la fin de la mesure · X = panic');
  if(sb.end&&!pend){const nx=state.songs[state.songs.indexOf(s)+1];$('#hNext').innerHTML=live.follow?'Fin du chant · le clic continue · attends le signe du MD':`${nx?`Chant suivant : <b>${esc(nx.title)}</b> → <b>N</b> ou ▶ Chant suivant · `:''}<b>Entrée</b> = reprendre ce chant au début`}
  $('#hNext').classList.toggle('soon',!!pend);const nb=$('#hNextSong');if(nb)nb.hidden=!(sb.end&&!live.follow&&state.songs[state.songs.indexOf(s)+1]);paintImpro();
  const root=document.getElementById(s.id);if(root)root.querySelectorAll('.blk').forEach(b=>b.classList.toggle('target',+b.dataset.i===sb.target))}
