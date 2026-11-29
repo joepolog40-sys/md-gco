@@ -26,7 +26,8 @@ app/
 │  │  ├─ library.js         règles pures : mise à jour de la bibliothèque, tri des setlists
 │  │  ├─ windows.js         fenêtre : accueil ou feuille, liens externes vers le navigateur
 │  │  ├─ ipc.js             tous les canaux page ↔ app, au même endroit
-│  │  ├─ transfer.js        import / export de fichiers
+│  │  ├─ transfer.js        import / export de fichiers (fenêtres Ouvrir / Enregistrer)
+│  │  ├─ import-format.js   reconnaissance des fichiers importés (pur)
 │  │  ├─ updater.js         vérification et installation des mises à jour (GitHub Releases)
 │  │  ├─ versions.js        comparaison de versions, choix de l'installeur (pur)
 │  │  └─ fsx.js             lecture JSON tolérante, écriture atomique

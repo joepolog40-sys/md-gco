@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseImport } = require('../src/main/transfer');
+const { parseImport } = require('../src/main/import-format');
 
 test('import : setlist, bibliothèque, feuille HTML', () => {
   assert.equal(parseImport('a.mdset', JSON.stringify({ id: 'x', state: { songs: [] } })).kind, 'setlist');
