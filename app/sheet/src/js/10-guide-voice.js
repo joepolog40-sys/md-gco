@@ -1,0 +1,33 @@
+// ---------- Guide vocal (façon MultiTracks) : annonce la section suivante 1 mesure avant, décompte vocal possible ----------
+var GUIDE=Object.assign({on:true,vol:.9,cnt:true,voice:'tom',notes:false,vcAll:true,d2:1},(g=>{if(g&&!g.d2){g.vcAll=true;g.notes=false;g.d2=1}return g})(LS.get('guide'))||{}),GBUF={},gReady=false,gBusy=false;
+async function buildGuide(){if(gReady||gBusy||!window.GSAMP||!ac)return;gBusy=true;try{for(const v of Object.keys(GSAMP)){GBUF[v]={};for(const[k,b64]of Object.entries(GSAMP[v])){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const buf=await ac.decodeAudioData(u.buffer);const d=buf.getChannelData(0);let o=0;while(o<d.length&&Math.abs(d[o])<.03)o++;let pc=0;if(/^n\d$/.test(k)){const sr=buf.sampleRate,w=Math.round(sr*.005),end=Math.min(d.length,o+Math.round(sr*.4)),env=[];for(let i=o;i<end;i+=w){let a=0;for(let j=i;j<Math.min(end,i+w);j++)a+=d[j]*d[j];env.push(Math.sqrt(a/w))}const pk=Math.max(...env);const i50=env.findIndex(x=>x>=.5*pk);pc=Math.min(.12,Math.max(0,i50*w/sr-.01))}GBUF[v][k]={buf,off:Math.max(0,o/buf.sampleRate-.004),pc}}}gReady=true;preloadNotes()}catch(e){}gBusy=false}
+var GRATE=1;// voix à vitesse normale (bien compréhensible) ; accélérée seulement si l'annonce ne tient pas avant le décompte
+const GFAST=1.35;// limite d'accélération
+// règle la vitesse pour que l'annonce finisse 1 temps avant la dernière mesure : fn = annonce à mesurer, avail = temps dispo (s)
+function gFit(fn,avail){GRATE=1;let d=gDry(fn);if(avail>0&&d>avail){GRATE=Math.min(GFAST,d/avail);d=gDry(fn)}return d}
+var GACT=[];function gTrack(src){GACT.push(src);src.onended=()=>{const i=GACT.indexOf(src);if(i>=0)GACT.splice(i,1)}}
+// changement de dernière minute : la nouvelle annonce part avec un « ding-ding », plus fort et un peu plus vite
+var GURG=false,GOFF=0,UGN=null;
+function ugain(){if(!UGN){UGN=ac.createGain();UGN.gain.value=1.6;UGN.connect(bus('gd'))}return UGN}
+function inLastBar(){try{const s=state.songs[live.si],V=live.view||live,q=s.sections[V.sec];return !!live.on&&!live.sb&&!(V.count>0)&&(V.bar>=(+q.bars||1)-1||live.pend)}catch(e){return false}}
+function urgBeep(t){try{[[1568,0],[2093,.09]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.45*GUIDE.vol,t+d+.006);g.gain.exponentialRampToValueAtTime(.001,t+d+.08);o.connect(g).connect(bus('gd'));o.start(t+d);o.stop(t+d+.1)})}catch(e){}}
+function gHush(force){const busy=GACT.length>0;GACT.splice(0).forEach(x=>{try{x.stop()}catch(e){}});if(ac&&live.on&&!live.follow&&GUIDE.on&&(force||busy||inLastBar())){GURG=true;GOFF=.22;urgBeep(ac.currentTime+.02);if(window.__gdLog)__gdLog.push(['URGENT',0]);queueMicrotask(()=>{GURG=false;GOFF=0})}return busy}
+var GDRY=false;
+function say(k,t,r){r=r||1;if(GDRY){const B=GBUF[GUIDE.voice]&&GBUF[GUIDE.voice][k];return B?(B.buf.duration-B.off)/r:0}if(SCH.mute)return 0;const B=GBUF[GUIDE.voice]&&GBUF[GUIDE.voice][k];if(window.__gdLog)__gdLog.push([k,+(t-ac.currentTime).toFixed(2)]);if(!B||!ac)return 0;if(GURG)r*=1.27;const src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=r;src.connect(GURG?ugain():bus('gd'));gTrack(src);src.start(Math.max(t+GOFF-(B.pc||0)/r,ac.currentTime+.01),B.off);return (B.buf.duration-B.off)/r}
+function sayList(keys,t,r){let x=t;for(const k of keys){x+=say(k,x,r)*.92}return x+.04}
+// notes MD (même voix que le guide : enregistrée si dispo, sinon voix du navigateur du même genre, sinon rien)
+const NTYPE=/^\s*(pr[ée][- ]?refrain|pr[ée]|refrain|couplet|pont|bridge|intro|instrumental|instru|tag|vamp|turnaround|transition|interlude|outro|fin)(?=[\s·:\-–]|$)\s*(n°\s*)?\d*\s*[·:\-–]?\s*/i;
+function noteTxt(q){return String(q&&q.call||'').trim().replace(NTYPE,'').trim().replace(/\s+/g,' ')}
+function nKey(t){let h=5381;t=t.toLowerCase();for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(16)}
+const NBUF={};
+function nSrc(v,k){const G=window.GNOTE;return G&&(G[v]?G[v][k]:(v==='tom'?G[k]:null))}
+async function noteBuf(v,k){const id=v+':'+k;if(NBUF[id]!==undefined)return NBUF[id];NBUF[id]=null;const b64=nSrc(v,k);if(!b64||!ac)return null;try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const buf=await ac.decodeAudioData(u.buffer);const d=buf.getChannelData(0);let o=0;while(o<d.length&&Math.abs(d[o])<.03)o++;NBUF[id]={buf,off:Math.max(0,o/buf.sampleRate-.004)}}catch(e){}return NBUF[id]}
+const FEM=/denise|julie|hortense|am[ée]lie|marie|audrey|aur[ée]lie|virginie|c[ée]line|chantal|sylvie|eloise|[ée]lo[ïi]se|yvette|brigitte|coralie|jacqueline|vivienne|female|femme|google fran/i,MAS=/henri|paul|claude|thomas|nicolas|daniel|guillaume|j[ée]r[ôo]me|alain|antoine|fabrice|jean|male\b|homme/i;
+function ttsVoice(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices()||[]).filter(v=>/^fr/i.test(v.lang));return GUIDE.voice==='siwis'?vs.find(v=>FEM.test(v.name)&&!MAS.test(v.name)):vs.find(v=>MAS.test(v.name)&&!FEM.test(v.name))}
+function speakTxt(t,v){try{const u=new SpeechSynthesisUtterance(t.replace(/[«»]/g,'').replace(/·/g,',').toLowerCase());u.lang='fr-FR';u.rate=1.25;u.volume=Math.min(1,GUIDE.vol);u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function sayNote(q,x){if(SCH.mute&&!GDRY)return x;if(!GUIDE.notes||!q)return x;const t=noteTxt(q);if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(GDRY)return B?x+(B.buf.duration-B.off)/GRATE+.04:x;if(window.__gdLog)__gdLog.push(['note:'+t,B?'clip':nSrc(v,k)?'decode':'tts']);
+ if(B){const RR=GRATE*(GURG?1.27:1),src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=RR;src.connect(GURG?ugain():bus('gd'));gTrack(src);const st=Math.max(x+GOFF,ac.currentTime+.01);src.start(st,B.off);return st+(B.buf.duration-B.off)/RR+.04-GOFF}
+ if(nSrc(v,k)){noteBuf(v,k);return x}
+ genMissing();return x}
+const JPH=['À la fin de la section, on part sur','Saut annulé','Annulé','Changement, on part sur','On va boucler cette section','On va refaire cette section'];
+function preloadNotes(){if(!ac)return;for(const t of JPH){const k=nKey(t);for(const v of ['tom','siwis'])if(nSrc(v,k))noteBuf(v,k)}for(const s of state.songs){const k=nKey(String(s.title||'').trim());for(const v of ['tom','siwis'])if(nSrc(v,k))noteBuf(v,k)}for(const s of state.songs)for(const q of s.sections){const t=noteTxt(q);if(!t)continue;const k=nKey(t);for(const v of ['tom','siwis'])if(nSrc(v,k))noteBuf(v,k)}genMissing()}

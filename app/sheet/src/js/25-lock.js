@@ -1,0 +1,15 @@
+// ---------- 🔒 Verrouillage : la feuille ne peut plus être modifiée sur cet appareil ----------
+let locked=LS.get('lock',false),unlockArm=0;
+function paintLock(){document.body.classList.toggle('locked',locked);const b=$('#bLock');if(!b)return;b.classList.toggle('on',locked);b.classList.remove('arm');b.textContent=locked?'🔒 Verrouillé':'🔓 Verrouiller';b.title=locked?'Feuille verrouillée · cliquer 2× pour déverrouiller':'Verrouiller la feuille : plus aucune modification possible'}
+function setLock(v){locked=v;LS.set('lock',v);if(v&&(editing||EDIT.song||EDIT.sec||EDIT.side)){try{setEdit(null)}catch(e){editing=false;renderAll()}}paintLock();toast(v?'🔒 Feuille verrouillée : rien ne peut être modifié':'🔓 Feuille déverrouillée')}
+$('#bLock').onclick=()=>{if(!locked){setLock(true);return}if(Date.now()-unlockArm<3000){unlockArm=0;setLock(false);return}unlockArm=Date.now();const b=$('#bLock');b.classList.add('arm');b.textContent='🔓 Encore 1× pour déverrouiller';setTimeout(()=>{if(locked&&Date.now()-unlockArm>=2900)paintLock()},3000)};
+const LOCKSEL='[data-edsec],[data-edsong],[data-edside],#bEdit,#bUndo,[data-chk],[data-h],.blk.ed *';
+['click','pointerdown','mousedown','change','input','dblclick'].forEach(ev=>window.addEventListener(ev,e=>{if(!locked||!e.target.closest)return;const t=e.target.closest(LOCKSEL);if(!t)return;e.stopImmediatePropagation();e.preventDefault();if(ev==='click'||ev==='change')toast('🔒 Feuille verrouillée · déverrouille en haut pour modifier')},true));
+window.addEventListener('keydown',e=>{if(!locked)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='d'||k==='v'||k==='x')&&!live.on){e.stopImmediatePropagation();e.preventDefault()}},true);
+paintLock();
+if(HOST){const b=$('#bHome');if(b){b.hidden=false;b.onclick=()=>HOST.home()}const L=$('#hostLink');if(L){L.hidden=false;const u=HOST.viewerUrl();$('#hostUrl').value=u;$('#hostCopy').onclick=()=>{try{navigator.clipboard.writeText(u)}catch(e){}HOST.copy&&HOST.copy(u);toast('Lien musiciens copié')}}}
+function paintLoopBadge(s,sec,L){const h=$('#hLoop');if(h){h.hidden=!L;if(L){h.className='hloop '+(L==='inf'?'inf':'one');h.textContent=L==='inf'?'∞ EN BOUCLE · on reste ici':`↻ ON REFAIT ${typeof L==='number'&&L>1?L+'×':'1×'} cette section`}}
+ const root=document.getElementById(s.id);if(root)root.querySelectorAll('.blk').forEach(b=>{const me=+b.dataset.i===sec;b.classList.toggle('lpinf',me&&L==='inf');b.classList.toggle('lpone',me&&typeof L==='number')})}
+(async()=>{for(let k=0;k<40&&!room;k++)await new Promise(r=>setTimeout(r,500));if(!room)return;room.on('loops',a=>{const d=unwrap(a);if(!d||!live.follow||d.id!==live.id||typeof d.loops!=='object')return;const V=live.view||live,k=live.id+':'+V.sec,was=live.loops[k],now=d.loops[k];live.loops=d.loops;liveDraw(true);if(was!==now)loopFlash(now)})})();
+
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!viewer){ensureAC();buildSamples()}},{once:true,capture:true}));

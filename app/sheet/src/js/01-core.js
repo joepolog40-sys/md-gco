@@ -1,0 +1,29 @@
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+function cleanSrc(){const d=new DOMParser().parseFromString(SRC,'text/html');d.head.querySelectorAll(':scope>*:not([data-md])').forEach(n=>n.remove());
+ [...d.body.children].forEach(n=>{if(!n.hasAttribute('data-md'))n.remove()});d.documentElement.removeAttribute('data-theme');d.body.removeAttribute('class');
+ d.getElementById('data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+d.documentElement.outerHTML}
+const HOST=window.MDHOST||null;
+const HASHT=(()=>{const m=/(?:^#|&)t=([^&]+)/.exec(location.hash||'');return m?decodeURIComponent(m[1]):null})();
+const MDSID=HOST?HOST.sid:HASHT?('t:'+HASHT):null;
+const ORIG=HOST?HOST.data():(()=>{const el=document.getElementById('data');try{return JSON.parse(el.textContent)}catch(e){return {meta:{date:''},songs:[],rev:0}}})();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const md=v=>esc(v).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const LSK=k=>'md29:'+(MDSID&&/^(state|loops|view|lock|owner)$/.test(k)?MDSID+':':'')+k;
+const LS={get(k,d){try{const v=localStorage.getItem(LSK(k));return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch(e){}}};
+let ownView=(()=>{const v=(()=>{try{return JSON.parse(localStorage.getItem(LSK('view')))}catch(e){return null}})();return v||'home'})();
+const CIN=()=>{const v=LS.get('countin2',2);return [0,1,2].includes(v)?v:2};
+// décompte : réglage de la section de départ > réglage du chant > réglage général
+const cinOf=(s,from)=>{const q=s&&s.sections[from||0],v=q&&q.cin!=null&&q.cin!==''?+q.cin:(s&&s.cin!=null&&s.cin!==''?+s.cin:CIN());return [0,1,2].includes(v)?v:CIN()};
+const CINO=(v,def)=>`<option value="" ${v==null||v===''?'selected':''}>${def}</option>`+[[2,'2 mes.'],[1,'1 mes.'],[0,'aucun']].map(([k,l])=>`<option value="${k}" ${v!=null&&v!==''&&+v===k?'selected':''}>${l}</option>`).join('');
+const EDIT={song:null,sec:null,side:false};
+let state=(()=>{const c=LS.get('state',null);return c&&c.rev>=(ORIG.rev||0)?c:JSON.parse(JSON.stringify(ORIG))})();
+if(splitRepeats(state))setTimeout(()=>{try{if(!viewer)commit();else renderAll()}catch(e){}},0);
+let chords=LS.get('chords',false),theme=LS.get('theme','dark'),sound=LS.get('sound',true),editing=false,readOnly=false;
+let cur=state.songs[0]?state.songs[0].id:null;
+const KC={intro:'--intro',couplet:'--couplet',prerefrain:'--prerefrain',refrain:'--refrain',pont:'--pont',tag:'--tag',fin:'--fin'};
+const KL={intro:'Intro / instru',couplet:'Couplet',prerefrain:'Pré-refrain',refrain:'Refrain',pont:'Pont',tag:'Tag',fin:'Fin'};
+const MARKS={none:'—',cresc:'on monte',descente:'on redescend',drop:'DROP',stop:'STOP',fill:'fill'};
+const KEYS=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
+const WORD=v=>v<=0?'silence':v<=2?'très doux':v<=4?'doux':v<=6?'moyen':v<=8?'fort':'max';

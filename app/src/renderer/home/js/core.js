@@ -1,0 +1,32 @@
+// Outils communs de l'accueil : sélecteurs, formats, couleurs des sections, état partagé.
+
+
+export const $ = s => document.querySelector(s);
+export const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const clone = o => JSON.parse(JSON.stringify(o));
+export const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export const KEYS = ['C', 'C#', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+export const KINDS = [['intro', 'Intro / instru'], ['couplet', 'Couplet'], ['prerefrain', 'Pré-refrain'], ['refrain', 'Refrain'], ['pont', 'Pont'], ['tag', 'Tag'], ['fin', 'Fin']];
+export const KCOL = { intro: '#00BFC6', couplet: '#92BB32', prerefrain: '#5a5fd0', refrain: '#23852B', pont: '#ED8800', tag: '#9AA9A6', fin: '#E60000' };
+export const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+export const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+export const longDate = iso => { if (!iso) return ''; const d = new Date(iso + 'T12:00'); return isNaN(d) ? iso : `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`; };
+export const rid = () => Math.random().toString(36).slice(2, 8);
+export const slug = t => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'chant';
+export function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+export const totalBars = s => (s.sections || []).reduce((a, q) => a + (+q.bars || 0), 0);
+export const durOf = s => { const b = totalBars(s), bpm = parseFloat(s.bpm) || 0, m = +(String(s.meter || '4/4').split('/')[0]) || 4; if (!b || !bpm) return ''; const sec = Math.round(b * m * 60 / bpm); return `≈ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+export const strip = s => s.replace(/\(\d+×\)/g, '');
+
+/** État partagé de l'accueil (modifié par les différents modules). */
+export const ctx = {
+  lib: API.lib(),
+  sets: [],
+  cur: null,   // setlist ouverte
+  song: null,  // chant ouvert dans la bibliothèque
+  tab: localStorage.getItem('home:tab') || 'sets'
+};
+if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = [];
+export const saveLib = () => API.saveLib(ctx.lib);
+export function libFilter(q) { const n = norm(q).trim(); const L = ctx.lib.songs.slice().sort((a, b) => norm(a.title).localeCompare(norm(b.title))); if (!n) return L; return L.filter(s => norm(s.title + ' ' + (s.orig || '') + ' ' + (s.key || '') + ' ' + (s.tags || []).join(' ')).includes(n)); }
+

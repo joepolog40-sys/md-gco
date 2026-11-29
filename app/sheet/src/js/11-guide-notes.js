@@ -1,0 +1,24 @@
+// ---------- Indications nouvelles : voix générée tout de suite dans le navigateur (même modèle Piper que le guide) ----------
+const PVOICE={tom:'fr_FR-tom-medium',siwis:'fr_FR-siwis-medium'};let ttsMod=null,genQ=[],genBusy=false,genState='';
+function speechTxt(t){return t.replace(/[«»()]/g,'').replace(/·/g,',').replace(/→/g,', puis').replace(/\+/g,' plus').replace(/n°/g,'numéro ').replace(/×\s*2/g,'deux fois').replace(/×/g,'fois ').replace(/\bmes\./gi,'mesure').replace(/\bHH16\b/g,'charley en doubles').replace(/\bHH\b/g,'charley').replace(/\bGC\b/g,'grosse caisse').replace(/\b16TH\b/gi,'doubles croches').replace(/\bDM\b/g,'D M').replace(/\s+/g,' ').toLowerCase().trim()}
+function genMissing(){if(!GUIDE.on||(viewer&&!rep))return;const v=GUIDE.voice;for(const s of state.songs){const t=String(s.title||'').trim(),k=nKey(t),id=v+':'+k;if(t&&!nSrc(v,k)&&!NBUF[id]&&!genQ.some(x=>x.id===id))genQ.push({id,v,k,t})}if(!GUIDE.notes){genRun();return}for(const s of state.songs)for(const q of s.sections){const t=noteTxt(q);if(!t)continue;const k=nKey(t),id=v+':'+k;if(nSrc(v,k)||NBUF[id]||genQ.some(x=>x.id===id))continue;genQ.push({id,v,k,t})}genRun()}
+const TSESS={};function ttsSess(v){return TSESS[v]||(TSESS[v]=ttsMod.TtsSession.create({voiceId:PVOICE[v],progress:p=>{if(p&&p.total){genState=`téléchargement de la voix ${Math.round(p.loaded*100/p.total)} %`;paintGen()}},wasmPaths:{onnxWasm:'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/',piperData:ttsMod.WASM_BASE+'.data',piperWasm:ttsMod.WASM_BASE+'.wasm'}}).catch(e=>{delete TSESS[v];throw e}))}
+async function genRun(){if(genBusy||!genQ.length||!ac)return;genBusy=true;try{if(!ttsMod){genState='chargement de la voix…';paintGen();ttsMod=await import('https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm')}
+ while(genQ.length){while(live.on&&!live.follow)await new Promise(r=>setTimeout(r,800));const j=genQ.shift();if(NBUF[j.id])continue;genState=`voix : « ${j.t} »…`;paintGen();
+  const ss=await ttsSess(j.v);const wav=await ss.predict(speechTxt(j.t)+'.');
+  const buf=await ac.decodeAudioData(await wav.arrayBuffer());const d=buf.getChannelData(0);let o=0;while(o<d.length&&Math.abs(d[o])<.03)o++;NBUF[j.id]={buf,off:Math.max(0,o/buf.sampleRate-.004)}}
+ genState='✓ indications prêtes'}catch(e){genState='⚠ voix indisponible (connexion ?)';console.warn(e)}genBusy=false;paintGen()}
+function paintGen(){document.querySelectorAll('.genst').forEach(el=>el.textContent=genState)}
+const GW=[[/pr[ée][- ]?refrain/i,'prerefrain'],[/refrain|chorus/i,'refrain'],[/couplet|verse/i,'couplet'],[/bridge/i,'bridge'],[/pont/i,'pont'],[/intro/i,'intro'],[/\btag\b/i,'tag'],[/turnaround/i,'turnaround'],[/transition/i,'transition'],[/vamp/i,'vamp'],[/spontan/i,'spontane'],[/musical/i,'musical'],[/mont[ée]e/i,'montee'],[/holy/i,'holy'],[/instru/i,'instru'],[/interlude/i,'interlude'],[/outro/i,'outro'],[/break/i,'break'],[/\bfin\b/i,'fin']];
+function gKeys(q){if(!q)return['fin'];const n=typeLbl(q)||'';let k=null;for(const[r,v]of GW)if(r.test(n)){k=v;break}
+ if(!k)k={intro:'intro',couplet:'couplet',prerefrain:'prerefrain',refrain:'refrain',pont:'bridge',tag:'tag',fin:'fin'}[q.kind]||'intro';return [k]}
+function gNext(s,si,sec){const q=s.sections[sec],L=live.loops[s.id+':'+sec],n=state.songs[si+1];
+ if(live.glideEnd&&n)return{q:n.sections[0],song:n};if(live.jumpTo!=null)return{q:s.sections[live.jumpTo]};if(L)return{q,rep:1};
+ if(q.toNext&&n)return{q:n.sections[clamp(+q.toNextSec||0,0,n.sections.length-1)],song:n};return{q:s.sections[sec+1]||null}}
+// tout se passe dans la dernière mesure : sur le 1 on annonce vite ce qui vient (+ indication MD), puis le décompte continue sur les temps libres
+function gAnnounce(t,N){const T=N.q;let x=t;if(N.song){x=sayList(['next'],x,GRATE);x=sayText(N.song.title,x)}x=sayList(N.rep?['encore']:[...gKeys(T),...(T&&isDrop(T)?['drop']:T&&T.mark==='stop'?['stop']:[])],x,GRATE);if(!N.rep)x=sayNote(T,x);live.gEnd=x;return x}
+function gDry(f){const g=live.gEnd;GDRY=true;let d=0;try{d=f()}catch(e){}finally{GDRY=false;live.gEnd=g}return d}
+// texte libre (titre du chant…) : voix enregistrée ou générée, même voix que le guide
+function sayText(t,x){if(SCH.mute&&!GDRY)return x;t=String(t||'').trim();if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(GDRY)return B?x+(B.buf.duration-B.off)/GRATE+.04:x;if(window.__gdLog)__gdLog.push(['text:'+t,B?'clip':nSrc(v,k)?'decode':'gen']);
+ if(B){const RR=GRATE*(GURG?1.27:1),src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=RR;src.connect(GURG?ugain():bus('gd'));gTrack(src);const st=Math.max(x+GOFF,ac.currentTime+.01);src.start(st,B.off);return st+(B.buf.duration-B.off)/RR+.04-GOFF}
+ if(nSrc(v,k))noteBuf(v,k);else{const id=v+':'+k;if(!genQ.some(j=>j.id===id)){genQ.push({id,v,k,t});genRun()}}return x}

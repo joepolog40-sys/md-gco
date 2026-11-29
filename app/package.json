@@ -1,24 +1,26 @@
 {
   "name": "md-setlists",
   "productName": "MD",
-  "version": "1.2.1",
-  "description": "Feuille MD, setlists et live (clic, guide vocal, synchro musiciens)",
+  "version": "1.3.0",
+  "description": "App MD : setlists, bibliothèque de chants, feuille MD et live (clic, guide vocal, synchro des musiciens)",
   "author": "Jo",
-  "main": "main.js",
+  "main": "src/main/index.js",
   "scripts": {
-    "start": "electron .",
-    "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac"
+    "build": "node scripts/build-sheet.js",
+    "build:live": "node scripts/build-sheet.js --live ../live/index.html",
+    "start": "npm run build && electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac"
   },
   "build": {
     "appId": "ch.gco.md",
     "productName": "MD",
     "files": [
-      "main.js",
-      "preload.js",
-      "renderer/**",
-      "default/**",
-      "build/icon.png"
+      "src/**",
+      "resources/**",
+      "build/icon.png",
+      "package.json"
     ],
     "directories": {
       "output": "dist"
@@ -63,5 +65,13 @@
   "devDependencies": {
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
-  }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joepolog40-sys/md-gco.git"
+  },
+  "license": "UNLICENSED"
 }

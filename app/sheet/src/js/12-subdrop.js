@@ -1,0 +1,11 @@
+// ---------- Subdrop (gros « baouum ») : sur le drop de la section si elle a un drop, sinon sur son 1 ----------
+const FXK=[['boom','Boum cinéma'],['ccm','⭐ Classique CCM : montée + sub drop'],['sub808','Sub 808 (low drop bass)'],['lowboom','Boum grave'],['swell','Montée cymbale + boum'],['sw808','Montée cymbale + 808'],['nz808','Riser bruit blanc + 808'],['snroll','Roulement caisse claire + boum'],['tamb','Roulement court tambourin + boum'],['noise','Riser bruit blanc (EDM) + boum'],['pitch','Riser qui monte + sub 808'],['revcym','Grande montée cymbale + gong'],['suck','Aspiration + boum (court)']];
+var FXB=null,fxP=null;function buildFx(){if(!window.FXSAMP||!ac)return Promise.resolve();if(fxP)return fxP;FXB={};fxP=(async()=>{for(const[k,v]of Object.entries(FXSAMP)){try{const b64=typeof v==='string'?v:v.b64,bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);FXB[k]={buf:await ac.decodeAudioData(u.buffer),hit:+(v.hit||0)}}catch(e){}}})();return fxP}
+function playSub(t,k){if(!FXB||!ac)return;if(SCH.mute&&t<ac.currentTime)return;const F=FXB[k]||FXB.boom||FXB.subdrop;if(!F)return;const src=ac.createBufferSource();src.buffer=F.buf;src.connect(bus('fx'));const st=t-F.hit,now=ac.currentTime+.005;if(st>=now)src.start(st);else src.start(now,Math.min(F.hit,now-st));if(window.__gdLog)__gdLog.push(['SUBDROP',+(t-ac.currentTime).toFixed(2)])}
+function fxBeat(t,per,s,si,sec,bar,beat){if(!FXB)return;const q=s.sections[sec],bpb=live.bpb,bars=+q.bars||1,into=bar*bpb+beat,remain=bars*bpb-into,cur=s.id+':'+sec;
+ if(into===0&&live.fxKey&&live.fxKey!==cur)live.fxKey=null;
+ // déclenche une fois, assez tôt pour que la montée éventuelle finisse pile sur le drop
+ const fire=(key,dt,k)=>{if(live.fxKey===key)return;const F=FXB[k]||FXB.boom;const pre=F?F.hit:0;if(dt<=pre+per*.999){live.fxKey=key;playSub(t+dt,k)}};
+ if(q.sub){if(!isDrop(q)){if(into===0)fire(cur,0,q.subk)}else if(dAt(q)<=0){const dt=(-dAt(q)-into)*per;if(dt>=-1e-6)fire(cur,dt,q.subk)}else if(into===0)fire(cur,0,q.subk)}
+ const N=gNext(s,si,sec);if(N&&N.q&&!N.rep&&N.q.sub){const ns=N.song||s,key=ns.id+':'+ns.sections.indexOf(N.q);const d=isDrop(N.q)?dAt(N.q):0;const dt=(remain-d)*per;
+  {const F=FXB[N.q.subk]||FXB.boom;if(dt>=0&&(d>0||F&&F.hit>0))fire(key,dt,N.q.subk)}}}

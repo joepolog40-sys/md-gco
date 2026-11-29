@@ -1,2 +1,5 @@
 node_modules/
 dist/
+# généré par npm run build
+src/renderer/sheet/
+*.part

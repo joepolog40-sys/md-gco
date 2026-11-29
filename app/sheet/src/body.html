@@ -1,0 +1,43 @@
+<header class="top wrap">
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+  <div><span id="role" class="role"></span><h1 id="h1"></h1><div class="sub" id="sub"></div><div class="status" id="status"><span class="led"></span><span id="stxt">Chargement…</span></div></div>
+  <div class="tools">
+   <button class="edit" id="bEdit" title="Modifier la feuille (répétition)">✏️ Mode édition</button>
+   <button class="ed-only" id="bUndo" title="Annuler la dernière modification">↶ Annuler</button>
+   <button id="bHome" hidden title="Retour aux setlists et à la bibliothèque">⬅ Setlists</button>
+   <button id="bLock" class="lockb" title="Verrouiller la feuille : plus aucune modification possible">🔓 Verrouiller</button>
+   <button id="bTheme" title="Mode scène sombre / clair">Mode scène</button>
+   <span class="clkbox"></span>
+   <button id="bPrint">Imprimer</button>
+   <button id="bFile" title="Enregistrer une copie .html avec tes modifications">💾 Fichier</button>
+  </div>
+ </div>
+ <div class="anon" id="anon" hidden>Suivi du live en direct indisponible sur cet appareil : la feuille, elle, est à jour.</div>
+ <div class="bar" id="sched"></div>
+</header>
+<nav class="songs"><div class="wrap navw"><div id="nav" class="navl"></div><button id="bRep" class="repbtn" title="Jouer toi-même pour t'entraîner (tu ne suis plus le MD)">🎧 Répétition</button><button id="bChords2" class="chordsbtn" title="Basculer degrés Nashville / accords">1 4 5 ⇄ G C D</button></div></nav>
+<main class="wrap">
+ <div class="overview" id="ov"></div>
+ <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (le clic continue, clique la section de reprise, F pour repartir) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · fin de chant : le clic continue, <b>N</b> = chant suivant · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
+ <div id="songs"></div>
+ <div class="legend" id="legend"></div>
+</main>
+
+<div id="hud" class="hud" tabindex="-1" hidden>
+ <div class="hrow"><span id="hSong" class="hsong"></span><span class="clkbox"></span><span id="hTime" class="htime"></span></div>
+ <div class="hprog"><i id="hProg"></i></div>
+ <div class="hmain">
+  <div class="hl"><div id="hSec" class="hsec"></div><div class="hsub"><span id="hBar"></span><span id="hBeats" class="hbeats"></span></div><div id="hJump" class="hjump" hidden></div><div id="hDrop" class="hdrop" hidden></div><div id="hLoop" class="hloop" hidden></div><div id="hImpro" class="himpro" hidden></div><div id="hNash" class="hnash" hidden></div><div id="hCall" class="hcall"></div><div id="hNext" class="hnext"></div></div>
+  <div class="hbtns">
+   <button id="hPlay" class="play" title="Lancer depuis la section choisie (L)">▶ Play</button>
+   <button id="hShout" class="shoutb" title="Message géant chez tous les musiciens (M)">🔥 Vas-y Mic, envoie du pâté, faut que ça masse là !</button><button id="hGlide" class="gld" hidden title="Passer direct au chant suivant : le clic glisse vers le nouveau tempo (G)">⤳ Enchaîner</button><button id="hGlideEnd" class="gld" hidden title="Passer au chant suivant à la fin de la section en cours (Maj+G)">⤳ Suivant en fin de section</button><button id="hNextSong" class="nxs" hidden title="Lancer le chant suivant (N)">▶ Chant suivant</button><button id="hImp" title="Indiquer une suite d'accords improvisée (I)">🎹 Impro</button><button id="hFade" class="fade" title="Fondu des percus (P)">🥁 Fade out</button><button id="hSb" class="sbb" title="Standby : tout s'arrête sauf le clic, choisis la section de reprise (F)">⏸ Standby</button><button id="hPanic" class="pnb" title="Panic : tout s'arrête, clic compris (X)">⛔ Panic</button>
+   <button id="hPrev" title="Section précédente (←)">⏮</button><button id="hNextB" title="Section suivante (→)">⏭</button>
+   <button id="hL1" title="Refaire la section 1× de plus (Espace)">↻1 <small>espace</small></button><button id="hLi" title="Boucler la section (Maj+Espace ou L)">∞</button>
+   <button id="hStart" title="On est au début de la section en cours (↑ ou D)">⤒ Début</button><button id="hSync" class="sync" title="Appuie pile sur un 1 du groupe : le clic se cale dessus (touche C)">⤓ Caler le 1</button><button id="hTap" title="Tape les noires avec le groupe (T) : tempo + calage">Tap</button>
+   <span class="hkeyb" title="Tonalité du chant en cours"><small>TONA</small><b id="hKey"></b></span><span class="hbpm"><button id="hMinus">−</button><b id="hBpm"></b><small>BPM</small><button id="hPlus">+</button></span>
+   <span class="hkeys">Entrée standby · ← → section · R C P refrain/couplet/pont · Espace ↻1 · Maj+Espace ∞ · D début · 1 caler le 1 · B percus · T tap</span><button id="hStop" class="stop" title="Arrêter (Échap)">■</button>
+  </div></div>
+ <div id="imp" class="imp" hidden></div>
+</div>
+<div id="setm" class="setm" hidden><div class="setp"><div class="sethd"><b>⚙️ Réglages</b><button id="setX" title="Fermer">✕</button></div><div class="setsec" id="hostLink" hidden><h4>📱 Lien pour les musiciens</h4><div class="hostrow"><input id="hostUrl" readonly><button id="hostCopy">Copier</button></div><small>Ils ouvrent ce lien sur leur téléphone : la setlist et le live arrivent tout seuls.</small></div><div class="setsec"><h4>💾 Sauvegarde</h4><span class="clk"><button data-backup="1">💾 Télécharger une sauvegarde complète</button></span><p class="seth2">Un seul fichier .html avec <b>toutes tes modifications</b>, les sons et les voix. Il suffit de l'ouvrir pour tout retrouver.</p></div><div class="setsec"><h4>⏱ Décompte au début des chants (général)</h4><span class="clk"><button id="bCount">Décompte : off</button></span><p class="seth2">Chaque chant peut avoir son propre réglage (menu « Décompte au début » sous le titre).</p></div><div id="setBody"></div></div></div><div id="toast" class="toast"></div><div id="shout" class="shout"></div><div id="jflash" class="jflash"></div>
+<button id="edDone" class="eddone" data-edclose="1" title="Terminer la modification (Échap)">✓ Terminer</button>

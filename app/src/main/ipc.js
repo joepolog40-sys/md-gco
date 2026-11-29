@@ -1,0 +1,48 @@
+// Canaux entre les pages (preload) et le processus principal. Un canal = une action.
+'use strict';
+const { ipcMain, clipboard, shell, app } = require('electron');
+const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
+
+const isWeb = u => /^https?:/i.test(String(u || ''));
+
+function registerIpc({ store, windows, updater }) {
+  const win = () => windows.main;
+
+  // bibliothèque
+  ipcMain.on('lib:get', e => { e.returnValue = store.getLibrary(); });
+  ipcMain.handle('lib:save', (e, lib) => store.saveLibrary(lib));
+
+  // setlists
+  ipcMain.handle('sl:list', () => store.listSetlists());
+  ipcMain.on('sl:get', (e, id) => { e.returnValue = store.getSetlist(id); });
+  ipcMain.handle('sl:save', (e, s) => store.saveSetlist(s));
+  ipcMain.handle('sl:new', (e, base) => store.createSetlist(base));
+  ipcMain.handle('sl:delete', (e, id) => store.trashSetlist(id));
+
+  // feuille MD
+  ipcMain.on('cfg', (e, id) => { e.returnValue = store.sheetConfig(id); });
+  ipcMain.on('viewerUrl', (e, id) => { e.returnValue = store.viewerUrl(id); });
+  ipcMain.on('sheet:save', (e, id, state) => store.queueSheetSave(id, state));
+
+  // navigation
+  ipcMain.on('go:home', () => { store.flush(); windows.home(); });
+  ipcMain.on('go:sheet', (e, id) => windows.sheet(id));
+
+  // système
+  ipcMain.on('copy', (e, t) => clipboard.writeText(String(t || '')));
+  ipcMain.handle('open:folder', () => shell.openPath(store.dir));
+  ipcMain.handle('open:url', (e, u) => { if (isWeb(u)) shell.openExternal(u); });
+  ipcMain.handle('info', () => ({ dir: store.dir, version: app.getVersion() }));
+
+  // fichiers
+  ipcMain.handle('export:setlist', (e, id) => exportSetlist(win(), store.getSetlist(id)));
+  ipcMain.handle('export:library', () => exportLibrary(win(), store.getLibrary()));
+  ipcMain.handle('import:file', () => importFiles(win()));
+
+  // mises à jour
+  ipcMain.handle('upd:check', () => updater.check());
+  ipcMain.handle('upd:get', e => updater.download(p => e.sender.send('upd:prog', p)));
+  ipcMain.handle('upd:page', () => updater.openPage());
+}
+
+module.exports = { registerIpc };
