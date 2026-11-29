@@ -637,6 +637,8 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 /* bandeau boucle / refaire */
 .jflash.lp{background:#2f7dd1;color:#fff;font-size:clamp(28px,6vw,72px)}
 .jflash.lp.on{animation:jfl 2.1s ease-out forwards}
+
+.seprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seprow button{font-size:13px}.seprow button.on{background:#1f4f2a;border-color:#3fa45a;color:#fff}
 </style>
 </head>
 <body>
@@ -1007,8 +1009,12 @@ function clickAt(t,acc){if(!sound||!ac||SCH.mute)return;t=Math.max(t,ac.currentT
 // ---------- ESSAI : percussions par section (œuf, tambourin…), synchro sur le clic, clic à gauche / percus à droite ----------
 let OUT=null;const BUS={};
 const PERC=Object.assign({on:true,vol:.7},LS.get('perc2',{}));
+const SEP=Object.assign({on:true},LS.get('sep',{}));
 function bus(k){if(!ac)return null;if(!BUS[k]){const p=ac.createStereoPanner?ac.createStereoPanner():null,g=ac.createGain();if(p){g.connect(p);p.connect(ac.destination)}else g.connect(ac.destination);BUS[k]={g,p};g.gain.value=k==='perc'?PERC.vol*pLvl:k==='gd'?GUIDE.vol:k==='fx'?(PERC.fx??.9):k==='pad'?PAD.vol:1}
- const B=BUS[k];if(B.p)B.p.pan.value=PERC.on?(k==='clk'||k==='gd'?-1:1):0;return B.g}
+ const B=BUS[k];if(B.p)B.p.pan.value=SEP.on?(k==='clk'||k==='gd'?-1:1):0;return B.g}
+// sorties séparées : clic + voix à GAUCHE, percus / pad / drops à DROITE (réglable dans ⚙️)
+function applyPan(){for(const k in BUS){const B=BUS[k];if(B.p)B.p.pan.setValueAtTime(SEP.on?(k==='clk'||k==='gd'?-1:1):0,ac.currentTime)}}
+function lrTest(){ensureAC();if(!ac)return;const t=ac.currentTime+.08;[0,.45,.9].forEach(d=>clickAt(t+d,d===0));setTimeout(()=>{try{const t2=ac.currentTime+.05;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=330;g.gain.setValueAtTime(0,t2+i*.45);g.gain.linearRampToValueAtTime(.25,t2+i*.45+.01);g.gain.exponentialRampToValueAtTime(.001,t2+i*.45+.35);o.connect(g).connect(bus('pad'));o.start(t2+i*.45);o.stop(t2+i*.45+.4)}}catch(e){}},1500);toast(SEP.on?'Test : 3 clics à GAUCHE, puis 3 sons graves à DROITE':'Sorties non séparées : tout est au milieu')}
 // sélection CCM / worship : jeu droit, accent sur le « et » (pas de 4e double croche appuyée = pas de feeling samba)
 const PATS={
  none:{n:'—',st:null},
@@ -1089,7 +1095,8 @@ function setPercGain(dur){if(!ac||!BUS.perc)return;const g=BUS.perc.g.gain,now=a
 function percFade(){ensureAC();bus('perc');pLvl=pLvl>0?0:1;const per=live.per||.75,dur=clamp((live.bpb||4)*per,1,4);setPercGain(dur);paintFade();flash();toast(pLvl?'Percus : fade in':'Percus : fade out')}
 function paintFade(){const b=$('#hFade');if(!b)return;b.textContent=pLvl?'🥁 Fade out':'🥁 Fade in';b.classList.toggle('on',!pLvl);b.hidden=!PERC.on}
 
-function percUI(){return `<span class="clk"><button data-perc="on" class="${PERC.on?'on':''}" title="Percus des sections : clic dans l'oreille gauche, percus dans la droite. Sans percus, le clic est en stéréo.">${PERC.on?'🥁 Percus activées · clic à gauche, percus à droite':'🥁 Percus désactivées · clic seul'}</button>${PERC.on?`<input data-perc="vol" type="range" min="0" max="1" step="0.05" value="${PERC.vol}" title="Volume des percus">`:''}<label class="fxv">💥 Subdrop <input data-perc="fx" type="range" min="0" max="1.5" step="0.05" value="${PERC.fx??.9}" title="Volume du subdrop"></label></span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sep],[data-lrtest]');if(!b)return;if(b.dataset.sep){SEP.on=!SEP.on;LS.set('sep',SEP);if(ac)applyPan();const ss=document.querySelectorAll('[data-sep]');ss.forEach(x=>{x.classList.toggle('on',SEP.on);x.textContent=SEP.on?'🎧 Sorties séparées : clic + voix à GAUCHE · percus, pad, drops à DROITE':'🔀 Tout mélangé au milieu (stéréo)'});toast(SEP.on?'Clic + voix à gauche, le reste à droite':'Tout au milieu');return}lrTest()});
+function percUI(){return `<span class="clk"><button data-perc="on" class="${PERC.on?'on':''}" title="Percus des sections : percus des sections (dans l'oreille DROITE si les sorties sont séparées, voir ⚙️ Clic).">${PERC.on?'🥁 Percus activées · clic à gauche, percus à droite':'🥁 Percus désactivées · clic seul'}</button>${PERC.on?`<input data-perc="vol" type="range" min="0" max="1" step="0.05" value="${PERC.vol}" title="Volume des percus">`:''}<label class="fxv">💥 Subdrop <input data-perc="fx" type="range" min="0" max="1.5" step="0.05" value="${PERC.fx??.9}" title="Volume du subdrop"></label></span>`}
 function paintPerc(){paintClk()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-perc="on"]');if(!b)return;PERC.on=!PERC.on;LS.set('perc2',PERC);if(ac){bus('clk');bus('perc')}if(PERC.on)buildSamples();paintPerc();paintFade()});
 document.addEventListener('input',e=>{const f=e.target.closest('[data-perc="fx"]');if(f){PERC.fx=+f.value;LS.set('perc2',PERC);if(ac&&BUS.fx)BUS.fx.g.gain.value=PERC.fx;return}const b=e.target.closest('[data-perc="vol"]');if(!b)return;PERC.vol=+b.value;LS.set('perc2',PERC);if(ac){bus('perc');setPercGain(0.05)}});
@@ -1209,7 +1216,7 @@ function clkUI(){return `<span class="clk"><button data-clk="snd" class="${sound
 // accès rapide (barre live + en-tête) : ce qu'on touche pendant le live ; le reste dans ⚙️ Réglages
 function quickUI(){return `<span class="clk quick"><button data-clk="snd" class="${sound?'on':''}" title="Clic on/off">${sound?'🔊':'🔇'} Clic</button><button data-gd="on" class="${GUIDE.on?'on':''}" title="Guide vocal on/off">🗣 Guide</button><button data-gd="notes" class="${GUIDE.notes&&GUIDE.on?'on':''}" title="Le guide lit aussi les indications MD">💬 Indic. MD</button><button data-perc="on" class="${PERC.on?'on':''}" title="Percus on/off (clic à gauche, percus à droite)">🥁 Percus</button><button data-pad="on" class="${PAD.on?'on':''}" title="Pad ambiant on/off">🌫 Pad</button><button data-setopen="1" title="Tous les réglages">⚙️</button></span>`}
 function paintClk(){document.querySelectorAll('.clkbox').forEach(b=>b.innerHTML=quickUI());const sb=$('#setBody');if(sb)sb.innerHTML=
- `<div class="setsec"><h4>🔊 Clic</h4>${clkUI()}</div><div class="setsec"><h4>🗣 Guide vocal</h4>${guideUI()}<p class="seth2">Annonce la section suivante sur le 1 de la dernière mesure (+ indication MD), puis le décompte continue. Une indication nouvelle ou modifiée est mise en voix tout de suite (même voix). <b class="genst">${genState}</b></p></div><div class="setsec"><h4>🥁 Percus</h4>${percUI()}</div><div class="setsec"><h4>🌫 Pad ambiant</h4>${padUI()}<p class="seth2">Pad enregistré (orgue, violoncelles et violons, libres de droits) transposé dans la tonalité du chant, fondu de 4 s ; elle continue en standby, change de tonalité avec l'enchaînement, et s'éteint en fondu à l'arrêt. Côté percus (droite) quand les percus sont activées.</p></div>`}
+ `<div class="setsec"><h4>🔊 Clic</h4>${clkUI()}<div class="seprow"><button data-sep="1" class="${SEP.on?'on':''}">${SEP.on?'🎧 Sorties séparées : clic + voix à GAUCHE · percus, pad, drops à DROITE':'🔀 Tout mélangé au milieu (stéréo)'}</button><button data-lrtest="1">🔈 Tester gauche / droite</button></div></div><div class="setsec"><h4>🗣 Guide vocal</h4>${guideUI()}<p class="seth2">Annonce la section suivante sur le 1 de la dernière mesure (+ indication MD), puis le décompte continue. Une indication nouvelle ou modifiée est mise en voix tout de suite (même voix). <b class="genst">${genState}</b></p></div><div class="setsec"><h4>🥁 Percus</h4>${percUI()}</div><div class="setsec"><h4>🌫 Pad ambiant</h4>${padUI()}<p class="seth2">Pad enregistré (orgue, violoncelles et violons, libres de droits) transposé dans la tonalité du chant, fondu de 4 s ; elle continue en standby, change de tonalité avec l'enchaînement, et s'éteint en fondu à l'arrêt. Côté percus (droite) quand les percus sont activées.</p></div>`}
 function saveBackup(){try{const html=cleanSrc(),d=new Date(),p=n=>String(n).padStart(2,'0'),name=`MD 29 novembre - sauvegarde ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}h${p(d.getMinutes())}.html`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('💾 Sauvegarde téléchargée : '+name)}catch(e){toast('⚠ Sauvegarde impossible ici')}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-backup]')){saveBackup();return}if(e.target.closest('[data-setopen]')){$('#setm').hidden=false;paintClk();return}if(e.target.id==='setX'||e.target.id==='setm')$('#setm').hidden=true});
@@ -1385,7 +1392,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=97;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=98;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
