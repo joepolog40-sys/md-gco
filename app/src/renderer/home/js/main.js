@@ -2,6 +2,7 @@
 import { ctx } from './core.js';
 import { loadSets, renderSets } from './setlists.js';
 import { renderLib } from './library.js';
+import { renderSettings } from './settings.js';
 import './importer.js';  // boutons Importer / Dossier
 import './updates.js';   // vérification des mises à jour
 
@@ -9,7 +10,7 @@ export function setTab(t) {
   ctx.tab = t; localStorage.setItem('home:tab', t);
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + t));
-  if (t === 'lib') renderLib(); else renderSets();
+  if (t === 'lib') renderLib(); else if (t === 'settings') renderSettings(); else renderSets();
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 loadSets().then(() => setTab(ctx.tab));
