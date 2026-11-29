@@ -12,7 +12,7 @@ export function renderLib() {
   renderSong();
 }
 $('#libQ').oninput = renderLib;
-$('#bNewSong').onclick = () => { const s = { id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', lead: '', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
+$('#bNewSong').onclick = () => { const s = { id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
 let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = true; clearTimeout(libT); libT = setTimeout(saveLib, 400); };
 export function renderSong() {
   const el = $('#songDetail'); const s = ctx.song;
@@ -25,7 +25,6 @@ export function renderSong() {
       <label>Tona <select id="gKey">${KEYS.map(k => `<option${k === s.key ? ' selected' : ''}>${k}</option>`).join('')}${KEYS.includes(s.key) || !s.key ? '' : `<option selected>${esc(s.key)}</option>`}</select></label>
       <label>BPM <input id="gBpm" value="${esc(s.bpm || '')}" size="5"></label>
       <label>Mesure <input id="gMeter" value="${esc(s.meter || '4/4')}" size="4"></label>
-      <label>Lead <input id="gLead" value="${esc(s.lead || '')}" size="8"></label>
     </div>
     <div class="actions">
       ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
@@ -38,7 +37,7 @@ export function renderSong() {
   <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
   <div class="songshead"><h3>Sections <small>${totalBars(s)} mes. ${durOf(s)}</small></h3><button id="gAddSec">＋ Section</button></div>
   <div class="secs">${(s.sections || []).map((q, i) => `
-    <div class="sec" id="sec${i}" style="--c:${KCOL[q.kind] || '#888'}">
+    <div class="sec" id="sec${i}" data-si="${i}" style="--c:${KCOL[q.kind] || '#888'}"><span class="sgrip" data-grip="${i}" title="Glisser pour déplacer la section">⋮⋮</span>
       <div class="secl">
         <select data-f="kind" data-i="${i}">${KINDS.map(([k, n]) => `<option value="${k}"${k === q.kind ? ' selected' : ''}>${n}</option>`).join('')}</select>
         <input data-f="name" data-i="${i}" value="${esc(q.name)}" placeholder="Nom">
@@ -46,21 +45,60 @@ export function renderSong() {
       </div>
       <textarea data-f="nash" data-i="${i}" rows="${Math.max(1, String(q.nash || '').split('\n').length)}" placeholder="Degrés Nashville (Entrée = nouvelle ligne)">${esc(q.nash || '')}</textarea>
       <input data-f="call" data-i="${i}" value="${esc(q.call || '')}" placeholder="Remarque MD (ex. COUPLET · doux)">
-      <div class="secr"><button data-sup="${i}" title="Monter">↑</button><button data-sdn="${i}" title="Descendre">↓</button><button data-sdup="${i}" title="Dupliquer">⧉</button><button data-sdel="${i}" class="danger" title="Supprimer">✕</button></div>
+      <div class="secr"><button data-sdup="${i}" title="Dupliquer">⧉</button><button data-sdel="${i}" class="danger" title="Supprimer">✕</button></div>
     </div>`).join('')}</div>`;
   drawArc(s);
   const f = (id, k) => $(id).oninput = e => { s[k] = e.target.value; libSave(); if (k === 'title') renderLibListOnly(); };
-  f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter'); f('#gLead', 'lead');
+  f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter');
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
   if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
   $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
   const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); ctx.song = null; saveLib(); renderLib(); toast('Chant retiré de la bibliothèque (les setlists le gardent)'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };
   document.querySelectorAll('[data-f]').forEach(e => { const ev = e.tagName === 'SELECT' ? 'onchange' : 'oninput'; e[ev] = () => { const q = s.sections[+e.dataset.i], k = e.dataset.f; if (k === 'i0' || k === 'i1') { const v = parseFloat(String(e.value).replace(',', '.')); if (isNaN(v)) return; q[k] = Math.max(0, Math.min(10, v)); } else q[k] = k === 'bars' ? Math.max(1, parseInt(e.value) || 1) : e.value; if (k === 'kind' || k === 'bars' || k === 'i0' || k === 'i1' || k === 'name') drawArc(s); if (k === 'kind') { e.closest('.sec').style.setProperty('--c', KCOL[q.kind]); } if (k === 'nash') e.rows = Math.max(1, e.value.split('\n').length); libSave(); }; });
-  const mv = (i, d) => { const S = s.sections, j = i + d; if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; libSave(); renderSong(); };
-  document.querySelectorAll('[data-sup]').forEach(b => b.onclick = () => mv(+b.dataset.sup, -1));
-  document.querySelectorAll('[data-sdn]').forEach(b => b.onclick = () => mv(+b.dataset.sdn, 1));
+  bindSectionDrag(s);
   document.querySelectorAll('[data-sdup]').forEach(b => b.onclick = () => { const i = +b.dataset.sdup; s.sections.splice(i + 1, 0, clone(s.sections[i])); libSave(); renderSong(); });
   document.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '✕'; }, 2500); return; } s.sections.splice(+b.dataset.sdel, 1); libSave(); renderSong(); });
 }
+// ---------- glisser-déposer des sections (poignée ⋮⋮) ----------
+function bindSectionDrag(s) {
+  const list = document.querySelector('.secs'), scroller = document.querySelector('#songDetail');
+  document.querySelectorAll('[data-grip]').forEach(g => g.onpointerdown = ev => {
+    if (ev.button !== 0) return;
+    ev.preventDefault();
+    const from = +g.dataset.grip, rows = [...list.querySelectorAll('.sec')], row = rows[from];
+    const ghost = row.cloneNode(true); ghost.classList.add('ghost');
+    const r0 = row.getBoundingClientRect(), dy = ev.clientY - r0.top;
+    Object.assign(ghost.style, { width: r0.width + 'px', left: r0.left + 'px', top: r0.top + 'px' });
+    document.body.appendChild(ghost); row.classList.add('lifted');
+    const line = document.createElement('div'); line.className = 'dropline'; list.appendChild(line);
+    let to = from, raf = 0, lastY = ev.clientY;
+    const place = y => {
+      ghost.style.top = (y - dy) + 'px';
+      // position d'insertion : avant la première section dont le milieu est sous le pointeur
+      let k = rows.findIndex(r => { const b = r.getBoundingClientRect(); return y < b.top + b.height / 2; });
+      if (k < 0) k = rows.length;
+      to = k;
+      const lr = list.getBoundingClientRect(), ref = rows[Math.min(k, rows.length - 1)].getBoundingClientRect();
+      line.style.top = ((k < rows.length ? ref.top - 5 : ref.bottom + 3) - lr.top) + 'px';
+      line.hidden = (k === from || k === from + 1);
+    };
+    const auto = () => { // défilement automatique près des bords
+      const b = scroller.getBoundingClientRect();
+      const z = 48, v = lastY < b.top + z ? -Math.ceil((b.top + z - lastY) / 4) : lastY > b.bottom - z ? Math.ceil((lastY - b.bottom + z) / 4) : 0;
+      if (v) { scroller.scrollTop += v; place(lastY); }
+      raf = requestAnimationFrame(auto);
+    };
+    const move = e => { lastY = e.clientY; place(e.clientY); };
+    const up = () => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      cancelAnimationFrame(raf); ghost.remove(); line.remove(); row.classList.remove('lifted');
+      let j = to > from ? to - 1 : to;
+      if (j !== from) { const [m] = s.sections.splice(from, 1); s.sections.splice(j, 0, m); libSave(); renderSong(); requestAnimationFrame(() => { const el = document.querySelector('#sec' + j); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }); }
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    place(ev.clientY); raf = requestAnimationFrame(auto);
+  });
+}
+
 export function renderLibListOnly() { const L = libFilter($('#libQ').value); $('#libList').innerHTML = L.map(x => `<button class="libcard${ctx.song && ctx.song.id === x.id ? ' on' : ''}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.key || '?')} · ${esc(x.bpm || '–')} BPM · ${(x.sections || []).length} sect.</span></button>`).join(''); document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(y => y.id === b.dataset.id); renderLib(); }); }
