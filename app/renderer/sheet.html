@@ -1297,7 +1297,7 @@ function liveJump(i){live.jumpTo=null;const s=state.songs[live.si];if(!s)return;
 function liveResync(e){if(!live.on||!ac||!SCH.fn)return;const age=e&&e.timeStamp?Math.max(0,Math.min(.1,(performance.now()-e.timeStamp)/1000)):0;const v=live.view||live;live.sec=v.sec;live.bar=v.count>0?0:v.bar;live.count=0;live.beat=0;live.ended=false;
  const t1=ac.currentTime-outLat()-age;schedRestart(Math.max(t1,ac.currentTime-.08));window.__mdLat=Object.assign(window.__mdLat||{},{sync:+(SCH.beats[0]-ac.currentTime).toFixed(4)});flash()}
 function liveSecStart(){if(!live.on)return;live.sec=curSec();live.bar=0;live.beat=0;live.count=0;live.ended=false;schedRestart(ac.currentTime+.005);flash()}
-function liveTempo(d){if(!live.on){const S=state.songs.find(x=>x.id===ownView);if(!S)return;const b0=(live.bpmOver&&live.bpmOver[S.id])||bpmOf(S);live.bpmOver=live.bpmOver||{};live.bpmOver[S.id]=clamp(r5(b0+d),30,220);idleDraw();return}const b=clamp(r5(60/live.per)+d,30,220);live.per=60/b;live.base=live.per;live.bpmOver=live.bpmOver||{};live.bpmOver[live.id]=b;liveDraw(true)}
+function liveTempo(d){if(!live.on){const S=state.songs.find(x=>x.id===ownView);if(!S)return;const b0=(live.bpmOver&&live.bpmOver[S.id])||bpmOf(S);live.bpmOver=live.bpmOver||{};live.bpmOver[S.id]=clamp(r5(b0+d),30,220);idleDraw();return}const b=clamp(r5(60/live.per)+d,30,220);live.per=60/b;live.base=live.per;live.bpmOver=live.bpmOver||{};live.bpmOver[live.id]=b;liveDraw(true);{const h=$('#hBpm');if(h)h.textContent=String(b).replace('.',',')}if(live.sb)toast('♩ '+String(b).replace('.',',')+' BPM')}
 // tap tempo : tape les noires (T ou bouton Tap) → tempo + calage
 const TAP=[];function liveTap(){if(!live.on)return;const t=ac.currentTime;if(TAP.length&&t-TAP[TAP.length-1]>2)TAP.length=0;TAP.push(t);if(TAP.length>8)TAP.shift();
  $('#hTap').textContent=`Tap ${TAP.length}`;flash();if(TAP.length<3)return;const d=TAP.slice(1).map((x,i)=>x-TAP[i]).sort((a,b)=>a-b),per=d[d.length>>1];
@@ -1392,7 +1392,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=99;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=100;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
