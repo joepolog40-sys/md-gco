@@ -16,13 +16,15 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.re){const m=(t.dataset.f||'').match(/^songs\.(\d+)/);if(m){renderSong(+m[1]);renderOverview();renderHead()}}
  if(t.dataset.introchords!=null){renderSong(+t.dataset.introchords)}
  if(t.dataset.f&&/\.(title|key|bpm|dur)$/.test(t.dataset.f)){renderOverview();renderHead()}});
+// clic sur le graphique : on amène la case de la section à l'écran
+function goBlk(sec,i){const b=sec&&sec.querySelector(`.road .blk[data-i="${i}"]`);if(!b)return;b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-live],[data-loop],[data-act],[data-metro],[data-arcsel],[data-pk],.blk');if(!t||(viewer&&!rep))return;if(viewer&&(t.dataset.act||t.dataset.pk||t.dataset.metro))return;
  if(t.dataset.live){live.on&&live.id===t.dataset.live?liveStop():liveStart(t.dataset.live);return}
  if(t.dataset.loop){const[id,i,m]=t.dataset.loop.split(':');setLoop(id,+i,m);return}
  if(live.on&&!live.follow&&!editing){const sec=t.closest('section.song');const i=t.dataset.arcsel??t.closest('.blk')?.dataset.i;if(sec&&sec.id===live.id&&i!=null){live.sb?sbTarget(+i,true):queueJump(+i);return}}
  if(t.dataset.metro){toggleMetro(t.dataset.metro);return}
  if(t.dataset.pk){pushUndo();const[si,k]=t.dataset.pk.split(':').map(Number);const P=state.songs[si].intro;const b=Math.floor(k/16)+1,p=k%16;const ix=P.hits.findIndex(h=>h[0]===b&&h[1]===p);if(ix>=0)P.hits.splice(ix,1);else P.hits.push([b,p]);commit();renderSong(si);return}
- if(t.dataset.arcsel!=null&&!editing){if(!live.on)selectSec(+t.dataset.arcsel);return}
+ if(t.dataset.arcsel!=null&&!editing){if(!live.on){selectSec(+t.dataset.arcsel);goBlk(t.closest('section.song'),+t.dataset.arcsel)}return}
  const a=t.dataset.act;
  if(!a){if(t.classList.contains('blk')){if(editing)selectBlk(+t.dataset.si,+t.dataset.i);else if(!live.on)selectSec(+t.dataset.i)}return}
  const si=+t.dataset.s,i=+t.dataset.i,S=si>=0?state.songs[si]:null;pushUndo();lastUndoAt=0;

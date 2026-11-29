@@ -641,6 +641,7 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .seprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seprow button{font-size:13px}.seprow button.on{background:#1f4f2a;border-color:#3fa45a;color:#fff}
 
 .kbdhelp{margin:6px 0 10px;color:var(--mute);font-size:13px}.kbdhelp summary{cursor:pointer;width:max-content}.kbdhelp .kbd{margin:6px 0 0}
+.blk.flash{animation:blkfl 1.3s}@keyframes blkfl{0%,45%{box-shadow:0 0 0 4px var(--refrain),0 0 22px var(--refrain)}100%{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -898,9 +899,9 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
    </div></div>
  <div class="o" style="margin-top:6px">${esc(s.slot)} · ${esc(s.bpm)} BPM · ${esc(s.meter)}</div>${relTable(s)}${head}
  ${s.suggest?'<div class="sugg">Pas d\'analyse du live : structure du plan, intensités proposées par le MD.</div>':''}
+ ${arc(s,si)}
  ${peches(s,si)}
  <div class="road">${s.sections.map((q,i)=>(editing||EDIT.sec===si+':'+i)?blockED(s,si,q,i):blockRO(s,q,i)).join('')}</div>${editing?`<div class="palette"><span>Ajouter :</span>${Object.keys(KL).map(k=>`<button class="pchip" style="--c:var(${KC[k]})" data-act="sec-new" data-s="${si}" data-k="${k}">+ ${KL[k]}</button>`).join('')}${clip?`<button class="pchip paste" data-act="paste" data-s="${si}">📋 Coller « ${esc(clip.name)} »</button>`:''}<span class="ehelp">⠿ glisser = déplacer (aussi vers un autre chant) · Alt/Ctrl + glisser = copier · tirer le bord droit = mesures · ○ ● dans la case = intensité</span></div>`:''}
- ${arc(s,si)}
  <div class="cols">
   <div class="card"><h3>Grille basse${chords?' (accords)':' (Nashville)'} · ${esc(s.key)} ${editing?'':`<button class="ico" data-edsong="${s.id}" title="Modifier">✏️</button>`}</h3>${editing?s.bass.map(([k,v],i)=>`<div class="bline ed"><select data-f="${P}.bass.${i}.0" data-re="1">${Object.keys(KL).map(x=>`<option value="${x}" ${x===k?'selected':''}>${KL[x]}</option>`).join('')}</select><input class="nashin" style="--c:var(${KC[k]})" data-f="${P}.bass.${i}.1" value="${esc(v)}"><button class="mini" data-act="bass-del" data-s="${si}" data-i="${i}">✕</button></div>`).join('')+`<button class="mini" data-act="bass-add" data-s="${si}">+ ligne</button>`
    :s.bass.map(([k,v])=>`<div class="bl" style="--c:var(${KC[k]})"><small>${KL[k]}</small>${esc(show(v,s.key))}</div>`).join('')}</div>
@@ -929,13 +930,15 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.re){const m=(t.dataset.f||'').match(/^songs\.(\d+)/);if(m){renderSong(+m[1]);renderOverview();renderHead()}}
  if(t.dataset.introchords!=null){renderSong(+t.dataset.introchords)}
  if(t.dataset.f&&/\.(title|key|bpm|dur)$/.test(t.dataset.f)){renderOverview();renderHead()}});
+// clic sur le graphique : on amène la case de la section à l'écran
+function goBlk(sec,i){const b=sec&&sec.querySelector(`.road .blk[data-i="${i}"]`);if(!b)return;b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-live],[data-loop],[data-act],[data-metro],[data-arcsel],[data-pk],.blk');if(!t||(viewer&&!rep))return;if(viewer&&(t.dataset.act||t.dataset.pk||t.dataset.metro))return;
  if(t.dataset.live){live.on&&live.id===t.dataset.live?liveStop():liveStart(t.dataset.live);return}
  if(t.dataset.loop){const[id,i,m]=t.dataset.loop.split(':');setLoop(id,+i,m);return}
  if(live.on&&!live.follow&&!editing){const sec=t.closest('section.song');const i=t.dataset.arcsel??t.closest('.blk')?.dataset.i;if(sec&&sec.id===live.id&&i!=null){live.sb?sbTarget(+i,true):queueJump(+i);return}}
  if(t.dataset.metro){toggleMetro(t.dataset.metro);return}
  if(t.dataset.pk){pushUndo();const[si,k]=t.dataset.pk.split(':').map(Number);const P=state.songs[si].intro;const b=Math.floor(k/16)+1,p=k%16;const ix=P.hits.findIndex(h=>h[0]===b&&h[1]===p);if(ix>=0)P.hits.splice(ix,1);else P.hits.push([b,p]);commit();renderSong(si);return}
- if(t.dataset.arcsel!=null&&!editing){if(!live.on)selectSec(+t.dataset.arcsel);return}
+ if(t.dataset.arcsel!=null&&!editing){if(!live.on){selectSec(+t.dataset.arcsel);goBlk(t.closest('section.song'),+t.dataset.arcsel)}return}
  const a=t.dataset.act;
  if(!a){if(t.classList.contains('blk')){if(editing)selectBlk(+t.dataset.si,+t.dataset.i);else if(!live.on)selectSec(+t.dataset.i)}return}
  const si=+t.dataset.s,i=+t.dataset.i,S=si>=0?state.songs[si]:null;pushUndo();lastUndoAt=0;
@@ -1394,7 +1397,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=104;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=105;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}

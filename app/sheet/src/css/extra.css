@@ -511,3 +511,4 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .seprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seprow button{font-size:13px}.seprow button.on{background:#1f4f2a;border-color:#3fa45a;color:#fff}
 
 .kbdhelp{margin:6px 0 10px;color:var(--mute);font-size:13px}.kbdhelp summary{cursor:pointer;width:max-content}.kbdhelp .kbd{margin:6px 0 0}
+.blk.flash{animation:blkfl 1.3s}@keyframes blkfl{0%,45%{box-shadow:0 0 0 4px var(--refrain),0 0 22px var(--refrain)}100%{box-shadow:none}}

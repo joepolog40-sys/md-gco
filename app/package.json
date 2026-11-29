@@ -1,7 +1,7 @@
 {
   "name": "md-setlists",
   "productName": "MD",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "App MD : setlists, bibliothèque de chants, feuille MD et live (clic, guide vocal, synchro des musiciens)",
   "author": "Jo",
   "main": "src/main/index.js",
