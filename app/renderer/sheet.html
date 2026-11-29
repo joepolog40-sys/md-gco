@@ -639,6 +639,8 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .jflash.lp.on{animation:jfl 2.1s ease-out forwards}
 
 .seprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seprow button{font-size:13px}.seprow button.on{background:#1f4f2a;border-color:#3fa45a;color:#fff}
+
+.kbdhelp{margin:6px 0 10px;color:var(--mute);font-size:13px}.kbdhelp summary{cursor:pointer;width:max-content}.kbdhelp .kbd{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -659,18 +661,11 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
  </div>
  <div class="anon" id="anon" hidden>Suivi du live en direct indisponible sur cet appareil : la feuille, elle, est à jour.</div>
  <div class="bar" id="sched"></div>
- <div class="bar" id="team"></div>
 </header>
 <nav class="songs"><div class="wrap navw"><div id="nav" class="navl"></div><button id="bRep" class="repbtn" title="Jouer toi-même pour t'entraîner (tu ne suis plus le MD)">🎧 Répétition</button><button id="bChords2" class="chordsbtn" title="Basculer degrés Nashville / accords">1 4 5 ⇄ G C D</button></div></nav>
 <main class="wrap">
  <div class="overview" id="ov"></div>
- <div class="grid3">
-  <div class="card"><h3>Déroulé du culte (1er culte · 2e culte = +2 h) <button class="ico sideedit" data-edside="1" title="Modifier le déroulé, les points à trancher, les horaires et l'équipe">✏️</button></h3><ul class="run" id="run"></ul></div>
-  <div class="card"><h3>À trancher à la répé</h3><div id="decide"></div></div>
-  <div class="card"><h3>Signes de main</h3><div class="sig" id="sig"></div>
-   <div class="scale" id="scale"></div>
-   <p class="kbd" style="margin:10px 0 0">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (le clic continue, clique la section de reprise, F pour repartir) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · fin de chant : le clic continue, <b>N</b> = chant suivant · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></div>
- </div>
+ <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (le clic continue, clique la section de reprise, F pour repartir) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · fin de chant : le clic continue, <b>N</b> = chant suivant · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
  <div id="songs"></div>
  <div class="legend" id="legend"></div>
 </main>
@@ -800,9 +795,9 @@ function fixMeta(st){if(!st)return st;st.meta=Object.assign({date:'',theme:'',se
 function renderHead(){fixMeta(state);const M=state.meta,editing=EDIT.side;
  $('#h1').textContent=`MD · ${M.date}`;$('#sub').textContent=HOST||HASHT?[M.theme,M.series,M.services.length?'cultes à '+M.services.join(' et '):''].filter(Boolean).join(' · '):`${M.theme} · ${M.series} · cultes à ${M.services.join(' et ')} · Jo à la basse et au MD`;
  if(editing){$('#sched').innerHTML=`<div class="ed card" style="flex:1"><label>Horaires (une ligne : jour heure — quoi)</label><textarea data-lines="meta.schedule" data-split="sched">${esc(M.schedule.map(([d,h,w])=>`${d} ${h} — ${w}`).join('\n'))}</textarea></div>`;
-  $('#team').innerHTML=`<div class="ed card" style="flex:1"><label>Équipe (une ligne : nom — rôle)</label><textarea data-lines="meta.team" data-split="team">${esc(M.team.map(([n,r])=>`${n} — ${r}`).join('\n'))}</textarea></div>`}
+  ($('#team')||{}).innerHTML=`<div class="ed card" style="flex:1"><label>Équipe (une ligne : nom — rôle)</label><textarea data-lines="meta.team" data-split="team">${esc(M.team.map(([n,r])=>`${n} — ${r}`).join('\n'))}</textarea></div>`}
  else{$('#sched').innerHTML=M.schedule.map(([d,h,w])=>`<span class="chip"><b>${esc(d)} ${esc(h)}</b> · ${esc(w)}</span>`).join('');
-  $('#team').innerHTML=M.team.map(([n,r])=>`<span class="chip ${/pas encore|absent|\?/.test(r)?'warn':''}"><b>${esc(n)}</b> · ${esc(r)}</span>`).join('')}
+  ($('#team')||{}).innerHTML=M.team.map(([n,r])=>`<span class="chip ${/pas encore|absent|\?/.test(r)?'warn':''}"><b>${esc(n)}</b> · ${esc(r)}</span>`).join('')}
  $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
  ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});
  $('#bEdit').classList.toggle('on',editing);$('#bEdit').textContent=editing?'✓ Terminer l\'édition':'✏️ Mode édition';
@@ -817,6 +812,7 @@ function spark(song,h=34){const tot=song.sections.reduce((a,b)=>a+(+b.bars||1),0
 function renderOverview(){const S=state.songs;$('#ov').innerHTML=S.map((s,i)=>`<a class="sc" href="#${s.id}"><div class="slot">${esc(s.slot)}</div><div class="t">${s.n}. ${esc(s.title)}</div>
  <div class="row"><span class="key">${esc(s.key)}</span><span class="bpm">${esc(s.bpm)} BPM<br>${esc(s.dur)}</span></div>${spark(s)}${i<S.length-1?'<span class="arrow">›</span>':''}</a>`).join('')}
 function renderSide(){const M=state.meta,editing=EDIT.side;
+ if(!$('#run')){$('#legend').innerHTML=Object.keys(KL).map(k=>`<span><i style="background:var(${KC[k]})"></i>${KL[k]}</span>`).join('');return}
  $('#run').innerHTML=editing?M.run.map((r,i)=>`<li class="ed" style="display:grid;grid-template-columns:58px 1fr 70px 30px;gap:4px">
    <input data-f="meta.run.${i}.h" value="${esc(r.h)}"><input data-f="meta.run.${i}.w" value="${esc(r.w)}"><input data-f="meta.run.${i}.d" value="${esc(r.d)}"><button class="mini" data-act="run-del" data-i="${i}">✕</button>
    <input data-f="meta.run.${i}.x" value="${esc(r.x)}" placeholder="détail" style="grid-column:2/4"></li>`).join('')+`<li><button class="mini" data-act="run-add">+ ligne</button></li>`
@@ -1395,7 +1391,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=101;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=102;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
