@@ -55,10 +55,7 @@ for s in lib['songs']:
   src={}
   for q in s['sections']:src.setdefault(q['kind'],[]).append(q)
   # étiquettes consécutives identiques -> ×n
-  runs=[]
-  for lab in P['seq']:
-    if runs and runs[-1][0]==lab:runs[-1][1]+=1
-    else:runs.append([lab,1])
+  runs=[[lab,1] for lab in P['seq']]  # une section par passage (Jo : « toujours 1 section mise 2x à la suite »)
   order={};secs=[]
   for lab,n in runs:
     k=kind(lab);L=order.setdefault(k,[])

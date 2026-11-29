@@ -33,6 +33,7 @@ function initStore() {
       try { fs.copyFileSync(libF, path.join(DIR, 'sauvegardes', 'bibliotheque-avant-v' + def.version + '.json')); } catch (e) {}
       const byId = new Map(lib.songs.map((x, i) => [x.id, i]));
       for (const s of def.songs) { const i = byId.get(s.id); if (i == null) lib.songs.push(s); else if (!lib.songs[i].edited) lib.songs[i] = s; }
+      if (Array.isArray(def.removed)) lib.songs = lib.songs.filter(x => !(def.removed.includes(x.id) && !x.edited));
       lib.version = def.version; writeJSON(libF, lib);
     }
   }
