@@ -36,7 +36,7 @@ function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!PERC.on||!k||k==='
  const st=P.st,n=st.length;for(let j=0;j<n;j++){const tt=t+j*per/n;if(P.hit24&&j===0&&beat%2===1){percHit(tt,P,1,true);continue}percHit(tt,P,st[j],false)}}
 // aperçu d'une percu quand on la choisit (2 mesures au tempo du chant, avec le clic)
 async function previewPerc(k,songIdx){if(live.on)return;const P=PATS[PK(k)];if(!P||!P.st)return;ensureAC();if(!ac)return;if(ac.state!=='running'){try{await ac.resume()}catch(e){}}
- if(!smpReady)await buildSamples();if(!smpReady)return;const S=state.songs[songIdx];const per=60/((live.bpmOver&&S&&live.bpmOver[S.id])||(S?bpmOf(S):80));const bpb=S?(parseInt(S.meter)||4):4;
+ if(!smpReady)await buildSamples();if(!smpReady)return;const S=state.songs[songIdx];const per=60/((live.bpmOver&&S&&live.bpmOver[S.id])||(S?bpmOf(S):80));const bpb=S?(BPB(S.meter)):4;
  const t0=ac.currentTime+.08,was=sound,on=PERC.on;sound=true;PERC.on=true;bus('clk');bus('perc');
  for(let b=0;b<bpb*2;b++){const t=t0+b*per;clickAt(t,b%bpb===0);percBeat(t,{perc:k},b%bpb,per,bpb)}
  sound=was;PERC.on=on;setTimeout(()=>{bus('clk');bus('perc')},(bpb*2*per+.3)*1000)}
@@ -75,7 +75,7 @@ function paintDrop(q,nx,left,V,L){const el=$('#hDrop');if(!el)return;let txt='',
  else if(!txt&&isStop(q)&&V.bar===0){txt='■ STOP';cls='now stop'}
  el.hidden=!txt;el.className='hdrop '+cls;el.textContent=txt;if(cls.startsWith('now')&&el.dataset.f!==txt+V.sec){el.dataset.f=txt+V.sec;flash()}}
 // sélecteur visuel : dernière mesure de la section d'avant | 1re mesure de la section, au demi-temps près
-function dropPicker(s,si,i,q){const bpb=parseInt(s.meter)||4,prev=s.sections[i-1],cur=dAt(q);let h='';
+function dropPicker(s,si,i,q){const bpb=BPB(s.meter),prev=s.sections[i-1],cur=dAt(q);let h='';
  const cell=(at,lab,strong)=>`<button class="dcell${cur===at?' on':''}${strong?' b':''}" data-act="dropat" data-s="${si}" data-i="${i}" data-v="${at}" title="${esc(dLbl({dropAt:at},bpb))}">${lab}</button>`;
  let a='';for(let k=0;k<bpb*2;k++){const p=-bpb+k/2;a+=cell(-p,k%2?'&':String(k/2+1),k%2===0)}
  let b='';for(let k=0;k<bpb*2;k++){const p=k/2;b+=cell(-p,k%2?'&':String(k/2+1),k%2===0)}

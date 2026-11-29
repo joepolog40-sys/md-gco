@@ -3,7 +3,6 @@
 # + intensités en arc (toute la bibliothèque sauf les versions du 29 nov.).
 import json,re,sys
 LIBF=sys.argv[1] if len(sys.argv)>1 else 'resources/defaults/bibliotheque.json'
-lib=json.load(open(LIBF))
 # id : (source, libellé, séquence, bpm, mesure)
 #  source : 'pc' = ordre écrit dans l'arrangement Planning Center (avec ses ×2) ;
 #           'mt' = song map MultiTracks de la version de référence ; 'std' = forme standard reconstituée
@@ -154,27 +153,32 @@ def arc(secs):
     for f in ('i0','i1'):
       if q[f]==int(q[f]):q[f]=int(q[f])
   return secs
-done=[]
-for s in lib['songs']:
-  if s['id'].endswith('-29nov'):continue
-  if s['id'] in R:
-    srcn,lbl,seq,bpm,met=R[s['id']]
-    if seq:s['sections']=build(s,seq)
+def main():
+  lib=json.load(open(LIBF))
+  done=[]
+  for s in lib['songs']:
+    if s['id'].endswith('-29nov'):continue
+    if s['id'] in R:
+      srcn,lbl,seq,bpm,met=R[s['id']]
+      if seq:s['sections']=build(s,seq)
+      else:
+        for q in s['sections']:q['_lab']=q['name']
+      if bpm:s['bpm']=bpm
+      s['meter']=met
+      s['ref']={'pc':'Planning Center · ','mt':'Version de référence · ','std':'Forme standard · '}[srcn]+lbl
+      s['refSrc']=srcn
+      s['tips']=[{'pc':'Structure : ordre écrit dans l’arrangement Planning Center.','mt':'Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).','std':'Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).'}[srcn],
+                 'Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.']
+      arc(s['sections']);done.append(s['title'])
     else:
-      for q in s['sections']:q['_lab']=q['name']
-    if bpm:s['bpm']=bpm
-    s['meter']=met
-    s['ref']={'pc':'Planning Center · ','mt':'Version de référence · ','std':'Forme standard · '}[srcn]+lbl
-    s['refSrc']=srcn
-    s['tips']=[{'pc':'Structure : ordre écrit dans l’arrangement Planning Center.','mt':'Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).','std':'Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).'}[srcn],
-               'Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.']
-    arc(s['sections']);done.append(s['title'])
-  else:
-    for q in s['sections']:q['_lab']=re.sub(r'^Couplet','Verse',re.sub(r'^Pont','Bridge',re.sub(r'^Refrain B','Refrain',re.sub(r'^Refrain(?! B)','Chorus',q['name']))))
-    arc(s['sections'])
-    if s.get('pcStructure'):
-      s['tips']=[t.replace('Mesures estimées','Intensités en arc : suggestion, à ajuster. Mesures estimées') if 'Mesures' in t and 'Intensités' not in t else t for t in s.get('tips',[])]
-missing=[s['title'] for s in lib['songs'] if not s['id'].endswith('-29nov') and not s.get('pcStructure') and s['id'] not in R]
-lib['version']=max(5,lib.get('version',0))
-json.dump(lib,open(LIBF,'w'),ensure_ascii=False,indent=0)
-print('références',len(done),'| sans rien',missing)
+      for q in s['sections']:q['_lab']=re.sub(r'^Couplet','Verse',re.sub(r'^Pont','Bridge',re.sub(r'^Refrain B','Refrain',re.sub(r'^Refrain(?! B)','Chorus',q['name']))))
+      arc(s['sections'])
+      if s.get('pcStructure'):
+        s['tips']=[t.replace('Mesures estimées','Intensités en arc : suggestion, à ajuster. Mesures estimées') if 'Mesures' in t and 'Intensités' not in t else t for t in s.get('tips',[])]
+  missing=[s['title'] for s in lib['songs'] if not s['id'].endswith('-29nov') and not s.get('pcStructure') and s['id'] not in R]
+  lib['version']=max(5,lib.get('version',0))
+  json.dump(lib,open(LIBF,'w'),ensure_ascii=False,indent=0)
+  print('références',len(done),'| sans rien',missing)
+
+if __name__=='__main__':
+  main()

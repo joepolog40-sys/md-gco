@@ -734,6 +734,8 @@ let cur=state.songs[0]?state.songs[0].id:null;
 const KC={intro:'--intro',couplet:'--couplet',prerefrain:'--prerefrain',refrain:'--refrain',pont:'--pont',tag:'--tag',fin:'--fin'};
 const KL={intro:'Intro / instru',couplet:'Couplet',prerefrain:'Pré-refrain',refrain:'Refrain',pont:'Pont',tag:'Tag',fin:'Fin'};
 const MARKS={none:'—',cresc:'on monte',descente:'on redescend',drop:'DROP',stop:'STOP',fill:'fill'};
+// temps par mesure : 6/8, 9/8, 12/8 se battent à la noire pointée (2, 3, 4 temps) — le BPM est celui de la noire pointée
+const BPB=m=>{const[a,b]=String(m||'4/4').split('/').map(x=>parseInt(x));return b===8&&a%3===0&&a>3?a/3:(a||4)};
 const KEYS=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
 const WORD=v=>v<=0?'silence':v<=2?'très doux':v<=4?'doux':v<=6?'moyen':v<=8?'fort':'max';
 // ---------- Nashville -> accords ----------
@@ -868,7 +870,7 @@ function vDupNote(q){const n=norm(q.note),c=norm(q.call);return !!n&&(c.includes
 function blockRO(s,q,i){const si=state.songs.indexOf(s);return `<div class="blk" tabindex="0" data-i="${i}" title="Intensité ${lvlTxt(q)} / 10 · ${WORD(Math.max(q.i0,q.i1))}" style="--g:${Math.max(+q.bars||1,4)};--c:var(${KC[q.kind]||'--intro'})">${wm(q,si,i)}
  <div class="nm"><small class="ty">${esc(SN(q))}</small><span>${esc(q.bars)} mes.</span></div><button class="ico secedit" data-edsec="${si}:${i}" title="Modifier cette section">✏️</button>${q.call?`${noteTxt(q)?`<div class="call ${HOT.test(q.call)||q.mark==='drop'||q.mark==='stop'?'hot':''}">${esc(noteTxt(q))}</div>`:''}`:''}
  ${q.nash?`<div class="nash">${NL(show(q.nash,s.key))}</div>${viewer&&toChords(q.nash,s.key)!==q.nash?`<div class="chd">${NL(chords?q.nash:toChords(q.nash,s.key))}</div>`:''}`:''}${q.cue&&!(viewer&&norm(q.call).includes(norm(q.cue)))?`<div class="cue">« ${esc(q.cue)} »</div>`:''}${q.note&&!viewer&&!vDupNote(q)?`<div class="note" title="Note perso (visible seulement par toi)">📝 ${esc(q.note)}</div>`:''}
- ${q.perc&&PK(q.perc)!=='none'&&PATS[PK(q.perc)]?`<span class="pbadge" title="Percus : ${esc(PATS[PK(q.perc)].n)}">🥁</span>`:''}${q.sub?`<span class="sbadge" title="Subdrop">💥</span>`:''}${q.loop?`<span class="lbadge ${q.loop==='inf'?'inf':''}" title="Boucle réglée dans la feuille">${q.loop==='inf'?'∞ en boucle':'↻ ×'+q.loop}</span>`:''}${q.toNext?`<span class="nbadge">⤳ puis ${esc(state.songs[si+1]?state.songs[si+1].title+' · '+SN(state.songs[si+1].sections[+q.toNextSec||0]||state.songs[si+1].sections[0]):'chant suivant')}</span>`:''}${isDrop(q)?`<span class="dbadge">⬇ DROP · ${esc(dShort(q,parseInt(s.meter)||4))}</span>`:''}${wword(q)}${q.t!=null?`<span class="tm">${mmss(q.t)}</span>`:''}
+ ${q.perc&&PK(q.perc)!=='none'&&PATS[PK(q.perc)]?`<span class="pbadge" title="Percus : ${esc(PATS[PK(q.perc)].n)}">🥁</span>`:''}${q.sub?`<span class="sbadge" title="Subdrop">💥</span>`:''}${q.loop?`<span class="lbadge ${q.loop==='inf'?'inf':''}" title="Boucle réglée dans la feuille">${q.loop==='inf'?'∞ en boucle':'↻ ×'+q.loop}</span>`:''}${q.toNext?`<span class="nbadge">⤳ puis ${esc(state.songs[si+1]?state.songs[si+1].title+' · '+SN(state.songs[si+1].sections[+q.toNextSec||0]||state.songs[si+1].sections[0]):'chant suivant')}</span>`:''}${isDrop(q)?`<span class="dbadge">⬇ DROP · ${esc(dShort(q,BPB(s.meter)))}</span>`:''}${wword(q)}${q.t!=null?`<span class="tm">${mmss(q.t)}</span>`:''}
  <div class="lp">${(()=>{const L=live.loops[s.id+':'+i];return `<button data-loop="${s.id}:${i}:1" class="${typeof L==='number'?'on':''}" title="Refaire cette section 1× de plus (re-clic = annuler)">↻1</button><button data-loop="${s.id}:${i}:inf" class="${L==='inf'?'on':''}" title="Boucler cette section (re-clic = arrêter)">∞</button>`})()}<span class="pc"></span></div>
  <div class="prog"><i></i></div></div>`}
 let sel=null,clip=LS.get('clip',null);
@@ -1046,7 +1048,7 @@ function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!PERC.on||!k||k==='
  const st=P.st,n=st.length;for(let j=0;j<n;j++){const tt=t+j*per/n;if(P.hit24&&j===0&&beat%2===1){percHit(tt,P,1,true);continue}percHit(tt,P,st[j],false)}}
 // aperçu d'une percu quand on la choisit (2 mesures au tempo du chant, avec le clic)
 async function previewPerc(k,songIdx){if(live.on)return;const P=PATS[PK(k)];if(!P||!P.st)return;ensureAC();if(!ac)return;if(ac.state!=='running'){try{await ac.resume()}catch(e){}}
- if(!smpReady)await buildSamples();if(!smpReady)return;const S=state.songs[songIdx];const per=60/((live.bpmOver&&S&&live.bpmOver[S.id])||(S?bpmOf(S):80));const bpb=S?(parseInt(S.meter)||4):4;
+ if(!smpReady)await buildSamples();if(!smpReady)return;const S=state.songs[songIdx];const per=60/((live.bpmOver&&S&&live.bpmOver[S.id])||(S?bpmOf(S):80));const bpb=S?(BPB(S.meter)):4;
  const t0=ac.currentTime+.08,was=sound,on=PERC.on;sound=true;PERC.on=true;bus('clk');bus('perc');
  for(let b=0;b<bpb*2;b++){const t=t0+b*per;clickAt(t,b%bpb===0);percBeat(t,{perc:k},b%bpb,per,bpb)}
  sound=was;PERC.on=on;setTimeout(()=>{bus('clk');bus('perc')},(bpb*2*per+.3)*1000)}
@@ -1085,7 +1087,7 @@ function paintDrop(q,nx,left,V,L){const el=$('#hDrop');if(!el)return;let txt='',
  else if(!txt&&isStop(q)&&V.bar===0){txt='■ STOP';cls='now stop'}
  el.hidden=!txt;el.className='hdrop '+cls;el.textContent=txt;if(cls.startsWith('now')&&el.dataset.f!==txt+V.sec){el.dataset.f=txt+V.sec;flash()}}
 // sélecteur visuel : dernière mesure de la section d'avant | 1re mesure de la section, au demi-temps près
-function dropPicker(s,si,i,q){const bpb=parseInt(s.meter)||4,prev=s.sections[i-1],cur=dAt(q);let h='';
+function dropPicker(s,si,i,q){const bpb=BPB(s.meter),prev=s.sections[i-1],cur=dAt(q);let h='';
  const cell=(at,lab,strong)=>`<button class="dcell${cur===at?' on':''}${strong?' b':''}" data-act="dropat" data-s="${si}" data-i="${i}" data-v="${at}" title="${esc(dLbl({dropAt:at},bpb))}">${lab}</button>`;
  let a='';for(let k=0;k<bpb*2;k++){const p=-bpb+k/2;a+=cell(-p,k%2?'&':String(k/2+1),k%2===0)}
  let b='';for(let k=0;k<bpb*2;k++){const p=k/2;b+=cell(-p,k%2?'&':String(k/2+1),k%2===0)}
@@ -1273,7 +1275,7 @@ function flash(){const h=$('#hud');h.classList.remove('flash');void h.offsetWidt
 function paintLoops(){document.querySelectorAll('[data-loop]').forEach(b=>{const[id,i,m]=b.dataset.loop.split(':');const L=live.loops[id+':'+i];b.classList.toggle('on',m==='inf'?L==='inf':typeof L==='number')})}
 async function liveStart(id,from){if(editing)setEdit(null);if(live.follow)followStop();if(mid)toggleMetro(mid);liveStop(true);const si=state.songs.findIndex(s=>s.id===id);const s=state.songs[si];if(!s)return;
  if(!viewer&&ownView!==id){ownView=id;LS.set('view',id);applySel();window.scrollTo({top:0})}live.on=true;live.id=id;live.si=si;live.sec=clamp(+from||0,0,s.sections.length-1);document.body.classList.remove('idle');live.bar=0;live.beat=0;live.ended=false;live.view=null;
- applyPresetLoops(s);live.subFor=null;live.ramp=null;live.rampDone=false;live.jumpTo=null;live.glideEnd=false;live.glide=null;live.glideReq=false;live.per=60/(live.bpmOver&&live.bpmOver[id]||bpmOf(s));live.base=live.per;live.bpb=parseInt(s.meter)||4;live.slideN=0;live.countN=cinOf(s,from)*live.bpb;live.count=live.countN;
+ applyPresetLoops(s);live.subFor=null;live.ramp=null;live.rampDone=false;live.jumpTo=null;live.glideEnd=false;live.glide=null;live.glideReq=false;live.per=60/(live.bpmOver&&live.bpmOver[id]||bpmOf(s));live.base=live.per;live.bpb=BPB(s.meter);live.slideN=0;live.countN=cinOf(s,from)*live.bpb;live.count=live.countN;
  ensureAC();if(ac&&ac.state!=='running'){try{await ac.resume()}catch(e){}}live.impro='';pLvl=1;if(BUS.perc)setPercGain(.02);paintFade();schedStart(liveBeat);if(PAD.on&&!live.follow)padSwitch(s.key,PAD.when==='first'?SCH.beats[0]+live.countN*live.per:ac.currentTime+.05);window.__mdLat={start:+(SCH.beats[0]-ac.currentTime).toFixed(4),out:+outLat().toFixed(4)};
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>live.wl=w).catch(()=>{})}catch(e){}
  cur=id;document.body.classList.add('living');try{window.focus();$('#hud').focus({preventScroll:true})}catch(e){}renderSong(si);markNav();$('#hud').hidden=false;const ar=document.querySelector(`section.song[data-si="${si}"] .road`);ar&&ar.scrollIntoView({block:'start',behavior:'smooth'});
@@ -1397,7 +1399,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=105;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=106;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1502,7 +1504,7 @@ function glideNext(){if(!live.on||live.follow)return;const i=state.songs.findInd
  if(!live.glideReq)oneOrder('glide');live.glideReq=!live.glideReq;live.glideManual=live.glideReq;if(GUIDE.on&&gReady&&ac){gHush();if(live.glideReq){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}if(live.glideReq){live.glideEnd=false}paintGlide();const b0=fBpm(60/live.per),b1=fBpm((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n));
  toast(live.glideReq?`⤳ « ${n.title} » au prochain 1 : tempo ${b0} → ${b1} BPM, puis décompte`:'Enchaînement annulé');flash()}
 function doGlide(t){const i=live.si,n=state.songs[i+1];live.glideReq=false;if(!n)return;
- const from=live.per,to=60/((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n)),bpb=parseInt(n.meter)||4,st=clamp(+live.glideSec||0,0,n.sections.length-1),pre=!!live.rampDone;live.glideSec=0;live.rampDone=false;
+ const from=live.per,to=60/((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n)),bpb=BPB(n.meter),st=clamp(+live.glideSec||0,0,n.sections.length-1),pre=!!live.rampDone;live.glideSec=0;live.rampDone=false;
  const prev=i;live.sb=null;live.sbPending=null;live.jumpTo=null;live.glideEnd=false;live.id=n.id;live.si=i+1;live.sec=st;live.bar=0;live.beat=0;live.ended=false;live.bpb=bpb;live.countN=live.count=0;live.slideN=0;live.glide=null;live.down=null;live.prevDown=null;live.glFlag=true;const man=!!live.glideManual;live.glideManual=false;
  if(man){const dB=Math.abs(60/to-60/from),sl=dB>.5?(dB<=2?1:2)*bpb:0;live.ramp=null;live.slideN=sl;live.countN=live.count=sl+Math.max(1,cinOf(n,st))*bpb;if(sl){live.glide={from,to,n:sl,i:0};live.per=live.base=from}else live.per=live.base=to}
  else if(!pre&&Math.abs(60/to-60/from)>.5){const K=Math.abs(60/to-60/from)<=2?1:2;live.ramp={from,to,n:K*bpb,i:0}}else{live.ramp=null;live.per=live.base=to}

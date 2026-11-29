@@ -14,8 +14,9 @@ export const longDate = iso => { if (!iso) return ''; const d = new Date(iso + '
 export const rid = () => Math.random().toString(36).slice(2, 8);
 export const slug = t => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'chant';
 export function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+export const BPB = m => { const [a, b] = String(m || '4/4').split('/').map(x => parseInt(x)); return b === 8 && a % 3 === 0 && a > 3 ? a / 3 : (a || 4); };
 export const totalBars = s => (s.sections || []).reduce((a, q) => a + (+q.bars || 0), 0);
-export const durOf = s => { const b = totalBars(s), bpm = parseFloat(s.bpm) || 0, m = +(String(s.meter || '4/4').split('/')[0]) || 4; if (!b || !bpm) return ''; const sec = Math.round(b * m * 60 / bpm); return `≈ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+export const durOf = s => { const b = totalBars(s), bpm = parseFloat(s.bpm) || 0, m = BPB(s.meter); if (!b || !bpm) return ''; const sec = Math.round(b * m * 60 / bpm); return `≈ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
 export const strip = s => s.replace(/\(\d+×\)/g, '');
 
 /** État partagé de l'accueil (modifié par les différents modules). */

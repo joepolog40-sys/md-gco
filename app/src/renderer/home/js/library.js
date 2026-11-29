@@ -2,6 +2,7 @@
 import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, libFilter, rid, saveLib, slug, toast, totalBars } from './core.js';
 import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
+import { openMeasure, initMeasure } from './measure.js';
 
 // ================= BIBLIOTHÈQUE =================
 export function renderLib() {
@@ -28,12 +29,13 @@ export function renderSong() {
     </div>
     <div class="actions">
       ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
+      <button id="gMeasure" title="Écouter la version de référence et taper chaque début de section">🎯 Relever les mesures</button>
       <button id="gDup">⧉ Dupliquer</button>
       <button id="gDel" class="danger">🗑 Supprimer</button>
     </div>
-    ${s.fromFiche ? '<p class="muted">Créé depuis ta fiche Nashville : les mesures sont estimées (1 chiffre ≈ 1 mesure). Vérifie-les.</p>' : ''}
   </div>
   ${s.ref ? `<p class="muted refl">📖 ${esc(s.ref)}</p>` : ''}
+  ${barsInfo(s)}
   <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
   <div class="songshead"><h3>Sections <small>${totalBars(s)} mes. ${durOf(s)}</small></h3><button id="gAddSec">＋ Section</button></div>
   <div class="secs">${(s.sections || []).map((q, i) => `
@@ -52,6 +54,7 @@ export function renderSong() {
   f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter');
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
   if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
+  $('#gMeasure').onclick = () => openMeasure(s, () => { s.edited = true; saveLib(); renderSong(); renderLibListOnly(); });
   $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
   const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); ctx.song = null; saveLib(); renderLib(); toast('Chant retiré de la bibliothèque (les setlists le gardent)'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };
@@ -60,6 +63,18 @@ export function renderSong() {
   document.querySelectorAll('[data-sdup]').forEach(b => b.onclick = () => { const i = +b.dataset.sdup; s.sections.splice(i + 1, 0, clone(s.sections[i])); libSave(); renderSong(); });
   document.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '✕'; }, 2500); return; } s.sections.splice(+b.dataset.sdel, 1); libSave(); renderSong(); });
 }
+// ---------- d'où viennent les mesures ----------
+const BARS_SRC = {
+  songmap: ['ok', '✅ Mesures exactes : song map officielle MultiTracks (temps de chaque section)'],
+  releve: ['ok', '✅ Mesures relevées à l\'écoute'],
+  duree: ['warn', '⚠️ Mesures recalées sur la durée totale de la version de référence : à vérifier (🎯 Relever)'],
+  ok: ['warn', '⚠️ Mesures estimées, cohérentes avec la durée de la version de référence : à vérifier (🎯 Relever)']
+};
+function barsInfo(s) {
+  const [c, t] = BARS_SRC[s.barsSrc] || ['warn', '⚠️ Mesures estimées depuis ta fiche (1 chiffre ≈ 1 mesure) : à relever (🎯 Relever)'];
+  return `<p class="barsrc ${c}">${t}</p>`;
+}
+
 // ---------- glisser-déposer des sections (poignée ⋮⋮) ----------
 function bindSectionDrag(s) {
   const list = document.querySelector('.secs'), scroller = document.querySelector('#songDetail');
@@ -102,3 +117,5 @@ function bindSectionDrag(s) {
 }
 
 export function renderLibListOnly() { const L = libFilter($('#libQ').value); $('#libList').innerHTML = L.map(x => `<button class="libcard${ctx.song && ctx.song.id === x.id ? ' on' : ''}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.key || '?')} · ${esc(x.bpm || '–')} BPM · ${(x.sections || []).length} sect.</span></button>`).join(''); document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(y => y.id === b.dataset.id); renderLib(); }); }
+
+initMeasure();
