@@ -199,18 +199,21 @@ function renderSong() {
     </div>
     ${s.fromFiche ? '<p class="muted">Créé depuis ta fiche Nashville : les mesures sont estimées (1 chiffre ≈ 1 mesure). Vérifie-les.</p>' : ''}
   </div>
+  ${s.ref ? `<p class="muted refl">📖 ${esc(s.ref)}</p>` : ''}
+  <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
   <div class="songshead"><h3>Sections <small>${totalBars(s)} mes. ${durOf(s)}</small></h3><button id="gAddSec">＋ Section</button></div>
   <div class="secs">${(s.sections || []).map((q, i) => `
-    <div class="sec" style="--c:${KCOL[q.kind] || '#888'}">
+    <div class="sec" id="sec${i}" style="--c:${KCOL[q.kind] || '#888'}">
       <div class="secl">
         <select data-f="kind" data-i="${i}">${KINDS.map(([k, n]) => `<option value="${k}"${k === q.kind ? ' selected' : ''}>${n}</option>`).join('')}</select>
         <input data-f="name" data-i="${i}" value="${esc(q.name)}" placeholder="Nom">
-        <label class="mini">Mes. <input data-f="bars" data-i="${i}" value="${esc(q.bars)}" size="3"></label>
+        <div class="minis"><label class="mini">Mes. <input data-f="bars" data-i="${i}" value="${esc(q.bars)}" size="3"></label><label class="mini">Intensité <span class="ii"><input data-f="i0" data-i="${i}" value="${esc(q.i0)}" size="2" title="début (0 à 10)">→<input data-f="i1" data-i="${i}" value="${esc(q.i1)}" size="2" title="fin (0 à 10)"></span></label></div>
       </div>
       <textarea data-f="nash" data-i="${i}" rows="${Math.max(1, String(q.nash || '').split('\n').length)}" placeholder="Degrés Nashville (Entrée = nouvelle ligne)">${esc(q.nash || '')}</textarea>
       <input data-f="call" data-i="${i}" value="${esc(q.call || '')}" placeholder="Remarque MD (ex. COUPLET · doux)">
       <div class="secr"><button data-sup="${i}" title="Monter">↑</button><button data-sdn="${i}" title="Descendre">↓</button><button data-sdup="${i}" title="Dupliquer">⧉</button><button data-sdel="${i}" class="danger" title="Supprimer">✕</button></div>
     </div>`).join('')}</div>`;
+  drawArc(s);
   const f = (id, k) => $(id).oninput = e => { s[k] = e.target.value; libSave(); if (k === 'title') renderLibListOnly(); };
   f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter'); f('#gLead', 'lead');
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
@@ -218,12 +221,41 @@ function renderSong() {
   $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; LIB.songs.push(c); SONG = c; saveLib(); renderLib(); };
   const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } LIB.songs = LIB.songs.filter(x => x !== s); SONG = null; saveLib(); renderLib(); toast('Chant retiré de la bibliothèque (les setlists le gardent)'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };
-  document.querySelectorAll('[data-f]').forEach(e => { const ev = e.tagName === 'SELECT' ? 'onchange' : 'oninput'; e[ev] = () => { const q = s.sections[+e.dataset.i], k = e.dataset.f; q[k] = k === 'bars' ? Math.max(1, parseInt(e.value) || 1) : e.value; if (k === 'kind') { e.closest('.sec').style.setProperty('--c', KCOL[q.kind]); } if (k === 'nash') e.rows = Math.max(1, e.value.split('\n').length); libSave(); }; });
+  document.querySelectorAll('[data-f]').forEach(e => { const ev = e.tagName === 'SELECT' ? 'onchange' : 'oninput'; e[ev] = () => { const q = s.sections[+e.dataset.i], k = e.dataset.f; if (k === 'i0' || k === 'i1') { const v = parseFloat(String(e.value).replace(',', '.')); if (isNaN(v)) return; q[k] = Math.max(0, Math.min(10, v)); } else q[k] = k === 'bars' ? Math.max(1, parseInt(e.value) || 1) : e.value; if (k === 'kind' || k === 'bars' || k === 'i0' || k === 'i1' || k === 'name') drawArc(s); if (k === 'kind') { e.closest('.sec').style.setProperty('--c', KCOL[q.kind]); } if (k === 'nash') e.rows = Math.max(1, e.value.split('\n').length); libSave(); }; });
   const mv = (i, d) => { const S = s.sections, j = i + d; if (j < 0 || j >= S.length) return; [S[i], S[j]] = [S[j], S[i]]; libSave(); renderSong(); };
   document.querySelectorAll('[data-sup]').forEach(b => b.onclick = () => mv(+b.dataset.sup, -1));
   document.querySelectorAll('[data-sdn]').forEach(b => b.onclick = () => mv(+b.dataset.sdn, 1));
   document.querySelectorAll('[data-sdup]').forEach(b => b.onclick = () => { const i = +b.dataset.sdup; s.sections.splice(i + 1, 0, clone(s.sections[i])); libSave(); renderSong(); });
   document.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '✕'; }, 2500); return; } s.sections.splice(+b.dataset.sdel, 1); libSave(); renderSong(); });
+}
+// ---------- graphique structure + intensité (comme la feuille MD) ----------
+const SHORT = { intro: 'Intro', couplet: 'Couplet', prerefrain: 'Pré-ref.', refrain: 'Refrain', pont: 'Pont', tag: 'Tag', fin: 'Fin' };
+function drawArc(s) {
+  const box = $('#gArc'); if (!box) return;
+  const S = s.sections || [], tot = S.reduce((a, q) => a + (+q.bars || 1), 0) || 1;
+  const W = 1000, H = 190, top = 16, base = H - 34, X = b => 10 + b / tot * (W - 20), Y = v => base - (v / 10) * (base - top);
+  let g = '', x = 0;
+  [0, 5, 10].forEach(v => g += `<line x1="10" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#343a47" stroke-dasharray="${v ? '3 4' : ''}"/><text x="${W - 8}" y="${Y(v) - 3}" text-anchor="end" font-size="10" fill="#9aa3b2">${v}</text>`);
+  S.forEach((q, i) => {
+    const b = +q.bars || 1, x0 = X(x), x1 = X(x + b), c = KCOL[q.kind] || '#888', a = +q.i0 || 0, z = +q.i1 || 0;
+    g += `<rect x="${x0}" y="${base + 3}" width="${Math.max(1, x1 - x0 - 1)}" height="7" rx="2" fill="${c}"/>`;
+    g += `<path d="M${x0},${base}L${x0},${Y(a)}L${x1},${Y(z)}L${x1},${base}Z" fill="${c}" opacity=".32"/><path d="M${x0},${Y(a)}L${x1},${Y(z)}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if (i) g += `<line x1="${x0}" x2="${x0}" y1="${top - 8}" y2="${base}" stroke="#9aa3b2" stroke-dasharray="3 3" opacity=".5"/>`;
+    const nm = String(q.name || SHORT[q.kind] || ''), room = (x1 - x0) / 6.2;
+    if (room >= 3) g += `<text x="${(x0 + x1) / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#c9cfda">${esc(nm.length > room ? nm.slice(0, Math.max(2, Math.floor(room) - 1)) + '…' : nm)}</text>`;
+    g += `<rect x="${x0}" y="0" width="${x1 - x0}" height="${H}" fill="transparent" data-go="${i}" style="cursor:pointer"><title>${esc(nm)} · ${b} mes. · ${a === z ? a : a + '→' + z}</title></rect>`;
+    if (x1 - x0 > 14) g += `<circle cx="${x0 + Math.min(7, (x1 - x0) / 4)}" cy="${Y(a)}" r="7" fill="#14161b" stroke="${c}" stroke-width="3" data-h="${i}:0" style="cursor:ns-resize"/><circle cx="${x1 - Math.min(7, (x1 - x0) / 4)}" cy="${Y(z)}" r="7" fill="${c}" stroke="#14161b" stroke-width="2" data-h="${i}:1" style="cursor:ns-resize"/>`;
+    x += b;
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="arcsvg">${g}</svg>`;
+  const svg = box.firstChild;
+  svg.querySelectorAll('[data-go]').forEach(r => r.onclick = () => { const el = $('#sec' + r.dataset.go); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } });
+  svg.querySelectorAll('[data-h]').forEach(h => h.onpointerdown = ev => {
+    ev.preventDefault(); const [i, w] = h.dataset.h.split(':').map(Number), q = S[i], k = w ? 'i1' : 'i0';
+    const mv = e2 => { const r = $('#gArc svg').getBoundingClientRect(), y = (e2.clientY - r.top) * (H / r.height); let v = Math.round(((base - y) / (base - top)) * 10 * 2) / 2; v = Math.max(0, Math.min(10, v)); if (q[k] !== v) { q[k] = v; const inp = document.querySelector(`[data-f="${k}"][data-i="${i}"]`); if (inp) inp.value = v; libSave(); drawArc(s); } };
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+  });
 }
 function renderLibListOnly() { const L = libFilter($('#libQ').value); $('#libList').innerHTML = L.map(x => `<button class="libcard${SONG && SONG.id === x.id ? ' on' : ''}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.key || '?')} · ${esc(x.bpm || '–')} BPM · ${(x.sections || []).length} sect.</span></button>`).join(''); document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { SONG = LIB.songs.find(y => y.id === b.dataset.id); renderLib(); }); }
 
@@ -244,6 +276,31 @@ $('#bImport').onclick = async () => {
   if (last) await loadSets(last);
   if (errs.length) toast('Pas importé : ' + errs.join(' · ')); else if (n) toast('Import terminé');
 };
+
+// ================= MISES À JOUR =================
+async function checkUpd(manual) {
+  const b = $('#bUpd'); if (manual) { b.disabled = true; b.textContent = '⟳ Vérification…'; }
+  const u = await API.updCheck(); b.disabled = false; b.textContent = '⟳ Mises à jour';
+  const bar = $('#updBar');
+  if (u.error) { if (manual) toast('Impossible de vérifier : ' + u.error); return; }
+  $('#ver').textContent = 'v' + u.current;
+  if (!u.newer) { bar.hidden = true; document.body.classList.remove('upd'); if (manual) toast('✓ Tu as la dernière version (' + u.current + ')'); return; }
+  bar.hidden = false; document.body.classList.add('upd');
+  bar.innerHTML = `<b>Nouvelle version ${esc(u.latest)}</b> <span>(tu as ${esc(u.current)})</span><button class="primary" id="updGo">⬇︎ Installer la mise à jour</button><button class="ghost" id="updNotes">Voir les détails</button><button class="ghost" id="updX" title="Plus tard">✕</button><span id="updP"></span>`;
+  $('#updX').onclick = () => { bar.hidden = true; document.body.classList.remove('upd'); };
+  $('#updNotes').onclick = () => API.updPage();
+  $('#updGo').onclick = async () => {
+    const go = $('#updGo'); go.disabled = true; go.textContent = 'Téléchargement… 0 %';
+    const r = await API.updGet();
+    if (r.error) { go.disabled = false; go.textContent = '⬇︎ Réessayer'; toast('Échec : ' + r.error); return; }
+    go.textContent = '✓ Téléchargé';
+    $('#updP').textContent = r.quit ? 'L\'installeur s\'ouvre, l\'app va se fermer…' : 'Glisse « MD » dans Applications (remplace l\'ancienne), puis rouvre l\'app. Fichier : ' + r.file.split(/[\\/]/).pop();
+  };
+}
+API.onUpdProg(p => { const go = $('#updGo'); if (go && p < 1) go.textContent = 'Téléchargement… ' + Math.round(p * 100) + ' %'; });
+$('#bUpd').onclick = () => checkUpd(true);
+API.info().then(i => $('#ver').textContent = 'v' + i.version);
+setTimeout(() => checkUpd(false), 1500); setInterval(() => checkUpd(false), 6 * 3600e3);
 
 // démarrage
 loadSets().then(() => setTab(tab));

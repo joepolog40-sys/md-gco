@@ -34,6 +34,10 @@ if (sid) {
     importFile: () => ipcRenderer.invoke('import:file'),
     openFolder: () => ipcRenderer.invoke('open:folder'),
     openUrl: u => ipcRenderer.invoke('open:url', u),
-    info: () => ipcRenderer.invoke('info')
+    info: () => ipcRenderer.invoke('info'),
+    updCheck: () => ipcRenderer.invoke('upd:check'),
+    updGet: () => ipcRenderer.invoke('upd:get'),
+    updPage: () => ipcRenderer.invoke('upd:page'),
+    onUpdProg: fn => ipcRenderer.on('upd:prog', (e, p) => fn(p))
   });
 }

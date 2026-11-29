@@ -1,6 +1,6 @@
 // App MD — processus principal (Electron)
 // Données : un dossier « MD » dans les données de l'app (bibliothèque + setlists en fichiers JSON).
-const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, Menu, net } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -140,6 +140,48 @@ ipcMain.handle('import:file', async () => {
   return out;
 });
 ipcMain.handle('info', () => ({ dir: DIR, version: app.getVersion() }));
+
+// ---------- mises à jour (Releases GitHub) ----------
+const UPD_URL = process.env.MD_UPD_URL || 'https://api.github.com/repos/joepolog40-sys/md-gco/releases/latest';
+const vnum = v => String(v || '').replace(/^[^\d]*/, '').split('.').map(x => parseInt(x) || 0);
+const newer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+let UPD = null;
+ipcMain.handle('upd:check', async () => {
+  try {
+    const r = await net.fetch(UPD_URL, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'MD-app' } });
+    if (!r.ok) return { error: 'GitHub a répondu ' + r.status };
+    const j = await r.json();
+    const assets = j.assets || [];
+    const want = process.platform === 'darwin' ? /\.dmg$/i : process.platform === 'win32' ? /\.exe$/i : /\.(AppImage|zip)$/i;
+    const a = assets.find(x => want.test(x.name));
+    const ver = (a && (a.name.match(/(\d+\.\d+\.\d+)/) || [])[1]) || (j.name || '').replace(/^\D*/, '') || j.tag_name;
+    UPD = { current: app.getVersion(), latest: ver, newer: !!a && newer(ver, app.getVersion()), name: a && a.name, url: a && a.browser_download_url, size: a && a.size, page: j.html_url, date: j.published_at };
+    return UPD;
+  } catch (e) { return { error: 'pas de connexion (' + e.message + ')' }; }
+});
+ipcMain.handle('upd:get', async e => {
+  if (!UPD || !UPD.url) return { error: 'rien à télécharger' };
+  let dd; try { dd = app.getPath('downloads'); fs.mkdirSync(dd, { recursive: true }); } catch (e) { dd = app.getPath('temp'); }
+  const dest = path.join(dd, UPD.name);
+  try {
+    const r = await net.fetch(UPD.url, { headers: { 'User-Agent': 'MD-app' } });
+    if (!r.ok) return { error: 'téléchargement refusé (' + r.status + ')' };
+    const tot = +r.headers.get('content-length') || UPD.size || 0;
+    const tmp = dest + '.part'; const out = fs.createWriteStream(tmp); let werr = null; out.on('error', x => { werr = x; out.emit('drain'); }); const rd = r.body.getReader(); let got = 0, last = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      if (werr) throw werr;
+      got += value.length; if (!out.write(Buffer.from(value))) await new Promise(ok => out.once('drain', ok));
+      if (Date.now() - last > 150) { last = Date.now(); e.sender.send('upd:prog', tot ? got / tot : 0); }
+    }
+    await new Promise(ok => out.end(ok)); if (werr) throw werr; fs.renameSync(tmp, dest); e.sender.send('upd:prog', 1);
+    flush();
+    if (process.platform === 'win32') { setTimeout(() => shell.openPath(dest), 300); setTimeout(() => app.quit(), 2500); return { ok: true, file: dest, quit: true }; }
+    setTimeout(() => shell.openPath(dest), 300);
+    return { ok: true, file: dest };
+  } catch (err) { return { error: err.message }; }
+});
+ipcMain.handle('upd:page', () => { if (UPD && UPD.page) shell.openExternal(UPD.page); });
 
 app.whenReady().then(() => {
   CFG = initStore();
