@@ -46,3 +46,15 @@ test('publication admin : chant nettoyé, daté, version +1, même place', () =>
   assert.deepEqual(lib.removed, []);
   assert.equal(remote.songs[1].t, 1); // l'original n'est pas modifié
 });
+
+const { publishLink, readPublishBody } = require('../src/main/library');
+
+test('publication sans jeton : le lien GitHub contient le chant, relu à l\'identique', () => {
+  const song = { id: 'a', title: 'Chant « test »', sections: [{ name: 'Intro', nash: '1 4 5' }] };
+  const url = publishLink(song, 'joepolog40-sys/md-gco', 77);
+  assert.match(url, /^https:\/\/github\.com\/joepolog40-sys\/md-gco\/issues\/new\?title=/);
+  assert.ok(url.length < 8000);
+  const body = decodeURIComponent(url.split('&body=')[1]);
+  assert.deepEqual(readPublishBody(body), Object.assign({}, song, { rev: 77 }));
+  assert.equal(readPublishBody('rien'), null);
+});

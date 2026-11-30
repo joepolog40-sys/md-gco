@@ -55,4 +55,22 @@ function summarize(s) {
 
 const bySetlistDate = (a, b) => (b.date || '').localeCompare(a.date || '') || b.updated - a.updated;
 
-module.exports = { mergeLibrary, publishSong, summarize, bySetlistDate };
+/**
+ * Lien « publier sans jeton » : ouvre une demande (issue) GitHub préremplie avec le chant compressé.
+ * Une action GitHub (bibliotheque.yml) l'applique si elle vient du propriétaire du dépôt.
+ */
+function publishLink(song, repo, rev = Date.now()) {
+  const zlib = require('zlib');
+  const clean = JSON.parse(JSON.stringify(song)); clean.rev = rev;
+  const code = zlib.deflateRawSync(Buffer.from(JSON.stringify(clean)), { level: 9 }).toString('base64url');
+  const title = 'Bibliothèque : publier « ' + (clean.title || clean.id) + ' » comme référence';
+  const body = 'Envoyé par l\'app MD. Clique simplement sur « Create » / « Submit new issue » : la bibliothèque partagée est mise à jour toute seule (1 à 2 minutes).\n\nmd-song:' + code + '\n';
+  return 'https://github.com/' + repo + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+/** Inverse de publishLink (utilisé par l'action GitHub). */
+function readPublishBody(body) {
+  const m = String(body || '').match(/md-song:([A-Za-z0-9_-]+)/); if (!m) return null;
+  return JSON.parse(require('zlib').inflateRawSync(Buffer.from(m[1], 'base64url')).toString('utf8'));
+}
+
+module.exports = { mergeLibrary, publishSong, publishLink, readPublishBody, summarize, bySetlistDate };

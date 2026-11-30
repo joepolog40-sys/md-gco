@@ -1,0 +1,51 @@
+name: Bibliothèque partagée (publication depuis l'app MD)
+# Le bouton « ☁️ Publier comme référence » de l'app ouvre une issue préremplie (chant compressé après « md-song: »).
+# Seules les issues du propriétaire du dépôt sont appliquées ; les autres sont ignorées.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: bibliotheque
+  cancel-in-progress: false
+jobs:
+  publier:
+    if: github.event.issue.author_association == 'OWNER' && contains(github.event.issue.body, 'md-song:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Appliquer le chant à la bibliothèque
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { publishSong, readPublishBody } = require("./app/src/main/library.js");
+            const song = readPublishBody(process.env.BODY);
+            if (!song || !song.id || !Array.isArray(song.sections)) { console.error("chant illisible"); process.exit(1); }
+            const f = "bibliotheque/bibliotheque.json";
+            const { lib, song: clean } = publishSong(JSON.parse(fs.readFileSync(f, "utf8")), song, song.rev || Date.now());
+            fs.writeFileSync(f, JSON.stringify(lib, null, 1));
+            fs.writeFileSync("/tmp/titre.txt", clean.title + " (bibliothèque v" + lib.version + ")");
+          '
+      - name: Enregistrer
+        run: |
+          git config user.name "joepolog40-sys"
+          git config user.email "joepolog40-sys@users.noreply.github.com"
+          git add bibliotheque/bibliotheque.json
+          git commit -m "Bibliothèque : « $(cat /tmp/titre.txt) » publié depuis l'app MD (#${{ github.event.issue.number }})"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Fermer la demande
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close ${{ github.event.issue.number }} --comment "✓ Publié : « $(cat /tmp/titre.txt) ». Les apps MD le reçoivent au prochain démarrage (ou bouton ⟳ dans la Bibliothèque)."
+      - name: En cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment ${{ github.event.issue.number }} --body "✗ La publication a échoué : voir l'onglet Actions."

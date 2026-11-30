@@ -63,10 +63,12 @@ export function renderSettings() {
     <div class="scard"><h3>🔑 Administration</h3>
       <label class="srow2 tg"><span>Mode admin<small>publier un chant comme référence de la bibliothèque partagée</small></span><input type="checkbox" id="sAdmin" ${read('admin', false) ? 'checked' : ''}></label>
       <div id="sAdminBox" ${read('admin', false) ? '' : 'hidden'}>
-        <p class="muted small" id="sTokState">…</p>
-        <label class="srow2"><span>Jeton GitHub</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
-        <div class="actions"><button id="sTokSave" class="primary">Enregistrer le jeton</button><button id="sTokDel" class="ghost">Effacer</button><button id="sTokHelp" class="ghost">Créer un jeton…</button></div>
-        <p class="muted small">Jeton « fine-grained », dépôt <b>md-gco</b> seulement, permission <b>Contents : Read and write</b>. Il est chiffré sur cet ordinateur et n'est envoyé qu'à GitHub.</p>
+        <p class="muted small">« ☁️ Publier comme référence » ouvre GitHub dans ton navigateur avec le chant déjà rempli : tu cliques sur <b>Create</b> et la bibliothèque est mise à jour pour tout le monde (1 à 2 min). Il faut juste être connecté à GitHub dans ton navigateur.</p>
+        <details class="small"><summary class="muted">Avancé : publier directement depuis l'app (jeton GitHub)</summary>
+          <p class="muted small" id="sTokState">…</p>
+          <label class="srow2"><span>Jeton GitHub</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
+          <div class="actions"><button id="sTokSave">Enregistrer le jeton</button><button id="sTokDel" class="ghost">Effacer</button><button id="sTokHelp" class="ghost">Créer un jeton…</button></div>
+        </details>
       </div>
     </div>
   </div>
@@ -84,7 +86,7 @@ export function renderSettings() {
     };
   });
   // administration
-  const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.innerHTML = h ? '✓ Jeton enregistré : les boutons « ☁️ Publier » sont actifs.' : 'Aucun jeton : impossible de publier.'; };
+  const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.innerHTML = h ? '✓ Jeton enregistré : publication directe, sans passer par le navigateur.' : 'Pas de jeton : la publication passe par le navigateur (c\'est très bien comme ça).'; };
   $('#sAdmin').onchange = e => { write('admin', e.target.checked); $('#sAdminBox').hidden = !e.target.checked; toast(e.target.checked ? 'Mode admin activé' : 'Mode admin désactivé'); };
   $('#sTokSave').onclick = async () => { const r = await API.setToken($('#sTok').value); $('#sTok').value = ''; if (r.error) toast('Jeton non enregistré : ' + r.error); else toast('Jeton enregistré'); tokState(); };
   $('#sTokDel').onclick = async () => { await API.clearToken(); tokState(); toast('Jeton effacé'); };

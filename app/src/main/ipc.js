@@ -2,6 +2,8 @@
 'use strict';
 const { ipcMain, clipboard, shell, app } = require('electron');
 const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
+const { publishLink } = require('./library');
+const C = require('./config');
 
 const isWeb = u => /^https?:/i.test(String(u || ''));
 
@@ -15,6 +17,11 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.handle('lib:publish', async (e, song) => {
     const r = await remote.publish(song); if (!r.ok) return r;
     store.adoptPublished(r.lib, r.song); return { ok: true, song: r.song, version: r.lib.version };
+  });
+  ipcMain.handle('lib:publishWeb', (e, song) => {
+    const rev = Date.now();
+    shell.openExternal(publishLink(song, C.LIB_REPO, rev));
+    return { ok: true, rev };
   });
   ipcMain.handle('admin:hasToken', () => remote.hasToken());
   ipcMain.handle('admin:setToken', (e, t) => remote.setToken(t));

@@ -23,6 +23,7 @@ if (sid) {
     saveLib: lib => ipcRenderer.invoke('lib:save', lib),
     syncLib: () => ipcRenderer.invoke('lib:sync'),
     publishSong: song => ipcRenderer.invoke('lib:publish', song),
+    publishWeb: song => ipcRenderer.invoke('lib:publishWeb', song),
     onLibChanged: fn => ipcRenderer.on('lib:changed', (e, r) => fn(r)),
     hasToken: () => ipcRenderer.invoke('admin:hasToken'),
     setToken: t => ipcRenderer.invoke('admin:setToken', t),

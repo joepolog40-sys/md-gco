@@ -35,6 +35,12 @@ export const isAdmin = () => { try { return JSON.parse(localStorage.getItem('md2
 export const reloadLib = () => { const id = ctx.song && ctx.song.id; ctx.lib = API.lib(); if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = []; ctx.song = id ? ctx.lib.songs.find(s => s.id === id) || null : null; };
 /** Publie un chant comme nouvelle référence (admin). */
 export async function publishRef(song) {
+  if (!(await API.hasToken())) {
+    const r = await API.publishWeb(JSON.parse(JSON.stringify(song)));
+    const s = ctx.lib.songs.find(x => x.id === song.id); if (s) { s.rev = r.rev; delete s.edited; delete s.refUpdate; await API.saveLib(ctx.lib); }
+    toast('🌐 GitHub s\'ouvre dans ton navigateur : clique « Create » et c\'est publié pour tout le monde (1 à 2 min)');
+    return true;
+  }
   toast('☁️ Publication de « ' + song.title + ' »…');
   const r = await API.publishSong(JSON.parse(JSON.stringify(song)));
   if (r.error) { toast('Publication impossible : ' + r.error); return false; }
