@@ -73,7 +73,10 @@ for s in lib['songs']:
         {'id': 'pc', 'label': base, 'sections': None},
         {'id': 'mt', 'label': f'MultiTracks · {artist}', 'sections': out, 'dur': f'≈ {int(dur // 60)}:{int(dur % 60):02d}', 'url': 'https://www.multitracks.com' + c['url'], 'bpm': b['bpm']},
     ]
-    s['ver'] = 'pc'
+    # Jo (01.12.2026) : la version MultiTracks est sélectionnée par défaut ; Planning Center reste à un clic
+    s['versions'][0]['sections'] = s['sections']; s['versions'][0]['dur'] = s.get('dur', '')
+    s['sections'] = out; s['versions'][1]['sections'] = None; s['dur'] = s['versions'][1]['dur']
+    s['ver'] = 'mt'
     n_add += 1
 lib['version'] = lib.get('version', 0) + 1
 json.dump(lib, open(lib_path, 'w'), ensure_ascii=False, indent=1)

@@ -21,5 +21,5 @@ Contrôle (30.11.2026) : sur les 30 chants déjà relevés à la main depuis la 
 ## Versions de structure (depuis le 30.11.2026)
 `python3 versions.py ../../bibliotheque.json R.json rapport.json` ajoute à chaque chant « ok » dont la structure
 diffère une version `mt` (« MultiTracks · artiste ») : toutes les sections de la song map, mesures exactes, temps `t`,
-grilles et intensités reprises de la section correspondante. La structure par défaut reste celle de Planning Center
-(`ver: "pc"`, `versions[0].sections = null` = c'est `sections`).
+grilles et intensités reprises de la section correspondante. Depuis le 01.12.2026, la version MultiTracks est active par défaut (`ver: "mt"`, ses sections sont dans `sections`) ;
+la structure Planning Center reste dans `versions[0]`.
