@@ -3,6 +3,11 @@ on:
   push:
     paths: ['app/**', '.github/workflows/app.yml']
   workflow_dispatch:
+    inputs:
+      mac:
+        description: 'Construire aussi l installeur Mac'
+        type: boolean
+        default: true
 permissions:
   contents: write
 jobs:
@@ -23,7 +28,8 @@ jobs:
     needs: test
     strategy:
       matrix:
-        os: [windows-latest, macos-latest]
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && !inputs.mac) && '["windows-latest"]' || '["windows-latest","macos-latest"]') }}
+      fail-fast: false
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -55,7 +61,9 @@ jobs:
             app/dist/*.dmg
           if-no-files-found: error
   release:
-    needs: build
+    needs: [test, build]
+    # publie ce qui a été construit, même si une plateforme manque (ex. pas de machine Mac chez GitHub)
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
