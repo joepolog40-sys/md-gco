@@ -9,7 +9,7 @@ export function renderLib() {
   const L = libFilter($('#libQ').value);
   $('#libCount').textContent = `${L.length} / ${ctx.lib.songs.length} chants`;
   $('#libList').innerHTML = L.map(s => `<button class="libcard${ctx.song && ctx.song.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}"><b>${esc(s.title)}</b><span>${esc(s.key || '?')} · ${esc(s.bpm || '–')} BPM · ${(s.sections || []).length} sect.${(s.versions || []).length > 1 ? ' · ' + s.versions.length + ' versions' : ''}${s.fromFiche ? ' · fiche' : ''}</span></button>`).join('');
-  document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(x => x.id === b.dataset.id); renderLib(); });
+  document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.song && ctx.song.id === b.dataset.id ? null : ctx.lib.songs.find(x => x.id === b.dataset.id); renderLib(); });
   renderSong();
 }
 $('#libQ').oninput = renderLib;

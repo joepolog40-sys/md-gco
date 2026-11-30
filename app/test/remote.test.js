@@ -35,3 +35,15 @@ test('publication : jeton chiffré, PUT avec le sha, conflit réessayé une fois
   const lib = JSON.parse(Buffer.from(sent.content, 'base64').toString());
   assert.equal(lib.version, 4); assert.equal(lib.songs[0].t, 2); assert.ok(!lib.songs[0].edited);
 });
+
+test('jeton refusé par GitHub : erreur marquée « auth » (l\'app publie alors par le navigateur)', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'md-r-'));
+  const r = new RemoteLibrary({ dir, safeStorage: safe, fetch: async () => res(401, {}) });
+  r.setToken('github_pat_PERIME');
+  const p = await r.publish({ id: 'a' });
+  assert.equal(p.auth, true); assert.match(p.error, /jeton refusé/);
+  const r2 = new RemoteLibrary({ dir: fs.mkdtempSync(path.join(os.tmpdir(), 'md-r-')), safeStorage: safe, fetch: async (u, o) => o.method === 'PUT' ? res(403, {}) : res(200, { sha: 'x', content: Buffer.from('{"version":1,"songs":[]}').toString('base64') }) });
+  r2.setToken('github_pat_LECTURE');
+  const p2 = await r2.publish({ id: 'a' });
+  assert.equal(p2.auth, true);
+});

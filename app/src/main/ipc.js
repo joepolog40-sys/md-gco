@@ -42,8 +42,12 @@ function registerIpc({ store, windows, updater, remote }) {
     if (!publish) return { ok: true, libId: c.id, mode: 'local' };
     if (remote.hasToken()) {
       const r = await remote.publish(c);
-      if (!r.ok) return { ok: false, libId: c.id, error: r.error };
-      store.adoptPublished(r.lib, r.song); return { ok: true, libId: c.id, mode: 'token' };
+      if (r.ok) { store.adoptPublished(r.lib, r.song); return { ok: true, libId: c.id, mode: 'token' }; }
+      if (!r.auth) return { ok: false, libId: c.id, error: r.error };
+      // jeton refusé ou expiré : on passe par la demande GitHub préremplie, comme sans jeton
+      const rev = Date.now(); shell.openExternal(publishLink(c, C.LIB_REPO, rev));
+      c.rev = rev; delete c.edited; store.saveLibrary(lib);
+      return { ok: true, libId: c.id, mode: 'web', tokenBad: r.error };
     }
     const rev = Date.now(); shell.openExternal(publishLink(c, C.LIB_REPO, rev));
     c.rev = rev; delete c.edited; store.saveLibrary(lib);
