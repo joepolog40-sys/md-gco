@@ -74,7 +74,7 @@ export function songRow(s, i) {
     <span class="grip" title="Glisser pour déplacer">⋮⋮</span>
     <span class="num">${i + 1}</span>
     <div class="sinfo"><b>${esc(s.title)}</b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}</small></div>
-    ${versionsOf(s).length > 1 ? `<label class="mini">Structure <select data-ver="${i}">${versionsOf(s).map(v => `<option value="${esc(v.id)}"${v.id === activeVer(s) ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>` : ''}
+    ${verSel(s, i)}
     <label class="mini">Tona <select data-k="${i}">${KEYS.map(k => `<option${k === s.key ? ' selected' : ''}>${k}</option>`).join('')}${KEYS.includes(s.key) || !s.key ? '' : `<option selected>${esc(s.key)}</option>`}</select></label>
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">
@@ -88,7 +88,11 @@ export function bindRows() {
   const songs = ctx.cur.state.songs;
   const re = () => { renderSetDetail(); saveCur(); };
   document.querySelectorAll('[data-k]').forEach(e => e.onchange = () => { songs[+e.dataset.k].key = e.value; saveCur(); });
-  document.querySelectorAll('[data-ver]').forEach(e => e.onchange = () => { if (switchVer(songs[+e.dataset.ver], e.value)) { re(); toast('Structure : ' + e.selectedOptions[0].textContent); } });
+  document.querySelectorAll('[data-ver]').forEach(e => e.onchange = () => {
+    const i = +e.dataset.ver, lab = e.selectedOptions[0].textContent;
+    if (e.dataset.lib) { if (resetRow(i, e.value)) { re(); toast('Structure : ' + lab + ' (reprise de la bibliothèque)'); } return; }
+    if (switchVer(songs[i], e.value)) { re(); toast('Structure : ' + lab); }
+  });
   document.querySelectorAll('[data-b]').forEach(e => e.oninput = () => { songs[+e.dataset.b].bpm = e.value.trim(); saveCur(); });
   document.querySelectorAll('[data-up]').forEach(e => e.onclick = () => { const i = +e.dataset.up; if (i > 0) { [songs[i - 1], songs[i]] = [songs[i], songs[i - 1]]; re(); } });
   document.querySelectorAll('[data-dn]').forEach(e => e.onclick = () => { const i = +e.dataset.dn; if (i < songs.length - 1) { [songs[i + 1], songs[i]] = [songs[i], songs[i + 1]]; re(); } });
@@ -98,12 +102,9 @@ export function bindRows() {
   });
   document.querySelectorAll('[data-reset]').forEach(e => e.onclick = () => {
     if (!e.classList.contains('arm')) { e.classList.add('arm'); e.textContent = '⟲ Sûr ?'; setTimeout(() => { e.classList.remove('arm'); e.textContent = '⟲'; }, 3000); return; }
-    const i = +e.dataset.reset, s = songs[i], L = ctx.lib.songs.find(x => x.id === s.libId);
-    if (!L) { toast('Ce chant n\'est plus dans la bibliothèque'); return; }
-    const c = clone(L); for (const k of ['edited', 'refUpdate', 'rev']) delete c[k];
-    const ver = s.ver && versionsOf(c).some(v => v.id === s.ver) ? s.ver : null; if (ver) switchVer(c, ver);
-    c.id = s.id; c.libId = L.id; for (const k of ['n', 'slot', 'cin', 'key', 'bpm', 'lead', 'next']) if (s[k] !== undefined) c[k] = s[k];
-    songs[i] = c; re(); toast('⟲ « ' + c.title + ' » repris de la bibliothèque');
+    const i = +e.dataset.reset, s = songs[i];
+    if (!resetRow(i, s.ver)) { toast('Ce chant n\'est plus dans la bibliothèque'); return; }
+    re(); toast('⟲ « ' + songs[i].title + ' » repris de la bibliothèque');
   });
   document.querySelectorAll('[data-tolib]').forEach(e => e.onclick = () => {
     const s = songs[+e.dataset.tolib], c = toLib(s);
@@ -139,3 +140,22 @@ export async function newSet() {
   await loadSets(n.id); setTimeout(() => { const i = $('#sDate'); i && i.focus(); }, 50);
 }
 $('#bNewSet').onclick = newSet;
+
+// ---------- versions : celles de la copie, sinon celles du chant de la bibliothèque ----------
+function libOf(s) { return s.libId ? ctx.lib.songs.find(x => x.id === s.libId) : null; }
+function verSel(s, i) {
+  const own = versionsOf(s);
+  if (own.length > 1) return `<label class="mini">Structure <select data-ver="${i}">${own.map(v => `<option value="${esc(v.id)}"${v.id === activeVer(s) ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>`;
+  const L = libOf(s); const LV = L ? versionsOf(L) : [];
+  if (LV.length < 2) return '';
+  const cur = own[0].id; // copie faite avant les versions : sa structure correspond à l'ancienne version de base
+  return `<label class="mini">Structure <select data-ver="${i}" data-lib="1" title="Choisir une autre structure reprend le chant depuis la bibliothèque (tona, BPM, lead, enchaînement gardés)">${LV.map(v => `<option value="${esc(v.id)}"${v.id === cur ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>`;
+}
+/** Remplace le chant n° i de la setlist par sa version actuelle de la bibliothèque (structure `ver`). */
+function resetRow(i, ver) {
+  const songs = ctx.cur.state.songs, s = songs[i], L = libOf(s); if (!L) return false;
+  const c = clone(L); for (const k of ['edited', 'refUpdate', 'rev']) delete c[k];
+  if (ver && versionsOf(c).some(v => v.id === ver)) switchVer(c, ver);
+  c.id = s.id; c.libId = L.id; for (const k of ['n', 'slot', 'cin', 'key', 'bpm', 'lead', 'next']) if (s[k] !== undefined) c[k] = s[k];
+  songs[i] = c; return true;
+}

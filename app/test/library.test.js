@@ -58,3 +58,27 @@ test('publication sans jeton : le lien GitHub contient le chant, relu à l\'iden
   assert.deepEqual(readPublishBody(body), Object.assign({}, song, { rev: 77 }));
   assert.equal(readPublishBody('rien'), null);
 });
+
+test('chant modifié : on garde sa structure mais on ajoute la version MultiTracks de la référence', () => {
+  const { mergeLibrary } = require('../src/main/library');
+  const mine = { version: 10, songs: [{ id: 'a', title: 'A', edited: true, sections: [{ name: 'Couplet', bars: 12 }] }] };
+  const ref = { version: 12, songs: [{ id: 'a', title: 'A', ver: 'mt', sections: [{ name: 'Couplet', bars: 8 }, { name: 'Fin', bars: 3 }], dur: '≈ 4:30',
+    versions: [{ id: 'pc', label: 'Planning Center', sections: [{ name: 'Couplet', bars: 8 }] }, { id: 'mt', label: 'MultiTracks · X', sections: null, dur: '≈ 4:30' }] }] };
+  const r = mergeLibrary(mine, ref);
+  const s = r.lib.songs[0];
+  assert.equal(s.sections[0].bars, 12, 'structure de l\'utilisateur gardée');
+  assert.equal(s.ver, 'pc'); assert.equal(s.versions.length, 2);
+  assert.equal(s.versions[0].sections, null); assert.equal(s.versions[1].id, 'mt'); assert.equal(s.versions[1].sections.length, 2);
+  assert.equal(r.updated, 1);
+  const again = mergeLibrary(Object.assign({}, r.lib, { version: 11 }), ref);
+  assert.equal(again.lib.songs[0].versions.length, 2, 'pas de doublon');
+});
+
+test('même numéro de version : les versions manquantes sont quand même ajoutées aux chants modifiés', () => {
+  const { mergeLibrary } = require('../src/main/library');
+  const mine = { version: 12, songs: [{ id: 'a', edited: true, sections: [{ name: 'C', bars: 12 }] }, { id: 'b', sections: [] }] };
+  const ref = { version: 12, songs: [{ id: 'a', ver: 'mt', sections: [{ name: 'C', bars: 8 }], versions: [{ id: 'pc', label: 'Planning Center', sections: [] }, { id: 'mt', label: 'MultiTracks', sections: null }] }, { id: 'b', sections: [{ name: 'X' }] }] };
+  const r = mergeLibrary(mine, ref);
+  assert.equal(r.changed, true); assert.equal(r.lib.songs[0].versions.length, 2); assert.equal(r.lib.songs[1].sections.length, 0, 'le reste ne bouge pas');
+  assert.equal(mergeLibrary(r.lib, ref).changed, false);
+});

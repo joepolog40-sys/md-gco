@@ -13,7 +13,13 @@
 function mergeLibrary(lib, def) {
   const cur = lib && Array.isArray(lib.songs) ? lib : { songs: [] };
   const none = { lib: cur, changed: false, added: 0, updated: 0, proposed: 0 };
-  if (!def || !Array.isArray(def.songs) || (cur.version || 1) >= (def.version || 1)) return none;
+  if (!def || !Array.isArray(def.songs)) return none;
+  if ((cur.version || 1) >= (def.version || 1)) {
+    // même version : seulement compléter les versions de structure des chants modifiés (rien d'autre ne change)
+    const byId = new Map(def.songs.map(s => [s.id, s])); let n = 0;
+    const songs = cur.songs.map(x => { const r = x.edited && byId.get(x.id); const m = r && addVersions(x, r); if (m) { n++; return m; } return x; });
+    return n ? { lib: Object.assign({}, cur, { songs }), changed: true, added: 0, updated: n, proposed: 0 } : none;
+  }
   const songs = cur.songs.slice();
   const index = new Map(songs.map((s, i) => [s.id, i]));
   const deleted = new Set(Array.isArray(cur.deleted) ? cur.deleted : []);
@@ -22,11 +28,34 @@ function mergeLibrary(lib, def) {
     const i = index.get(s.id);
     if (i == null) { if (!deleted.has(s.id)) { songs.push(s); added++; } }
     else if (!songs[i].edited) { if (JSON.stringify(songs[i]) !== JSON.stringify(s)) updated++; songs[i] = s; }
-    else if (s.rev && s.rev !== songs[i].rev && !(songs[i].refUpdate && songs[i].refUpdate.rev === s.rev)) { songs[i] = Object.assign({}, songs[i], { refUpdate: s }); proposed++; }
+    else {
+      if (s.rev && s.rev !== songs[i].rev && !(songs[i].refUpdate && songs[i].refUpdate.rev === s.rev)) { songs[i] = Object.assign({}, songs[i], { refUpdate: s }); proposed++; }
+      const m = addVersions(songs[i], s); if (m) { songs[i] = m; updated++; }
+    }
   }
   const removed = new Set(Array.isArray(def.removed) ? def.removed : []);
   const out = Object.assign({}, cur, { songs: songs.filter(s => !(removed.has(s.id) && !s.edited)), version: def.version });
   return { lib: out, changed: true, added, updated, proposed };
+}
+
+/**
+ * Chant modifié par l'utilisateur : on garde sa structure, mais on lui ajoute les versions de la référence
+ * qu'il n'a pas encore (ex. « MultiTracks »). Renvoie le chant complété, ou null si rien à ajouter.
+ */
+function addVersions(mine, ref) {
+  const RV = Array.isArray(ref.versions) ? ref.versions : [];
+  if (RV.length < 2) return null;
+  const refAct = ref.ver || RV[0].id;
+  const MV = Array.isArray(mine.versions) && mine.versions.length ? mine.versions.slice()
+    : [{ id: mine.ver || 'pc', label: (RV.find(v => v.id === (mine.ver || 'pc')) || {}).label || 'Ma version', sections: null }];
+  const have = new Set(MV.map(v => v.id));
+  const add = RV.filter(v => !have.has(v.id)).map(v => {
+    const c = JSON.parse(JSON.stringify(v));
+    if (v.id === refAct) { c.sections = JSON.parse(JSON.stringify(ref.sections || [])); if (ref.dur !== undefined) c.dur = ref.dur; }
+    return c;
+  });
+  if (!add.length) return null;
+  return Object.assign({}, mine, { versions: MV.concat(add), ver: mine.ver || MV[0].id });
 }
 
 /**
@@ -73,4 +102,4 @@ function readPublishBody(body) {
   return JSON.parse(require('zlib').inflateRawSync(Buffer.from(m[1], 'base64url')).toString('utf8'));
 }
 
-module.exports = { mergeLibrary, publishSong, publishLink, readPublishBody, summarize, bySetlistDate };
+module.exports = { addVersions, mergeLibrary, publishSong, publishLink, readPublishBody, summarize, bySetlistDate };
