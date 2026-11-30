@@ -14,7 +14,9 @@ if (sid) {
     save: state => ipcRenderer.send('sheet:save', sid, state),
     home: () => ipcRenderer.send('go:home'),
     viewerUrl: () => ipcRenderer.sendSync('viewerUrl', sid),
-    copy: t => ipcRenderer.send('copy', t)
+    copy: t => ipcRenderer.send('copy', t),
+    refDiff: song => ipcRenderer.invoke('lib:refDiff', song),
+    toRef: (song, ids, publish) => ipcRenderer.invoke('lib:toRef', song, ids, !!publish)
   });
 } else {
   // Écran d'accueil : bibliothèque + setlists

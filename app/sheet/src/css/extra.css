@@ -513,3 +513,7 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .kbdhelp{margin:6px 0 10px;color:var(--mute);font-size:13px}.kbdhelp summary{cursor:pointer;width:max-content}.kbdhelp .kbd{margin:6px 0 0}
 .blk.flash{animation:blkfl 1.3s}@keyframes blkfl{0%,45%{box-shadow:0 0 0 4px var(--refrain),0 0 22px var(--refrain)}100%{box-shadow:none}}
 
+
+.edref{font:inherit;font-size:13px;font-weight:700;margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#444);background:var(--panel,#222);color:inherit;cursor:pointer;vertical-align:middle}
+.refp .refit{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px;cursor:pointer}.refp .refit input{margin-top:3px}
+.refbtns{display:flex;flex-wrap:wrap;gap:8px}.refbtns button{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#444);background:var(--panel,#222);color:inherit;cursor:pointer}.refbtns button.pub{background:#1f6feb;color:#fff;border-color:#1f6feb}.refbtns button:disabled{opacity:.45;cursor:default}

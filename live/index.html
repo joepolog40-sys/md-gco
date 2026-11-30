@@ -643,6 +643,10 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .kbdhelp{margin:6px 0 10px;color:var(--mute);font-size:13px}.kbdhelp summary{cursor:pointer;width:max-content}.kbdhelp .kbd{margin:6px 0 0}
 .blk.flash{animation:blkfl 1.3s}@keyframes blkfl{0%,45%{box-shadow:0 0 0 4px var(--refrain),0 0 22px var(--refrain)}100%{box-shadow:none}}
 
+
+.edref{font:inherit;font-size:13px;font-weight:700;margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#444);background:var(--panel,#222);color:inherit;cursor:pointer;vertical-align:middle}
+.refp .refit{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px;cursor:pointer}.refp .refit input{margin-top:3px}
+.refbtns{display:flex;flex-wrap:wrap;gap:8px}.refbtns button{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#444);background:var(--panel,#222);color:inherit;cursor:pointer}.refbtns button.pub{background:#1f6feb;color:#fff;border-color:#1f6feb}.refbtns button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -896,7 +900,7 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
    <div><label>BPM</label><input data-f="${P}.bpm" value="${esc(s.bpm)}"></div><div><label>Durée</label><input data-f="${P}.dur" value="${esc(s.dur)}"></div>
    <div style="grid-column:1/-1"><label>Version / référence</label><input data-f="${P}.ref" value="${esc(s.ref)}"></div><div style="grid-column:1/-1"><label>Moment du culte</label><input data-f="${P}.slot" value="${esc(s.slot)}"></div></div>`:'';
  return `<section class="song" id="${s.id}" data-si="${si}">
- <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
+ <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
   <div class="badges"><div class="badge"><small>Tona</small><span class="big">${esc(s.key)}</span></div>${editing?`<div class="badge bpmed"><small>BPM</small><div class="bstep"><button data-act="bpm" data-s="${si}" data-d="-0.5">−</button><span class="big">${esc(String(s.bpm).match(/\d+/)?.[0]||'')}</span><button data-act="bpm" data-s="${si}" data-d="0.5">+</button></div></div>`:`<div class="badge"><small>BPM</small><span class="big">${esc(String(s.bpm).split(' ')[0])}</span></div>`}
    <div class="badge cinb"><small>Décompte au début</small><select data-cin="${si}">${CINO(s.cin,'général ('+(CIN()?CIN()+' mes.':'aucun')+')')}</select></div><div class="badge bdur"><small>Durée</small><span class="big" style="font-size:22px">${esc(String(s.dur).replace('≈ ',''))}</span></div>
    </div></div>
@@ -1400,7 +1404,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=110;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=111;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1619,6 +1623,38 @@ function setRep(on){rep=!!on&&viewer;document.body.classList.toggle('rep',rep);c
 if(!(state.mig||[]).includes('nl1')){state.songs.forEach(so=>so.id==='ahkj'&&so.sections.forEach(q=>{if(q.nash==='2 6 5 · 1 3 4')q.nash='2 6 5  1 3 4'}));state.mig=[...(state.mig||[]),'nl1'];LS.set('state',state)}
 // le contenu laisse toujours la place exacte du panneau du bas : rien n'est caché derrière
 (()=>{const h=$('#hud');if(!h)return;const set=()=>{const v=h.hidden||getComputedStyle(h).position!=='fixed'||h.getBoundingClientRect().top<4?0:Math.ceil(h.getBoundingClientRect().height);document.documentElement.style.setProperty('--hudh',v+'px')};try{new ResizeObserver(set).observe(h)}catch(e){}new MutationObserver(set).observe(h,{attributes:true,attributeFilter:['hidden']});new MutationObserver(set).observe(document.body,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',set);set()})();
+
+// ---------- Chant de la feuille -> bibliothèque / référence partagée (app seulement) ----------
+// Bouton dans l'en-tête du chant en édition. Montre les différences avec la référence : ce qui décrit le chant est coché,
+// ce qui est propre au dimanche (tona, BPM, lead, enchaînement) est décoché. Admin : enregistre et publie pour tout le monde.
+const REF_OK=!!(HOST&&HOST.refDiff);
+const refAdmin=()=>LS.get('admin',false)===true;
+function refBtn(si){if(!REF_OK||viewer)return '';const a=refAdmin();
+ return `<button class="edref" data-toref="${si}" title="${a?'Mettre à jour la bibliothèque et publier ce chant comme référence pour tout le monde':'Mettre à jour ce chant dans ta bibliothèque'}">${a?'☁️ Référence':'↥ Bibliothèque'}</button>`}
+async function refOpen(si){const s=state.songs[si];if(!s)return;const a=refAdmin();let d;
+ try{d=await HOST.refDiff(JSON.parse(JSON.stringify(s)))}catch(e){toast('⚠ Bibliothèque inaccessible');return}
+ const ref=d.items.filter(x=>x.group==='ref'),sun=d.items.filter(x=>x.group==='sunday');
+ const row=x=>`<label class="refit"><input type="checkbox" data-refid="${esc(x.id)}" ${x.on?'checked':''}> <span>${esc(x.label)}</span></label>`;
+ let m=document.getElementById('refm');if(!m){m=document.createElement('div');m.id='refm';m.className='setm';document.body.appendChild(m)}
+ const empty=!d.items.length;
+ m.innerHTML=`<div class="setp refp"><div class="sethd"><b>${a?'☁️ Référence':'↥ Bibliothèque'} · ${esc(s.title)}</b><button data-refx="1" title="Fermer">✕</button></div>
+  <p class="seth2">${d.exists?`Comparé au chant « ${esc(d.title)} » de ta bibliothèque${d.edited?' (déjà modifié chez toi)':''}.`:'Ce chant n\'est pas encore dans ta bibliothèque : il y sera ajouté.'}</p>
+  ${empty?'<div class="setsec"><p>Aucune différence avec la bibliothèque.</p></div>':''}
+  ${ref.length?`<div class="setsec"><h4>Part dans la référence</h4>${ref.map(row).join('')}</div>`:''}
+  ${sun.length?`<div class="setsec"><h4>Propre à ce dimanche <small class="seth2">(coche si ça doit devenir la référence)</small></h4>${sun.map(row).join('')}</div>`:''}
+  <div class="setsec refbtns"><button data-refgo="0" ${empty?'disabled':''}>↥ Enregistrer dans ma bibliothèque</button>${a?`<button class="pub" data-refgo="1" ${empty&&!d.edited?'disabled':''}>☁️ Enregistrer et publier pour tout le monde</button>`:''}</div></div>`;
+ m.hidden=false;m.dataset.si=si}
+async function refGo(pub){const m=document.getElementById('refm');const si=+m.dataset.si,s=state.songs[si];if(!s)return;
+ const ids=[...m.querySelectorAll('[data-refid]')].filter(x=>x.checked).map(x=>x.dataset.refid);
+ m.querySelectorAll('[data-refgo]').forEach(b=>b.disabled=true);
+ let r;try{r=await HOST.toRef(JSON.parse(JSON.stringify(s)),ids,pub)}catch(e){r={ok:false,error:e.message}}
+ if(r&&r.libId&&s.libId!==r.libId){s.libId=r.libId;commit()}
+ m.hidden=true;
+ if(!r||!r.ok){toast('⚠ '+((r&&r.error)||'Échec')+(r&&r.libId?' (bibliothèque quand même mise à jour)':''));return}
+ toast(r.mode==='web'?'🌐 GitHub s\'ouvre : clique « Create » et c\'est publié pour tout le monde (1 à 2 min)':r.mode==='token'?'✓ « '+s.title+' » est la nouvelle référence pour tout le monde':'✓ Bibliothèque mise à jour')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toref]');if(b){refOpen(+b.dataset.toref);return}
+ const g=e.target.closest('[data-refgo]');if(g){refGo(g.dataset.refgo==='1');return}
+ if(e.target.closest('[data-refx]')||e.target.id==='refm'){document.getElementById('refm').hidden=true}});
 
 // ---------- démarrage de la feuille (toujours en dernier : ferme le bloc ouvert dans 01-core.js) ----------
 if(HOSTED)document.body.classList.add('hosted');

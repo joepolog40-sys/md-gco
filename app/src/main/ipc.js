@@ -3,6 +3,7 @@
 const { ipcMain, clipboard, shell, app } = require('electron');
 const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
 const { publishLink } = require('./library');
+const { refDiff, refApply } = require('./reference');
 const C = require('./config');
 
 const isWeb = u => /^https?:/i.test(String(u || ''));
@@ -22,6 +23,31 @@ function registerIpc({ store, windows, updater, remote }) {
     const rev = Date.now();
     shell.openExternal(publishLink(song, C.LIB_REPO, rev));
     return { ok: true, rev };
+  });
+  // feuille MD -> bibliothèque : différences avec la référence, puis enregistrement (et publication si admin)
+  const findRef = (lib, song) => song && song.libId ? lib.songs.findIndex(x => x.id === song.libId) : -1;
+  ipcMain.handle('lib:refDiff', (e, song) => {
+    const lib = store.getLibrary(); const i = findRef(lib, song);
+    return { exists: i >= 0, title: i >= 0 ? lib.songs[i].title : song.title, edited: i >= 0 && !!lib.songs[i].edited, items: refDiff(i >= 0 ? lib.songs[i] : null, song) };
+  });
+  ipcMain.handle('lib:toRef', async (e, song, ids, publish) => {
+    const lib = store.getLibrary(); if (!Array.isArray(lib.songs)) lib.songs = [];
+    const i = findRef(lib, song);
+    const slug = String(song.title || 'chant').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34);
+    const libId = i >= 0 ? lib.songs[i].id : 'lib-' + slug + '-' + Date.now().toString(36).slice(-4);
+    const c = refApply(i >= 0 ? lib.songs[i] : null, song, ids, libId);
+    if (i >= 0) lib.songs[i] = c; else lib.songs.push(c);
+    lib.deleted = (lib.deleted || []).filter(id => id !== c.id);
+    store.saveLibrary(lib);
+    if (!publish) return { ok: true, libId: c.id, mode: 'local' };
+    if (remote.hasToken()) {
+      const r = await remote.publish(c);
+      if (!r.ok) return { ok: false, libId: c.id, error: r.error };
+      store.adoptPublished(r.lib, r.song); return { ok: true, libId: c.id, mode: 'token' };
+    }
+    const rev = Date.now(); shell.openExternal(publishLink(c, C.LIB_REPO, rev));
+    c.rev = rev; delete c.edited; store.saveLibrary(lib);
+    return { ok: true, libId: c.id, mode: 'web' };
   });
   ipcMain.handle('admin:hasToken', () => remote.hasToken());
   ipcMain.handle('admin:setToken', (e, t) => remote.setToken(t));
