@@ -29,5 +29,5 @@ function sayNote(q,x){if(SCH.mute&&!GDRY)return x;if(!GUIDE.notes||!q)return x;c
  if(B){const RR=GRATE*(GURG?1.27:1),src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=RR;src.connect(GURG?ugain():bus('gd'));gTrack(src);const st=Math.max(x+GOFF,ac.currentTime+.01);src.start(st,B.off);return st+(B.buf.duration-B.off)/RR+.04-GOFF}
  if(nSrc(v,k)){noteBuf(v,k);return x}
  genMissing();return x}
-const JPH=['À la fin de la section, on part sur','Saut annulé','Annulé','Changement, on part sur','En boucle','On va refaire cette section'];
+const JPH=['À la fin de la section, on part sur','Saut annulé','Annulé','Changement, on part sur','On va boucler cette section','On va refaire cette section'];
 function preloadNotes(){if(!ac)return;for(const t of JPH){const k=nKey(t);for(const v of ['tom','siwis'])if(nSrc(v,k))noteBuf(v,k)}for(const s of state.songs){const k=nKey(String(s.title||'').trim());for(const v of ['tom','siwis'])if(nSrc(v,k))noteBuf(v,k)}for(const s of state.songs)for(const q of s.sections){const t=noteTxt(q);if(!t)continue;const k=nKey(t);for(const v of ['tom','siwis'])if(nSrc(v,k))noteBuf(v,k)}genMissing()}
