@@ -43,9 +43,11 @@ jobs:
       - name: Fermer la demande
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close ${{ github.event.issue.number }} --comment "✓ Publié : « $(cat /tmp/titre.txt) ». Les apps MD le reçoivent au prochain démarrage (ou bouton ⟳ dans la Bibliothèque)."
+        run: |
+          gh issue close ${{ github.event.issue.number }} --comment "✓ Publié : « $(cat /tmp/titre.txt) ». Les apps MD le reçoivent au prochain démarrage (ou bouton ⟳ dans la Bibliothèque)."
       - name: En cas d'échec
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue comment ${{ github.event.issue.number }} --body "✗ La publication a échoué : voir l'onglet Actions."
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "✗ La publication a échoué : voir l'onglet Actions."
