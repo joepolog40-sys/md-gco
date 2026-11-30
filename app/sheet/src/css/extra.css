@@ -513,4 +513,3 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .kbdhelp{margin:6px 0 10px;color:var(--mute);font-size:13px}.kbdhelp summary{cursor:pointer;width:max-content}.kbdhelp .kbd{margin:6px 0 0}
 .blk.flash{animation:blkfl 1.3s}@keyframes blkfl{0%,45%{box-shadow:0 0 0 4px var(--refrain),0 0 22px var(--refrain)}100%{box-shadow:none}}
 
-.midirow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px;font-size:11px}.midirow button,.midirow select{font-size:11px;padding:1px 6px}.midirow.on{padding:3px 5px;border:1px solid var(--line,#444);border-radius:6px}.midirow button.on{background:var(--acc,#3a7);color:#fff}.midirow input[type=range]{width:70px}
