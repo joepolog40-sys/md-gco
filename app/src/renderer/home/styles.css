@@ -126,3 +126,4 @@ body.upd main{height:calc(100% - 109px)}
 .small{font-size:12px}
 
 .vers{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.vchip{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer}.vchip.on{background:var(--acc,#1f6feb);border-color:var(--acc,#1f6feb);color:#fff;font-weight:700}.vchip small{opacity:.6}.vchip.add{border-style:dashed}.vchip.del{padding:4px 8px}.vers input{font:inherit;font-size:13px}
+.pkv{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pvc{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line,#555);cursor:pointer}.pvc.on{background:var(--acc,#1f6feb);border-color:var(--acc,#1f6feb);color:#fff;font-weight:700}.pk[role=button]{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:7px 12px}.pk[role=button]:hover{border-color:#4a5263}

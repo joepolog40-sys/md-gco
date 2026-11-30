@@ -1,5 +1,5 @@
 // Onglet Setlists : liste, détail d'une setlist, ordre des chants, copie vers la bibliothèque.
-import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars, isAdmin, publishRef } from './core.js';
+import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars, isAdmin, publishRef, versionsOf, activeVer, switchVer } from './core.js';
 import { openPick } from './picker.js';
 
 export async function loadSets(selectId) {
@@ -74,6 +74,7 @@ export function songRow(s, i) {
     <span class="grip" title="Glisser pour déplacer">⋮⋮</span>
     <span class="num">${i + 1}</span>
     <div class="sinfo"><b>${esc(s.title)}</b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}</small></div>
+    ${versionsOf(s).length > 1 ? `<label class="mini">Structure <select data-ver="${i}">${versionsOf(s).map(v => `<option value="${esc(v.id)}"${v.id === activeVer(s) ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>` : ''}
     <label class="mini">Tona <select data-k="${i}">${KEYS.map(k => `<option${k === s.key ? ' selected' : ''}>${k}</option>`).join('')}${KEYS.includes(s.key) || !s.key ? '' : `<option selected>${esc(s.key)}</option>`}</select></label>
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">
@@ -86,6 +87,7 @@ export function bindRows() {
   const songs = ctx.cur.state.songs;
   const re = () => { renderSetDetail(); saveCur(); };
   document.querySelectorAll('[data-k]').forEach(e => e.onchange = () => { songs[+e.dataset.k].key = e.value; saveCur(); });
+  document.querySelectorAll('[data-ver]').forEach(e => e.onchange = () => { if (switchVer(songs[+e.dataset.ver], e.value)) { re(); toast('Structure : ' + e.selectedOptions[0].textContent); } });
   document.querySelectorAll('[data-b]').forEach(e => e.oninput = () => { songs[+e.dataset.b].bpm = e.value.trim(); saveCur(); });
   document.querySelectorAll('[data-up]').forEach(e => e.onclick = () => { const i = +e.dataset.up; if (i > 0) { [songs[i - 1], songs[i]] = [songs[i], songs[i - 1]]; re(); } });
   document.querySelectorAll('[data-dn]').forEach(e => e.onclick = () => { const i = +e.dataset.dn; if (i < songs.length - 1) { [songs[i + 1], songs[i]] = [songs[i], songs[i + 1]]; re(); } });

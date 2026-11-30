@@ -648,6 +648,7 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .refp .refit{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px;cursor:pointer}.refp .refit input{margin-top:3px}
 .refbtns{display:flex;flex-wrap:wrap;gap:8px}.refbtns button{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#444);background:var(--panel,#222);color:inherit;cursor:pointer}.refbtns button.pub{background:#1f6feb;color:#fff;border-color:#1f6feb}.refbtns button:disabled{opacity:.45;cursor:default}
 .verrow{display:flex;gap:6px;align-items:center}.verrow select{flex:1}.verb{font-weight:700;color:var(--acc,#4aa3ff)}
+.verbadge select{font:inherit;font-weight:700;font-size:13px;max-width:190px;background:transparent;color:inherit;border:1px solid var(--line,#444);border-radius:6px;padding:2px 4px}.verbadge .vb{font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
@@ -901,9 +902,9 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
    <div><label>BPM</label><input data-f="${P}.bpm" value="${esc(s.bpm)}"></div><div><label>Durée</label><input data-f="${P}.dur" value="${esc(s.dur)}"></div>
    <div style="grid-column:1/-1"><label>Version / référence</label><input data-f="${P}.ref" value="${esc(s.ref)}"></div><div style="grid-column:1/-1"><label>Moment du culte</label><input data-f="${P}.slot" value="${esc(s.slot)}"></div>${verUI(s,si)}</div>`:'';
  return `<section class="song" id="${s.id}" data-si="${si}">
- <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}${verLabel(s)}</div></div>
+ <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
   <div class="badges"><div class="badge"><small>Tona</small><span class="big">${esc(s.key)}</span></div>${editing?`<div class="badge bpmed"><small>BPM</small><div class="bstep"><button data-act="bpm" data-s="${si}" data-d="-0.5">−</button><span class="big">${esc(String(s.bpm).match(/\d+/)?.[0]||'')}</span><button data-act="bpm" data-s="${si}" data-d="0.5">+</button></div></div>`:`<div class="badge"><small>BPM</small><span class="big">${esc(String(s.bpm).split(' ')[0])}</span></div>`}
-   <div class="badge cinb"><small>Décompte au début</small><select data-cin="${si}">${CINO(s.cin,'général ('+(CIN()?CIN()+' mes.':'aucun')+')')}</select></div><div class="badge bdur"><small>Durée</small><span class="big" style="font-size:22px">${esc(String(s.dur).replace('≈ ',''))}</span></div>
+   ${verBadge(s,si)}<div class="badge cinb"><small>Décompte au début</small><select data-cin="${si}">${CINO(s.cin,'général ('+(CIN()?CIN()+' mes.':'aucun')+')')}</select></div><div class="badge bdur"><small>Durée</small><span class="big" style="font-size:22px">${esc(String(s.dur).replace('≈ ',''))}</span></div>
    </div></div>
  <div class="o" style="margin-top:6px">${esc(s.slot)} · ${esc(s.bpm)} BPM · ${esc(s.meter)}</div>${relTable(s)}${head}
  ${s.suggest?'<div class="sugg">Pas d\'analyse du live : structure du plan, intensités proposées par le MD.</div>':''}
@@ -1405,7 +1406,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=113;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=114;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1668,6 +1669,9 @@ function verUI(s,si){const V=versOf(s),a=verAct(s);
 function verLabel(s){const V=versOf(s);if(V.length<2)return '';const v=V.find(x=>x.id===verAct(s));return v?` · <span class="verb">${esc(v.label)}</span>`:''}
 document.addEventListener('change',e=>{const b=e.target.closest('[data-verset]');if(!b)return;const si=+b.dataset.verset,s=state.songs[si];if(!s)return;pushUndo();if(verSwitch(s,b.value)){commit();renderSong(si);toast('Structure : '+b.selectedOptions[0].textContent.split(' · ')[0])}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-veradd]');if(!b)return;const si=+b.dataset.veradd,s=state.songs[si];if(!s)return;pushUndo();const V=versOf(s);s.versions=V;const id='v'+Date.now().toString(36);V.push({id,label:'Version '+(V.length+1),sections:JSON.parse(JSON.stringify(s.sections))});verSwitch(s,id);commit();renderSong(si);toast('Nouvelle version (copie) : modifie-la librement')});
+function verBadge(s,si){const V=versOf(s);if(V.length<2)return '';const a=verAct(s),cur=V.find(v=>v.id===a)||V[0];
+ if(viewer)return `<div class="badge verbadge"><small>Structure</small><span class="vb">${esc(cur.label)}</span></div>`;
+ return `<div class="badge verbadge" title="Changer la structure de ce chant pour ce dimanche"><small>Structure</small><select data-verset="${si}">${V.map(v=>`<option value="${esc(v.id)}" ${v.id===a?'selected':''}>${esc(v.label)}</option>`).join('')}</select></div>`}
 
 // ---------- démarrage de la feuille (toujours en dernier : ferme le bloc ouvert dans 01-core.js) ----------
 if(HOSTED)document.body.classList.add('hosted');
