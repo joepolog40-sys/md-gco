@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -6573,7 +6573,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 8,
+     "bars": 7,
      "nash": "4 5 1/3 6   ‖ 2×",
      "i0": 5.5,
      "i1": 5.5,
@@ -6586,7 +6586,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 5sus 5\n1/3 4 1 5   ‖ 2×",
      "i0": 3.5,
      "i1": 3.5,
@@ -6625,7 +6625,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 2,
+     "bars": 4,
      "nash": "2 6 1 5 1/3 ‖",
      "i0": 5.5,
      "i1": 5.5,
@@ -6664,7 +6664,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 4,
+     "bars": 8,
      "nash": "4 5 1/3 6   ‖ 2×",
      "i0": 8,
      "i1": 8,
@@ -6677,7 +6677,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 7,
+     "bars": 8,
      "nash": "4 5 1/3 6   ‖ 2×",
      "i0": 8,
      "i1": 8,
@@ -6721,16 +6721,16 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Chris Brown, Elevation Worship »).",
-    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Elevation Worship, 65 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Intro, Couplet 2 (absentes de la song map ou pas en mesures entières)."
+    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
+    "Mesures : song map officielle MultiTracks (Elevation Worship, 67.5 BPM), relevée automatiquement le 30.11.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree",
+   "barsSrc": "songmap",
    "mt": {
-    "songID": "12598",
-    "url": "https://www.multitracks.com/songs/Elevation-Worship/Paradoxology/Worthy/",
-    "bpm": 65
+    "songID": "11088",
+    "url": "https://www.multitracks.com/songs/Elevation-Worship/Hallelujah-Here-Below/Worthy/",
+    "bpm": 67.5
    }
   },
   {
@@ -11761,7 +11761,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 8,
+     "bars": 14,
      "nash": "1 1 1 1\n1 5 6 5\n4 5 6\n4 5 1",
      "i0": 5.5,
      "i1": 5.5,
@@ -11774,7 +11774,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 9,
+     "bars": 14,
      "nash": "1 1 1 1\n1 5 6 5\n4 5 6\n4 5 1",
      "i0": 6.5,
      "i1": 6.5,
@@ -11787,7 +11787,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 8,
+     "bars": 12,
      "nash": "1 5\n6 5 4 3\n2 1\n4 5 6 5",
      "i0": 3,
      "i1": 3,
@@ -11813,7 +11813,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 8,
+     "bars": 12,
      "nash": "1 5\n6 5 4 3\n2 1\n4 5 6 5",
      "i0": 3.5,
      "i1": 3.5,
@@ -11826,7 +11826,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 8,
+     "bars": 14,
      "nash": "1 1 1 1\n1 5 6 5\n4 5 6\n4 5 1",
      "i0": 7.5,
      "i1": 7.5,
@@ -11852,7 +11852,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 9,
+     "bars": 14,
      "nash": "1 1 1 1\n1 5 6 5\n4 5 6\n4 5 1",
      "i0": 7.5,
      "i1": 7.5,
@@ -11865,7 +11865,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 8,
+     "bars": 14,
      "nash": "1 1 1 1\n1 5 6 5\n4 5 6\n4 5 1",
      "i0": 7.5,
      "i1": 7.5,
@@ -11921,17 +11921,11 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Default Arrangement »).",
-    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Paul Baloche, 113.9 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Tag, Refrain, Couplet 3 (absentes de la song map ou pas en mesures entières)."
+    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**"
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "ok",
-   "mt": {
-    "songID": "1675",
-    "url": "https://www.multitracks.com/songs/Paul-Baloche/Paul-Baloche-Live/Hosanna---Praise-is-Rising-(Live)/",
-    "bpm": 113.9
-   }
+   "barsSrc": "ok"
   },
   {
    "id": "lib-i-speak-jesus",
@@ -26281,7 +26275,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 12,
+     "bars": 4,
      "nash": "1 4 1/3 4 5 1 5 6 5 4 2 1/3 5",
      "i0": 3,
      "i1": 3,
@@ -26294,7 +26288,7 @@
     {
      "name": "Couplet",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 8,
      "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
      "i0": 3,
      "i1": 3,
@@ -26307,7 +26301,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 32,
+     "bars": 8,
      "nash": "1 7 2 3 4\n5 4 3 4 2 1 5\n1 7 2 3 4\n5 4 3 4 5\n2 3 4 2 3 5",
      "i0": 5.5,
      "i1": 5.5,
@@ -26320,7 +26314,7 @@
     {
      "name": "Couplet",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 8,
      "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
      "i0": 3.5,
      "i1": 3.5,
@@ -26333,7 +26327,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 32,
+     "bars": 8,
      "nash": "1 7 2 3 4\n5 4 3 4 2 1 5\n1 7 2 3 4\n5 4 3 4 5\n2 3 4 2 3 5",
      "i0": 6.5,
      "i1": 6.5,
@@ -26385,12 +26379,17 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Default Arrangement »).",
-    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures recalées sur la durée Planning Center (6:21 à 76 BPM) : à vérifier (mode Relever)."
+    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
+    "Mesures : song map officielle MultiTracks (Hillsong Chapel, 69 BPM), relevée automatiquement le 30.11.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree"
+   "barsSrc": "songmap",
+   "mt": {
+    "songID": "35028",
+    "url": "https://www.multitracks.com/songs/Hillsong-Chapel/Amazing-Grace/Worthy-Is-The-Lamb/",
+    "bpm": 69
+   }
   },
   {
    "id": "lib-worthy-of-it-all-version-g",

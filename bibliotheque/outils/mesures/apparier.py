@@ -112,11 +112,13 @@ def mt_sections(c, song):
     if not raw:
         return None, None, None
     lb = lib_bpm(song) or mtb
-    # même tempo, ou compté en double / moitié / ternaire
-    ratio = min([1, 2, 0.5, 1.5, 2 / 3], key=lambda r: abs(mtb * r - lb) / lb)
+    # les mesures ne dépendent pas du tempo : on compte au tempo de la version MultiTracks,
+    # sauf si la bibliothèque compte en double / moitié (192 contre 96)
+    import math
+    ratio = min([1, 2, 0.5], key=lambda r: abs(math.log(mtb * r / lb)))
+    if abs(math.log(mtb * ratio / lb)) > math.log(1.25):
+        ratio = 1
     eff = mtb * ratio
-    if abs(eff - lb) / lb > 0.06:
-        return None, mtb, None  # autre tempo : autre version
     bpb = BPB(song.get('meter'))
     out = []
     for t, a, b in raw:
@@ -150,9 +152,12 @@ def choose(song, rec):
             # traduction (titre français) : même artiste, même tempo exact, structure très proche
             lb = lib_bpm(song) or 0
             fr = sum(1 for p in pairs if p) / max(1, len(song['sections']))
-            if not (art and ratio == 1 and abs(mtb - lb) <= 1 and fr >= 0.75):
+            if not (art and fr >= 0.75):
                 continue
-        score = sc + (6 if art else 0) + (2 if ratio == 1 else 0) + (3 if tok else 0)
+        import math
+        lb = lib_bpm(song) or mtb
+        dt = abs(math.log(mtb * ratio / lb))
+        score = sc + (6 if art else 0) + (3 if tok else 0) + (4 if dt <= 0.02 else 2 if dt <= 0.06 else 0)
         if best is None or score > best['score']:
             best = dict(score=score, c=c, M=M, bpm=mtb, ratio=ratio, pairs=pairs, art=art, hint=hint, tok=tok)
     return best
@@ -174,8 +179,10 @@ def main():
         frac = matched / max(1, len(s['sections']))
         exact = all(b['M'][p]['exact'] for P in b['pairs'] if P for p in P)
         nonex = sum(1 for P in b['pairs'] if P and not all(b['M'][p]['exact'] for p in P)) / max(1, sum(1 for P in b['pairs'] if P))
+        import math
         lb = lib_bpm(s) or 0
-        conf = ((b['art'] or not b['hint']) and frac >= 0.6 and nonex <= 0.3) or (b['ratio'] == 1 and abs(b['bpm'] - lb) <= 0.5 and frac == 1 and nonex == 0)
+        dt = abs(math.log(b['bpm'] * b['ratio'] / lb)) if lb else 0
+        conf = ((b['art'] or not b['hint']) and frac >= 0.6 and nonex <= 0.3 and (b['art'] or (frac >= 0.8 and (dt <= 0.06 or frac == 1)))) or (abs(b['bpm'] * b['ratio'] - lb) <= 0.5 and frac == 1 and nonex == 0)
         new = {}
         for k, (q, P) in enumerate(zip(s['sections'], b['pairs'])):
             if P and all(b['M'][p]['exact'] for p in P):

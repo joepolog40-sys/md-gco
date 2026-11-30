@@ -2,14 +2,14 @@
 
 MultiTracks publie, pour chaque version d'un chant, le début et la fin de chaque section
 (`/ws/rehearsalmix/songmap.aspx?songID=…`, compte MultiTracks connecté). Avec le tempo, on en tire
-le nombre de mesures exact, tel que l'app MD le joue (BPM et chiffrage de la bibliothèque : 6/8 = 2 temps).
+le nombre de mesures exact. Les mesures ne dépendent pas du tempo : elles sont comptées au tempo de la version MultiTracks (sauf comptage en double / moitié, ex. 192 contre 96), au chiffrage de l’app (6/8 = 2 temps).
 
 1. `python3 liste.py ../../bibliotheque.json` → `liste.json`
 2. Dans le navigateur, sur multitracks.com (connecté) : `window.__L = <liste.json>`, coller `collect.js`,
    puis `await __collect(0, __L.length)` ; exporter `JSON.stringify(__R)` dans `R.json`.
 3. `python3 apparier.py ../../bibliotheque.json R.json rapport.json`
    - version choisie : titre (ou traduction : même artiste + même BPM + même structure), artiste, tempo
-     (même BPM, ou double / moitié), ressemblance de structure ;
+     (le plus proche = bonus, pas un filtre), ressemblance de structure ; sans artiste confirmé et tempo très différent, structure identique exigée ;
    - les sections de l'arrangement (Planning Center) sont alignées sur la song map ; « Chorus, Chorus »
      peut former un seul « Refrain » si la somme correspond ;
    - une section n'est reprise que si sa durée tombe sur un nombre entier de mesures.
