@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -2052,7 +2052,8 @@
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree"
+   "barsSrc": "duree",
+   "rev": 1796032540865
   },
   {
    "id": "lib-above-all",
