@@ -124,3 +124,5 @@ body.upd main{height:calc(100% - 109px)}
 .refupd{background:#1d2a3a;border:1px solid #3d6fa8;border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
 .refupd button{margin-left:4px}
 .small{font-size:12px}
+
+.vers{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.vchip{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer}.vchip.on{background:var(--acc,#1f6feb);border-color:var(--acc,#1f6feb);color:#fff;font-weight:700}.vchip small{opacity:.6}.vchip.add{border-style:dashed}.vchip.del{padding:4px 8px}.vers input{font:inherit;font-size:13px}

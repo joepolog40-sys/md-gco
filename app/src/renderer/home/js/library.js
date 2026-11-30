@@ -1,5 +1,5 @@
 // Onglet Bibliothèque : liste des chants et fiche d'un chant (réglages, sections).
-import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, reloadLib, rid, saveLib, slug, toast, totalBars } from './core.js';
+import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, reloadLib, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, switchVer, addVer, delVer } from './core.js';
 import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
 import { openMeasure, initMeasure } from './measure.js';
@@ -8,7 +8,7 @@ import { openMeasure, initMeasure } from './measure.js';
 export function renderLib() {
   const L = libFilter($('#libQ').value);
   $('#libCount').textContent = `${L.length} / ${ctx.lib.songs.length} chants`;
-  $('#libList').innerHTML = L.map(s => `<button class="libcard${ctx.song && ctx.song.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}"><b>${esc(s.title)}</b><span>${esc(s.key || '?')} · ${esc(s.bpm || '–')} BPM · ${(s.sections || []).length} sect.${s.fromFiche ? ' · fiche' : ''}</span></button>`).join('');
+  $('#libList').innerHTML = L.map(s => `<button class="libcard${ctx.song && ctx.song.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}"><b>${esc(s.title)}</b><span>${esc(s.key || '?')} · ${esc(s.bpm || '–')} BPM · ${(s.sections || []).length} sect.${(s.versions || []).length > 1 ? ' · ' + s.versions.length + ' versions' : ''}${s.fromFiche ? ' · fiche' : ''}</span></button>`).join('');
   document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(x => x.id === b.dataset.id); renderLib(); });
   renderSong();
 }
@@ -34,6 +34,7 @@ export function renderSong() {
       <label>BPM <input id="gBpm" value="${esc(s.bpm || '')}" size="5"></label>
       <label>Mesure <input id="gMeter" value="${esc(s.meter || '4/4')}" size="4"></label>
     </div>
+    ${verBar(s)}
     <div class="actions">
       ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
       <button id="gMeasure" title="Écouter la version de référence et taper chaque début de section">🎯 Relever les mesures</button>
@@ -60,6 +61,7 @@ export function renderSong() {
     </div>`).join('')}</div>`;
   drawArc(s);
   const f = (id, k) => $(id).oninput = e => { s[k] = e.target.value; libSave(); if (k === 'title') renderLibListOnly(); };
+  bindVer(s);
   f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter');
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
   if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
@@ -131,3 +133,17 @@ function bindSectionDrag(s) {
 export function renderLibListOnly() { const L = libFilter($('#libQ').value); $('#libList').innerHTML = L.map(x => `<button class="libcard${ctx.song && ctx.song.id === x.id ? ' on' : ''}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.key || '?')} · ${esc(x.bpm || '–')} BPM · ${(x.sections || []).length} sect.</span></button>`).join(''); document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(y => y.id === b.dataset.id); renderLib(); }); }
 
 initMeasure();
+
+// ---------- versions de structure (Planning Center par défaut, MultiTracks, versions perso) ----------
+function verBar(s) {
+  const V = versionsOf(s), a = activeVer(s), cur = V.find(v => v.id === a) || V[0];
+  return `<div class="vers"><span class="muted">Structure :</span>${V.map(v => `<button class="vchip${v.id === a ? ' on' : ''}" data-ver="${esc(v.id)}" title="${v.id === a ? 'Version utilisée' : 'Utiliser cette structure'}${v.url ? ' — ' + esc(v.url) : ''}">${esc(v.label)}${v.id === a ? '' : ` <small>${(v.sections || []).length} sect.</small>`}</button>`).join('')}
+    <button class="vchip add" id="gVerAdd" title="Nouvelle version : copie de la structure affichée, que tu peux modifier">＋ Version</button>
+    ${cur && !['pc', 'mt'].includes(cur.id) ? `<input id="gVerName" value="${esc(cur.label)}" size="16" title="Nom de cette version"><button class="vchip del" id="gVerDel" title="Supprimer cette version">✕</button>` : ''}</div>`;
+}
+function bindVer(s) {
+  document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { if (switchVer(s, b.dataset.ver)) { libSave(); renderSong(); toast('Structure : ' + b.textContent.replace(/\d+ sect\./, '').trim()); } });
+  if ($('#gVerAdd')) $('#gVerAdd').onclick = () => { addVer(s); libSave(); renderSong(); toast('Nouvelle version créée (copie) : modifie-la librement'); };
+  if ($('#gVerName')) $('#gVerName').oninput = e => { const v = versionsOf(s).find(x => x.id === activeVer(s)); if (v) { v.label = e.target.value; libSave(); } };
+  if ($('#gVerDel')) $('#gVerDel').onclick = () => { if (delVer(s, activeVer(s))) { libSave(); renderSong(); toast('Version supprimée'); } };
+}

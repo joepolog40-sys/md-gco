@@ -42,3 +42,22 @@ test('chant absent de la bibliothèque : ajouté sans les champs de setlist', ()
   assert.equal(c.n, undefined); assert.equal(c.slot, undefined); assert.equal(c.cin, undefined); assert.equal(c.lead, undefined); assert.equal(c.next, undefined);
   assert.equal(c.sections[0].t, null);
 });
+
+test('versions : la feuille sur la version MultiTracks met à jour cette version, pas Planning Center', () => {
+  const L = JSON.parse(JSON.stringify(lib));
+  L.ver = 'pc'; L.versions = [{ id: 'pc', label: 'Planning Center', sections: null },
+    { id: 'mt', label: 'MultiTracks · X', sections: [{ name: 'Couplet 1', kind: 'couplet', bars: 8 }, { name: 'Refrain', kind: 'refrain', bars: 8 }, { name: 'Fin', kind: 'fin', bars: 3 }] }];
+  const s = JSON.parse(JSON.stringify(L)); s.ver = 'mt'; s.sections = JSON.parse(JSON.stringify(L.versions[1].sections)); s.versions[0].sections = L.sections; s.versions[1].sections = null;
+  s.sections[2].bars = 4;
+  const d = refDiff(L, s);
+  assert.deepEqual(d.map(x => x.id), ['s:2:bars']); assert.match(d[0].label, /MultiTracks/);
+  const c = refApply(L, s, ['s:2:bars']);
+  assert.equal(c.versions[1].sections[2].bars, 4); assert.equal(c.sections.length, 2); assert.equal(c.ver, 'pc'); assert.equal(c.barsSrc, 'songmap');
+});
+test('versions : une version perso créée dans la feuille devient une nouvelle version', () => {
+  const s = JSON.parse(JSON.stringify(lib)); s.ver = 'v1'; s.versions = [{ id: 'pc', label: 'Planning Center', sections: lib.sections }, { id: 'v1', label: 'Version courte', sections: null }];
+  s.sections = [s.sections[1]];
+  const d = refDiff(lib, s); assert.equal(d[0].id, 'newver');
+  const c = refApply(lib, s, ['newver']);
+  assert.equal(c.versions.length, 2); assert.equal(c.versions[1].label, 'Version courte'); assert.equal(c.versions[1].sections.length, 1); assert.equal(c.sections.length, 2);
+});

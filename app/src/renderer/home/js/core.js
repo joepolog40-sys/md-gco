@@ -48,3 +48,34 @@ export async function publishRef(song) {
 }
 export function libFilter(q) { const n = norm(q).trim(); const L = ctx.lib.songs.slice().sort((a, b) => norm(a.title).localeCompare(norm(b.title))); if (!n) return L; return L.filter(s => norm(s.title + ' ' + (s.orig || '') + ' ' + (s.key || '') + ' ' + (s.tags || []).join(' ')).includes(n)); }
 
+
+// ---------- versions de structure d'un chant ----------
+// `sections` = version active ; `versions[]` = {id, label, sections (null pour l'active), dur?} ; `ver` = id actif.
+export function versionsOf(s) {
+  if (Array.isArray(s.versions) && s.versions.length) return s.versions;
+  const tips = (s.tips || []).join(' ');
+  return [{ id: 'pc', label: s.pcStructure || /Planning Center/.test(tips) ? 'Planning Center' : 'Version de base', sections: null }];
+}
+export const activeVer = s => s.ver || versionsOf(s)[0].id;
+/** Passe à la version `id` : la structure en cours est rangée dans sa version, la nouvelle devient active. */
+export function switchVer(s, id) {
+  const V = versionsOf(s); s.versions = V;
+  const cur = V.find(v => v.id === activeVer(s)), to = V.find(v => v.id === id);
+  if (!to || to === cur) return false;
+  if (cur) { cur.sections = s.sections; if (to.dur !== undefined) { cur.dur = s.dur; } }
+  s.sections = to.sections || []; to.sections = null;
+  if (to.dur !== undefined) s.dur = to.dur;
+  s.ver = id; return true;
+}
+/** Nouvelle version = copie de la structure active. */
+export function addVer(s, label) {
+  const V = versionsOf(s); s.versions = V;
+  const id = 'v' + Date.now().toString(36);
+  V.push({ id, label: label || 'Version ' + (V.length + 1), sections: clone(s.sections || []) });
+  switchVer(s, id); return id;
+}
+export function delVer(s, id) {
+  const V = versionsOf(s); if (V.length < 2 || id === 'pc') return false;
+  if (activeVer(s) === id) switchVer(s, V.find(v => v.id !== id).id);
+  s.versions = V.filter(v => v.id !== id); return true;
+}

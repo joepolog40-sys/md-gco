@@ -17,3 +17,9 @@ le nombre de mesures exact. Les mesures ne dépendent pas du tempo : elles sont 
    puis augmenter la version (fait par le script) et pousser.
 
 Contrôle (30.11.2026) : sur les 30 chants déjà relevés à la main depuis la song map, 618 sections sur 621 identiques.
+
+## Versions de structure (depuis le 30.11.2026)
+`python3 versions.py ../../bibliotheque.json R.json rapport.json` ajoute à chaque chant « ok » dont la structure
+diffère une version `mt` (« MultiTracks · artiste ») : toutes les sections de la song map, mesures exactes, temps `t`,
+grilles et intensités reprises de la section correspondante. La structure par défaut reste celle de Planning Center
+(`ver: "pc"`, `versions[0].sections = null` = c'est `sections`).

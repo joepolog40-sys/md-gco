@@ -7,7 +7,7 @@ const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const clone = o => JSON.parse(JSON.stringify(o));
 
 // champs du chant jamais envoyés (identité, setlist, état de synchro)
-const SKIP = new Set(['id', 'libId', 'n', 'slot', 'edited', 'refUpdate', 'rev', 'mt', 'barsSrc', 'sections', 'cin', 'suggest', 'pcStructure', 'fromFiche', 'refSrc']);
+const SKIP = new Set(['versions', 'ver', 'id', 'libId', 'n', 'slot', 'edited', 'refUpdate', 'rev', 'mt', 'barsSrc', 'sections', 'cin', 'suggest', 'pcStructure', 'fromFiche', 'refSrc']);
 // propres à un dimanche : proposés mais décochés
 const SUNDAY = new Set(['key', 'bpm', 'lead', 'next']);
 const SONG_LABEL = {
@@ -22,6 +22,7 @@ const SEC_LABEL = {
   note: 'note', mark: 'marque', dropAt: 'drop', perc: 'percussions', name: 'nom', kind: 'type'
 };
 
+const verId = o => o.ver || ((o.versions || [])[0] || {}).id || 'pc';
 const short = v => {
   if (v == null || v === '') return '—';
   const s = typeof v === 'string' ? v.replace(/\s+/g, ' ') : JSON.stringify(v);
@@ -41,18 +42,28 @@ function refDiff(lib, s) {
     items.push({ id: 'new', group: 'ref', label: `Nouveau chant dans la bibliothèque (${(s.sections || []).length} sections)`, on: true });
     return items;
   }
+  const otherVer = verId(s) !== verId(lib);
   for (const k of Object.keys(Object.assign({}, lib, s))) {
+    if (otherVer && k === 'dur') continue; // la durée suit la version
     if (SKIP.has(k) || same(lib[k], s[k]) || s[k] === undefined) continue;
     const label = SONG_LABEL[k] || k;
     const simple = typeof s[k] !== 'object' || s[k] === null;
     items.push({ id: 'f:' + k, group: SUNDAY.has(k) ? 'sunday' : 'ref', on: !SUNDAY.has(k),
       label: simple ? `${label} : ${short(lib[k])} → ${short(s[k])}` : `${label} : modifié` });
   }
-  const A = lib.sections || [], B = s.sections || [];
+  const sv = verId(s), lv = verId(lib);
+  let A;
+  if (sv === lv) A = lib.sections || [];
+  else { const v = (lib.versions || []).find(x => x.id === sv); if (!v) {
+    const lab = ((s.versions || []).find(x => x.id === sv) || {}).label || sv;
+    items.push({ id: 'newver', group: 'ref', on: true, label: `Nouvelle version « ${lab} » (${(s.sections || []).length} sections)` }); return items; }
+    A = v.sections || []; }
+  const B = s.sections || [];
+  const vlab = sv !== lv || (lib.versions || []).length > 1 ? ` [${((lib.versions || []).find(x => x.id === sv) || {}).label || sv}]` : '';
   if (!same(shape(A), shape(B))) {
     const nb = B.reduce((t, q) => t + (+q.bars || 0), 0), na = A.reduce((t, q) => t + (+q.bars || 0), 0);
     items.push({ id: 'struct', group: 'ref', on: true,
-      label: `Structure : ${A.length} sections (${na} mes.) → ${B.length} sections (${nb} mes.) — ${secNames(B).join(', ')}` });
+      label: `Structure${vlab} : ${A.length} sections (${na} mes.) → ${B.length} sections (${nb} mes.) — ${secNames(B).join(', ')}` });
     return items;
   }
   const names = secNames(B);
@@ -61,9 +72,9 @@ function refDiff(lib, s) {
     for (const k of Object.keys(Object.assign({}, a, q))) {
       if (SEC_SKIP.has(k) || same(a[k], q[k]) || q[k] === undefined) continue;
       const lab = SEC_LABEL[k] || k;
-      const label = k === 'bars' ? `${names[i]} : ${a[k]} → ${q[k]} mesures`
-        : k === 'nash' ? `${names[i]} : grille modifiée (${short(q[k])})`
-        : `${names[i]} : ${lab} ${short(a[k])} → ${short(q[k])}`;
+      const label = k === 'bars' ? `${names[i]}${vlab} : ${a[k]} → ${q[k]} mesures`
+        : k === 'nash' ? `${names[i]}${vlab} : grille modifiée (${short(q[k])})`
+        : `${names[i]}${vlab} : ${lab} ${short(a[k])} → ${short(q[k])}`;
       items.push({ id: `s:${i}:${k}`, group: 'ref', on: true, label });
     }
   });
@@ -80,15 +91,24 @@ function refApply(lib, s, ids, libId) {
     c.edited = true; return c;
   }
   const c = clone(lib);
+  const sv = verId(s), lv = verId(c);
+  // sections visées : la version active de la référence, ou celle du même nom rangée dans versions[]
+  let target = sv === lv ? c.sections : (((c.versions || []).find(x => x.id === sv)) || {}).sections;
+  const setTarget = secs => { if (sv === lv) c.sections = secs; else { const v = (c.versions || []).find(x => x.id === sv); if (v) v.sections = secs; } target = secs; };
+  if (pick.has('newver')) {
+    const v = clone((s.versions || []).find(x => x.id === sv) || { id: sv, label: sv }); v.sections = clone(s.sections || []).map(q => Object.assign(q, { t: null }));
+    if (!Array.isArray(c.versions) || !c.versions.length) c.versions = [{ id: lv, label: 'Planning Center', sections: null }];
+    c.versions.push(v);
+  }
   let bars = false;
   for (const id of pick) {
     if (id.startsWith('f:')) { const k = id.slice(2); c[k] = clone(s[k]); }
     else if (id === 'struct') {
-      const old = c.sections || [];
-      c.sections = clone(s.sections || []).map((q, i) => { const o = old.find(x => x.name === q.name && x.kind === q.kind); q.t = o ? o.t ?? null : null; return q; });
-      bars = true;
+      const old = target || [];
+      setTarget(clone(s.sections || []).map(q => { const o = old.find(x => x.name === q.name && x.kind === q.kind); q.t = o ? o.t ?? null : null; return q; }));
+      bars = sv === lv;
     } else if (id.startsWith('s:')) {
-      const [, i, k] = id.split(':'); if (c.sections[+i]) { c.sections[+i][k] = clone(s.sections[+i][k]); if (k === 'bars') bars = true; }
+      const [, i, k] = id.split(':'); if (target && target[+i]) { target[+i][k] = clone(s.sections[+i][k]); if (k === 'bars' && sv === lv) bars = true; }
     }
   }
   if (bars) c.barsSrc = 'releve';
