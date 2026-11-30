@@ -4,6 +4,7 @@ const { ipcMain, clipboard, shell, app } = require('electron');
 const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
 const { publishLink } = require('./library');
 const { refDiff, refApply } = require('./reference');
+const { resetFromLib } = require('./reset');
 const C = require('./config');
 
 const isWeb = u => /^https?:/i.test(String(u || ''));
@@ -52,6 +53,22 @@ function registerIpc({ store, windows, updater, remote }) {
     const rev = Date.now(); shell.openExternal(publishLink(c, C.LIB_REPO, rev));
     c.rev = rev; delete c.edited; store.saveLibrary(lib);
     return { ok: true, libId: c.id, mode: 'web' };
+  });
+  // feuille MD : remettre un chant depuis la bibliothèque (chant trouvé par libId, sinon par titre)
+  const findLib = (lib, song) => {
+    let L = song.libId && lib.songs.find(x => x.id === song.libId);
+    if (!L) { const n = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); L = lib.songs.find(x => n(x.title) === n(song.title) || (x.orig && n(x.orig) === n(song.orig || song.title))); }
+    return L || null;
+  };
+  ipcMain.handle('lib:resetInfo', (e, song) => {
+    const L = findLib(store.getLibrary(), song); if (!L) return { found: false };
+    const V = Array.isArray(L.versions) && L.versions.length ? L.versions : [{ id: L.ver || 'pc', label: 'Version de base', sections: null }];
+    return { found: true, libId: L.id, title: L.title, key: L.key, bpm: L.bpm, ver: L.ver || V[0].id,
+      versions: V.map(v => ({ id: v.id, label: v.label, n: (v.id === (L.ver || V[0].id) ? L.sections : v.sections || []).length })) };
+  });
+  ipcMain.handle('lib:reset', (e, song, verId, keep) => {
+    const L = findLib(store.getLibrary(), song); if (!L) return { ok: false, error: 'chant introuvable dans la bibliothèque' };
+    return { ok: true, song: resetFromLib(song, L, verId, keep) };
   });
   ipcMain.handle('admin:hasToken', () => remote.hasToken());
   ipcMain.handle('admin:setToken', (e, t) => remote.setToken(t));

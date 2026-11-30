@@ -79,6 +79,7 @@ export function songRow(s, i) {
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">
       <button data-up="${i}" title="Monter">↑</button><button data-dn="${i}" title="Descendre">↓</button>
+      ${s.libId ? `<button data-reset="${i}" title="Reprendre ce chant tel qu'il est maintenant dans la bibliothèque (garde tona, BPM, lead, enchaînement de ce dimanche)">⟲</button>` : ''}
       <button data-tolib="${i}" title="Enregistrer ce chant (avec tes réglages) dans la bibliothèque${isAdmin() ? ' et le publier comme référence pour tout le monde' : ''}">↥ Biblio${isAdmin() ? ' ☁️' : ''}</button>
       <button data-rm="${i}" class="danger" title="Retirer de la setlist">✕</button>
     </div></li>`;
@@ -94,6 +95,15 @@ export function bindRows() {
   document.querySelectorAll('[data-rm]').forEach(e => e.onclick = () => {
     if (!e.classList.contains('arm')) { e.classList.add('arm'); e.textContent = 'Retirer ?'; setTimeout(() => { e.classList.remove('arm'); e.textContent = '✕'; }, 2500); return; }
     songs.splice(+e.dataset.rm, 1); re();
+  });
+  document.querySelectorAll('[data-reset]').forEach(e => e.onclick = () => {
+    if (!e.classList.contains('arm')) { e.classList.add('arm'); e.textContent = '⟲ Sûr ?'; setTimeout(() => { e.classList.remove('arm'); e.textContent = '⟲'; }, 3000); return; }
+    const i = +e.dataset.reset, s = songs[i], L = ctx.lib.songs.find(x => x.id === s.libId);
+    if (!L) { toast('Ce chant n\'est plus dans la bibliothèque'); return; }
+    const c = clone(L); for (const k of ['edited', 'refUpdate', 'rev']) delete c[k];
+    const ver = s.ver && versionsOf(c).some(v => v.id === s.ver) ? s.ver : null; if (ver) switchVer(c, ver);
+    c.id = s.id; c.libId = L.id; for (const k of ['n', 'slot', 'cin', 'key', 'bpm', 'lead', 'next']) if (s[k] !== undefined) c[k] = s[k];
+    songs[i] = c; re(); toast('⟲ « ' + c.title + ' » repris de la bibliothèque');
   });
   document.querySelectorAll('[data-tolib]').forEach(e => e.onclick = () => {
     const s = songs[+e.dataset.tolib], c = toLib(s);

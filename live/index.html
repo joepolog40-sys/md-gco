@@ -902,7 +902,7 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
    <div><label>BPM</label><input data-f="${P}.bpm" value="${esc(s.bpm)}"></div><div><label>Durée</label><input data-f="${P}.dur" value="${esc(s.dur)}"></div>
    <div style="grid-column:1/-1"><label>Version / référence</label><input data-f="${P}.ref" value="${esc(s.ref)}"></div><div style="grid-column:1/-1"><label>Moment du culte</label><input data-f="${P}.slot" value="${esc(s.slot)}"></div>${verUI(s,si)}</div>`:'';
  return `<section class="song" id="${s.id}" data-si="${si}">
- <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
+ <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}${resetBtn(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
   <div class="badges"><div class="badge"><small>Tona</small><span class="big">${esc(s.key)}</span></div>${editing?`<div class="badge bpmed"><small>BPM</small><div class="bstep"><button data-act="bpm" data-s="${si}" data-d="-0.5">−</button><span class="big">${esc(String(s.bpm).match(/\d+/)?.[0]||'')}</span><button data-act="bpm" data-s="${si}" data-d="0.5">+</button></div></div>`:`<div class="badge"><small>BPM</small><span class="big">${esc(String(s.bpm).split(' ')[0])}</span></div>`}
    ${verBadge(s,si)}<div class="badge cinb"><small>Décompte au début</small><select data-cin="${si}">${CINO(s.cin,'général ('+(CIN()?CIN()+' mes.':'aucun')+')')}</select></div><div class="badge bdur"><small>Durée</small><span class="big" style="font-size:22px">${esc(String(s.dur).replace('≈ ',''))}</span></div>
    </div></div>
@@ -1406,7 +1406,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=114;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=115;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1657,6 +1657,28 @@ async function refGo(pub){const m=document.getElementById('refm');const si=+m.da
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toref]');if(b){refOpen(+b.dataset.toref);return}
  const g=e.target.closest('[data-refgo]');if(g){refGo(g.dataset.refgo==='1');return}
  if(e.target.closest('[data-refx]')||e.target.id==='refm'){document.getElementById('refm').hidden=true}});
+// ---------- ⟲ Reprendre le chant depuis la bibliothèque (reset) ----------
+const RESET_OK=!!(HOST&&HOST.resetInfo);
+function resetBtn(si){if(!RESET_OK||viewer)return '';return `<button class="edref" data-reset="${si}" title="Remplacer ce chant par sa version actuelle de la bibliothèque (après l'avoir corrigé là-bas)">⟲ Reprendre</button>`}
+async function resetOpen(si){const s=state.songs[si];if(!s)return;let d;try{d=await HOST.resetInfo(JSON.parse(JSON.stringify(s)))}catch(e){toast('⚠ Bibliothèque inaccessible');return}
+ if(!d.found){toast('⚠ « '+s.title+' » n\'est pas dans la bibliothèque');return}
+ const cur=s.ver&&d.versions.some(v=>v.id===s.ver)?s.ver:d.ver;
+ let m=document.getElementById('resm');if(!m){m=document.createElement('div');m.id='resm';m.className='setm';document.body.appendChild(m)}
+ const kp=[['key','Tona du jour ('+esc(s.key||'')+(d.key&&d.key!==s.key?' · bibliothèque : '+esc(d.key):'')+')'],['bpm','BPM du jour ('+esc(String(s.bpm||''))+')'],['lead','Lead'],['next','Enchaînement vers le chant suivant']];
+ m.innerHTML=`<div class="setp refp"><div class="sethd"><b>⟲ Reprendre · ${esc(s.title)}</b><button data-resx="1" title="Fermer">✕</button></div>
+  <p class="seth2">Le chant de cette setlist est remplacé par « ${esc(d.title)} » tel qu'il est maintenant dans ta bibliothèque. Annulable avec ↶.</p>
+  <div class="setsec"><h4>Version de la structure</h4>${d.versions.map(v=>`<label class="refit"><input type="radio" name="resv" value="${esc(v.id)}" ${v.id===cur?'checked':''}> <span>${esc(v.label)} · ${v.n} sections</span></label>`).join('')}</div>
+  <div class="setsec"><h4>Garder de ce dimanche</h4>${kp.map(([k,l])=>`<label class="refit"><input type="checkbox" data-keep="${k}" checked> <span>${l}</span></label>`).join('')}</div>
+  <div class="setsec refbtns"><button class="pub" data-resgo="1">⟲ Remettre depuis la bibliothèque</button></div></div>`;
+ m.hidden=false;m.dataset.si=si}
+async function resetGo(){const m=document.getElementById('resm'),si=+m.dataset.si,s=state.songs[si];if(!s)return;
+ const ver=(m.querySelector('input[name=resv]:checked')||{}).value,keep=[...m.querySelectorAll('[data-keep]')].filter(x=>x.checked).map(x=>x.dataset.keep);
+ let r;try{r=await HOST.resetSong(JSON.parse(JSON.stringify(s)),ver,keep)}catch(e){r={ok:false,error:e.message}}
+ m.hidden=true;if(!r||!r.ok){toast('⚠ '+((r&&r.error)||'Échec'));return}
+ pushUndo();state.songs[si]=r.song;try{splitRepeats({songs:[r.song]})}catch(e){}commit();renderSong(si);toast('⟲ « '+s.title+' » repris de la bibliothèque')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(b){resetOpen(+b.dataset.reset);return}
+ if(e.target.closest('[data-resgo]')){resetGo();return}
+ if(e.target.closest('[data-resx]')||e.target.id==='resm'){document.getElementById('resm').hidden=true}});
 
 // ---------- Versions de structure d'un chant (Planning Center par défaut, MultiTracks, perso) ----------
 // s.sections = structure active ; s.versions = [{id,label,sections (null pour l'active),dur?}] ; s.ver = id actif.

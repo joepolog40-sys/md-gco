@@ -16,7 +16,9 @@ if (sid) {
     viewerUrl: () => ipcRenderer.sendSync('viewerUrl', sid),
     copy: t => ipcRenderer.send('copy', t),
     refDiff: song => ipcRenderer.invoke('lib:refDiff', song),
-    toRef: (song, ids, publish) => ipcRenderer.invoke('lib:toRef', song, ids, !!publish)
+    toRef: (song, ids, publish) => ipcRenderer.invoke('lib:toRef', song, ids, !!publish),
+    resetInfo: song => ipcRenderer.invoke('lib:resetInfo', song),
+    resetSong: (song, verId, keep) => ipcRenderer.invoke('lib:reset', song, verId, keep)
   });
 } else {
   // Écran d'accueil : bibliothèque + setlists

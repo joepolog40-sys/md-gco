@@ -29,3 +29,25 @@ async function refGo(pub){const m=document.getElementById('refm');const si=+m.da
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toref]');if(b){refOpen(+b.dataset.toref);return}
  const g=e.target.closest('[data-refgo]');if(g){refGo(g.dataset.refgo==='1');return}
  if(e.target.closest('[data-refx]')||e.target.id==='refm'){document.getElementById('refm').hidden=true}});
+// ---------- ⟲ Reprendre le chant depuis la bibliothèque (reset) ----------
+const RESET_OK=!!(HOST&&HOST.resetInfo);
+function resetBtn(si){if(!RESET_OK||viewer)return '';return `<button class="edref" data-reset="${si}" title="Remplacer ce chant par sa version actuelle de la bibliothèque (après l'avoir corrigé là-bas)">⟲ Reprendre</button>`}
+async function resetOpen(si){const s=state.songs[si];if(!s)return;let d;try{d=await HOST.resetInfo(JSON.parse(JSON.stringify(s)))}catch(e){toast('⚠ Bibliothèque inaccessible');return}
+ if(!d.found){toast('⚠ « '+s.title+' » n\'est pas dans la bibliothèque');return}
+ const cur=s.ver&&d.versions.some(v=>v.id===s.ver)?s.ver:d.ver;
+ let m=document.getElementById('resm');if(!m){m=document.createElement('div');m.id='resm';m.className='setm';document.body.appendChild(m)}
+ const kp=[['key','Tona du jour ('+esc(s.key||'')+(d.key&&d.key!==s.key?' · bibliothèque : '+esc(d.key):'')+')'],['bpm','BPM du jour ('+esc(String(s.bpm||''))+')'],['lead','Lead'],['next','Enchaînement vers le chant suivant']];
+ m.innerHTML=`<div class="setp refp"><div class="sethd"><b>⟲ Reprendre · ${esc(s.title)}</b><button data-resx="1" title="Fermer">✕</button></div>
+  <p class="seth2">Le chant de cette setlist est remplacé par « ${esc(d.title)} » tel qu'il est maintenant dans ta bibliothèque. Annulable avec ↶.</p>
+  <div class="setsec"><h4>Version de la structure</h4>${d.versions.map(v=>`<label class="refit"><input type="radio" name="resv" value="${esc(v.id)}" ${v.id===cur?'checked':''}> <span>${esc(v.label)} · ${v.n} sections</span></label>`).join('')}</div>
+  <div class="setsec"><h4>Garder de ce dimanche</h4>${kp.map(([k,l])=>`<label class="refit"><input type="checkbox" data-keep="${k}" checked> <span>${l}</span></label>`).join('')}</div>
+  <div class="setsec refbtns"><button class="pub" data-resgo="1">⟲ Remettre depuis la bibliothèque</button></div></div>`;
+ m.hidden=false;m.dataset.si=si}
+async function resetGo(){const m=document.getElementById('resm'),si=+m.dataset.si,s=state.songs[si];if(!s)return;
+ const ver=(m.querySelector('input[name=resv]:checked')||{}).value,keep=[...m.querySelectorAll('[data-keep]')].filter(x=>x.checked).map(x=>x.dataset.keep);
+ let r;try{r=await HOST.resetSong(JSON.parse(JSON.stringify(s)),ver,keep)}catch(e){r={ok:false,error:e.message}}
+ m.hidden=true;if(!r||!r.ok){toast('⚠ '+((r&&r.error)||'Échec'));return}
+ pushUndo();state.songs[si]=r.song;try{splitRepeats({songs:[r.song]})}catch(e){}commit();renderSong(si);toast('⟲ « '+s.title+' » repris de la bibliothèque')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(b){resetOpen(+b.dataset.reset);return}
+ if(e.target.closest('[data-resgo]')){resetGo();return}
+ if(e.target.closest('[data-resx]')||e.target.id==='resm'){document.getElementById('resm').hidden=true}});
