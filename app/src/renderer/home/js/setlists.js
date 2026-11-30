@@ -1,5 +1,5 @@
 // Onglet Setlists : liste, détail d'une setlist, ordre des chants, copie vers la bibliothèque.
-import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars } from './core.js';
+import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars, isAdmin, publishRef } from './core.js';
 import { openPick } from './picker.js';
 
 export async function loadSets(selectId) {
@@ -78,7 +78,7 @@ export function songRow(s, i) {
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">
       <button data-up="${i}" title="Monter">↑</button><button data-dn="${i}" title="Descendre">↓</button>
-      <button data-tolib="${i}" title="Enregistrer ce chant (avec tes réglages) dans la bibliothèque">↥ Biblio</button>
+      <button data-tolib="${i}" title="Enregistrer ce chant (avec tes réglages) dans la bibliothèque${isAdmin() ? ' et le publier comme référence pour tout le monde' : ''}">↥ Biblio${isAdmin() ? ' ☁️' : ''}</button>
       <button data-rm="${i}" class="danger" title="Retirer de la setlist">✕</button>
     </div></li>`;
 }
@@ -98,6 +98,7 @@ export function bindRows() {
     const j = ctx.lib.songs.findIndex(x => x.id === s.libId);
     if (j >= 0) ctx.lib.songs[j] = c; else { ctx.lib.songs.push(c); s.libId = c.id; }
     saveLib(); saveCur(); renderSetDetail(); toast(j >= 0 ? 'Bibliothèque mise à jour avec cette version' : 'Ajouté à la bibliothèque');
+    if (isAdmin()) setTimeout(async () => { await saveLib(); await publishRef(c); }, 300);
   });
   // glisser-déposer
   let from = null;

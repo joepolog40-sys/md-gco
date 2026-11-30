@@ -21,6 +21,12 @@ if (sid) {
   contextBridge.exposeInMainWorld('API', {
     lib: () => ipcRenderer.sendSync('lib:get'),
     saveLib: lib => ipcRenderer.invoke('lib:save', lib),
+    syncLib: () => ipcRenderer.invoke('lib:sync'),
+    publishSong: song => ipcRenderer.invoke('lib:publish', song),
+    onLibChanged: fn => ipcRenderer.on('lib:changed', (e, r) => fn(r)),
+    hasToken: () => ipcRenderer.invoke('admin:hasToken'),
+    setToken: t => ipcRenderer.invoke('admin:setToken', t),
+    clearToken: () => ipcRenderer.invoke('admin:clearToken'),
     list: () => ipcRenderer.invoke('sl:list'),
     get: id => ipcRenderer.sendSync('sl:get', id),
     save: s => ipcRenderer.invoke('sl:save', s),

@@ -1,7 +1,7 @@
 // Accueil de l'app MD : onglets et démarrage.
-import { ctx } from './core.js';
+import { ctx, reloadLib, toast } from './core.js';
 import { loadSets, renderSets } from './setlists.js';
-import { renderLib } from './library.js';
+import { renderLib, libMsg } from './library.js';
 import { renderSettings } from './settings.js';
 import './importer.js';  // boutons Importer / Dossier
 import './updates.js';   // vérification des mises à jour
@@ -14,4 +14,5 @@ export function setTab(t) {
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 loadSets().then(() => setTab(ctx.tab));
+API.onLibChanged(r => { reloadLib(); if (ctx.tab === 'lib') renderLib(); toast(libMsg(r)); });
 

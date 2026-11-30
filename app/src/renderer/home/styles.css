@@ -61,7 +61,8 @@ body.upd main{height:calc(100% - 109px)}
 .rbtn{display:flex;gap:4px}
 .rbtn button{padding:5px 9px}
 .searchrow{display:flex;gap:6px}
-.searchrow input{flex:1}
+.searchrow input{flex:1;min-width:0}
+.searchrow button{flex:none}
 .libcount{color:var(--mute);font-size:12px}
 .secs{display:flex;flex-direction:column;gap:8px}
 .sec{position:relative;display:grid;grid-template-columns:22px 260px 1fr 260px auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:8px}
@@ -118,3 +119,8 @@ body.upd main{height:calc(100% - 109px)}
 .mstab{border-collapse:collapse;width:100%}.mstab td,.mstab th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
 .mstab th{color:var(--mute);font-weight:500;font-size:12px}.mstab tr.cur{background:#3d8bfd22}.mstab .chg{color:var(--gold)}
 .barsrc{margin:-4px 0 10px;font-size:13px}.barsrc.ok{color:#7fd18a}.barsrc.warn{color:var(--gold)}
+
+/* bibliothèque partagée */
+.refupd{background:#1d2a3a;border:1px solid #3d6fa8;border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.refupd button{margin-left:4px}
+.small{font-size:12px}

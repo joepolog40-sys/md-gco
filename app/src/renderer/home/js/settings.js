@@ -60,6 +60,15 @@ export function renderSettings() {
       ${select('countin2', '', cin, 'Décompte au début du chant', { 2: '2 mesures', 1: '1 mesure', 0: 'aucun' })}
       ${select('chords', '', ch ? 1 : 0, 'Affichage des grilles', { 0: 'Degrés Nashville (1 4 5)', 1: 'Accords (G C D)' })}
     </div>
+    <div class="scard"><h3>🔑 Administration</h3>
+      <label class="srow2 tg"><span>Mode admin<small>publier un chant comme référence de la bibliothèque partagée</small></span><input type="checkbox" id="sAdmin" ${read('admin', false) ? 'checked' : ''}></label>
+      <div id="sAdminBox" ${read('admin', false) ? '' : 'hidden'}>
+        <p class="muted small" id="sTokState">…</p>
+        <label class="srow2"><span>Jeton GitHub</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
+        <div class="actions"><button id="sTokSave" class="primary">Enregistrer le jeton</button><button id="sTokDel" class="ghost">Effacer</button><button id="sTokHelp" class="ghost">Créer un jeton…</button></div>
+        <p class="muted small">Jeton « fine-grained », dépôt <b>md-gco</b> seulement, permission <b>Contents : Read and write</b>. Il est chiffré sur cet ordinateur et n'est envoyé qu'à GitHub.</p>
+      </div>
+    </div>
   </div>
   <div class="actions" style="margin-top:16px"><button id="sReset" class="danger">↺ Revenir aux réglages d'origine</button></div>`;
   document.querySelectorAll('[data-s]').forEach(el => {
@@ -74,6 +83,13 @@ export function renderSettings() {
       if (el.type === 'range') el.nextElementSibling.textContent = pct(v);
     };
   });
+  // administration
+  const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.innerHTML = h ? '✓ Jeton enregistré : les boutons « ☁️ Publier » sont actifs.' : 'Aucun jeton : impossible de publier.'; };
+  $('#sAdmin').onchange = e => { write('admin', e.target.checked); $('#sAdminBox').hidden = !e.target.checked; toast(e.target.checked ? 'Mode admin activé' : 'Mode admin désactivé'); };
+  $('#sTokSave').onclick = async () => { const r = await API.setToken($('#sTok').value); $('#sTok').value = ''; if (r.error) toast('Jeton non enregistré : ' + r.error); else toast('Jeton enregistré'); tokState(); };
+  $('#sTokDel').onclick = async () => { await API.clearToken(); tokState(); toast('Jeton effacé'); };
+  $('#sTokHelp').onclick = () => API.openUrl('https://github.com/settings/personal-access-tokens/new');
+  tokState();
   const r = $('#sReset');
   r.onclick = () => {
     if (!r.classList.contains('arm')) { r.classList.add('arm'); r.textContent = '↺ Confirmer ?'; setTimeout(() => { r.classList.remove('arm'); r.textContent = "↺ Revenir aux réglages d'origine"; }, 3000); return; }

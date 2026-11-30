@@ -50,6 +50,21 @@ class Store {
   // ---- bibliothèque ----
   getLibrary() { return readJSON(this.libFile, { songs: [] }); }
   saveLibrary(lib) { writeJSON(this.libFile, lib); return true; }
+  /** Applique la bibliothèque partagée (GitHub). Sauvegarde l'ancienne avant tout changement. */
+  applyRemoteLibrary(remote) {
+    const r = mergeLibrary(this.getLibrary(), remote);
+    if (!r.changed) return r;
+    try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-v' + remote.version + '.json')); } catch (e) { /* pas bloquant */ }
+    writeJSON(this.libFile, r.lib); return r;
+  }
+  /** Après une publication admin : le chant publié devient la référence locale (plus « modifié »). */
+  adoptPublished(remote, song) {
+    const lib = this.getLibrary(); const i = lib.songs.findIndex(s => s.id === song.id);
+    if (i >= 0) lib.songs[i] = song; else lib.songs.push(song);
+    lib.deleted = (lib.deleted || []).filter(id => id !== song.id);
+    if ((lib.version || 1) === remote.version - 1) lib.version = remote.version; // rien d'autre n'a bougé entre-temps
+    writeJSON(this.libFile, lib); return lib;
+  }
 
   // ---- setlists ----
   slFile(id) { return path.join(this.slDir, String(id).replace(/[^a-z0-9_-]/gi, '') + '.json'); }

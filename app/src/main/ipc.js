@@ -5,12 +5,20 @@ const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
 
 const isWeb = u => /^https?:/i.test(String(u || ''));
 
-function registerIpc({ store, windows, updater }) {
+function registerIpc({ store, windows, updater, remote }) {
   const win = () => windows.main;
 
   // bibliothèque
   ipcMain.on('lib:get', e => { e.returnValue = store.getLibrary(); });
   ipcMain.handle('lib:save', (e, lib) => store.saveLibrary(lib));
+  ipcMain.handle('lib:sync', () => syncLibrary({ store, remote }));
+  ipcMain.handle('lib:publish', async (e, song) => {
+    const r = await remote.publish(song); if (!r.ok) return r;
+    store.adoptPublished(r.lib, r.song); return { ok: true, song: r.song, version: r.lib.version };
+  });
+  ipcMain.handle('admin:hasToken', () => remote.hasToken());
+  ipcMain.handle('admin:setToken', (e, t) => remote.setToken(t));
+  ipcMain.handle('admin:clearToken', () => remote.clearToken());
 
   // setlists
   ipcMain.handle('sl:list', () => store.listSetlists());
@@ -45,4 +53,11 @@ function registerIpc({ store, windows, updater }) {
   ipcMain.handle('upd:page', () => updater.openPage());
 }
 
-module.exports = { registerIpc };
+/** Récupère la bibliothèque partagée et l'applique. @returns {{error?:string, changed?:boolean, added?:number, updated?:number, proposed?:number, version?:number}} */
+async function syncLibrary({ store, remote }) {
+  const g = await remote.get(); if (g.error) return { error: g.error };
+  const r = store.applyRemoteLibrary(g.lib);
+  return { changed: r.changed, added: r.added, updated: r.updated, proposed: r.proposed, version: g.lib.version };
+}
+
+module.exports = { registerIpc, syncLibrary };

@@ -1,5 +1,5 @@
 // Onglet Bibliothèque : liste des chants et fiche d'un chant (réglages, sections).
-import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, libFilter, rid, saveLib, slug, toast, totalBars } from './core.js';
+import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, reloadLib, rid, saveLib, slug, toast, totalBars } from './core.js';
 import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
 import { openMeasure, initMeasure } from './measure.js';
@@ -13,6 +13,13 @@ export function renderLib() {
   renderSong();
 }
 $('#libQ').oninput = renderLib;
+$('#bLibSync').onclick = async () => {
+  const b = $('#bLibSync'); b.disabled = true; const r = await API.syncLib(); b.disabled = false;
+  if (r.error) { toast('Mise à jour impossible : ' + r.error); return; }
+  if (!r.changed) { toast('✓ Bibliothèque à jour'); return; }
+  reloadLib(); renderLib(); toast(libMsg(r));
+};
+export const libMsg = r => '📚 Bibliothèque mise à jour : ' + [r.added ? r.added + ' nouveau(x) chant(s)' : '', r.updated ? r.updated + ' chant(s) corrigé(s)' : '', r.proposed ? r.proposed + ' nouvelle(s) référence(s) à regarder' : ''].filter(Boolean).join(' · ') + ' (tes setlists ne changent pas)';
 $('#bNewSong').onclick = () => { const s = { id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
 let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = true; clearTimeout(libT); libT = setTimeout(saveLib, 400); };
 export function renderSong() {
@@ -30,10 +37,12 @@ export function renderSong() {
     <div class="actions">
       ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
       <button id="gMeasure" title="Écouter la version de référence et taper chaque début de section">🎯 Relever les mesures</button>
+      ${isAdmin() ? `<button id="gPub" title="Remplace la référence de ce chant pour tous ceux qui ont l'app">☁️ Publier comme référence</button>` : ''}
       <button id="gDup">⧉ Dupliquer</button>
       <button id="gDel" class="danger">🗑 Supprimer</button>
     </div>
   </div>
+  ${s.refUpdate ? `<div class="refupd">☁️ Une nouvelle version de référence de ce chant a été publiée (${(s.refUpdate.sections || []).length} sections, ${totalBars(s.refUpdate)} mes.). Tu gardes ta version tant que tu ne la prends pas. <button id="gRefTake" class="primary">Prendre la référence</button><button id="gRefKeep" class="ghost">Garder la mienne</button></div>` : ''}
   ${s.ref ? `<p class="muted refl">📖 ${esc(s.ref)}</p>` : ''}
   ${barsInfo(s)}
   <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
@@ -55,8 +64,11 @@ export function renderSong() {
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
   if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
   $('#gMeasure').onclick = () => openMeasure(s, () => { s.edited = true; saveLib(); renderSong(); renderLibListOnly(); });
+  if ($('#gPub')) $('#gPub').onclick = async () => { const b = $('#gPub'); b.disabled = true; await saveLib(); if (await publishRef(s)) renderLib(); else b.disabled = false; };
+  if ($('#gRefTake')) $('#gRefTake').onclick = () => { const i = ctx.lib.songs.indexOf(s); const n = s.refUpdate; ctx.lib.songs[i] = n; ctx.song = n; saveLib(); renderLib(); toast('Référence reprise'); };
+  if ($('#gRefKeep')) $('#gRefKeep').onclick = () => { s.rev = s.refUpdate.rev; delete s.refUpdate; saveLib(); renderSong(); toast('Tu gardes ta version'); };
   $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
-  const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); ctx.song = null; saveLib(); renderLib(); toast('Chant retiré de la bibliothèque (les setlists le gardent)'); };
+  const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); ctx.lib.deleted = [...new Set([...(ctx.lib.deleted || []), s.id])]; ctx.song = null; saveLib(); renderLib(); toast('Chant retiré de la bibliothèque (les setlists le gardent)'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };
   document.querySelectorAll('[data-f]').forEach(e => { const ev = e.tagName === 'SELECT' ? 'onchange' : 'oninput'; e[ev] = () => { const q = s.sections[+e.dataset.i], k = e.dataset.f; if (k === 'i0' || k === 'i1') { const v = parseFloat(String(e.value).replace(',', '.')); if (isNaN(v)) return; q[k] = Math.max(0, Math.min(10, v)); } else q[k] = k === 'bars' ? Math.max(1, parseInt(e.value) || 1) : e.value; if (k === 'kind' || k === 'bars' || k === 'i0' || k === 'i1' || k === 'name') drawArc(s); if (k === 'kind') { e.closest('.sec').style.setProperty('--c', KCOL[q.kind]); } if (k === 'nash') e.rows = Math.max(1, e.value.split('\n').length); libSave(); }; });
   bindSectionDrag(s);

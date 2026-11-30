@@ -29,5 +29,16 @@ export const ctx = {
 };
 if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = [];
 export const saveLib = () => API.saveLib(ctx.lib);
+/** Rôle admin (Réglages → Administration) : publier un chant comme référence de la bibliothèque partagée. */
+export const isAdmin = () => { try { return JSON.parse(localStorage.getItem('md29:admin') || 'false') === true; } catch (e) { return false; } };
+/** Recharge la bibliothèque depuis le disque (après une mise à jour venue de GitHub). */
+export const reloadLib = () => { const id = ctx.song && ctx.song.id; ctx.lib = API.lib(); if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = []; ctx.song = id ? ctx.lib.songs.find(s => s.id === id) || null : null; };
+/** Publie un chant comme nouvelle référence (admin). */
+export async function publishRef(song) {
+  toast('☁️ Publication de « ' + song.title + ' »…');
+  const r = await API.publishSong(JSON.parse(JSON.stringify(song)));
+  if (r.error) { toast('Publication impossible : ' + r.error); return false; }
+  reloadLib(); toast('✓ « ' + song.title + ' » est la nouvelle référence pour tout le monde'); return true;
+}
 export function libFilter(q) { const n = norm(q).trim(); const L = ctx.lib.songs.slice().sort((a, b) => norm(a.title).localeCompare(norm(b.title))); if (!n) return L; return L.filter(s => norm(s.title + ' ' + (s.orig || '') + ' ' + (s.key || '') + ' ' + (s.tags || []).join(' ')).includes(n)); }
 

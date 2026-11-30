@@ -16,6 +16,11 @@ module.exports = {
   MQTT: process.env.MD_MQTT ? [process.env.MD_MQTT] : ['wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'],
   /** dernière version publiée ; MD_UPD_URL = faux serveur pour les tests */
   UPDATE_URL: process.env.MD_UPD_URL || 'https://api.github.com/repos/joepolog40-sys/md-gco/releases/latest',
+  /** bibliothèque partagée (dépôt GitHub) ; MD_LIB_URL = faux serveur pour les tests */
+  LIB_REPO: 'joepolog40-sys/md-gco',
+  LIB_PATH: 'bibliotheque/bibliotheque.json',
+  LIB_BRANCH: 'main',
+  LIB_API: process.env.MD_LIB_URL || 'https://api.github.com',
   /** dossier des données ; MD_DATA_DIR = dossier jetable pour les tests */
   DATA_DIR_OVERRIDE: process.env.MD_DATA_DIR || null,
   BACKUPS_KEPT: 30,
