@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30128,7 +30128,7 @@
    "bpm": "127",
    "meter": "4/4",
    "lead": "",
-   "dur": "",
+   "dur": "≈ 4:54",
    "fromFiche": true,
    "sections": [
     {
@@ -30138,6 +30138,33 @@
      "nash": "6 4 1 5",
      "i0": 3,
      "i1": 3,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null,
+     "perc": "shk16"
+    },
+    {
+     "name": "Refrain B",
+     "kind": "refrain",
+     "bars": 4,
+     "nash": "6 4 1 5",
+     "i0": 5.5,
+     "i1": 5.5,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Refrain B",
+     "kind": "refrain",
+     "bars": 4,
+     "nash": "6 4 1 5",
+     "i0": 5.5,
+     "i1": 5.5,
      "call": "",
      "cue": "",
      "note": "",
@@ -30275,6 +30302,19 @@
      "t": null
     },
     {
+     "name": "Interlude",
+     "kind": "intro",
+     "bars": 4,
+     "nash": "6 4 1 5",
+     "i0": 5.5,
+     "i1": 5.5,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
@@ -30353,7 +30393,33 @@
      "t": null
     },
     {
-     "name": "Post-refrain",
+     "name": "Instrumental",
+     "kind": "intro",
+     "bars": 4,
+     "nash": "",
+     "i0": 8,
+     "i1": 8,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Instrumental",
+     "kind": "intro",
+     "bars": 4,
+     "nash": "",
+     "i0": 8,
+     "i1": 8,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30366,7 +30432,7 @@
      "t": null
     },
     {
-     "name": "Post-refrain",
+     "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30379,13 +30445,26 @@
      "t": null
     },
     {
-     "name": "Post-refrain",
+     "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
+     "i0": 4.5,
+     "i1": 4.5,
+     "call": "DRUM",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Refrain B",
+     "kind": "refrain",
+     "bars": 4,
+     "nash": "6 4 1 5",
+     "i0": 4.5,
+     "i1": 4.5,
+     "call": "DRUM",
      "cue": "",
      "note": "",
      "mark": "none",
@@ -30449,11 +30528,6 @@
     {
      "id": "pc",
      "label": "Planning Center",
-     "sections": null
-    },
-    {
-     "id": "mt",
-     "label": "MultiTracks · Elevation Worship",
      "sections": [
       {
        "name": "Intro",
@@ -30466,33 +30540,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 0
-      },
-      {
-       "name": "Refrain B",
-       "kind": "refrain",
-       "bars": 4,
-       "nash": "6 4 1 5",
-       "i0": 5.5,
-       "i1": 5.5,
-       "call": "",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": 7.56
-      },
-      {
-       "name": "Refrain B",
-       "kind": "refrain",
-       "bars": 4,
-       "nash": "6 4 1 5",
-       "i0": 5.5,
-       "i1": 5.5,
-       "call": "",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": 15.12
+       "t": null
       },
       {
        "name": "Couplet 1",
@@ -30505,7 +30553,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 22.68
+       "t": null
       },
       {
        "name": "Couplet 2",
@@ -30518,7 +30566,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 37.8
+       "t": null
       },
       {
        "name": "Pré-refrain",
@@ -30531,7 +30579,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 52.91
+       "t": null
       },
       {
        "name": "Refrain 1",
@@ -30544,7 +30592,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 56.69
+       "t": null
       },
       {
        "name": "Couplet 3",
@@ -30557,7 +30605,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 71.81
+       "t": null
       },
       {
        "name": "Couplet 4",
@@ -30570,7 +30618,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 86.93
+       "t": null
       },
       {
        "name": "Pré-refrain",
@@ -30583,7 +30631,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 102.05
+       "t": null
       },
       {
        "name": "Refrain 1",
@@ -30596,7 +30644,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 105.83
+       "t": null
       },
       {
        "name": "Refrain 2",
@@ -30609,7 +30657,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 120.95
+       "t": null
       },
       {
        "name": "Interlude",
@@ -30622,20 +30670,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 136.06
-      },
-      {
-       "name": "Interlude",
-       "kind": "intro",
-       "bars": 4,
-       "nash": "6 4 1 5",
-       "i0": 5.5,
-       "i1": 5.5,
-       "call": "",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": 143.62
+       "t": null
       },
       {
        "name": "Pont",
@@ -30648,7 +30683,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 151.18
+       "t": null
       },
       {
        "name": "Pont",
@@ -30661,7 +30696,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 166.3
+       "t": null
       },
       {
        "name": "Refrain 1",
@@ -30674,7 +30709,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 181.42
+       "t": null
       },
       {
        "name": "Refrain 1",
@@ -30687,7 +30722,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 196.53
+       "t": null
       },
       {
        "name": "Refrain 2",
@@ -30700,7 +30735,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 211.65
+       "t": null
       },
       {
        "name": "Refrain 2",
@@ -30713,36 +30748,10 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 226.77
+       "t": null
       },
       {
-       "name": "Instrumental",
-       "kind": "intro",
-       "bars": 4,
-       "nash": "",
-       "i0": 8,
-       "i1": 8,
-       "call": "",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": 241.89
-      },
-      {
-       "name": "Instrumental",
-       "kind": "intro",
-       "bars": 4,
-       "nash": "",
-       "i0": 8,
-       "i1": 8,
-       "call": "",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": 249.45
-      },
-      {
-       "name": "Refrain B",
+       "name": "Post-refrain",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
@@ -30752,10 +30761,10 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 257.01
+       "t": null
       },
       {
-       "name": "Refrain B",
+       "name": "Post-refrain",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
@@ -30765,33 +30774,20 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 264.57
+       "t": null
       },
       {
-       "name": "Refrain B",
+       "name": "Post-refrain",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
-       "i0": 4.5,
-       "i1": 4.5,
-       "call": "DRUM",
+       "i0": 8,
+       "i1": 8,
+       "call": "",
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 272.13
-      },
-      {
-       "name": "Refrain B",
-       "kind": "refrain",
-       "bars": 4,
-       "nash": "6 4 1 5",
-       "i0": 4.5,
-       "i1": 4.5,
-       "call": "DRUM",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": 279.69
+       "t": null
       },
       {
        "name": "Fin",
@@ -30804,16 +30800,22 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": 287.24
+       "t": null
       }
      ],
+     "dur": ""
+    },
+    {
+     "id": "mt",
+     "label": "MultiTracks · Elevation Worship",
+     "sections": null,
      "dur": "≈ 4:54",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/CAN-YOU-IMAGINE-/Praise/",
      "bpm": 127
     }
    ],
-   "ver": "pc",
-   "rev": 1796109897135
+   "ver": "mt",
+   "rev": 1796113946325
   },
   {
    "id": "lib-promises",
