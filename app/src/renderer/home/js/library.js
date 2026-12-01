@@ -28,9 +28,12 @@ $('#libQ').oninput = renderLib;
 $('#bLibSync').onclick = async () => {
   const b = $('#bLibSync'); b.disabled = true; const r = await API.syncLib(); b.disabled = false;
   if (r.error) { toast('Mise à jour impossible : ' + r.error); return; }
-  if (!r.changed) { toast('✓ Bibliothèque à jour'); return; }
+  refreshStatus();
+  if (!r.changed) { toast('✓ Bibliothèque à jour · indications ✓ Référence / ✎ Modifié recalculées'); return; }
   reloadLib(); renderLib(); toast(libMsg(r));
 };
+/** Recalcule partout les pastilles ✓ Référence / ✎ Modifié / ★ Perso. */
+export function refreshStatus() { paintLibStatus(); document.dispatchEvent(new Event('md:refstatus')); }
 export const libMsg = r => '📚 Bibliothèque mise à jour : ' + [r.added ? r.added + ' nouveau(x) chant(s)' : '', r.updated ? r.updated + ' chant(s) corrigé(s)' : '', r.proposed ? r.proposed + ' nouvelle(s) référence(s) à regarder' : ''].filter(Boolean).join(' · ') + ' (tes setlists ne changent pas)';
 $('#bNewSong').onclick = () => { const s = { id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
 let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = true; clearTimeout(libT); libT = setTimeout(async () => { await saveLib(); clearTimeout(stT); stT = setTimeout(paintLibStatus, 300); }, 400); };

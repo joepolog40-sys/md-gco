@@ -98,6 +98,7 @@ export function songRow(s, i) {
       <button data-rm="${i}" class="danger" title="Retirer de la setlist">✕</button>
     </div></li>`;
 }
+document.addEventListener('md:refstatus', () => paintSetStatus());
 async function paintSetStatus() {
   if (!API.libStatus || !ctx.cur) return; const songs = ctx.cur.state.songs;
   let R; try { R = await API.libStatus(JSON.parse(JSON.stringify(songs)), true); } catch (e) { return; }

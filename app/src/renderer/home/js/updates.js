@@ -1,5 +1,6 @@
 // Mises à jour : bande « nouvelle version », téléchargement et installation.
-import { $, esc, toast } from './core.js';
+import { $, esc, toast, reloadLib } from './core.js';
+import { renderLib, libMsg, refreshStatus } from './library.js';
 
 export async function checkUpd(manual) {
   const b = $('#bUpd'); if (manual) { b.disabled = true; b.textContent = '⟳ Vérification…'; }
@@ -21,6 +22,10 @@ export async function checkUpd(manual) {
   };
 }
 API.onUpdProg(p => { const go = $('#updGo'); if (go && p < 1) go.textContent = 'Téléchargement… ' + Math.round(p * 100) + ' %'; });
-$('#bUpd').onclick = () => checkUpd(true);
+$('#bUpd').onclick = async () => {
+  checkUpd(true);
+  // en même temps : bibliothèque partagée + indications ✓ Référence / ✎ Modifié
+  const r = await API.syncLib(); if (r && !r.error) { if (r.changed) { reloadLib(); renderLib(); toast(libMsg(r)); } refreshStatus(); }
+};
 API.info().then(i => $('#ver').textContent = 'v' + i.version);
 setTimeout(() => checkUpd(false), 1500); setInterval(() => checkUpd(false), 6 * 3600e3);
