@@ -10,13 +10,13 @@ function lrTest(){ensureAC();if(!ac)return;const t=ac.currentTime+.08;[0,.45,.9]
 // sélection CCM / worship : jeu droit, accent sur le « et » (pas de 4e double croche appuyée = pas de feeling samba)
 const PATS={
  none:{n:'—',st:null},
- shk8:{n:'Shaker · croches (couplet)',ico:'🥚',snd:'shk',st:[.42,.8]},
- shk16:{n:'Shaker · doubles croches',ico:'🥚',snd:'shk',st:[.55,.3,.82,.3]},
- shk16f:{n:'Shaker · doubles croches fort (refrain)',ico:'🥚',snd:'shk',st:[.72,.45,.95,.45]},
- shk68:{n:'Shaker · 6/8 (croches ternaires)',ico:'🥚',snd:'shk',st:[.85,.4,.55],tern:1},
- tamb24:{n:'Tambourin · frappé 2 et 4',ico:'🪘',snd:'tamb',st:'b24'},
- tamb8:{n:'Tambourin · croches + 2 et 4 (gros refrain)',ico:'🪘',snd:'tamb',st:[.42,.6],hit24:1},
- combo:{n:'Shaker doubles + tambourin 2 et 4',ico:'🥚🪘',snd:'shk',st:[.5,.28,.78,.28],tamb24:1}};
+ shk8:{s:'Shaker croches',n:'Shaker · croches (couplet)',ico:'🥚',snd:'shk',st:[.42,.8]},
+ shk16:{s:'Shaker doubles',n:'Shaker · doubles croches',ico:'🥚',snd:'shk',st:[.55,.3,.82,.3]},
+ shk16f:{s:'Shaker doubles fort',n:'Shaker · doubles croches fort (refrain)',ico:'🥚',snd:'shk',st:[.72,.45,.95,.45]},
+ shk68:{s:'Shaker 6/8',n:'Shaker · 6/8 (croches ternaires)',ico:'🥚',snd:'shk',st:[.85,.4,.55],tern:1},
+ tamb24:{s:'Tambourin 2 et 4',n:'Tambourin · frappé 2 et 4',ico:'🪘',snd:'tamb',st:'b24'},
+ tamb8:{s:'Tambourin croches',n:'Tambourin · croches + 2 et 4 (gros refrain)',ico:'🪘',snd:'tamb',st:[.42,.6],hit24:1},
+ combo:{s:'Shaker + tambourin',n:'Shaker doubles + tambourin 2 et 4',ico:'🥚🪘',snd:'shk',st:[.5,.28,.78,.28],tamb24:1}};
 const PALIAS={egg8:'shk8',egg16:'shk16',shk3:'shk68',shk6:'shk68',shk32:'shk16f',mar16:'shk16',cab16:'shk16',tamb16:'tamb8',rim24:'tamb24'};const PK=k=>PALIAS[k]||k;
 // vrais échantillons libres de droits (VSCO 2 CE, CC0), intégrés à la page, calés sur leur pic
 const SMP={shk:[],mar:[],tamb:[],tshk:[],cab:[],shkc:[]};let smpReady=false,smpBusy=false;

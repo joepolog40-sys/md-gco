@@ -410,7 +410,7 @@ body.viewer .hloop{font-size:24px}
 body.living .blk .nm,body.viewer .blk .nm{padding-right:0}
 
 .testflag{display:inline-block;background:#e6a100;color:#111;font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:6px}
-.pbadge{position:absolute;top:26px;right:6px;font-size:15px;line-height:1;opacity:.85;z-index:2}
+.pbadge{position:absolute;top:26px;right:6px;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;background:rgba(0,0,0,.45);color:#f2d27a;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;opacity:.95;z-index:2}
 .percsel{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}.percsel select{font:inherit;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:2px 4px}
 body.viewer .percbox{display:none!important}
 
@@ -669,6 +669,7 @@ u.acc{text-decoration:underline;text-decoration-thickness:.13em;text-underline-o
 .rst.st-mod{color:var(--gold);border-color:#7a6227;background:#33291a}
 .rst.st-perso{color:#9aa4b2;border-color:#3a414d;background:#20252d}
 .edref.percall{appearance:auto;max-width:210px}
+.blk .pbadge{width:fit-content;align-self:flex-start;justify-self:start}
 </style>
 </head>
 <body>
@@ -900,7 +901,7 @@ function vDupNote(q){const n=norm(q.note),c=norm(q.call);return !!n&&(c.includes
 function blockRO(s,q,i){const si=state.songs.indexOf(s);return `<div class="blk" tabindex="0" data-i="${i}" title="Intensité ${lvlTxt(q)} / 10 · ${WORD(Math.max(q.i0,q.i1))}" style="--g:${Math.max(+q.bars||1,4)};--c:var(${KC[q.kind]||'--intro'})">${wm(q,si,i)}
  <div class="nm"><small class="ty">${esc(SN(q))}</small><span>${esc(q.bars)} mes.</span></div><button class="ico secedit" data-edsec="${si}:${i}" title="Modifier cette section">✏️</button>${q.call?`${noteTxt(q)?`<div class="call ${HOT.test(q.call)||q.mark==='drop'||q.mark==='stop'?'hot':''}">${esc(noteTxt(q))}</div>`:''}`:''}
  ${q.nash?`<div class="nash">${NL(show(q.nash,s.key))}</div>${viewer&&toChords(q.nash,s.key)!==q.nash?`<div class="chd">${NL(chords?q.nash:toChords(q.nash,s.key))}</div>`:''}`:''}${q.cue&&!(viewer&&norm(q.call).includes(norm(q.cue)))?`<div class="cue">« ${esc(q.cue)} »</div>`:''}${q.note&&!viewer&&!vDupNote(q)?`<div class="note" title="Note perso (visible seulement par toi)">📝 ${esc(q.note)}</div>`:''}
- ${q.perc&&PK(q.perc)!=='none'&&PATS[PK(q.perc)]?`<span class="pbadge" title="Percus : ${esc(PATS[PK(q.perc)].n)}">🥁</span>`:''}${q.sub?`<span class="sbadge" title="Subdrop">💥</span>`:''}${q.loop?`<span class="lbadge ${q.loop==='inf'?'inf':''}" title="Boucle réglée dans la feuille">${q.loop==='inf'?'∞ en boucle':'↻ ×'+q.loop}</span>`:''}${q.toNext?`<span class="nbadge">⤳ puis ${esc(state.songs[si+1]?state.songs[si+1].title+' · '+SN(state.songs[si+1].sections[+q.toNextSec||0]||state.songs[si+1].sections[0]):'chant suivant')}</span>`:''}${isDrop(q)?`<span class="dbadge">⬇ DROP · ${esc(dShort(q,BPB(s.meter)))}</span>`:''}${wword(q)}${q.t!=null?`<span class="tm">${mmss(q.t)}</span>`:''}
+ ${q.perc&&PK(q.perc)!=='none'&&PATS[PK(q.perc)]?`<span class="pbadge" title="Percus : ${esc(PATS[PK(q.perc)].n)}">🥁 ${esc(PATS[PK(q.perc)].s||PATS[PK(q.perc)].n)}</span>`:''}${q.sub?`<span class="sbadge" title="Subdrop">💥</span>`:''}${q.loop?`<span class="lbadge ${q.loop==='inf'?'inf':''}" title="Boucle réglée dans la feuille">${q.loop==='inf'?'∞ en boucle':'↻ ×'+q.loop}</span>`:''}${q.toNext?`<span class="nbadge">⤳ puis ${esc(state.songs[si+1]?state.songs[si+1].title+' · '+SN(state.songs[si+1].sections[+q.toNextSec||0]||state.songs[si+1].sections[0]):'chant suivant')}</span>`:''}${isDrop(q)?`<span class="dbadge">⬇ DROP · ${esc(dShort(q,BPB(s.meter)))}</span>`:''}${wword(q)}${q.t!=null?`<span class="tm">${mmss(q.t)}</span>`:''}
  <div class="lp">${(()=>{const L=live.loops[s.id+':'+i];return `<button data-loop="${s.id}:${i}:1" class="${typeof L==='number'?'on':''}" title="Refaire cette section 1× de plus (re-clic = annuler)">↻1</button><button data-loop="${s.id}:${i}:inf" class="${L==='inf'?'on':''}" title="Boucler cette section (re-clic = arrêter)">∞</button>`})()}<span class="pc"></span></div>
  <div class="prog"><i></i></div></div>`}
 let sel=null,clip=LS.get('clip',null);
@@ -1053,13 +1054,13 @@ function lrTest(){ensureAC();if(!ac)return;const t=ac.currentTime+.08;[0,.45,.9]
 // sélection CCM / worship : jeu droit, accent sur le « et » (pas de 4e double croche appuyée = pas de feeling samba)
 const PATS={
  none:{n:'—',st:null},
- shk8:{n:'Shaker · croches (couplet)',ico:'🥚',snd:'shk',st:[.42,.8]},
- shk16:{n:'Shaker · doubles croches',ico:'🥚',snd:'shk',st:[.55,.3,.82,.3]},
- shk16f:{n:'Shaker · doubles croches fort (refrain)',ico:'🥚',snd:'shk',st:[.72,.45,.95,.45]},
- shk68:{n:'Shaker · 6/8 (croches ternaires)',ico:'🥚',snd:'shk',st:[.85,.4,.55],tern:1},
- tamb24:{n:'Tambourin · frappé 2 et 4',ico:'🪘',snd:'tamb',st:'b24'},
- tamb8:{n:'Tambourin · croches + 2 et 4 (gros refrain)',ico:'🪘',snd:'tamb',st:[.42,.6],hit24:1},
- combo:{n:'Shaker doubles + tambourin 2 et 4',ico:'🥚🪘',snd:'shk',st:[.5,.28,.78,.28],tamb24:1}};
+ shk8:{s:'Shaker croches',n:'Shaker · croches (couplet)',ico:'🥚',snd:'shk',st:[.42,.8]},
+ shk16:{s:'Shaker doubles',n:'Shaker · doubles croches',ico:'🥚',snd:'shk',st:[.55,.3,.82,.3]},
+ shk16f:{s:'Shaker doubles fort',n:'Shaker · doubles croches fort (refrain)',ico:'🥚',snd:'shk',st:[.72,.45,.95,.45]},
+ shk68:{s:'Shaker 6/8',n:'Shaker · 6/8 (croches ternaires)',ico:'🥚',snd:'shk',st:[.85,.4,.55],tern:1},
+ tamb24:{s:'Tambourin 2 et 4',n:'Tambourin · frappé 2 et 4',ico:'🪘',snd:'tamb',st:'b24'},
+ tamb8:{s:'Tambourin croches',n:'Tambourin · croches + 2 et 4 (gros refrain)',ico:'🪘',snd:'tamb',st:[.42,.6],hit24:1},
+ combo:{s:'Shaker + tambourin',n:'Shaker doubles + tambourin 2 et 4',ico:'🥚🪘',snd:'shk',st:[.5,.28,.78,.28],tamb24:1}};
 const PALIAS={egg8:'shk8',egg16:'shk16',shk3:'shk68',shk6:'shk68',shk32:'shk16f',mar16:'shk16',cab16:'shk16',tamb16:'tamb8',rim24:'tamb24'};const PK=k=>PALIAS[k]||k;
 // vrais échantillons libres de droits (VSCO 2 CE, CC0), intégrés à la page, calés sur leur pic
 const SMP={shk:[],mar:[],tamb:[],tshk:[],cab:[],shkc:[]};let smpReady=false,smpBusy=false;
@@ -1449,7 +1450,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=131;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=132;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}

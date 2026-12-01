@@ -277,7 +277,7 @@ body.viewer .hloop{font-size:24px}
 body.living .blk .nm,body.viewer .blk .nm{padding-right:0}
 
 .testflag{display:inline-block;background:#e6a100;color:#111;font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:6px}
-.pbadge{position:absolute;top:26px;right:6px;font-size:15px;line-height:1;opacity:.85;z-index:2}
+.pbadge{position:absolute;top:26px;right:6px;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;background:rgba(0,0,0,.45);color:#f2d27a;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;opacity:.95;z-index:2}
 .percsel{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}.percsel select{font:inherit;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:2px 4px}
 body.viewer .percbox{display:none!important}
 
@@ -536,3 +536,4 @@ u.acc{text-decoration:underline;text-decoration-thickness:.13em;text-underline-o
 .rst.st-mod{color:var(--gold);border-color:#7a6227;background:#33291a}
 .rst.st-perso{color:#9aa4b2;border-color:#3a414d;background:#20252d}
 .edref.percall{appearance:auto;max-width:210px}
+.blk .pbadge{width:fit-content;align-self:flex-start;justify-self:start}
