@@ -1,9 +1,25 @@
-// ---------- message géant chez les musiciens (réception seulement : plus de bouton côté MD) ----------
+// ---------- 📣 Message : message géant chez tous les musiciens (texte libre, derniers messages gardés) ----------
 const SHOUT='🔥 Vas-y Mic, envoie du pâté, faut que ça masse là !';
 function showShout(t){const el=$('#shout');if(!el)return;el.textContent=t||SHOUT;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),4500)}
-function sendShout(){showShout(SHOUT);if(room&&!viewer)try{room.emit('shout',{txt:SHOUT})}catch(e){}}
+let shoutList=(LS.get('shoutMsgs',null)||['On reprend le refrain !','Plus doux 🤫','On monte ! 🔥','On termine après cette section','Bravo l\'équipe 🙌']).slice(0,8);
+function sendShout(txt){txt=String(txt||'').trim().slice(0,120);if(!txt)return;showShout(txt);if(room&&!viewer)try{room.emit('shout',{txt})}catch(e){}
+ shoutList=[txt,...shoutList.filter(x=>x!==txt)].slice(0,8);LS.set('shoutMsgs',shoutList);shoutClose()}
+function shoutOpen(){if(viewer)return;let m=$('#shm');if(!m){m=document.createElement('div');m.id='shm';m.className='shm';document.body.appendChild(m)}
+ m.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')shoutClose()};m.innerHTML=`<div class="shmhd"><b>📣 Message à tous les musiciens</b><button data-shx="1" title="Fermer">✕</button></div>
+ <form id="shf"><input id="shin" maxlength="120" placeholder="Tape ton message puis Entrée…" autocomplete="off"><button type="submit">Envoyer</button></form>
+ <div class="shmlist">${shoutList.map((t,i)=>`<span class="shc"><button data-shsend="${i}" title="Envoyer tout de suite">${esc(t)}</button><i data-shdel="${i}" title="Oublier ce message">✕</i></span>`).join('')}</div>`;
+ m.hidden=false;const b=$('#hShout'),r=b&&b.getBoundingClientRect(),W=m.offsetWidth,H=m.offsetHeight,ok=r&&r.width>0&&r.bottom>0&&r.top<innerHeight&&r.left<innerWidth;
+ m.style.top=Math.round(Math.max(8,Math.min(innerHeight-H-8,ok?(r.bottom+8+H<=innerHeight?r.bottom+8:r.top-H-8):70)))+'px';m.style.left=Math.round(Math.max(8,Math.min(innerWidth-W-8,ok?r.left:(innerWidth-W)/2)))+'px'
+ setTimeout(()=>{const i=$('#shin');i&&i.focus()},30)}
+function shoutClose(){const m=$('#shm');if(m)m.hidden=true}
+document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();sendShout($('#shin').value)});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-shsend]');if(s){sendShout(shoutList[+s.dataset.shsend]);return}
+ const d=e.target.closest('[data-shdel]');if(d){shoutList.splice(+d.dataset.shdel,1);LS.set('shoutMsgs',shoutList);shoutOpen();return}
+ if(e.target.closest('[data-shx]')){shoutClose();return}
+ const m=$('#shm');if(m&&!m.hidden&&!e.target.closest('#shm')&&!e.target.closest('#hShout'))shoutClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shoutClose()});
 function startNext(){const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(n)liveStart(n.id)}
-$('#hNextSong').onclick=startNext;$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
+$('#hNextSong').onclick=startNext;$('#hShout').onclick=()=>{const m=$('#shm');if(m&&!m.hidden)shoutClose();else shoutOpen()};$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
 const PRESETS=[['Intense',[[1,'6 3 5 2'],[2,'6 5 1/3 4'],[3,'2 6 1 5'],[4,'2 6 5 5']]],['Pas trop intense',[[6,'4 6 1 5'],[7,'4 1 5 6'],[8,'4 1 5 2']]],['Plein d\'espoir',[[11,'1 2 6 4'],[12,'1/3 4 6 5'],[13,'1 6 5 4'],[14,'1 4 1/3 4']]]];
 function impTokens(){return (live.impro||'').split(' ').filter(Boolean)}
 function impSet(t){live.impro=t.join(' ').slice(0,80);impPaintPad();paintImpro();if(room&&!live.follow&&!viewer)try{room.emit('impro',{id:live.id,impro:live.impro})}catch(e){}}

@@ -649,6 +649,13 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
 .refbtns{display:flex;flex-wrap:wrap;gap:8px}.refbtns button{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#444);background:var(--panel,#222);color:inherit;cursor:pointer}.refbtns button.pub{background:#1f6feb;color:#fff;border-color:#1f6feb}.refbtns button:disabled{opacity:.45;cursor:default}
 .verrow{display:flex;gap:6px;align-items:center}.verrow select{flex:1}.verb{font-weight:700;color:var(--acc,#4aa3ff)}
 .verbadge select{font:inherit;font-weight:700;font-size:13px;max-width:190px;background:transparent;color:inherit;border:1px solid var(--line,#444);border-radius:6px;padding:2px 4px}.verbadge .vb{font-weight:700;font-size:13px}
+.shoutb{max-width:none!important;white-space:nowrap}
+.shm{position:fixed;z-index:210;width:min(420px,94vw);background:var(--panel,#1c1f26);color:inherit;border:1px solid #ff5a1f;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:10px 12px}
+.shmhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.shmhd button{background:none;border:0;color:inherit;font-size:16px;cursor:pointer}
+#shf{display:flex;gap:6px}#shin{flex:1;font:inherit;font-size:15px;padding:7px 10px;border-radius:8px;border:1px solid var(--line,#444);background:rgba(255,255,255,.05);color:inherit}
+#shf button{font:inherit;font-weight:800;padding:7px 12px;border-radius:8px;border:0;background:#ff5a1f;color:#fff;cursor:pointer}
+.shmlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.shc{display:inline-flex;align-items:center;border:1px solid var(--line,#444);border-radius:999px;overflow:hidden}
+.shc button{font:inherit;font-size:13px;background:none;border:0;color:inherit;padding:4px 4px 4px 10px;cursor:pointer}.shc button:hover{color:#ff8a5c}.shc i{font-style:normal;font-size:11px;opacity:.5;padding:4px 8px 4px 4px;cursor:pointer}.shc i:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -685,7 +692,7 @@ body.locked [data-chk]{pointer-events:none;opacity:.6}
   <div class="hl"><div id="hSec" class="hsec"></div><div class="hsub"><span id="hBar"></span><span id="hBeats" class="hbeats"></span></div><div id="hJump" class="hjump" hidden></div><div id="hDrop" class="hdrop" hidden></div><div id="hLoop" class="hloop" hidden></div><div id="hImpro" class="himpro" hidden></div><div id="hNash" class="hnash" hidden></div><div id="hCall" class="hcall"></div><div id="hNext" class="hnext"></div></div>
   <div class="hbtns">
    <button id="hPlay" class="play" title="Lancer depuis la section choisie (L)">▶ Play</button>
-   <button id="hGlide" class="gld" hidden title="Passer direct au chant suivant : le clic glisse vers le nouveau tempo (G)">⤳ Enchaîner</button><button id="hGlideEnd" class="gld" hidden title="Passer au chant suivant à la fin de la section en cours (Maj+G)">⤳ Suivant en fin de section</button><button id="hNextSong" class="nxs" hidden title="Lancer le chant suivant (N)">▶ Chant suivant</button><button id="hImp" title="Indiquer une suite d'accords improvisée (I)">🎹 Impro</button><button id="hFade" class="fade" title="Fondu des percus (P)">🥁 Fade out</button><button id="hSb" class="sbb" title="Standby : tout s'arrête sauf le clic, choisis la section de reprise (F)">⏸ Standby</button><button id="hPanic" class="pnb" title="Panic : tout s'arrête, clic compris (X)">⛔ Panic</button>
+   <button id="hShout" class="shoutb" title="Envoyer un message géant chez tous les musiciens (M)">📣 Message</button><button id="hGlide" class="gld" hidden title="Passer direct au chant suivant : le clic glisse vers le nouveau tempo (G)">⤳ Enchaîner</button><button id="hGlideEnd" class="gld" hidden title="Passer au chant suivant à la fin de la section en cours (Maj+G)">⤳ Suivant en fin de section</button><button id="hNextSong" class="nxs" hidden title="Lancer le chant suivant (N)">▶ Chant suivant</button><button id="hImp" title="Indiquer une suite d'accords improvisée (I)">🎹 Impro</button><button id="hFade" class="fade" title="Fondu des percus (P)">🥁 Fade out</button><button id="hSb" class="sbb" title="Standby : tout s'arrête sauf le clic, choisis la section de reprise (F)">⏸ Standby</button><button id="hPanic" class="pnb" title="Panic : tout s'arrête, clic compris (X)">⛔ Panic</button>
    <button id="hPrev" title="Section précédente (←)">⏮</button><button id="hNextB" title="Section suivante (→)">⏭</button>
    <button id="hL1" title="Refaire la section 1× de plus (Espace)">↻1 <small>espace</small></button><button id="hLi" title="Boucler la section (Maj+Espace ou L)">∞</button>
    <button id="hStart" title="On est au début de la section en cours (↑ ou D)">⤒ Début</button><button id="hSync" class="sync" title="Appuie pile sur un 1 du groupe : le clic se cale dessus (touche C)">⤓ Caler le 1</button><button id="hTap" title="Tape les noires avec le groupe (T) : tempo + calage">Tap</button>
@@ -1251,10 +1258,10 @@ document.addEventListener('visibilitychange',()=>{SCH.ahead=document.hidden?1.5:
 function toggleMetro(id){const stop=mid===id;if(mid&&!live.on)schedStop();mid=null;document.querySelectorAll('[data-metro]').forEach(b=>b.textContent=b.textContent.replace(/^[▶■]/,'▶'));if(stop)return;
  if(live.on)liveStop(true);const s=state.songs.find(x=>x.id===id),bpm=num(String(s.bpm).split(' ')[0])||80;mid=id;beatN=0;const btn=document.querySelector(`[data-metro="${id}"]`);if(btn)btn.textContent=btn.textContent.replace(/^[▶■]/,'■');
  schedStart(t=>{const down=beatN%4===0;clickAt(t,down);SCH.q.push({t,run:()=>{const dot=document.getElementById('dot-'+id);if(dot){dot.className='dot '+(down?'down':'beat');setTimeout(()=>dot&&(dot.className='dot'),90)}}});beatN++;return 60/bpm})}
-window.addEventListener('keydown',e=>{if(viewer&&!rep)return;if(viewer&&!live.on&&!/^( |l|enter)$/i.test(e.key))return;if(typing())return;const S=state.songs,si=S.findIndex(x=>x.id===cur);
+window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#shm,.setm')&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(viewer&&!rep)return;if(viewer&&!live.on&&!/^( |l|enter)$/i.test(e.key))return;if(typing())return;const S=state.songs,si=S.findIndex(x=>x.id===cur);
  if(live.follow){if(e.key==='Escape'){fol.optOut=true;paintFollow();followStop()}return}
  if(live.on){const k=e.key.toLowerCase();if(k===' '&&e.shiftKey){e.preventDefault();setLoop(live.id,curSec(),'inf');flash();return}
- const H={' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>live.sb?sbTarget(live.sb.target+1):liveJump(curSec()+1),arrowleft:()=>live.sb?sbTarget(live.sb.target-1):liveJump(curSec()-1),f:()=>standby('click'),x:()=>standby('panic'),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>{if(live.sb&&live.sb.end)startNext()},g:()=>e.shiftKey?glideEnd():glideNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click'),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(.5),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-.5)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
+ const H={m:()=>shoutOpen(),' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>live.sb?sbTarget(live.sb.target+1):liveJump(curSec()+1),arrowleft:()=>live.sb?sbTarget(live.sb.target-1):liveJump(curSec()-1),f:()=>standby('click'),x:()=>standby('panic'),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>{if(live.sb&&live.sb.end)startNext()},g:()=>e.shiftKey?glideEnd():glideNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click'),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(.5),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-.5)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
  if(e.key.toLowerCase()==='l'&&!editing&&myView()&&myView()!=='home'){e.preventDefault();playSel();return}
 
 
@@ -1406,7 +1413,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=120;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=121;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1547,12 +1554,28 @@ function paintJumpHud(T,rem,bpb){const el=$('#hJump');if(!el)return;if(!T||!live
 function loopFlash(v){const el=$('#jflash');if(!el)return;el.textContent=v==='inf'?'∞ En boucle':v?'↻ On va refaire cette section':'Boucle annulée';el.classList.toggle('lp',!!v);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('on');el.classList.remove('lp')},2200)}
 function jumpFlash(name){const el=$('#jflash');if(!el)return;el.textContent='⤳ '+name;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600)}
 function paintJump(){document.querySelectorAll('.blk.jt').forEach(b=>b.classList.remove('jt'));const j=live.follow?fol.jt:live.jumpTo;if(j==null||!live.on)return;const s=state.songs[live.si];const b=s&&document.querySelector(`#${s.id} .blk[data-i="${j}"]`);b&&b.classList.add('jt')}
-// ---------- message géant chez les musiciens (réception seulement : plus de bouton côté MD) ----------
+// ---------- 📣 Message : message géant chez tous les musiciens (texte libre, derniers messages gardés) ----------
 const SHOUT='🔥 Vas-y Mic, envoie du pâté, faut que ça masse là !';
 function showShout(t){const el=$('#shout');if(!el)return;el.textContent=t||SHOUT;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),4500)}
-function sendShout(){showShout(SHOUT);if(room&&!viewer)try{room.emit('shout',{txt:SHOUT})}catch(e){}}
+let shoutList=(LS.get('shoutMsgs',null)||['On reprend le refrain !','Plus doux 🤫','On monte ! 🔥','On termine après cette section','Bravo l\'équipe 🙌']).slice(0,8);
+function sendShout(txt){txt=String(txt||'').trim().slice(0,120);if(!txt)return;showShout(txt);if(room&&!viewer)try{room.emit('shout',{txt})}catch(e){}
+ shoutList=[txt,...shoutList.filter(x=>x!==txt)].slice(0,8);LS.set('shoutMsgs',shoutList);shoutClose()}
+function shoutOpen(){if(viewer)return;let m=$('#shm');if(!m){m=document.createElement('div');m.id='shm';m.className='shm';document.body.appendChild(m)}
+ m.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')shoutClose()};m.innerHTML=`<div class="shmhd"><b>📣 Message à tous les musiciens</b><button data-shx="1" title="Fermer">✕</button></div>
+ <form id="shf"><input id="shin" maxlength="120" placeholder="Tape ton message puis Entrée…" autocomplete="off"><button type="submit">Envoyer</button></form>
+ <div class="shmlist">${shoutList.map((t,i)=>`<span class="shc"><button data-shsend="${i}" title="Envoyer tout de suite">${esc(t)}</button><i data-shdel="${i}" title="Oublier ce message">✕</i></span>`).join('')}</div>`;
+ m.hidden=false;const b=$('#hShout'),r=b&&b.getBoundingClientRect(),W=m.offsetWidth,H=m.offsetHeight,ok=r&&r.width>0&&r.bottom>0&&r.top<innerHeight&&r.left<innerWidth;
+ m.style.top=Math.round(Math.max(8,Math.min(innerHeight-H-8,ok?(r.bottom+8+H<=innerHeight?r.bottom+8:r.top-H-8):70)))+'px';m.style.left=Math.round(Math.max(8,Math.min(innerWidth-W-8,ok?r.left:(innerWidth-W)/2)))+'px'
+ setTimeout(()=>{const i=$('#shin');i&&i.focus()},30)}
+function shoutClose(){const m=$('#shm');if(m)m.hidden=true}
+document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();sendShout($('#shin').value)});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-shsend]');if(s){sendShout(shoutList[+s.dataset.shsend]);return}
+ const d=e.target.closest('[data-shdel]');if(d){shoutList.splice(+d.dataset.shdel,1);LS.set('shoutMsgs',shoutList);shoutOpen();return}
+ if(e.target.closest('[data-shx]')){shoutClose();return}
+ const m=$('#shm');if(m&&!m.hidden&&!e.target.closest('#shm')&&!e.target.closest('#hShout'))shoutClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shoutClose()});
 function startNext(){const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(n)liveStart(n.id)}
-$('#hNextSong').onclick=startNext;$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
+$('#hNextSong').onclick=startNext;$('#hShout').onclick=()=>{const m=$('#shm');if(m&&!m.hidden)shoutClose();else shoutOpen()};$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
 const PRESETS=[['Intense',[[1,'6 3 5 2'],[2,'6 5 1/3 4'],[3,'2 6 1 5'],[4,'2 6 5 5']]],['Pas trop intense',[[6,'4 6 1 5'],[7,'4 1 5 6'],[8,'4 1 5 2']]],['Plein d\'espoir',[[11,'1 2 6 4'],[12,'1/3 4 6 5'],[13,'1 6 5 4'],[14,'1 4 1/3 4']]]];
 function impTokens(){return (live.impro||'').split(' ').filter(Boolean)}
 function impSet(t){live.impro=t.join(' ').slice(0,80);impPaintPad();paintImpro();if(room&&!live.follow&&!viewer)try{room.emit('impro',{id:live.id,impro:live.impro})}catch(e){}}
