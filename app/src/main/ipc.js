@@ -48,7 +48,7 @@ function registerIpc({ store, windows, updater, remote }) {
       // jeton refusé ou expiré : on passe par la demande GitHub préremplie, comme sans jeton
       const rev = Date.now(); shell.openExternal(publishLink(c, C.LIB_REPO, rev));
       c.rev = rev; delete c.edited; store.saveLibrary(lib);
-      return { ok: true, libId: c.id, mode: 'web', tokenBad: r.error };
+      return { ok: true, libId: c.id, mode: 'web', tokenBad: r.error, cleared: !!r.cleared };
     }
     const rev = Date.now(); shell.openExternal(publishLink(c, C.LIB_REPO, rev));
     c.rev = rev; delete c.edited; store.saveLibrary(lib);

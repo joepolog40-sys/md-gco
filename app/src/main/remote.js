@@ -44,7 +44,7 @@ class RemoteLibrary {
     for (let essai = 0; essai < 2; essai++) {
       try {
         const g = await this.fetch(`${this.url}?ref=${C.LIB_BRANCH}`, { headers: Object.assign({ Accept: 'application/vnd.github+json' }, auth) });
-        if (g.status === 401 || g.status === 403) return { error: 'jeton refusé par GitHub (' + g.status + ')', auth: true };
+        if (g.status === 401 || g.status === 403) { this.clearToken(); return { error: 'jeton refusé par GitHub (' + g.status + ')', auth: true, cleared: true }; }
         if (!g.ok) return { error: 'GitHub a répondu ' + g.status };
         const meta = await g.json();
         let text = meta.content ? Buffer.from(meta.content, 'base64').toString('utf8') : null;
@@ -53,7 +53,7 @@ class RemoteLibrary {
         const body = { message: `Bibliothèque : « ${clean.title} » publié comme référence (app MD)`, content: Buffer.from(JSON.stringify(lib, null, 1)).toString('base64'), sha: meta.sha, branch: C.LIB_BRANCH };
         const p = await this.fetch(this.url, { method: 'PUT', headers: Object.assign({ Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, auth), body: JSON.stringify(body) });
         if (p.status === 409 && essai === 0) continue;
-        if (p.status === 401 || p.status === 403 || p.status === 404) return { error: 'publication refusée : le jeton doit avoir l\'accès « Contents : Read and write » au dépôt md-gco (' + p.status + ')' , auth: true };
+        if (p.status === 401 || p.status === 403 || p.status === 404) { this.clearToken(); return { error: 'publication refusée : le jeton doit avoir l\'accès « Contents : Read and write » au dépôt md-gco (' + p.status + ')' , auth: true, cleared: true }; }
         if (!p.ok) return { error: 'GitHub a répondu ' + p.status };
         return { ok: true, lib, song: clean };
       } catch (e) { return { error: 'pas de connexion (' + e.message + ')' }; }

@@ -43,7 +43,7 @@ export async function publishRef(song) {
   if (!(await API.hasToken())) { await web(); toast('🌐 GitHub s\'ouvre dans ton navigateur : clique « Create » et c\'est publié pour tout le monde (1 à 2 min)'); return true; }
   toast('☁️ Publication de « ' + song.title + ' »…');
   const r = await API.publishSong(JSON.parse(JSON.stringify(song)));
-  if (r.error && r.auth) { await web(); toast('🔑 Ton jeton GitHub n\'est plus valable (' + r.error + ') : publication par GitHub dans le navigateur, clique « Create ». Tu peux retirer le jeton dans Réglages → Administration.'); return true; }
+  if (r.error && r.auth) { await web(); toast('🌐 GitHub s\'ouvre : clique « Create » et c\'est publié.' + (r.cleared ? ' (Ancien jeton GitHub refusé : il a été retiré, ce message ne reviendra plus.)' : '')); return true; }
   if (r.error) { toast('Publication impossible : ' + r.error); return false; }
   reloadLib(); toast('✓ « ' + song.title + ' » est la nouvelle référence pour tout le monde'); return true;
 }

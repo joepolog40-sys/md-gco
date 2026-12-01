@@ -42,8 +42,9 @@ test('jeton refusé par GitHub : erreur marquée « auth » (l\'app publie alors
   r.setToken('github_pat_PERIME');
   const p = await r.publish({ id: 'a' });
   assert.equal(p.auth, true); assert.match(p.error, /jeton refusé/);
+  assert.equal(r.hasToken(), false, 'jeton refusé = effacé');
   const r2 = new RemoteLibrary({ dir: fs.mkdtempSync(path.join(os.tmpdir(), 'md-r-')), safeStorage: safe, fetch: async (u, o) => o.method === 'PUT' ? res(403, {}) : res(200, { sha: 'x', content: Buffer.from('{"version":1,"songs":[]}').toString('base64') }) });
   r2.setToken('github_pat_LECTURE');
   const p2 = await r2.publish({ id: 'a' });
-  assert.equal(p2.auth, true);
+  assert.equal(p2.auth, true); assert.equal(r2.hasToken(), false);
 });
