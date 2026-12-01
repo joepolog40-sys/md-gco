@@ -134,3 +134,4 @@ body.upd main{height:calc(100% - 109px)}
 .verpill:hover{background-color:rgba(240,190,80,.18)}.verpill option{color:#000}
 .srow .rbtn{display:flex;flex-wrap:nowrap;gap:6px}.srow .rbtn button{white-space:nowrap}
 @media (max-width:1100px){.srow{grid-template-columns:22px 30px 1fr auto auto}.srow .mini{grid-column:auto}.srow .rbtn{grid-column:3/-1;justify-self:end}}
+.pk[role=button].in{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:rgba(242,193,78,.07)}
