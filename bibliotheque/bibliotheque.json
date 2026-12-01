@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30188,7 +30188,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Couplet 2",
@@ -30201,7 +30202,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Pré-refrain",
@@ -30214,7 +30216,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 1",
@@ -30227,7 +30230,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Couplet 3",
@@ -30240,7 +30244,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Couplet 4",
@@ -30253,7 +30258,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Pré-refrain",
@@ -30266,7 +30272,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 1",
@@ -30279,7 +30286,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 2",
@@ -30292,7 +30300,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Interlude",
@@ -30305,7 +30314,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Interlude",
@@ -30318,7 +30328,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Pont",
@@ -30331,7 +30342,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Pont",
@@ -30344,7 +30356,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 1",
@@ -30357,7 +30370,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 1",
@@ -30370,7 +30384,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 2",
@@ -30383,7 +30398,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain 2",
@@ -30396,7 +30412,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Instrumental",
@@ -30409,7 +30426,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Instrumental",
@@ -30422,7 +30440,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain B",
@@ -30435,7 +30454,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain B",
@@ -30448,7 +30468,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain B",
@@ -30461,7 +30482,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain B",
@@ -30474,7 +30496,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Fin",
@@ -30487,7 +30510,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     }
    ],
    "bass": [
@@ -30821,7 +30845,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796114226312
+   "rev": 1796114535923
   },
   {
    "id": "lib-promises",
