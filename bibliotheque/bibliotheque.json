@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -889,7 +889,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -1417,7 +1417,7 @@
      "sections": null,
      "dur": "≈ 5:47",
      "url": "https://www.multitracks.com/songs/Jeremy-Riddle/Joy-to-the-World-(Live)/All-Hail-King-Jesus/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
    "ver": "mt"
@@ -1445,7 +1445,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -1743,7 +1743,7 @@
      "sections": null,
      "dur": "≈ 4:13",
      "url": "https://www.multitracks.com/songs/Vineyard-Worship/Legacy-Live-from-Ireland/Holy-And-Anointed-One/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -2902,7 +2902,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -3032,7 +3032,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.0
+     "t": 200
     },
     {
      "name": "Pont",
@@ -3285,7 +3285,7 @@
      "sections": null,
      "dur": "≈ 5:45",
      "url": "https://www.multitracks.com/songs/La-benediction/Alleluia-a-notre-Dieu/Alleluia-a-notre-Dieu/",
-     "bpm": 84.0
+     "bpm": 84
     }
    ],
    "ver": "mt"
@@ -3313,7 +3313,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -3365,7 +3365,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 96.0
+     "t": 96
     },
     {
      "name": "Refrain",
@@ -3430,7 +3430,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Pont",
@@ -3508,7 +3508,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 288.0
+     "t": 288
     },
     {
      "name": "Refrain B",
@@ -3599,7 +3599,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 384.0
+     "t": 384
     },
     {
      "name": "Pont",
@@ -4043,7 +4043,7 @@
      "sections": null,
      "dur": "≈ 8:00",
      "url": "https://www.multitracks.com/songs/Jesus-Culture/Live-From-New-York/Alleluia/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -4071,7 +4071,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -4227,7 +4227,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Instrumental",
@@ -4318,7 +4318,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 314.0
+     "t": 314
     }
    ],
    "bass": [
@@ -4647,7 +4647,7 @@
      "sections": null,
      "dur": "≈ 5:41",
      "url": "https://www.multitracks.com/songs/Darlene-Zschech/Revealing-Jesus/In-Jesus-Name/",
-     "bpm": 105.0
+     "bpm": 105
     }
    ],
    "ver": "mt"
@@ -4675,7 +4675,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -5169,7 +5169,7 @@
      "sections": null,
      "dur": "≈ 4:40",
      "url": "https://www.multitracks.com/songs/Phil-Wickham/Hymn-of-Heaven/Battle-Belongs/",
-     "bpm": 81.0
+     "bpm": 81
     }
    ],
    "ver": "mt"
@@ -5744,7 +5744,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Vamp",
@@ -6885,7 +6885,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -7331,7 +7331,7 @@
      "sections": null,
      "dur": "≈ 4:09",
      "url": "https://www.multitracks.com/songs/Horizon-Louange/Declaration-Live/Dieu-sauveur/",
-     "bpm": 125.0
+     "bpm": 125
     }
    ],
    "ver": "mt"
@@ -7359,7 +7359,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -7818,7 +7818,7 @@
      "sections": null,
      "dur": "≈ 4:35",
      "url": "https://www.multitracks.com/songs/Marie-Laure-N'Doumi/Dieu-de-l'impossible/Dieu-de-l'impossible/",
-     "bpm": 82.0
+     "bpm": 82
     }
    ],
    "ver": "mt"
@@ -7846,7 +7846,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -7937,7 +7937,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 180.0
+     "t": 180
     },
     {
      "name": "Pont",
@@ -8015,7 +8015,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 300.0
+     "t": 300
     },
     {
      "name": "Fin",
@@ -8280,7 +8280,7 @@
      "sections": null,
      "dur": "≈ 6:01",
      "url": "https://www.multitracks.com/songs/Dan-Luiten/Sur-la-terre-(Live)/Dieu-de-l'infini/",
-     "bpm": 84.0
+     "bpm": 84
     }
    ],
    "ver": "mt"
@@ -8755,7 +8755,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -8768,7 +8768,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 20.0
+     "t": 20
     },
     {
      "name": "Pré-refrain",
@@ -8781,7 +8781,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Refrain",
@@ -8794,7 +8794,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 50.0
+     "t": 50
     },
     {
      "name": "Interlude",
@@ -8807,7 +8807,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 70.0
+     "t": 70
     },
     {
      "name": "Couplet 2",
@@ -8820,7 +8820,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Pré-refrain",
@@ -8833,7 +8833,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 100.0
+     "t": 100
     },
     {
      "name": "Refrain",
@@ -8846,7 +8846,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 110.0
+     "t": 110
     },
     {
      "name": "Refrain",
@@ -8859,7 +8859,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 130.0
+     "t": 130
     },
     {
      "name": "Breakdown",
@@ -8872,7 +8872,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 150.0
+     "t": 150
     },
     {
      "name": "Pont",
@@ -8885,7 +8885,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 170.0
+     "t": 170
     },
     {
      "name": "Pont",
@@ -8898,7 +8898,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 190.0
+     "t": 190
     },
     {
      "name": "Pont",
@@ -8911,7 +8911,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 210.0
+     "t": 210
     },
     {
      "name": "Refrain",
@@ -8924,7 +8924,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 230.0
+     "t": 230
     },
     {
      "name": "Refrain",
@@ -8937,7 +8937,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 250.0
+     "t": 250
     },
     {
      "name": "Outro",
@@ -8950,7 +8950,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 270.0
+     "t": 270
     },
     {
      "name": "Outro",
@@ -8963,7 +8963,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 280.0
+     "t": 280
     },
     {
      "name": "Fin",
@@ -8976,7 +8976,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 285.0
+     "t": 285
     }
    ],
    "bass": [
@@ -9207,7 +9207,7 @@
      "sections": null,
      "dur": "≈ 4:52",
      "url": "https://www.multitracks.com/songs/All-Sons-And-Daughters/All-Sons-And-Daughters-Live/Great-Are-You-Lord/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -9340,7 +9340,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -9522,7 +9522,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 256.0
+     "t": 256
     },
     {
      "name": "Instrumental",
@@ -10211,7 +10211,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -10792,7 +10792,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Refrain B",
@@ -11490,7 +11490,7 @@
      "sections": null,
      "dur": "≈ 6:10",
      "url": "https://www.multitracks.com/songs/Hillsong-United/People/Echoes-(Till-We-See-the-Other-Side)/",
-     "bpm": 142.0
+     "bpm": 142
     }
    ],
    "ver": "mt"
@@ -11923,7 +11923,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -12027,7 +12027,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 128.0
+     "t": 128
     },
     {
      "name": "Pont",
@@ -12144,7 +12144,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 256.0
+     "t": 256
     },
     {
      "name": "Pont",
@@ -12261,7 +12261,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 384.0
+     "t": 384
     },
     {
      "name": "Outro",
@@ -13132,7 +13132,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -13210,7 +13210,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Pré-refrain",
@@ -13249,7 +13249,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.0
+     "t": 200
     },
     {
      "name": "Instrumental",
@@ -13275,7 +13275,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Pont",
@@ -13314,7 +13314,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 280.0
+     "t": 280
     },
     {
      "name": "Pont",
@@ -13353,7 +13353,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320.0
+     "t": 320
     },
     {
      "name": "Vamp",
@@ -13405,7 +13405,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 390.0
+     "t": 390
     }
    ],
    "bass": [
@@ -13704,7 +13704,7 @@
      "sections": null,
      "dur": "≈ 6:43",
      "url": "https://www.multitracks.com/songs/Kari-Jobe/Majestic/Forever-(Live-Version)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -13732,7 +13732,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -14253,7 +14253,7 @@
      "sections": null,
      "dur": "≈ 5:47",
      "url": "https://www.multitracks.com/songs/Jeremy-Riddle/Joy-to-the-World-(Live)/All-Hail-King-Jesus/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
    "ver": "mt"
@@ -14402,7 +14402,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -14884,7 +14884,7 @@
      "sections": null,
      "dur": "≈ 5:58",
      "url": "https://www.multitracks.com/songs/Hillsong-United/People/Good-Grace/",
-     "bpm": 71.0
+     "bpm": 71
     }
    ],
    "ver": "mt"
@@ -14912,7 +14912,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -15346,7 +15346,7 @@
      "sections": null,
      "dur": "≈ 5:32",
      "url": "https://www.multitracks.com/songs/Brandon-Lake/House-of-Miracles/Gratitude/",
-     "bpm": 78.0
+     "bpm": 78
     }
    ],
    "ver": "mt"
@@ -16174,7 +16174,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Interlude",
@@ -16755,7 +16755,7 @@
      "sections": null,
      "dur": "≈ 7:02",
      "url": "https://www.multitracks.com/songs/Paul-McClure/After-Your-Heart/Holy-Hands-(Live)/",
-     "bpm": 71.0
+     "bpm": 71
     }
    ],
    "ver": "mt"
@@ -18039,7 +18039,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -18052,7 +18052,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 8.0
+     "t": 8
     },
     {
      "name": "Couplet 1",
@@ -18065,7 +18065,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 16.0
+     "t": 16
     },
     {
      "name": "Couplet 2",
@@ -18078,7 +18078,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 32.0
+     "t": 32
     },
     {
      "name": "Refrain",
@@ -18091,7 +18091,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 48.0
+     "t": 48
     },
     {
      "name": "Refrain B",
@@ -18104,7 +18104,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 64.0
+     "t": 64
     },
     {
      "name": "Refrain B",
@@ -18117,7 +18117,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 72.0
+     "t": 72
     },
     {
      "name": "Vamp",
@@ -18130,7 +18130,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Couplet 3",
@@ -18143,7 +18143,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 82.0
+     "t": 82
     },
     {
      "name": "Refrain",
@@ -18156,7 +18156,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 98.0
+     "t": 98
     },
     {
      "name": "Refrain B",
@@ -18169,7 +18169,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 114.0
+     "t": 114
     },
     {
      "name": "Refrain B",
@@ -18182,7 +18182,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 122.0
+     "t": 122
     },
     {
      "name": "Refrain B",
@@ -18195,7 +18195,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 130.0
+     "t": 130
     },
     {
      "name": "Refrain B",
@@ -18208,7 +18208,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 138.0
+     "t": 138
     },
     {
      "name": "Refrain",
@@ -18221,7 +18221,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 146.0
+     "t": 146
     },
     {
      "name": "Refrain",
@@ -18234,7 +18234,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 162.0
+     "t": 162
     },
     {
      "name": "Refrain B",
@@ -18247,7 +18247,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 178.0
+     "t": 178
     },
     {
      "name": "Refrain B",
@@ -18260,7 +18260,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 186.0
+     "t": 186
     },
     {
      "name": "Refrain B",
@@ -18273,7 +18273,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 194.0
+     "t": 194
     },
     {
      "name": "Refrain B",
@@ -18286,7 +18286,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 202.0
+     "t": 202
     },
     {
      "name": "Fin",
@@ -18299,7 +18299,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 210.0
+     "t": 210
     }
    ],
    "bass": [
@@ -18478,7 +18478,7 @@
      "sections": null,
      "dur": "≈ 3:52",
      "url": "https://www.multitracks.com/songs/Dan-Luiten/Sur-la-terre-(Live)/Il-est-la-vie/",
-     "bpm": 120.0
+     "bpm": 120
     }
    ],
    "ver": "mt"
@@ -18506,7 +18506,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -18965,7 +18965,7 @@
      "sections": null,
      "dur": "≈ 4:38",
      "url": "https://www.multitracks.com/songs/Jesus-Culture/Let-It-Echo/In-The-River/",
-     "bpm": 118.0
+     "bpm": 118
     }
    ],
    "ver": "mt"
@@ -18993,7 +18993,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -19385,7 +19385,7 @@
      "sections": null,
      "dur": "≈ 5:09",
      "url": "https://www.multitracks.com/songs/Impact/Infiniment-grand/Infiniment-grand/",
-     "bpm": 76.0
+     "bpm": 76
     }
    ],
    "ver": "mt"
@@ -20059,7 +20059,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -20137,7 +20137,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 115.0
+     "t": 115
     },
     {
      "name": "Interlude",
@@ -20163,7 +20163,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 155.0
+     "t": 155
     },
     {
      "name": "Pont",
@@ -20202,7 +20202,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 235.0
+     "t": 235
     },
     {
      "name": "Refrain 2",
@@ -20438,7 +20438,7 @@
      "sections": null,
      "dur": "≈ 5:00",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/God-I'm-Just-Grateful/God-I'm-Just-Grateful-(Live)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -21232,7 +21232,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -21336,7 +21336,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 144.0
+     "t": 144
     },
     {
      "name": "Refrain",
@@ -21388,7 +21388,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 216.0
+     "t": 216
     },
     {
      "name": "Pont 1",
@@ -21479,7 +21479,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 312.0
+     "t": 312
     },
     {
      "name": "Pont 1",
@@ -21557,7 +21557,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 408.0
+     "t": 408
     },
     {
      "name": "Pont 1",
@@ -22005,7 +22005,7 @@
      "sections": null,
      "dur": "≈ 8:30",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/Graves-Into-Gardens/The-Blessing/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -22247,7 +22247,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -22494,7 +22494,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 216.0
+     "t": 216
     },
     {
      "name": "Outro",
@@ -22917,7 +22917,7 @@
      "sections": null,
      "dur": "≈ 5:18",
      "url": "https://www.multitracks.com/songs/Dan-Luiten/Seule-ta-grâce/Laissons-entrer/",
-     "bpm": 130.0
+     "bpm": 130
     }
    ],
    "ver": "mt"
@@ -23684,7 +23684,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -24382,7 +24382,7 @@
      "sections": null,
      "dur": "≈ 5:42",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/Lion/LION-(feat.-Chris-Brown-And-Brandon-Lake)/",
-     "bpm": 67.0
+     "bpm": 67
     }
    ],
    "ver": "mt"
@@ -24948,7 +24948,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Refrain",
@@ -25466,7 +25466,7 @@
      "sections": null,
      "dur": "≈ 6:09",
      "url": "https://www.multitracks.com/songs/Community-Music/New/Make-Room-(NEW-Version)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -25494,7 +25494,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet",
@@ -25676,7 +25676,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Pont 1",
@@ -25780,7 +25780,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 360.0
+     "t": 360
     },
     {
      "name": "Pont 2",
@@ -26268,7 +26268,7 @@
      "sections": null,
      "dur": "≈ 8:46",
      "url": "https://www.multitracks.com/songs/Bethel-Music/Marvelous/Marvelous/",
-     "bpm": 68.0
+     "bpm": 68
     }
    ],
    "ver": "mt"
@@ -26296,7 +26296,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -26387,7 +26387,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Refrain B",
@@ -26625,7 +26625,7 @@
      "sections": null,
      "dur": "≈ 5:36",
      "url": "https://www.multitracks.com/songs/Impact/Sola-Gratia/Merveilleux-nom/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -26653,7 +26653,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -26679,7 +26679,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Interlude",
@@ -26705,7 +26705,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Refrain",
@@ -26744,7 +26744,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Pont",
@@ -26783,7 +26783,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Refrain",
@@ -26822,7 +26822,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320.0
+     "t": 320
     },
     {
      "name": "Pont",
@@ -26861,7 +26861,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 400.0
+     "t": 400
     },
     {
      "name": "Refrain",
@@ -27200,7 +27200,7 @@
      "sections": null,
      "dur": "≈ 8:12",
      "url": "https://www.multitracks.com/songs/Jesus-Culture/Let-It-Echo/Miracles/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -27228,7 +27228,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -27679,7 +27679,7 @@
      "sections": null,
      "dur": "≈ 4:27",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/Graves-Into-Gardens/My-Testimony/",
-     "bpm": 97.0
+     "bpm": 97
     }
    ],
    "ver": "mt"
@@ -27707,7 +27707,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -27733,7 +27733,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Couplet 2",
@@ -27759,7 +27759,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 70.0
+     "t": 70
     },
     {
      "name": "Refrain",
@@ -27785,7 +27785,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 100.0
+     "t": 100
     },
     {
      "name": "Couplet 3",
@@ -27811,7 +27811,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 130.0
+     "t": 130
     },
     {
      "name": "Refrain",
@@ -27837,7 +27837,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Couplet 4",
@@ -27863,7 +27863,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 190.0
+     "t": 190
     },
     {
      "name": "Refrain",
@@ -27889,7 +27889,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 220.0
+     "t": 220
     },
     {
      "name": "Tag",
@@ -27915,7 +27915,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 230.0
+     "t": 230
     }
    ],
    "bass": [
@@ -28207,7 +28207,7 @@
      "sections": null,
      "dur": "≈ 4:06",
      "url": "https://www.multitracks.com/songs/Hillsong-Worship/O-Praise-the-Name-(Anástasis)/O-Praise-The-Name-(Anástasis)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -28414,7 +28414,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -28714,7 +28714,7 @@
      "sections": null,
      "dur": "≈ 3:40",
      "url": "https://www.multitracks.com/songs/Integrity-Worship-Tools/Integrity-Worship-Tools/One-Way/",
-     "bpm": 134.0
+     "bpm": 134
     }
    ],
    "ver": "mt"
@@ -28742,7 +28742,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -28885,7 +28885,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Instrumental",
@@ -28950,7 +28950,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 336.0
+     "t": 336
     },
     {
      "name": "Instrumental",
@@ -29315,7 +29315,7 @@
      "sections": null,
      "dur": "≈ 6:55",
      "url": "https://www.multitracks.com/songs/Bethel-Music/For-The-Sake-Of-The-World/Our-Father/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -29343,7 +29343,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -29395,7 +29395,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Couplet",
@@ -29434,7 +29434,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Pont 1",
@@ -29460,7 +29460,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.0
+     "t": 200
     },
     {
      "name": "Pont 1",
@@ -29499,7 +29499,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Refrain",
@@ -29551,7 +29551,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320.0
+     "t": 320
     },
     {
      "name": "Refrain B",
@@ -29590,7 +29590,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 360.0
+     "t": 360
     },
     {
      "name": "Refrain B",
@@ -29629,7 +29629,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 400.0
+     "t": 400
     },
     {
      "name": "Refrain",
@@ -29655,7 +29655,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 440.0
+     "t": 440
     },
     {
      "name": "Outro",
@@ -30039,7 +30039,7 @@
      "sections": null,
      "dur": "≈ 8:18",
      "url": "https://www.multitracks.com/songs/Bethel-Music/We-Must-Respond/No-One-Like-The-Lord-(Live)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -30053,7 +30053,7 @@
    "bpm": "127",
    "meter": "4/4",
    "lead": "",
-   "dur": "≈ 4:54",
+   "dur": "",
    "fromFiche": true,
    "sections": [
     {
@@ -30067,33 +30067,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
-    },
-    {
-     "name": "Refrain B",
-     "kind": "refrain",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 7.56
-    },
-    {
-     "name": "Refrain B",
-     "kind": "refrain",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 15.12
+     "t": null
     },
     {
      "name": "Couplet 1",
@@ -30106,7 +30080,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 22.68
+     "t": null
     },
     {
      "name": "Couplet 2",
@@ -30119,7 +30093,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 37.8
+     "t": null
     },
     {
      "name": "Pré-refrain",
@@ -30132,7 +30106,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 52.91
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30145,7 +30119,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 56.69
+     "t": null
     },
     {
      "name": "Couplet 3",
@@ -30158,7 +30132,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 71.81
+     "t": null
     },
     {
      "name": "Couplet 4",
@@ -30171,7 +30145,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 86.93
+     "t": null
     },
     {
      "name": "Pré-refrain",
@@ -30184,7 +30158,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 102.05
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30197,7 +30171,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 105.83
+     "t": null
     },
     {
      "name": "Refrain 2",
@@ -30210,7 +30184,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.95
+     "t": null
     },
     {
      "name": "Interlude",
@@ -30223,20 +30197,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 136.06
-    },
-    {
-     "name": "Interlude",
-     "kind": "intro",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 143.62
+     "t": null
     },
     {
      "name": "Pont",
@@ -30249,7 +30210,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 151.18
+     "t": null
     },
     {
      "name": "Pont",
@@ -30262,7 +30223,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 166.3
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30275,7 +30236,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 181.42
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30288,7 +30249,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 196.53
+     "t": null
     },
     {
      "name": "Refrain 2",
@@ -30301,7 +30262,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 211.65
+     "t": null
     },
     {
      "name": "Refrain 2",
@@ -30314,36 +30275,10 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 226.77
+     "t": null
     },
     {
-     "name": "Instrumental",
-     "kind": "intro",
-     "bars": 4,
-     "nash": "",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 241.89
-    },
-    {
-     "name": "Instrumental",
-     "kind": "intro",
-     "bars": 4,
-     "nash": "",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 249.45
-    },
-    {
-     "name": "Refrain B",
+     "name": "Post-refrain",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30353,10 +30288,10 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 257.01
+     "t": null
     },
     {
-     "name": "Refrain B",
+     "name": "Post-refrain",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30366,10 +30301,10 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 264.57
+     "t": null
     },
     {
-     "name": "Refrain B",
+     "name": "Post-refrain",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30379,20 +30314,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 272.13
-    },
-    {
-     "name": "Refrain B",
-     "kind": "refrain",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 279.69
+     "t": null
     },
     {
      "name": "Fin",
@@ -30405,7 +30327,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 287.24
+     "t": null
     }
    ],
    "bass": [
@@ -30452,6 +30374,11 @@
     {
      "id": "pc",
      "label": "Planning Center",
+     "sections": null
+    },
+    {
+     "id": "mt",
+     "label": "MultiTracks · Elevation Worship",
      "sections": [
       {
        "name": "Intro",
@@ -30464,7 +30391,33 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 0
+      },
+      {
+       "name": "Refrain B",
+       "kind": "refrain",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 5.5,
+       "i1": 5.5,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 7.56
+      },
+      {
+       "name": "Refrain B",
+       "kind": "refrain",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 5.5,
+       "i1": 5.5,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 15.12
       },
       {
        "name": "Couplet 1",
@@ -30477,7 +30430,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 22.68
       },
       {
        "name": "Couplet 2",
@@ -30490,7 +30443,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 37.8
       },
       {
        "name": "Pré-refrain",
@@ -30503,7 +30456,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 52.91
       },
       {
        "name": "Refrain 1",
@@ -30516,7 +30469,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 56.69
       },
       {
        "name": "Couplet 3",
@@ -30529,7 +30482,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 71.81
       },
       {
        "name": "Couplet 4",
@@ -30542,7 +30495,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 86.93
       },
       {
        "name": "Pré-refrain",
@@ -30555,7 +30508,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 102.05
       },
       {
        "name": "Refrain 1",
@@ -30568,7 +30521,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 105.83
       },
       {
        "name": "Refrain 2",
@@ -30581,7 +30534,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 120.95
       },
       {
        "name": "Interlude",
@@ -30594,7 +30547,20 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 136.06
+      },
+      {
+       "name": "Interlude",
+       "kind": "intro",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 5.5,
+       "i1": 5.5,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 143.62
       },
       {
        "name": "Pont",
@@ -30607,7 +30573,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 151.18
       },
       {
        "name": "Pont",
@@ -30620,7 +30586,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 166.3
       },
       {
        "name": "Refrain 1",
@@ -30633,7 +30599,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 181.42
       },
       {
        "name": "Refrain 1",
@@ -30646,7 +30612,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 196.53
       },
       {
        "name": "Refrain 2",
@@ -30659,7 +30625,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 211.65
       },
       {
        "name": "Refrain 2",
@@ -30672,10 +30638,36 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 226.77
       },
       {
-       "name": "Post-refrain",
+       "name": "Instrumental",
+       "kind": "intro",
+       "bars": 4,
+       "nash": "",
+       "i0": 8,
+       "i1": 8,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 241.89
+      },
+      {
+       "name": "Instrumental",
+       "kind": "intro",
+       "bars": 4,
+       "nash": "",
+       "i0": 8,
+       "i1": 8,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 249.45
+      },
+      {
+       "name": "Refrain B",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
@@ -30685,10 +30677,10 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 257.01
       },
       {
-       "name": "Post-refrain",
+       "name": "Refrain B",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
@@ -30698,20 +30690,33 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 264.57
       },
       {
-       "name": "Post-refrain",
+       "name": "Refrain B",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
-       "i0": 8,
-       "i1": 8,
-       "call": "",
+       "i0": 4.5,
+       "i1": 4.5,
+       "call": "DRUM",
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 272.13
+      },
+      {
+       "name": "Refrain B",
+       "kind": "refrain",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 4.5,
+       "i1": 4.5,
+       "call": "DRUM",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 279.69
       },
       {
        "name": "Fin",
@@ -30724,21 +30729,16 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 287.24
       }
      ],
-     "dur": ""
-    },
-    {
-     "id": "mt",
-     "label": "MultiTracks · Elevation Worship",
-     "sections": null,
      "dur": "≈ 4:54",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/CAN-YOU-IMAGINE-/Praise/",
-     "bpm": 127.0
+     "bpm": 127
     }
    ],
-   "ver": "mt"
+   "ver": "pc",
+   "rev": 1796109897135
   },
   {
    "id": "lib-promises",
@@ -30763,7 +30763,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -31889,7 +31889,7 @@
      "sections": null,
      "dur": "≈ 10:37",
      "url": "https://www.multitracks.com/songs/Maverick-City-Music/Maverick-City-Vol.-3,-Part-1/Promises/",
-     "bpm": 86.0
+     "bpm": 86
     }
    ],
    "ver": "mt"
@@ -32068,7 +32068,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Pré-refrain",
@@ -32094,7 +32094,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Couplet 2",
@@ -32159,7 +32159,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Pont",
@@ -32351,7 +32351,7 @@
      "sections": null,
      "dur": "≈ 3:56",
      "url": "https://www.multitracks.com/songs/Horizon-Louange/Déclaration-Live/Que-ton-règne-vienne-Version-Studio/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -33546,7 +33546,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -33689,7 +33689,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Pont 2",
@@ -34096,7 +34096,7 @@
      "sections": null,
      "dur": "≈ 7:11",
      "url": "https://www.multitracks.com/songs/Tiffany-Hudson/When-You're-In-The-Room/Room/",
-     "bpm": 65.0
+     "bpm": 65
     }
    ],
    "ver": "mt"
@@ -34124,7 +34124,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -34708,7 +34708,7 @@
      "sections": null,
      "dur": "≈ 4:26",
      "url": "https://www.multitracks.com/songs/Phil-Wickham/Song-Of-The-Saints-(Deluxe)/So-So-Good/",
-     "bpm": 116.0
+     "bpm": 116
     }
    ],
    "ver": "mt"
@@ -34736,7 +34736,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -35139,7 +35139,7 @@
      "sections": null,
      "dur": "≈ 4:25",
      "url": "https://www.multitracks.com/songs/Impact/Sola-Gratia/Sola-Gratia/",
-     "bpm": 111.0
+     "bpm": 111
     }
    ],
    "ver": "mt"
@@ -35984,7 +35984,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -36543,7 +36543,7 @@
      "sections": null,
      "dur": "≈ 5:11",
      "url": "https://www.multitracks.com/songs/Mosaic-MSC/Glory-And-Wonder/Tremble/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
    "ver": "mt"
@@ -37681,7 +37681,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -37811,7 +37811,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Refrain",
@@ -38329,7 +38329,7 @@
      "sections": null,
      "dur": "≈ 8:12",
      "url": "https://www.multitracks.com/songs/Leeland/Better-Word/Way-Maker/",
-     "bpm": 68.0
+     "bpm": 68
     }
    ],
    "ver": "mt"
@@ -38618,7 +38618,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -39077,7 +39077,7 @@
      "sections": null,
      "dur": "≈ 7:19",
      "url": "https://www.multitracks.com/songs/Hillsong/This-Is-Our-God/With-Everything/",
-     "bpm": 137.0
+     "bpm": 137
     }
    ],
    "ver": "mt"
@@ -39105,7 +39105,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -39434,7 +39434,7 @@
      "sections": null,
      "dur": "≈ 5:35",
      "url": "https://www.multitracks.com/songs/Hillsong-Chapel/Amazing-Grace/Worthy-Is-The-Lamb/",
-     "bpm": 69.0
+     "bpm": 69
     }
    ],
    "ver": "mt"
@@ -39724,7 +39724,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -39906,7 +39906,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 256.0
+     "t": 256
     },
     {
      "name": "Instrumental",
@@ -40659,7 +40659,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -40776,7 +40776,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Couplet 2",
@@ -40997,7 +40997,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 360.0
+     "t": 360
     },
     {
      "name": "Instrumental",
@@ -41211,7 +41211,7 @@
      "sections": null,
      "dur": "≈ 7:21",
      "url": "https://www.multitracks.com/songs/Alessandro-Vilas-Boas/Yeshua/Yeshua/",
-     "bpm": 68.0
+     "bpm": 68
     }
    ],
    "ver": "mt"
@@ -41239,7 +41239,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -41265,7 +41265,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Pré-refrain 2",
@@ -41317,7 +41317,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Refrain 1",
@@ -41356,7 +41356,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 180.0
+     "t": 180
     },
     {
      "name": "Pré-refrain 2",
@@ -41395,7 +41395,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 220.0
+     "t": 220
     },
     {
      "name": "Refrain 1",
@@ -41421,7 +41421,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 260.0
+     "t": 260
     },
     {
      "name": "Tag",
@@ -41651,7 +41651,7 @@
      "sections": null,
      "dur": "≈ 5:06",
      "url": "https://www.multitracks.com/songs/Chris-Tomlin/Always/Holy-Forever/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -41822,7 +41822,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -41926,7 +41926,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Pont",
@@ -41991,7 +41991,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 180.0
+     "t": 180
     },
     {
      "name": "Outro",
@@ -42309,7 +42309,7 @@
      "sections": null,
      "dur": "≈ 3:48",
      "url": "https://www.multitracks.com/songs/Phil-Wickham/Response/At-Your-Name/",
-     "bpm": 84.0
+     "bpm": 84
     }
    ],
    "ver": "mt"
@@ -42662,7 +42662,7 @@
      "cue": "",
      "note": "",
      "mark": "fill",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -43524,7 +43524,7 @@
      "sections": null,
      "dur": "≈ 7:42",
      "url": "https://www.multitracks.com/songs/Bethel-Music/Victory/Raise-a-Hallelujah/",
-     "bpm": 82.0
+     "bpm": 82
     }
    ],
    "ver": "mt"
@@ -43551,7 +43551,7 @@
      "cue": "",
      "note": "toms seuls, pas de CC",
      "mark": "stop",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Refrain",
@@ -43925,7 +43925,7 @@
      "cue": "",
      "note": "sans batterie",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -44451,7 +44451,7 @@
      "sections": null,
      "dur": "≈ 5:47",
      "url": "https://www.multitracks.com/songs/Jeremy-Riddle/Joy-to-the-World-(Live)/All-Hail-King-Jesus/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
    "ver": "mt"
