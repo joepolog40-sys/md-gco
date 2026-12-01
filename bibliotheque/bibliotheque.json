@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -736,7 +736,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 2,
-     "nash": "4 5 6 4 5 1",
+     "nash": "4 5 6",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -749,7 +749,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 2,
-     "nash": "4 5 6 4 5 1",
+     "nash": "4 5 6",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -775,7 +775,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 3,
-     "nash": "4 5 6 4 5 1",
+     "nash": "4 5 6",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -788,7 +788,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 2,
-     "nash": "4 5 6 4 5 1",
+     "nash": "4 5 6",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -801,7 +801,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 3,
-     "nash": "4 5 6 4 5 1",
+     "nash": "4 5 1",
      "i0": 4,
      "i1": 3,
      "call": "",
@@ -866,7 +866,7 @@
     "url": "https://www.multitracks.com/songs/Matt-Redman/10,000-Reasons/10,000-Reasons/",
     "bpm": 72.5
    },
-   "rev": 1796111599290
+   "rev": 1796121358536
   },
   {
    "id": "lib-gloire-au-roi-jesus",
