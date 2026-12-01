@@ -3,7 +3,10 @@
 <head>
 <meta data-md charset="utf-8">
 <meta data-md name="viewport" content="width=device-width, initial-scale=1">
-<title data-md>MD · Dimanche 29 novembre</title>
+<title data-md>MD · Louange</title>
+<meta data-md name="description" content="Setlist, structures et live du directeur musical">
+<meta data-md property="og:title" content="MD · Louange">
+<meta data-md property="og:description" content="Setlist, structures et live du directeur musical">
 <link data-md rel="preconnect" href="https://fonts.googleapis.com">
 <link data-md href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style data-md>
@@ -940,7 +943,7 @@ function renderArc(si){const el=document.querySelector(`.arc[data-arc="${si}"]`)
 function restoreHere(){const h=LS.get('here',{});Object.entries(h).forEach(([id,i])=>{document.querySelectorAll(`#${id} .blk`).forEach(b=>b.classList.toggle('here',+b.dataset.i===i))})}
 let io=null;function observe(){if(!('IntersectionObserver' in window))return;if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cur=en.target.id;markNav()}}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section.song').forEach(s=>io.observe(s))}
 function markNav(){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.id===(viewer?cur:ownView)))}
-function renderAll(){renderHead();renderOverview();renderSide();$('#songs').innerHTML=state.songs.map(songHTML).join('');restoreHere();observe();applySel();fitSoon();if(live.on)liveDraw(true)}
+function renderAll(){try{const d=state.meta&&state.meta.date;document.title='MD · '+(d?d.replace(/^./,c=>c.toUpperCase()):'Louange')}catch(e){}renderHead();renderOverview();renderSide();$('#songs').innerHTML=state.songs.map(songHTML).join('');restoreHere();observe();applySel();fitSoon();if(live.on)liveDraw(true)}
 // ---------- events ----------
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest('main,header'))return;
  if(t.dataset.f){pushUndo();let v=t.value;if(t.dataset.num)v=clamp(num(v),0,t.dataset.f.endsWith('bars')?999:10);setP(t.dataset.f,v);commit();
@@ -1440,7 +1443,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=127;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=128;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
