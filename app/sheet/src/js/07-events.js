@@ -71,8 +71,8 @@ $('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('theme',the
 
 $('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
 $('#bFile').onclick=async()=>{const html=cleanSrc();
- try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:'00 - MD Dimanche 29 novembre.html'});const w=await h.createWritable();await w.write(html);await w.close();status('ok','Copie .html enregistrée');return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='00 - MD Dimanche 29 novembre.html';document.body.appendChild(a);a.click();a.remove();
+ try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:'MD - '+((state.meta&&state.meta.date)||'setlist')+'.html'});const w=await h.createWritable();await w.write(html);await w.close();status('ok','Copie .html enregistrée');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='MD - '+((state.meta&&state.meta.date)||'setlist')+'.html';document.body.appendChild(a);a.click();a.remove();
   status('ok',inApp?'Dans l\'app tout est déjà enregistré en ligne':'Copie téléchargée : remplace l\'ancien fichier')}catch(e){if(e.name!=='AbortError')status('warn','Copie impossible ici : tout est déjà enregistré')}};
 // metronome
 let mid=null,ac=null,beatN=0;
