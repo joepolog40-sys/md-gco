@@ -5752,14 +5752,14 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0
+     "t": null
     },
     {
      "name": "Vamp",
@@ -5772,33 +5772,33 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 27.63
+     "t": null
     },
     {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
+     "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
      "i0": 3,
      "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 31.08
+     "t": null
     },
     {
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 58.71
+     "t": null
     },
     {
      "name": "Vamp",
@@ -5811,33 +5811,35 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 86.33
+     "t": null
     },
     {
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
+     "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 89.78
+     "t": null,
+     "perc": "shk16f"
     },
     {
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
      "i0": 7,
      "i1": 7,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 117.41
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Instrumental",
@@ -5850,7 +5852,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 145.04
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Instrumental",
@@ -5863,46 +5866,49 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 158.85
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
+     "nash": "4 1 6 5\n4 1 7 6 4 5 1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 172.66
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
+     "nash": "4 1 6 5\n4 1 7 6 4 5 1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.29
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
+     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+     "i0": 1.5,
+     "i1": 1.5,
+     "call": "CALME",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 227.91
+     "t": null
     },
     {
      "name": "Tag",
@@ -5915,7 +5921,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 255.54
+     "t": null
     },
     {
      "name": "Fin",
@@ -5928,7 +5934,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 259.21
+     "t": null
     }
    ],
    "bass": [
@@ -5965,8 +5971,7 @@
    "tips": [
     "Structure de Planning Center (arrangement « Hillsong en Français »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
-    "Mesures : song map officielle MultiTracks (Hillsong en Français, 69.5 BPM), relevée automatiquement le 30.11.2026.",
-    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
+    "Mesures : song map officielle MultiTracks (Hillsong en Français, 69.5 BPM), relevée automatiquement le 30.11.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -5985,7 +5990,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
+       "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -5998,7 +6003,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
+       "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -6011,7 +6016,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
+       "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -6024,7 +6029,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
+       "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -6037,7 +6042,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
+       "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -6076,7 +6081,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 8,
-       "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
+       "nash": "4 1 6 5\n4 1 7 6 4 5 1",
        "i0": 5,
        "i1": 6.5,
        "call": "",
@@ -6089,7 +6094,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 8,
-       "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
+       "nash": "4 1 6 5\n4 1 7 6 4 5 1",
        "i0": 6.5,
        "i1": 8,
        "call": "",
@@ -6111,7 +6116,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796111599290
+   "rev": 1796113986868
   },
   {
    "id": "lib-christ-est-ma-joie",
