@@ -40,7 +40,7 @@ async function previewPerc(k,songIdx){if(live.on)return;const P=PATS[PK(k)];if(!
  const t0=ac.currentTime+.08,was=sound,on=PERC.on;sound=true;PERC.on=true;bus('clk');bus('perc');
  for(let b=0;b<bpb*2;b++){const t=t0+b*per;clickAt(t,b%bpb===0);percBeat(t,{perc:k},b%bpb,per,bpb)}
  sound=was;PERC.on=on;setTimeout(()=>{bus('clk');bus('perc')},(bpb*2*per+.3)*1000)}
-document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!/\.perc$/.test(t.dataset.f||''))return;const m=t.dataset.f.match(/^songs\.(\d+)/);previewPerc(t.value,m?+m[1]:0)});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!/\.perc$/.test(t.dataset.f||''))return;const m=t.dataset.f.match(/^songs\.(\d+)/);});
 
 // drop/stop = seulement la puce (le texte de l'appel n'est qu'une note)
 const isDrop=q=>!!q&&q.mark==='drop';const isStop=q=>!!q&&q.mark==='stop';
@@ -92,3 +92,8 @@ function percUI(){return `<span class="clk"><button data-perc="on" class="${PERC
 function paintPerc(){paintClk()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-perc="on"]');if(!b)return;PERC.on=!PERC.on;LS.set('perc2',PERC);if(ac){bus('clk');bus('perc')}if(PERC.on)buildSamples();paintPerc();paintFade()});
 document.addEventListener('input',e=>{const f=e.target.closest('[data-perc="fx"]');if(f){PERC.fx=+f.value;LS.set('perc2',PERC);if(ac&&BUS.fx)BUS.fx.g.gain.value=PERC.fx;return}const b=e.target.closest('[data-perc="vol"]');if(!b)return;PERC.vol=+b.value;LS.set('perc2',PERC);if(ac){bus('perc');setPercGain(0.05)}});
+
+// 🔊 écouter un son de percu ou de subdrop (seulement quand on le demande)
+document.addEventListener('click',e=>{const b=e.target.closest('[data-listen]');if(!b)return;e.preventDefault();e.stopPropagation();if(live.on){toast('Écoute impossible pendant le live');return}const k=b.dataset.k;
+ if(b.dataset.listen==='perc'){previewPerc(k,+b.dataset.s||0);return}
+ ensureAC();buildFx().then(()=>{const F=FXB[k];playSub(ac.currentTime+.05+(F?F.hit:0),k)})});

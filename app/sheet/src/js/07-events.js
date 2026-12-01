@@ -8,7 +8,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.closest('main,heade
   else setP(t.dataset.lines,L);commit()}
  else if(t.dataset.introchords!=null){pushUndo();state.songs[+t.dataset.introchords].intro.chords=t.value.trim().split(/\s+/).filter(Boolean);commit()}});
 document.addEventListener('change',e=>{const t=e.target;
- if(t.dataset.subk){pushUndo();const[a1,b1]=t.dataset.subk.split(':').map(Number),Q=state.songs[a1].sections[b1];if(t.value==='ccm')delete Q.subk;else Q.subk=t.value;commit();ensureAC();buildFx().then(()=>{if(!live.on){const F=FXB[t.value];playSub(ac.currentTime+.05+(F?F.hit:0),t.value)}});renderSong(a1);return}
+ if(t.dataset.subk){pushUndo();const[a1,b1]=t.dataset.subk.split(':').map(Number),Q=state.songs[a1].sections[b1];if(t.value==='ccm')delete Q.subk;else Q.subk=t.value;commit();renderSong(a1);return}
  if(t.dataset.cin!=null){pushUndo();const S=state.songs[+t.dataset.cin];if(t.value==='')delete S.cin;else S.cin=+t.value;commit();renderSong(+t.dataset.cin);return}
  if(t.dataset.qcin){pushUndo();const[a,b]=t.dataset.qcin.split(':').map(Number),Q=state.songs[a].sections[b];if(t.value==='')delete Q.cin;else Q.cin=+t.value;commit();renderSong(a);return}
  if(t.dataset.tns){pushUndo();const[a,b]=t.dataset.tns.split(':').map(Number);state.songs[a].sections[b].toNextSec=+t.value||0;commit();renderSong(a);return}
@@ -36,8 +36,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-live],[dat
  if(a==='vc'){const Q=S.sections[i];if(Q.vc)delete Q.vc;else Q.vc=true;commit();renderSong(si);return}
  if(a==='std'){const Q=S.sections[i];S.sections.forEach(x=>{if(x.kind===Q.kind)delete x.std});Q.std=true;commit();renderSong(si);toast('⭐ '+SN(Q)+' = section de la touche '+(Q.kind==='refrain'?'R':Q.kind==='couplet'?'C':'P'));return}
  if(a==='qloop'){const Q=S.sections[i],v=t.dataset.v;if(!v)delete Q.loop;else Q.loop=v==='inf'?'inf':+v;commit();renderSong(si);return}
- if(a==='perc'){const Q=S.sections[i];if(Q.perc&&PK(Q.perc)!=='none')delete Q.perc;else{Q.perc='combo';previewPerc(Q.perc,si)}commit();renderSong(si);return}
- if(a==='sub'){const Q=S.sections[i];if(Q.sub)delete Q.sub;else{Q.sub=true;ensureAC();buildFx().then(()=>{if(!live.on){const F=FXB[Q.subk||'ccm'];playSub(ac.currentTime+.05+(F?F.hit:0),Q.subk||'ccm')}})}commit();renderSong(si);return}
+ if(a==='perc'){const Q=S.sections[i];if(Q.perc&&PK(Q.perc)!=='none')delete Q.perc;else Q.perc='combo';commit();renderSong(si);return}
+ if(a==='sub'){const Q=S.sections[i];if(Q.sub)delete Q.sub;else Q.sub=true;commit();renderSong(si);return}
  if(a==='tonext'){const Q=S.sections[i];if(Q.toNext)delete Q.toNext;else Q.toNext=true;commit();renderSong(si);return}
  if(a==='dropat'){S.sections[i].dropAt=num(t.dataset.v);commit();renderSong(si);return}
  if(a==='mark'){const q=S.sections[i];q.mark=q.mark===t.dataset.m?'none':t.dataset.m;commit();renderSong(si);return}
