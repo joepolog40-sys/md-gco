@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -26709,7 +26709,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0
+     "t": null
     },
     {
      "name": "Couplet 1",
@@ -26722,7 +26722,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 13.33
+     "t": null
     },
     {
      "name": "Refrain",
@@ -26735,7 +26735,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40
+     "t": null
     },
     {
      "name": "Interlude",
@@ -26748,7 +26748,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 66.67
+     "t": null,
+     "perc": "shk16f"
     },
     {
      "name": "Couplet 2",
@@ -26761,7 +26762,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Refrain",
@@ -26774,7 +26776,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 106.67
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Refrain",
@@ -26787,7 +26790,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 133.33
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Instrumental",
@@ -26800,7 +26804,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Pont",
@@ -26813,7 +26818,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 186.67
+     "t": null,
+     "perc": "shk16f"
     },
     {
      "name": "Pont",
@@ -26826,7 +26832,25 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 213.33
+     "t": null,
+     "perc": "combo"
+    },
+    {
+     "name": "Refrain",
+     "kind": "refrain",
+     "bars": 8,
+     "nash": "6 4 1 5",
+     "i0": 8,
+     "i1": 8,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "drop",
+     "t": null,
+     "perc": "combo",
+     "sub": true,
+     "subk": "ccm",
+     "dropAt": 0
     },
     {
      "name": "Refrain",
@@ -26839,46 +26863,34 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
      "nash": "6 4 1 5",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
+     "i0": 3.5,
+     "i1": 3.5,
+     "call": "CALME",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 266.67
-    },
-    {
-     "name": "Refrain",
-     "kind": "refrain",
-     "bars": 8,
-     "nash": "6 4 1 5",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 293.33
+     "t": null
     },
     {
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
      "nash": "4 5 (2×)\n1/3 6 4 5 1",
-     "i0": 6,
+     "i0": 3.5,
      "i1": 7,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320
+     "t": null
     },
     {
      "name": "Pont",
@@ -26891,7 +26903,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 346.67
+     "t": null
     },
     {
      "name": "Refrain",
@@ -26904,7 +26916,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 373.33
+     "t": null
     },
     {
      "name": "Instrumental",
@@ -26917,46 +26929,46 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 400
+     "t": null
     },
     {
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
      "nash": "6 4 1 5",
-     "i0": 8,
-     "i1": 8,
+     "i0": 3,
+     "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 426.67
+     "t": null
     },
     {
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
      "nash": "6 4 1 5",
-     "i0": 8,
-     "i1": 8,
+     "i0": 3,
+     "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 453.33
+     "t": null
     },
     {
      "name": "Fin",
      "kind": "fin",
      "bars": 3,
      "nash": "",
-     "i0": 8,
-     "i1": 8,
+     "i0": 3,
+     "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 481.61
+     "t": null
     }
    ],
    "bass": [
@@ -27259,7 +27271,8 @@
      "bpm": 72
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796111031335
   },
   {
    "id": "lib-mon-temoignage",
