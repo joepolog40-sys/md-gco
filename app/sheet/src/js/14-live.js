@@ -2,7 +2,7 @@
 var live={on:false,id:null,sec:0,bar:0,beat:0,count:0,bpm:80,bpb:4,t0:0,n:0,tm:null,loops:LS.get('loops',{}),wl:null};
 const bpmOf=s=>num(String(s.bpm).split(' ')[0])||80;
 // tempo au demi-BPM près
-const r5=x=>Math.round(x*2)/2,fBpm=b=>{b=r5(+b);return b%1?String(b).replace('.',','):String(b)};
+const r5=x=>Math.round(x),fBpm=b=>{b=r5(+b);return b%1?String(b).replace('.',','):String(b)};
 // boucles réglées à l'avance dans la feuille (q.loop : 'inf' ou nombre de passages)
 function applyPresetLoops(s){if(!s)return;Object.keys(live.loops).forEach(k=>{if(k.startsWith(s.id+':'))delete live.loops[k]});s.sections.forEach((q,i)=>{if(q.loop==='inf')live.loops[s.id+':'+i]='inf';else if(+q.loop>1)live.loops[s.id+':'+i]=+q.loop-1});LS.set('loops',live.loops)}
 function setLoop(id,i,m){const k=id+':'+i,L=live.loops[k];
@@ -96,4 +96,4 @@ function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){s
 $('#hStop').onclick=()=>{if(live.follow){fol.optOut=true;paintFollow();followStop()}else liveStop()};$('#hPrev').onclick=()=>live.sb?sbTarget(live.sb.target-1):liveJump(curSec()-1);$('#hNextB').onclick=()=>live.sb?sbTarget(live.sb.target+1):liveJump(curSec()+1);$('#hSb').onclick=()=>{if(Date.now()-(window.__pdS||0)<700)return;standby('click')};$('#hSb').addEventListener('pointerdown',e=>{if(live.sb&&live.sb.mode==='panic'){window.__pdS=Date.now();standby('click')}});$('#hPanic').onclick=()=>{if(Date.now()-(window.__pdP||0)<700)return;standby('panic')};$('#hPanic').addEventListener('pointerdown',e=>{if(live.sb&&live.sb.mode==='panic'){window.__pdP=Date.now();standby('panic')}});
 $('#hL1').onclick=()=>setLoop(live.id,curSec(),'1');$('#hLi').onclick=()=>setLoop(live.id,curSec(),'inf');$('#hSync').onclick=e=>liveResync(e);
 $('#hTap').onclick=liveTap;$('#hStart').onclick=liveSecStart;
-$('#hMinus').onclick=e=>liveTempo(e.shiftKey?-1:-.5);$('#hPlus').onclick=e=>liveTempo(e.shiftKey?1:.5);
+$('#hMinus').onclick=e=>liveTempo(e.shiftKey?-5:-1);$('#hPlus').onclick=e=>liveTempo(e.shiftKey?5:1);

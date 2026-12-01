@@ -79,7 +79,7 @@ function publishSong(remote, song, now = Date.now()) {
 /** Résumé d'une setlist pour la liste de l'accueil. */
 function summarize(s) {
   const songs = (s.state && s.state.songs) || [];
-  return { id: s.id, name: s.name, date: s.date || '', updated: s.updated || 0, n: songs.length, titles: songs.map(x => x.title) };
+  return { id: s.id, name: s.name, date: s.date || '', updated: s.updated || 0, n: songs.length, titles: songs.map(x => x.title), locked: !!(s.state && s.state.meta && s.state.meta.locked) };
 }
 
 const bySetlistDate = (a, b) => (b.date || '').localeCompare(a.date || '') || b.updated - a.updated;

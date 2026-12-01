@@ -6,6 +6,6 @@ function fxBeat(t,per,s,si,sec,bar,beat){if(!FXB)return;const q=s.sections[sec],
  if(into===0&&live.fxKey&&live.fxKey!==cur)live.fxKey=null;
  // déclenche une fois, assez tôt pour que la montée éventuelle finisse pile sur le drop
  const fire=(key,dt,k)=>{if(live.fxKey===key)return;const F=FXB[k]||FXB.boom;const pre=F?F.hit:0;if(dt<=pre+per*.999){live.fxKey=key;playSub(t+dt,k)}};
- if(q.sub){if(!isDrop(q)){if(into===0)fire(cur,0,q.subk)}else if(dAt(q)<=0){const dt=(-dAt(q)-into)*per;if(dt>=-1e-6)fire(cur,dt,q.subk)}else if(into===0)fire(cur,0,q.subk)}
+ if(q.sub){if(!isDrop(q)){if(into===0)fire(cur,0,q.subk||'ccm')}else if(dAt(q)<=0){const dt=(-dAt(q)-into)*per;if(dt>=-1e-6)fire(cur,dt,q.subk||'ccm')}else if(into===0)fire(cur,0,q.subk||'ccm')}
  const N=gNext(s,si,sec);if(N&&N.q&&!N.rep&&N.q.sub){const ns=N.song||s,key=ns.id+':'+ns.sections.indexOf(N.q);const d=isDrop(N.q)?dAt(N.q):0;const dt=(remain-d)*per;
-  {const F=FXB[N.q.subk]||FXB.boom;if(dt>=0&&(d>0||F&&F.hit>0))fire(key,dt,N.q.subk)}}}
+  {const F=FXB[N.q.subk||'ccm']||FXB.boom;if(dt>=0&&(d>0||F&&F.hit>0))fire(key,dt,N.q.subk||'ccm')}}}

@@ -11,7 +11,7 @@ export async function loadSets(selectId) {
 export function renderSets() {
   $('#setList').innerHTML = ctx.sets.length ? ctx.sets.map(s => `
     <button class="setcard${ctx.cur && ctx.cur.id === s.id ? ' on' : ''}" data-id="${s.id}">
-      <b>${esc(s.name || 'Sans titre')}</b>
+      <b>${s.locked ? '🔒 ' : ''}${esc(s.name || 'Sans titre')}</b>
       <span class="d">${esc(longDate(s.date) || 'pas de date')} · ${s.n} chant${s.n > 1 ? 's' : ''}</span>
       <span class="t">${esc(s.titles.slice(0, 6).join(' · '))}</span>
     </button>`).join('') : '<p class="empty">Aucune setlist pour l\'instant.</p>';
@@ -27,36 +27,38 @@ export function saveCur(now) {
   if (ctx.cur.theme !== undefined) st.meta.theme = ctx.cur.theme;
   st.rev = Date.now();
   clearTimeout(saveT);
-  const go = async () => { await API.save(ctx.cur); const i = ctx.sets.findIndex(x => x.id === ctx.cur.id); if (i >= 0) { ctx.sets[i] = Object.assign(ctx.sets[i], { name: ctx.cur.name, date: ctx.cur.date, n: st.songs.length, titles: st.songs.map(x => x.title) }); } renderSetListOnly(); };
+  const go = async () => { await API.save(ctx.cur); const i = ctx.sets.findIndex(x => x.id === ctx.cur.id); if (i >= 0) { ctx.sets[i] = Object.assign(ctx.sets[i], { name: ctx.cur.name, date: ctx.cur.date, n: st.songs.length, titles: st.songs.map(x => x.title), locked: !!st.meta.locked }); } renderSetListOnly(); };
   if (now) return go(); saveT = setTimeout(go, 350);
 }
 export function renderSetListOnly() {
-  const keep = ctx.cur && ctx.cur.id; const html = ctx.sets.map(s => `<button class="setcard${keep === s.id ? ' on' : ''}" data-id="${s.id}"><b>${esc(s.name || 'Sans titre')}</b><span class="d">${esc(longDate(s.date) || 'pas de date')} · ${s.n} chant${s.n > 1 ? 's' : ''}</span><span class="t">${esc(s.titles.slice(0, 6).join(' · '))}</span></button>`).join('');
+  const keep = ctx.cur && ctx.cur.id; const html = ctx.sets.map(s => `<button class="setcard${keep === s.id ? ' on' : ''}" data-id="${s.id}"><b>${s.locked ? '🔒 ' : ''}${esc(s.name || 'Sans titre')}</b><span class="d">${esc(longDate(s.date) || 'pas de date')} · ${s.n} chant${s.n > 1 ? 's' : ''}</span><span class="t">${esc(s.titles.slice(0, 6).join(' · '))}</span></button>`).join('');
   $('#setList').innerHTML = html;
   document.querySelectorAll('.setcard').forEach(b => b.onclick = () => { ctx.cur = API.get(b.dataset.id); localStorage.setItem('home:set', ctx.cur.id); renderSets(); });
 }
 export function renderSetDetail() {
   const el = $('#setDetail');
   if (!ctx.cur) { el.innerHTML = '<div class="hero"><h2>Bienvenue 👋</h2><p>Crée ta première setlist : tu choisis les chants dans ta bibliothèque, tu ajustes, et tu ouvres la feuille MD pour le live.</p><button class="primary" id="bHeroNew">＋ Nouvelle setlist</button></div>'; $('#bHeroNew').onclick = newSet; return; }
-  const st = ctx.cur.state, songs = st.songs;
+  const st = ctx.cur.state, songs = st.songs, lk = !!(st.meta && st.meta.locked);
+  // BPM entiers (01.12.2026) : 72.5 → 73
+  let rb = false; songs.forEach(x => { const b = String(x.bpm ?? ''), m = /(\d+)[.,](\d+)/.exec(b); if (m) { x.bpm = b.replace(m[0], String(Math.round(+(m[1] + '.' + m[2])))); rb = true; } }); if (rb) saveCur();
   const tot = songs.reduce((a, s) => { const d = durOf(s); if (!d) return a; const [m, x] = d.replace('≈ ', '').split(':'); return a + (+m) * 60 + (+x); }, 0);
   el.innerHTML = `
-  <div class="sethead">
-    <input class="title" id="sName" value="${esc(ctx.cur.name)}" placeholder="Nom de la setlist">
+  <div class="sethead${lk ? ' locked' : ''}">
+    <div class="titlerow"><input class="title" id="sName" value="${esc(ctx.cur.name)}" placeholder="Nom de la setlist"${lk ? ' disabled' : ''}><button id="bLockSet" class="lockset${lk ? ' on' : ''}" title="${lk ? 'Setlist verrouillée : cliquer 2× pour déverrouiller' : 'Verrouiller la setlist : plus aucune modification involontaire (ici et dans la feuille MD)'}">${lk ? '🔒 Verrouillée' : '🔓 Verrouiller'}</button></div>
     <div class="row">
-      <label>Date <input type="date" id="sDate" value="${esc(ctx.cur.date || '')}"></label>
-      <label class="grow">Thème / remarque <input id="sTheme" value="${esc(ctx.cur.theme ?? st.meta.theme ?? '')}" placeholder="ex. Série de Noël · L'espérance"></label>
+      <label>Date <input type="date" id="sDate" value="${esc(ctx.cur.date || '')}"${lk ? ' disabled' : ''}></label>
+      <label class="grow">Thème / remarque <input id="sTheme" value="${esc(ctx.cur.theme ?? st.meta.theme ?? '')}" placeholder="ex. Série de Noël · L'espérance"${lk ? ' disabled' : ''}></label>
     </div>
     <div class="actions">
       <button class="primary big" id="bOpen">🎛 Ouvrir la feuille MD</button>
       <button id="bLink" title="Copier le lien à envoyer aux musiciens">📱 Lien musiciens</button>
       <button id="bDup">⧉ Dupliquer</button>
       <button id="bExp">⬇︎ Exporter</button>
-      <button id="bDel" class="danger">🗑 Supprimer</button>
+      <button id="bDel" class="danger"${lk ? ' disabled title="Setlist verrouillée"' : ''}>🗑 Supprimer</button>
     </div>
   </div>
-  <div class="songshead"><h3>Chants <small>${songs.length} · ${tot ? '≈ ' + Math.round(tot / 60) + ' min' : ''}</small></h3><button class="primary" id="bAdd">＋ Ajouter des chants</button></div>
-  <ol class="songs" id="songs">${songs.map((s, i) => songRow(s, i)).join('') || '<li class="empty">Aucun chant. Clique « Ajouter des chants » pour piocher dans ta bibliothèque.</li>'}</ol>`;
+  <div class="songshead"><h3>Chants <small>${songs.length} · ${tot ? '≈ ' + Math.round(tot / 60) + ' min' : ''}</small></h3>${lk ? '<span class="lockmsg">🔒 Verrouillée · déverrouille en haut pour modifier</span>' : '<button class="primary" id="bAdd">＋ Ajouter des chants</button>'}</div>
+  <ol class="songs${lk ? ' locked' : ''}" id="songs">${songs.map((s, i) => songRow(s, i)).join('') || '<li class="empty">Aucun chant. Clique « Ajouter des chants » pour piocher dans ta bibliothèque.</li>'}</ol>`;
   $('#sName').oninput = e => { ctx.cur.name = e.target.value; saveCur(); };
   $('#sDate').onchange = e => { ctx.cur.date = e.target.value; if (!ctx.cur.name || /^Nouvelle setlist/.test(ctx.cur.name)) { ctx.cur.name = longDate(ctx.cur.date); $('#sName').value = ctx.cur.name; } saveCur(); };
   $('#sTheme').oninput = e => { ctx.cur.theme = e.target.value; saveCur(); };
@@ -65,8 +67,21 @@ export function renderSetDetail() {
   $('#bDup').onclick = async () => { const c = clone(ctx.cur); delete c.id; delete c.topic; c.name = ctx.cur.name + ' (copie)'; const n = await API.create(c); await loadSets(n.id); toast('Setlist dupliquée'); };
   $('#bExp').onclick = async () => { if (await API.exportSetlist(ctx.cur.id)) toast('Setlist exportée'); };
   const del = $('#bDel'); del.onclick = async () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } await API.remove(ctx.cur.id); localStorage.removeItem('home:set'); await loadSets(); toast('Setlist supprimée (récupérable dans le dossier « corbeille »)'); };
+  const lb = $('#bLockSet'); lb.onclick = () => {
+    if (!lk) { st.meta = st.meta || {}; st.meta.locked = true; saveCur(); renderSetDetail(); toast('🔒 Setlist verrouillée'); return; }
+    if (!lb.classList.contains('arm')) { lb.classList.add('arm'); lb.textContent = '🔓 Encore 1× pour déverrouiller'; setTimeout(() => { if (lb.isConnected) { lb.classList.remove('arm'); lb.textContent = '🔒 Verrouillée'; } }, 3000); return; }
+    delete st.meta.locked; saveCur(); renderSetDetail(); toast('🔓 Setlist déverrouillée');
+  };
+  if (lk) { bindLocked(); return; }
   $('#bAdd').onclick = openPick;
   bindRows();
+}
+/** Setlist verrouillée : rien ne bouge, on peut seulement ouvrir la feuille, copier le lien, dupliquer, exporter. */
+function bindLocked() {
+  document.querySelectorAll('#songs select, #songs input').forEach(e => { e.disabled = true; });
+  document.querySelectorAll('#songs .srow').forEach(li => { li.draggable = false; });
+  document.querySelectorAll('#songs .rbtn, #songs .grip').forEach(e => { e.style.visibility = 'hidden'; e.inert = true; });
+  $('#bDel').onclick = () => toast('🔒 Setlist verrouillée · déverrouille en haut pour la supprimer');
 }
 export function songRow(s, i) {
   const kinds = (s.sections || []).map(q => `<i style="background:${KCOL[q.kind] || '#888'}" title="${esc(q.name)}"></i>`).join('');

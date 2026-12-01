@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -584,7 +584,7 @@
    "orig": "10,000 Reasons",
    "ref": "Planning Center · Matt Redman",
    "key": "G",
-   "bpm": "72.5",
+   "bpm": "73",
    "meter": "4/4",
    "lead": "Tim",
    "dur": "≈ 5:50",
@@ -865,7 +865,8 @@
     "songID": "721",
     "url": "https://www.multitracks.com/songs/Matt-Redman/10,000-Reasons/10,000-Reasons/",
     "bpm": 72.5
-   }
+   },
+   "rev": 1796111599290
   },
   {
    "id": "lib-gloire-au-roi-jesus",
@@ -5741,7 +5742,7 @@
    "orig": "",
    "ref": "Planning Center · Hillsong en Français",
    "key": "G",
-   "bpm": "69.5",
+   "bpm": "70",
    "meter": "4/4",
    "lead": "",
    "dur": "≈ 4:30",
@@ -6110,7 +6111,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796110963589
+   "rev": 1796111599290
   },
   {
    "id": "lib-christ-est-ma-joie",
@@ -10220,7 +10221,7 @@
    "orig": "",
    "ref": "Planning Center · Phil Wickham",
    "key": "G",
-   "bpm": "73.5",
+   "bpm": "74",
    "meter": "4/4",
    "lead": "",
    "dur": "≈ 4:37",
@@ -10542,7 +10543,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796110963589
+   "rev": 1796111599290
   },
   {
    "id": "lib-echo",
@@ -11938,7 +11939,7 @@
    "orig": "",
    "ref": "Version de référence · Bethel Music – We Must Respond (Live)",
    "key": "A",
-   "bpm": "67.5",
+   "bpm": "68",
    "meter": "4/4",
    "lead": "",
    "dur": "≈ 7:06",
@@ -12743,7 +12744,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796110963589
+   "rev": 1796111599290
   },
   {
    "id": "lib-feu-du-fondeur",
@@ -16812,7 +16813,7 @@
    "orig": "",
    "ref": "Planning Center · Paul Baloche",
    "key": "E",
-   "bpm": "113.9",
+   "bpm": "114",
    "meter": "4/4",
    "lead": "",
    "dur": "",
@@ -17183,7 +17184,7 @@
     "url": "https://www.multitracks.com/songs/Paul-Baloche/Paul-Baloche-Live/Hosanna---Praise-is-Rising-(Live)/",
     "bpm": 113.9
    },
-   "rev": 1796110963589
+   "rev": 1796111599290
   },
   {
    "id": "lib-hosanna-exo",
@@ -27759,7 +27760,7 @@
    "orig": "",
    "ref": "Version de référence · Hillsong Worship – Open Heaven / River Wild",
    "key": "A",
-   "bpm": "72.5",
+   "bpm": "73",
    "meter": "4/4",
    "lead": "",
    "dur": "≈ 4:06",
@@ -28279,7 +28280,8 @@
      "bpm": 72
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796111599290
   },
   {
    "id": "lib-on-the-move",
@@ -39800,7 +39802,7 @@
    "orig": "",
    "ref": "Version de référence · Elevation Worship – Hallelujah Here Below",
    "key": "E",
-   "bpm": "67.5",
+   "bpm": "68",
    "meter": "4/4",
    "lead": "",
    "dur": "≈ 6:13",
@@ -40354,7 +40356,8 @@
      "bpm": 67.5
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796111599290
   },
   {
    "id": "lib-yahweh-rafa",
