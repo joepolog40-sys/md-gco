@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30231,7 +30231,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "shk16"
+     "perc": "combo"
     },
     {
      "name": "Couplet 3",
@@ -30287,7 +30287,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "shk16"
+     "perc": "combo"
     },
     {
      "name": "Refrain 2",
@@ -30301,7 +30301,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "shk16"
+     "perc": "combo"
     },
     {
      "name": "Interlude",
@@ -30399,7 +30399,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "shk16"
+     "perc": "combo"
     },
     {
      "name": "Refrain 2",
@@ -30413,7 +30413,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "shk16"
+     "perc": "combo"
     },
     {
      "name": "Instrumental",
@@ -30845,7 +30845,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796114535923
+   "rev": 1796114985451
   },
   {
    "id": "lib-promises",
