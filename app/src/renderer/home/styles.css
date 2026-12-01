@@ -127,3 +127,10 @@ body.upd main{height:calc(100% - 109px)}
 
 .vers{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.vchip{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer}.vchip.on{background:var(--acc,#1f6feb);border-color:var(--acc,#1f6feb);color:#fff;font-weight:700}.vchip small{opacity:.6}.vchip.add{border-style:dashed}.vchip.del{padding:4px 8px}.vers input{font:inherit;font-size:13px}
 .pkv{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pvc{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line,#555);cursor:pointer}.pvc.on{background:var(--acc,#1f6feb);border-color:var(--acc,#1f6feb);color:#fff;font-weight:700}.pk[role=button]{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:7px 12px}.pk[role=button]:hover{border-color:#4a5263}
+
+/* setlist : structure en pastille dans la ligne d'infos, boutons toujours sur une ligne */
+.srow .sinfo small{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.verpill{appearance:none;-webkit-appearance:none;font:inherit;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--gold);background:rgba(240,190,80,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23d9b25a'/%3E%3C/svg%3E") no-repeat right 8px center;border:1px solid rgba(240,190,80,.35);border-radius:999px;padding:0 22px 0 9px;margin-left:2px;max-width:230px;text-overflow:ellipsis;cursor:pointer}
+.verpill:hover{background-color:rgba(240,190,80,.18)}.verpill option{color:#000}
+.srow .rbtn{display:flex;flex-wrap:nowrap;gap:6px}.srow .rbtn button{white-space:nowrap}
+@media (max-width:1100px){.srow{grid-template-columns:22px 30px 1fr auto auto}.srow .mini{grid-column:auto}.srow .rbtn{grid-column:3/-1;justify-self:end}}

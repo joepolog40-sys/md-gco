@@ -73,12 +73,10 @@ export function songRow(s, i) {
   return `<li class="srow" draggable="true" data-i="${i}">
     <span class="grip" title="Glisser pour déplacer">⋮⋮</span>
     <span class="num">${i + 1}</span>
-    <div class="sinfo"><b>${esc(s.title)}</b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}</small></div>
-    ${verSel(s, i)}
+    <div class="sinfo"><b>${esc(s.title)}</b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}${verSel(s, i)}</small></div>
     <label class="mini">Tona <select data-k="${i}">${KEYS.map(k => `<option${k === s.key ? ' selected' : ''}>${k}</option>`).join('')}${KEYS.includes(s.key) || !s.key ? '' : `<option selected>${esc(s.key)}</option>`}</select></label>
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">
-      <button data-up="${i}" title="Monter">↑</button><button data-dn="${i}" title="Descendre">↓</button>
       ${s.libId ? `<button data-reset="${i}" title="Reprendre ce chant tel qu'il est maintenant dans la bibliothèque (garde tona, BPM, lead, enchaînement de ce dimanche)">⟲</button>` : ''}
       <button data-tolib="${i}" title="Enregistrer ce chant (avec tes réglages) dans la bibliothèque${isAdmin() ? ' et le publier comme référence pour tout le monde' : ''}">↥ Biblio${isAdmin() ? ' ☁️' : ''}</button>
       <button data-rm="${i}" class="danger" title="Retirer de la setlist">✕</button>
@@ -94,8 +92,6 @@ export function bindRows() {
     if (switchVer(songs[i], e.value)) { re(); toast('Structure : ' + lab); }
   });
   document.querySelectorAll('[data-b]').forEach(e => e.oninput = () => { songs[+e.dataset.b].bpm = e.value.trim(); saveCur(); });
-  document.querySelectorAll('[data-up]').forEach(e => e.onclick = () => { const i = +e.dataset.up; if (i > 0) { [songs[i - 1], songs[i]] = [songs[i], songs[i - 1]]; re(); } });
-  document.querySelectorAll('[data-dn]').forEach(e => e.onclick = () => { const i = +e.dataset.dn; if (i < songs.length - 1) { [songs[i + 1], songs[i]] = [songs[i], songs[i + 1]]; re(); } });
   document.querySelectorAll('[data-rm]').forEach(e => e.onclick = () => {
     if (!e.classList.contains('arm')) { e.classList.add('arm'); e.textContent = 'Retirer ?'; setTimeout(() => { e.classList.remove('arm'); e.textContent = '✕'; }, 2500); return; }
     songs.splice(+e.dataset.rm, 1); re();
@@ -145,11 +141,11 @@ $('#bNewSet').onclick = newSet;
 function libOf(s) { return s.libId ? ctx.lib.songs.find(x => x.id === s.libId) : null; }
 function verSel(s, i) {
   const own = versionsOf(s);
-  if (own.length > 1) return `<label class="mini">Structure <select data-ver="${i}">${own.map(v => `<option value="${esc(v.id)}"${v.id === activeVer(s) ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>`;
+  if (own.length > 1) return ` <select class="verpill" data-ver="${i}" title="Structure utilisée pour ce chant">${own.map(v => `<option value="${esc(v.id)}"${v.id === activeVer(s) ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select>`;
   const L = libOf(s); const LV = L ? versionsOf(L) : [];
   if (LV.length < 2) return '';
   const cur = own[0].id; // copie faite avant les versions : sa structure correspond à l'ancienne version de base
-  return `<label class="mini">Structure <select data-ver="${i}" data-lib="1" title="Choisir une autre structure reprend le chant depuis la bibliothèque (tona, BPM, lead, enchaînement gardés)">${LV.map(v => `<option value="${esc(v.id)}"${v.id === cur ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>`;
+  return ` <select class="verpill" data-ver="${i}" data-lib="1" title="Structure utilisée — en choisir une autre reprend le chant depuis la bibliothèque (tona, BPM, lead, enchaînement gardés)">${LV.map(v => `<option value="${esc(v.id)}"${v.id === cur ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select>`;
 }
 /** Remplace le chant n° i de la setlist par sa version actuelle de la bibliothèque (structure `ver`). */
 function resetRow(i, ver) {
