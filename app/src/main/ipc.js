@@ -3,7 +3,7 @@
 const { ipcMain, clipboard, shell, app } = require('electron');
 const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
 const { publishLink } = require('./library');
-const { refDiff, refApply } = require('./reference');
+const { refDiff, refApply, refStatus } = require('./reference');
 const { resetFromLib } = require('./reset');
 const C = require('./config');
 
@@ -27,6 +27,11 @@ function registerIpc({ store, windows, updater, remote }) {
   });
   // feuille MD -> bibliothèque : différences avec la référence, puis enregistrement (et publication si admin)
   const findRef = (lib, song) => song && song.libId ? lib.songs.findIndex(x => x.id === song.libId) : -1;
+  // identique à la référence partagée, modifié, ou chant perso (songs : chants de la bibliothèque, ou d'une setlist si setlist=true)
+  ipcMain.handle('lib:status', (e, songs, setlist) => {
+    const ref = store.getReference(), by = new Map((ref.songs || []).map(x => [x.id, x]));
+    return (songs || []).map(s => refStatus(by.get(setlist ? s.libId : s.id) || null, s, !!setlist));
+  });
   ipcMain.handle('lib:refDiff', (e, song) => {
     const lib = store.getLibrary(); const i = findRef(lib, song);
     return { exists: i >= 0, title: i >= 0 ? lib.songs[i].title : song.title, edited: i >= 0 && !!lib.songs[i].edited, items: refDiff(i >= 0 ? lib.songs[i] : null, song) };

@@ -51,3 +51,11 @@ async function resetGo(){const m=document.getElementById('resm'),si=+m.dataset.s
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(b){resetOpen(+b.dataset.reset);return}
  if(e.target.closest('[data-resgo]')){resetGo();return}
  if(e.target.closest('[data-resx]')||e.target.id==='resm'){document.getElementById('resm').hidden=true}});
+
+// ---------- ✓ identique à la référence / ✎ modifié / ★ perso (comparé à la bibliothèque de référence partagée) ----------
+const RSTC={};const RSTL={ref:['✓ Référence','Identique à la version de référence'],mod:['✎ Modifié','Différent de la version de référence (hors tona, BPM, lead, enchaînement du jour)'],perso:['★ Perso','Pas dans la bibliothèque de référence']};
+async function rstTick(){if(viewer||!(HOST&&HOST.refStatus))return;for(const s of state.songs){if(!s)continue;const k=JSON.stringify(s);const c=RSTC[s.id];if(c&&c.k===k)continue;
+ let r;try{r=await HOST.refStatus(JSON.parse(k))}catch(e){continue}if(!r||!RSTL[r.st])continue;const L=RSTL[r.st],tip=L[1]+(r.items.length?' :\n• '+r.items.slice(0,12).join('\n• ')+(r.items.length>12?'\n…':''):'');
+ RSTC[s.id]={k,h:`<span class="rst st-${r.st}" title="${esc(tip)}">${L[0]}</span>`}}
+ document.querySelectorAll('[data-rsts]').forEach(e=>{const c=RSTC[e.dataset.rsts];if(c&&e.innerHTML!==c.h)e.innerHTML=c.h})}
+if(!viewer&&HOST&&HOST.refStatus){setTimeout(rstTick,400);setInterval(()=>{if(!live.on)rstTick()},2000)}

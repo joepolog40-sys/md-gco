@@ -144,3 +144,10 @@ body.upd main{height:calc(100% - 109px)}
 .sethead.locked input:disabled{opacity:1;color:inherit;cursor:default}
 .lockmsg{font-size:13px;color:var(--gold)}
 .songs.locked select:disabled,.songs.locked input:disabled{opacity:.85;cursor:default}
+
+/* ✓ référence / ✎ modifié / ★ perso */
+.rst{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;vertical-align:2px;margin-left:4px;border:1px solid;cursor:help;white-space:nowrap}
+.rst.st-ref{color:#4cc38a;border-color:#2e6b4f;background:#173326}
+.rst.st-mod{color:var(--gold);border-color:#7a6227;background:#33291a}
+.rst.st-perso{color:#9aa4b2;border-color:#3a414d;background:#20252d}
+.refst{margin:2px 0 0;font-size:13px;min-height:20px}

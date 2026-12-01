@@ -49,9 +49,22 @@ class Store {
 
   // ---- bibliothèque ----
   getLibrary() { return readJSON(this.libFile, { songs: [] }); }
+  /** Dernière bibliothèque de référence connue (partagée GitHub, sinon celle livrée avec l'app). */
+  getReference() {
+    if (this._ref) return this._ref;
+    const def = readJSON(path.join(this.defaultsDir, 'bibliotheque.json'), { songs: [] });
+    const c = readJSON(path.join(this.dir, 'reference.json'), null);
+    this._ref = c && (c.version || 0) >= (def.version || 0) ? c : def; return this._ref;
+  }
+  setReference(lib) {
+    if (!lib || !Array.isArray(lib.songs)) return; const cur = this.getReference();
+    if ((lib.version || 0) < (cur.version || 0)) return;
+    this._ref = lib; writeJSON(path.join(this.dir, 'reference.json'), lib);
+  }
   saveLibrary(lib) { writeJSON(this.libFile, lib); return true; }
   /** Applique la bibliothèque partagée (GitHub). Sauvegarde l'ancienne avant tout changement. */
   applyRemoteLibrary(remote) {
+    this.setReference(remote);
     const r = mergeLibrary(this.getLibrary(), remote);
     if (!r.changed) return r;
     try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-v' + remote.version + '.json')); } catch (e) { /* pas bloquant */ }
@@ -59,6 +72,7 @@ class Store {
   }
   /** Après une publication admin : le chant publié devient la référence locale (plus « modifié »). */
   adoptPublished(remote, song) {
+    this.setReference(remote);
     const lib = this.getLibrary(); const i = lib.songs.findIndex(s => s.id === song.id);
     if (i >= 0) lib.songs[i] = song; else lib.songs.push(song);
     lib.deleted = (lib.deleted || []).filter(id => id !== song.id);

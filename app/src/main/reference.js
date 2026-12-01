@@ -116,4 +116,14 @@ function refApply(lib, s, ids, libId) {
   return c;
 }
 
-module.exports = { refDiff, refApply };
+/**
+ * Statut d'un chant face à la référence partagée : 'ref' (identique), 'mod' (modifié), 'perso' (pas dans la référence).
+ * `setlist` : chant d'une setlist → on ignore ce qui est propre au dimanche (tona, BPM, lead, enchaînement).
+ */
+function refStatus(ref, s, setlist) {
+  if (!ref) return { st: 'perso', items: [] };
+  const items = refDiff(ref, s).filter(x => !setlist || x.group === 'ref').map(x => x.label);
+  return { st: items.length ? 'mod' : 'ref', items };
+}
+
+module.exports = { refDiff, refApply, refStatus };

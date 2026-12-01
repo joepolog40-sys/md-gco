@@ -16,6 +16,7 @@ if (sid) {
     viewerUrl: () => ipcRenderer.sendSync('viewerUrl', sid),
     copy: t => ipcRenderer.send('copy', t),
     refDiff: song => ipcRenderer.invoke('lib:refDiff', song),
+    refStatus: song => ipcRenderer.invoke('lib:status', [song], true).then(r => r[0]),
     toRef: (song, ids, publish) => ipcRenderer.invoke('lib:toRef', song, ids, !!publish),
     resetInfo: song => ipcRenderer.invoke('lib:resetInfo', song),
     resetSong: (song, verId, keep) => ipcRenderer.invoke('lib:reset', song, verId, keep)
@@ -26,6 +27,7 @@ if (sid) {
     lib: () => ipcRenderer.sendSync('lib:get'),
     saveLib: lib => ipcRenderer.invoke('lib:save', lib),
     syncLib: () => ipcRenderer.invoke('lib:sync'),
+    libStatus: (songs, setlist) => ipcRenderer.invoke('lib:status', songs, !!setlist),
     publishSong: song => ipcRenderer.invoke('lib:publish', song),
     publishWeb: song => ipcRenderer.invoke('lib:publishWeb', song),
     onLibChanged: fn => ipcRenderer.on('lib:changed', (e, r) => fn(r)),

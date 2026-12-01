@@ -10,7 +10,19 @@ export function renderLib() {
   $('#libCount').textContent = `${L.length} / ${ctx.lib.songs.length} chants`;
   $('#libList').innerHTML = L.map(s => `<button class="libcard${ctx.song && ctx.song.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}"><b>${esc(s.title)}</b><span>${esc(s.key || '?')} · ${esc(s.bpm || '–')} BPM · ${(s.sections || []).length} sect.${(s.versions || []).length > 1 ? ' · ' + s.versions.length + ' versions' : ''}${s.fromFiche ? ' · fiche' : ''}</span></button>`).join('');
   document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.song && ctx.song.id === b.dataset.id ? null : ctx.lib.songs.find(x => x.id === b.dataset.id); renderLib(); });
-  renderSong();
+  renderSong(); paintLibStatus();
+}
+// ---------- ✓ identique à la référence / ✎ modifié / perso ----------
+export const RST = { ref: ['✓', 'Référence', 'Identique à la version de référence (bibliothèque partagée)'], mod: ['✎', 'Modifié', 'Différent de la version de référence'], perso: ['★', 'Perso', 'Chant perso : pas dans la bibliothèque de référence'] };
+export const rstChip = (r, full) => r && RST[r.st] ? `<span class="rst st-${r.st}" title="${esc(RST[r.st][2] + (r.items.length ? ' :\n• ' + r.items.slice(0, 12).join('\n• ') + (r.items.length > 12 ? '\n…' : '') : ''))}">${RST[r.st][0]}${full ? ' ' + RST[r.st][1] : ''}</span>` : '';
+export async function paintLibStatus() {
+  if (!API.libStatus) return;
+  const cards = [...document.querySelectorAll('.libcard')], songs = cards.map(b => ctx.lib.songs.find(x => x.id === b.dataset.id)).filter(Boolean);
+  let R; try { R = await API.libStatus(JSON.parse(JSON.stringify(songs)), false); } catch (e) { return; }
+  cards.forEach((b, i) => { const old = b.querySelector('.rst'); if (old) old.remove(); const h = b.querySelector('b'); if (h && R[i]) h.insertAdjacentHTML('beforeend', ' ' + rstChip(R[i])); });
+  const s = ctx.song, box = $('#gRefSt'); if (!s || !box) return;
+  const [r] = await API.libStatus([JSON.parse(JSON.stringify(s))], false);
+  box.innerHTML = r ? `${rstChip(r, true)} <span class="muted">${r.st === 'ref' ? 'identique à la version de référence' : r.st === 'perso' ? 'chant perso, pas dans la référence' : esc(r.items.slice(0, 4).join(' · ')) + (r.items.length > 4 ? ` · +${r.items.length - 4}` : '')}</span>` : '';
 }
 $('#libQ').oninput = renderLib;
 $('#bLibSync').onclick = async () => {
@@ -21,7 +33,8 @@ $('#bLibSync').onclick = async () => {
 };
 export const libMsg = r => '📚 Bibliothèque mise à jour : ' + [r.added ? r.added + ' nouveau(x) chant(s)' : '', r.updated ? r.updated + ' chant(s) corrigé(s)' : '', r.proposed ? r.proposed + ' nouvelle(s) référence(s) à regarder' : ''].filter(Boolean).join(' · ') + ' (tes setlists ne changent pas)';
 $('#bNewSong').onclick = () => { const s = { id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
-let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = true; clearTimeout(libT); libT = setTimeout(saveLib, 400); };
+let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = true; clearTimeout(libT); libT = setTimeout(async () => { await saveLib(); clearTimeout(stT); stT = setTimeout(paintLibStatus, 300); }, 400); };
+let stT = null;
 export function renderSong() {
   const el = $('#songDetail'); const s = ctx.song;
   if (!s) { el.innerHTML = `<div class="hero"><h2>📚 Ta bibliothèque</h2><p>${ctx.lib.songs.length} chants. Choisis-en un à gauche pour le voir ou le modifier.</p><p class="muted">Ce que tu changes ici sert de point de départ quand tu ajoutes le chant à une setlist. Les setlists déjà faites ne bougent pas.</p></div>`; return; }
@@ -44,6 +57,7 @@ export function renderSong() {
     </div>
   </div>
   ${s.refUpdate ? `<div class="refupd">☁️ Une nouvelle version de référence de ce chant a été publiée (${(s.refUpdate.sections || []).length} sections, ${totalBars(s.refUpdate)} mes.). Tu gardes ta version tant que tu ne la prends pas. <button id="gRefTake" class="primary">Prendre la référence</button><button id="gRefKeep" class="ghost">Garder la mienne</button></div>` : ''}
+  <p class="refst" id="gRefSt"></p>
   ${s.ref ? `<p class="muted refl">📖 ${esc(s.ref)}</p>` : ''}
   ${barsInfo(s)}
   <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
@@ -130,7 +144,7 @@ function bindSectionDrag(s) {
   });
 }
 
-export function renderLibListOnly() { const L = libFilter($('#libQ').value); $('#libList').innerHTML = L.map(x => `<button class="libcard${ctx.song && ctx.song.id === x.id ? ' on' : ''}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.key || '?')} · ${esc(x.bpm || '–')} BPM · ${(x.sections || []).length} sect.</span></button>`).join(''); document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(y => y.id === b.dataset.id); renderLib(); }); }
+export function renderLibListOnly() { const L = libFilter($('#libQ').value); $('#libList').innerHTML = L.map(x => `<button class="libcard${ctx.song && ctx.song.id === x.id ? ' on' : ''}" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.key || '?')} · ${esc(x.bpm || '–')} BPM · ${(x.sections || []).length} sect.</span></button>`).join(''); document.querySelectorAll('.libcard').forEach(b => b.onclick = () => { ctx.song = ctx.lib.songs.find(y => y.id === b.dataset.id); renderLib(); }); paintLibStatus(); }
 
 initMeasure();
 

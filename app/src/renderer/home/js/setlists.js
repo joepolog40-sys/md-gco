@@ -1,6 +1,7 @@
 // Onglet Setlists : liste, détail d'une setlist, ordre des chants, copie vers la bibliothèque.
 import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars, isAdmin, publishRef, versionsOf, activeVer, switchVer } from './core.js';
 import { openPick } from './picker.js';
+import { rstChip } from './library.js';
 
 export async function loadSets(selectId) {
   ctx.sets = await API.list();
@@ -72,7 +73,7 @@ export function renderSetDetail() {
     if (!lb.classList.contains('arm')) { lb.classList.add('arm'); lb.textContent = '🔓 Encore 1× pour déverrouiller'; setTimeout(() => { if (lb.isConnected) { lb.classList.remove('arm'); lb.textContent = '🔒 Verrouillée'; } }, 3000); return; }
     delete st.meta.locked; saveCur(); renderSetDetail(); toast('🔓 Setlist déverrouillée');
   };
-  if (lk) { bindLocked(); return; }
+  if (lk) { paintSetStatus(); bindLocked(); return; }
   $('#bAdd').onclick = openPick;
   bindRows();
 }
@@ -88,7 +89,7 @@ export function songRow(s, i) {
   return `<li class="srow" draggable="true" data-i="${i}">
     <span class="grip" title="Glisser pour déplacer">⋮⋮</span>
     <span class="num">${i + 1}</span>
-    <div class="sinfo"><b>${esc(s.title)}</b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}${verSel(s, i)}</small></div>
+    <div class="sinfo"><b>${esc(s.title)}<span class="rsth" data-rst="${i}"></span></b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}${verSel(s, i)}</small></div>
     <label class="mini">Tona <select data-k="${i}">${KEYS.map(k => `<option${k === s.key ? ' selected' : ''}>${k}</option>`).join('')}${KEYS.includes(s.key) || !s.key ? '' : `<option selected>${esc(s.key)}</option>`}</select></label>
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">
@@ -97,7 +98,13 @@ export function songRow(s, i) {
       <button data-rm="${i}" class="danger" title="Retirer de la setlist">✕</button>
     </div></li>`;
 }
+async function paintSetStatus() {
+  if (!API.libStatus || !ctx.cur) return; const songs = ctx.cur.state.songs;
+  let R; try { R = await API.libStatus(JSON.parse(JSON.stringify(songs)), true); } catch (e) { return; }
+  document.querySelectorAll('[data-rst]').forEach(e => { const r = R[+e.dataset.rst]; e.innerHTML = r ? ' ' + rstChip(r) : ''; });
+}
 export function bindRows() {
+  paintSetStatus();
   const songs = ctx.cur.state.songs;
   const re = () => { renderSetDetail(); saveCur(); };
   document.querySelectorAll('[data-k]').forEach(e => e.onchange = () => { songs[+e.dataset.k].key = e.value; saveCur(); });
