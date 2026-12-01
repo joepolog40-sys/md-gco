@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30160,7 +30160,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Refrain B",
@@ -30173,7 +30174,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "shk16"
     },
     {
      "name": "Couplet 1",
@@ -30819,7 +30821,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796113946325
+   "rev": 1796114226312
   },
   {
    "id": "lib-promises",
