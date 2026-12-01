@@ -23,3 +23,10 @@ Contrôle (30.11.2026) : sur les 30 chants déjà relevés à la main depuis la 
 diffère une version `mt` (« MultiTracks · artiste ») : toutes les sections de la song map, mesures exactes, temps `t`,
 grilles et intensités reprises de la section correspondante. Depuis le 01.12.2026, la version MultiTracks est active par défaut (`ver: "mt"`, ses sections sont dans `sections`) ;
 la structure Planning Center reste dans `versions[0]`.
+
+## Accents (depuis le 01.12.2026)
+Dans les fiches Word de Jo, les degrés accentués sont **soulignés**. Dans la bibliothèque, un accent s'écrit
+`_` devant le degré (`4 5 _1 _3 _6 _5`) ; l'app les souligne (trait continu pour des accents qui se suivent),
+en degrés comme en accords. `python3 accents.py ../../bibliotheque.json` (fiches stagées dans
+`/mnt/user-data/uploads/.../Partitions Basse`) recopie les soulignés de chaque ligne de fiche sur la ligne
+identique de la bibliothèque.

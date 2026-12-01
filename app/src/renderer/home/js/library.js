@@ -55,7 +55,7 @@ export function renderSong() {
         <input data-f="name" data-i="${i}" value="${esc(q.name)}" placeholder="Nom">
         <div class="minis"><label class="mini">Mes. <input data-f="bars" data-i="${i}" value="${esc(q.bars)}" size="3"></label><label class="mini">Intensité <span class="ii"><input data-f="i0" data-i="${i}" value="${esc(q.i0)}" size="2" title="début (0 à 10)">→<input data-f="i1" data-i="${i}" value="${esc(q.i1)}" size="2" title="fin (0 à 10)"></span></label></div>
       </div>
-      <textarea data-f="nash" data-i="${i}" rows="${Math.max(1, String(q.nash || '').split('\n').length)}" placeholder="Degrés Nashville (Entrée = nouvelle ligne)">${esc(q.nash || '')}</textarea>
+      <textarea data-f="nash" data-i="${i}" rows="${Math.max(1, String(q.nash || '').split('\n').length)}" placeholder="Degrés Nashville (Entrée = nouvelle ligne · _5 = accent souligné)">${esc(q.nash || '')}</textarea>
       <input data-f="call" data-i="${i}" value="${esc(q.call || '')}" placeholder="Remarque MD (ex. COUPLET · doux)">
       <div class="secr"><button data-sdup="${i}" title="Dupliquer">⧉</button><button data-sdel="${i}" class="danger" title="Supprimer">✕</button></div>
     </div>`).join('')}</div>`;

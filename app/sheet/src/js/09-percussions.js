@@ -47,12 +47,12 @@ const isDrop=q=>!!q&&q.mark==='drop';const isStop=q=>!!q&&q.mark==='stop';
 // degrés : une ligne par ligne de la fiche (« · » = retour à la ligne), jamais coupée au milieu ; police réduite si trop large
 // retour à la ligne : Entrée dans le champ (ou « · », « | »)
 const LBR=/\s*\n\s*|\s+·\s+|\s*\|\s*/;
-function NL(t){return esc(t).split(LBR).map(l=>`<span class="nl">${l}</span>`).join('')}
+function NL(t){return esc(t).split(LBR).map(l=>`<span class="nl">${ACC(l)}</span>`).join('')}
 function fitNash(root){(root||document).querySelectorAll('.blk .nash,.blk .chd').forEach(el=>{el.style.fontSize='';const w=el.clientWidth,sw=el.scrollWidth;if(w>0&&sw>w+1){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(11,Math.floor(f*w/sw*10)/10)+'px'}})}
 var fitT=0;function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(()=>fitNash())}window.addEventListener('resize',fitSoon);
 function paintNash(q,s,nx,nk){const el=$('#hNash');if(!el)return;const n=q&&q.nash?q.nash:'',hasN=!!(nx&&nx.nash);el.hidden=!n&&!hasN;if(el.hidden)return;el.innerHTML='';
- if(n){const big=show(n,s.key),small=chords?n:toChords(n,s.key);el.innerHTML=`<b>${esc(big).split(LBR).join('<br>')}</b>${viewer&&small!==big?`<span>${esc(small).split(LBR).join('<br>')}</span>`:''}`;el.style.color=`var(${KC[q.kind]||'--intro'})`}
- if(hasN){const nb=show(nx.nash,nk||s.key);el.insertAdjacentHTML('beforeend',`<div class="nnext" style="color:var(${KC[nx.kind]||'--intro'})"><small>→ ${esc(SN(nx))}${nk&&nk!==s.key?' · '+esc(nk):''}</small><b>${esc(nb).split(LBR).join('<br>')}</b></div>`)}}
+ if(n){const big=show(n,s.key),small=chords?n:toChords(n,s.key);el.innerHTML=`<b>${esc(big).split(LBR).map(ACC).join('<br>')}</b>${viewer&&small!==big?`<span>${esc(small).split(LBR).map(ACC).join('<br>')}</span>`:''}`;el.style.color=`var(${KC[q.kind]||'--intro'})`}
+ if(hasN){const nb=show(nx.nash,nk||s.key);el.insertAdjacentHTML('beforeend',`<div class="nnext" style="color:var(${KC[nx.kind]||'--intro'})"><small>→ ${esc(SN(nx))}${nk&&nk!==s.key?' · '+esc(nk):''}</small><b>${esc(nb).split(LBR).map(ACC).join('<br>')}</b></div>`)}}
 // où tombe le drop : 0 = sur le 1 de la section, 1 = sur le dernier temps avant, 2 = l'avant-dernier, 0.5 = sur le « et » du dernier temps
 const DROPAT={1:'sur le 4 de la dernière mesure avant (par défaut)',0.5:'sur le « et » du 4',2:'sur le 3 de la dernière mesure avant',3:'sur le 2 de la dernière mesure avant',0:'sur le 1 de la section'};
 // dropAt = nombre de temps AVANT le 1 de la section (1 = sur le 4 de la dernière mesure d'avant ; 0 = sur le 1 ; négatif = dans la 1re mesure de la section ; demi-temps = « et »)

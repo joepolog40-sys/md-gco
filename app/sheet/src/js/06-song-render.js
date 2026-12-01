@@ -53,7 +53,7 @@ function blockED(s,si,q,i){const p=`songs.${si}.sections.${i}`,a=100-q.i0*10,b=1
   <select class="kchip" data-f="${p}.kind" data-re="1" title="Type de section">${Object.keys(KL).map(k=>`<option value="${k}" ${k===q.kind?'selected':''}>${KL[k]}</option>`).join('')}</select>
   <button class="xdel" data-edclose="1" title="Fermer (les modifications sont déjà enregistrées)">✕</button></div>
  <input class="i-call" data-f="${p}.call" value="${esc(q.call)}" placeholder="Remarque MD (lue par le guide, vue par tous)…">
- <textarea class="i-nash nashin" data-f="${p}.nash" rows="${Math.max(1,String(q.nash||'').split(LBR).length)}" placeholder="Degrés… (Entrée = nouvelle ligne)">${esc(String(q.nash||'').split(LBR).join('\n'))}</textarea>
+ <textarea class="i-nash nashin" data-f="${p}.nash" rows="${Math.max(1,String(q.nash||'').split(LBR).length)}" placeholder="Degrés… (Entrée = nouvelle ligne · _5 = accent souligné)">${esc(String(q.nash||'').split(LBR).join('\n'))}</textarea>
  
  <input class="i-note" data-f="${p}.note" value="${esc(q.note)}" placeholder="Note perso (visible seulement par toi)…">
  ${q.mark==='drop'?dropPicker(s,si,i,q):''}

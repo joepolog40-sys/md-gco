@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 14,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -889,7 +889,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -1158,7 +1158,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Jeremy Riddle »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Jeremy Riddle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Intro, Interlude (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Jeremy Riddle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Intro, Interlude (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "Enchaîner direct : **G** → **G**, 74 → 70. Dès la fin des voix, Ketsia lance le couplet 1 de Holy and Anointed One.",
    "cin": 2,
@@ -1360,7 +1361,7 @@
        "name": "Interlude",
        "kind": "intro",
        "bars": 4,
-       "nash": "5 6 4 1 3",
+       "nash": "5 6 4 _1 _3",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -1373,7 +1374,7 @@
        "name": "Interlude",
        "kind": "intro",
        "bars": 4,
-       "nash": "5 6 4 1 3",
+       "nash": "5 6 4 _1 _3",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -1417,10 +1418,11 @@
      "sections": null,
      "dur": "≈ 5:47",
      "url": "https://www.multitracks.com/songs/Jeremy-Riddle/Joy-to-the-World-(Live)/All-Hail-King-Jesus/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-holy-and-anointed-one",
@@ -1445,7 +1447,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -1743,7 +1745,7 @@
      "sections": null,
      "dur": "≈ 4:13",
      "url": "https://www.multitracks.com/songs/Vineyard-Worship/Legacy-Live-from-Ireland/Holy-And-Anointed-One/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -2141,7 +2143,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 20,
-     "nash": "4 1 5 6 5 (2×)\n4 5 1 3 6 5\n4 3 5 1",
+     "nash": "4 1 5 6 5 (2×)\n4 5 _1 _3 _6 _5\n_4 _3 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -2167,7 +2169,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 20,
-     "nash": "4 1 5 6 5 (2×)\n4 5 1 3 6 5\n4 3 5 1",
+     "nash": "4 1 5 6 5 (2×)\n4 5 _1 _3 _6 _5\n_4 _3 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -2206,7 +2208,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 20,
-     "nash": "4 1 5 6 5 (2×)\n4 5 1 3 6 5\n4 3 5 1",
+     "nash": "4 1 5 6 5 (2×)\n4 5 _1 _3 _6 _5\n_4 _3 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -2245,7 +2247,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 20,
-     "nash": "4 1 5 6 5 (2×)\n4 5 1 3 6 5\n4 3 5 1",
+     "nash": "4 1 5 6 5 (2×)\n4 5 _1 _3 _6 _5\n_4 _3 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -2312,10 +2314,12 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Brooke Ligertwood & Jonathan Mercier »).",
-    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**"
+    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "pcStructure": true
+   "pcStructure": true,
+   "rev": 1796110963589
   },
   {
    "id": "lib-abba-pere",
@@ -2543,7 +2547,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 16,
-     "nash": "3 4 5 1\n3 4 5 1\n7 6 5 4 3\n2 1 7 1\n3 3 (■)",
+     "nash": "3 4 5 1\n3 4 5 1\n_7 6 5 4 3\n2 1 _7 1\n3 3 (■)",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -2556,7 +2560,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 10,
-     "nash": "1 2 7 1\n1 2 7 1\n7 6 5 4 3\n2 3 4 5 1",
+     "nash": "1 2 7 1\n1 2 7 1\n_7 6 5 4 3\n2 3 4 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -2569,7 +2573,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 16,
-     "nash": "3 4 5 1\n3 4 5 1\n7 6 5 4 3\n2 1 7 1\n3 3 (■)",
+     "nash": "3 4 5 1\n3 4 5 1\n_7 6 5 4 3\n2 1 _7 1\n3 3 (■)",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -2582,7 +2586,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 9,
-     "nash": "1 2 7 1\n1 2 7 1\n7 6 5 4 3\n2 3 4 5 1",
+     "nash": "1 2 7 1\n1 2 7 1\n_7 6 5 4 3\n2 3 4 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -2595,7 +2599,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 9,
-     "nash": "1 2 7 1\n1 2 7 1\n7 6 5 4 3\n2 3 4 5 1",
+     "nash": "1 2 7 1\n1 2 7 1\n_7 6 5 4 3\n2 3 4 5 1",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -2672,7 +2676,8 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Paul Baloche »).",
-    "Mesures : song map officielle MultiTracks (Paul Baloche, 66 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Paul Baloche, 66 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -2681,7 +2686,8 @@
     "songID": "113",
     "url": "https://www.multitracks.com/songs/Paul-Baloche/Arise/Above-All/",
     "bpm": 66
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-agnus-dei-version-extraite",
@@ -2699,7 +2705,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -2712,7 +2718,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -2725,7 +2731,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -2738,7 +2744,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 6,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 7.5,
      "i1": 7.5,
      "call": "",
@@ -2777,7 +2783,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 6,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 7.5,
      "i1": 7.5,
      "call": "",
@@ -2790,7 +2796,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 6,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 7.5,
      "i1": 7.5,
      "call": "",
@@ -2816,7 +2822,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 6,
-     "nash": "1 1 (4) 1\n6 5\n(2) 3 4\n(2) 3 4",
+     "nash": "1 1 (4) 1\n6 5\n(_2) 3 4\n(_2) 3 4",
      "i0": 7.5,
      "i1": 7.5,
      "call": "",
@@ -2868,7 +2874,8 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Jesus Culture »).",
-    "Mesures : song map officielle MultiTracks (Jesus Culture, 60 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Instrumental, Fin (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Jesus Culture, 60 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Instrumental, Fin (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -2877,7 +2884,8 @@
     "songID": "2865",
     "url": "https://www.multitracks.com/songs/Jesus-Culture/This-Is-Jesus-Culture/Agnus-Dei/",
     "bpm": 60
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-alleluia-a-notre-dieu",
@@ -2902,7 +2910,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -3032,7 +3040,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.0
+     "t": 200
     },
     {
      "name": "Pont",
@@ -3285,7 +3293,7 @@
      "sections": null,
      "dur": "≈ 5:45",
      "url": "https://www.multitracks.com/songs/La-benediction/Alleluia-a-notre-Dieu/Alleluia-a-notre-Dieu/",
-     "bpm": 84.0
+     "bpm": 84
     }
    ],
    "ver": "mt"
@@ -3313,7 +3321,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -3365,7 +3373,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 96.0
+     "t": 96
     },
     {
      "name": "Refrain",
@@ -3430,13 +3438,13 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 5,
      "i1": 6,
      "call": "",
@@ -3449,7 +3457,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -3462,7 +3470,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 6.5,
      "i1": 7,
      "call": "",
@@ -3475,7 +3483,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 7,
      "i1": 8,
      "call": "",
@@ -3508,7 +3516,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 288.0
+     "t": 288
     },
     {
      "name": "Refrain B",
@@ -3592,20 +3600,20 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 6,
      "i1": 6.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 384.0
+     "t": 384
     },
     {
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 6.5,
      "i1": 7,
      "call": "",
@@ -3618,7 +3626,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 7,
      "i1": 7.5,
      "call": "",
@@ -3631,7 +3639,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 4,
-     "nash": "4 1\n5 6 5",
+     "nash": "4 1\n5 _6 5",
      "i0": 7.5,
      "i1": 8,
      "call": "",
@@ -3668,7 +3676,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Jesus Culture, 70 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Jesus Culture, 70 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -3817,7 +3826,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 5,
        "i1": 6,
        "call": "",
@@ -3830,7 +3839,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 6,
        "i1": 6.5,
        "call": "",
@@ -3843,7 +3852,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 6.5,
        "i1": 7,
        "call": "",
@@ -3856,7 +3865,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 7,
        "i1": 8,
        "call": "",
@@ -3973,7 +3982,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 6,
        "i1": 6.5,
        "call": "",
@@ -3986,7 +3995,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 6.5,
        "i1": 7,
        "call": "",
@@ -3999,7 +4008,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 7,
        "i1": 7.5,
        "call": "",
@@ -4012,7 +4021,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 4,
-       "nash": "4 1\n5 6 5",
+       "nash": "4 1\n5 _6 5",
        "i0": 7.5,
        "i1": 8,
        "call": "",
@@ -4043,10 +4052,11 @@
      "sections": null,
      "dur": "≈ 8:00",
      "url": "https://www.multitracks.com/songs/Jesus-Culture/Live-From-New-York/Alleluia/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-au-nom-de-jesus",
@@ -4071,7 +4081,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -4142,7 +4152,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 6,
-     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -4181,7 +4191,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -4194,7 +4204,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 6,
-     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -4227,7 +4237,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Instrumental",
@@ -4272,7 +4282,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -4285,7 +4295,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+     "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -4318,7 +4328,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 314.0
+     "t": 314
     }
    ],
    "bass": [
@@ -4363,7 +4373,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Darlene Zschech »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Darlene Zschech, 105 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Outro (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Darlene Zschech, 105 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Outro (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -4460,7 +4471,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 6,
-       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -4486,7 +4497,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -4499,7 +4510,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 6,
-       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -4590,7 +4601,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -4603,7 +4614,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* 3 2 5",
+       "nash": "5 4* 1 6\n♭7 4 1 (♭7 1 ♭7)\n* _3 _2 _5",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -4647,10 +4658,11 @@
      "sections": null,
      "dur": "≈ 5:41",
      "url": "https://www.multitracks.com/songs/Darlene-Zschech/Revealing-Jesus/In-Jesus-Name/",
-     "bpm": 105.0
+     "bpm": 105
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-battle-belongs",
@@ -4668,14 +4680,14 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 4,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 3,
      "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -4707,7 +4719,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 7,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -4720,7 +4732,7 @@
      "name": "Vamp",
      "kind": "tag",
      "bars": 2,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 4.5,
      "i1": 4.5,
      "call": "",
@@ -4759,7 +4771,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -4772,7 +4784,7 @@
      "name": "Vamp",
      "kind": "tag",
      "bars": 1,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -4824,7 +4836,7 @@
      "name": "Vamp",
      "kind": "tag",
      "bars": 2,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -4837,7 +4849,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -4850,7 +4862,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 2,
-     "nash": "4 1 5 6\n4 1 5 1     } 2×",
+     "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -4924,7 +4936,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Phil Wickham, 81 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Refrain, Tag (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Phil Wickham, 81 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Refrain, Tag (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -4943,7 +4956,7 @@
        "name": "Intro",
        "kind": "intro",
        "bars": 4,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -4982,7 +4995,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 7,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -4995,7 +5008,7 @@
        "name": "Vamp",
        "kind": "tag",
        "bars": 2,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 4.5,
        "i1": 4.5,
        "call": "",
@@ -5034,7 +5047,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 7,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -5047,7 +5060,7 @@
        "name": "Vamp",
        "kind": "tag",
        "bars": 1,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -5099,7 +5112,7 @@
        "name": "Vamp",
        "kind": "tag",
        "bars": 2,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -5112,7 +5125,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -5125,7 +5138,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 1,
-       "nash": "4 1 5 6\n4 1 5 1     } 2×",
+       "nash": "4 1 5 6\n_4 _1 _5 _1 } 2×",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -5169,10 +5182,11 @@
      "sections": null,
      "dur": "≈ 4:40",
      "url": "https://www.multitracks.com/songs/Phil-Wickham/Hymn-of-Heaven/Battle-Belongs/",
-     "bpm": 81.0
+     "bpm": 81
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-be-enthroned",
@@ -5737,14 +5751,14 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Vamp",
@@ -5763,7 +5777,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
+     "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -5776,7 +5790,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -5802,7 +5816,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
+     "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -5815,7 +5829,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -5854,7 +5868,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 1 6 5\n4 1 7 6 4 5 1",
+     "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -5867,7 +5881,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 1 6 5\n4 1 7 6 4 5 1",
+     "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -5880,7 +5894,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+     "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -5950,7 +5964,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Hillsong en Français »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
-    "Mesures : song map officielle MultiTracks (Hillsong en Français, 69.5 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Hillsong en Français, 69.5 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -5969,7 +5984,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+       "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -5982,7 +5997,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
+       "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -5995,7 +6010,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+       "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -6008,7 +6023,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 1 7 6 4 5\n6 4 1 7 6 4 5 1",
+       "nash": "1 4 _1 _7 _6 4 5\n6 4 _1 _7 _6 4 5 1",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -6021,7 +6036,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 4 1 1 4 5\n6 4 1 7 6 4 5 1",
+       "nash": "1 4 1 1 4 5\n6 4 _1 _7 _6 4 5 1",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -6060,7 +6075,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 8,
-       "nash": "4 1 6 5\n4 1 7 6 4 5 1",
+       "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
        "i0": 5,
        "i1": 6.5,
        "call": "",
@@ -6073,7 +6088,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 8,
-       "nash": "4 1 6 5\n4 1 7 6 4 5 1",
+       "nash": "4 1 6 5\n4 _1 _7 _6 4 5 1",
        "i0": 6.5,
        "i1": 8,
        "call": "",
@@ -6094,7 +6109,8 @@
      "bpm": 69.5
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-christ-est-ma-joie",
@@ -6743,7 +6759,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 6,
-     "nash": "1 7\n4 2 5 1",
+     "nash": "1 7\n4 _2 5 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -6857,10 +6873,12 @@
    "drums": [],
    "tips": [
     "Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).",
-    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier."
+    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "refSrc": "std"
+   "refSrc": "std",
+   "rev": 1796110963589
   },
   {
    "id": "lib-dieu-sauveur",
@@ -6885,7 +6903,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -6917,7 +6935,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 6 4 1\n1 6 4 1 5",
+     "nash": "1 6 4 1\n1 6 4 1 _5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -6930,7 +6948,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 6 4 1\n1 6 4 1 5",
+     "nash": "1 6 4 1\n1 6 4 1 _5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -6969,7 +6987,7 @@
      "name": "Couplet 3",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 6 4 1\n1 6 4 1 5",
+     "nash": "1 6 4 1\n1 6 4 1 _5",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -7165,7 +7183,8 @@
    "tips": [
     "Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).",
     "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.",
-    "Mesures : song map officielle MultiTracks (Horizon Louange, 125 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Pont, Refrain (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Horizon Louange, 125 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Pont, Refrain (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "std",
@@ -7196,7 +7215,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 6 4 1\n1 6 4 1 5",
+       "nash": "1 6 4 1\n1 6 4 1 _5",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -7222,7 +7241,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 6 4 1\n1 6 4 1 5",
+       "nash": "1 6 4 1\n1 6 4 1 _5",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -7331,10 +7350,11 @@
      "sections": null,
      "dur": "≈ 4:09",
      "url": "https://www.multitracks.com/songs/Horizon-Louange/Declaration-Live/Dieu-sauveur/",
-     "bpm": 125.0
+     "bpm": 125
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-dieu-de-limpossible",
@@ -7359,13 +7379,13 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 1 5 4 6 5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 4 6 5",
+     "nash": "4 1 5 _4 _6 _5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 _4 _6 _5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -7378,7 +7398,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 1 5 4 6 5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 4 6 5",
+     "nash": "4 1 5 _4 _6 _5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 _4 _6 _5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -7417,7 +7437,7 @@
      "name": "Couplet 3",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 1 5 4 6 5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 4 6 5",
+     "nash": "4 1 5 _4 _6 _5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 _4 _6 _5",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -7430,7 +7450,7 @@
      "name": "Couplet 4",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 1 5 4 6 5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 4 6 5",
+     "nash": "4 1 5 _4 _6 _5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 _4 _6 _5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -7664,7 +7684,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Marie-Laure Ndoumi »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
-    "Mesures : song map officielle MultiTracks (Marie Laure N'Doumi, 82 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Marie Laure N'Doumi, 82 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -7683,7 +7704,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "4 1 5 4 6 5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 4 6 5",
+       "nash": "4 1 5 _4 _6 _5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 _4 _6 _5",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -7709,7 +7730,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "4 1 5 4 6 5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 4 6 5",
+       "nash": "4 1 5 _4 _6 _5\n4 1 5 4 1 5\n4 1 5 4 1 5\n4 1 5 _4 _6 _5",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -7818,10 +7839,11 @@
      "sections": null,
      "dur": "≈ 4:35",
      "url": "https://www.multitracks.com/songs/Marie-Laure-N'Doumi/Dieu-de-l'impossible/Dieu-de-l'impossible/",
-     "bpm": 82.0
+     "bpm": 82
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-dieu-de-linfini",
@@ -7846,7 +7868,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -7865,7 +7887,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 6 5\n3 4 6 5 1",
+     "nash": "1 _6 5\n_3 4 6 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -7904,7 +7926,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 6 5\n3 4 6 5 1",
+     "nash": "1 _6 5\n_3 4 6 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -7930,20 +7952,20 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "1 6 5\n3 4 6 5",
+     "nash": "1 _6 5\n_3 4 6 5",
      "i0": 5,
      "i1": 6,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 180.0
+     "t": 180
     },
     {
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "1 6 5\n3 4 6 5",
+     "nash": "1 _6 5\n_3 4 6 5",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -7956,7 +7978,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "1 6 5\n3 4 6 5",
+     "nash": "1 _6 5\n_3 4 6 5",
      "i0": 6.5,
      "i1": 7,
      "call": "",
@@ -7969,7 +7991,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "1 6 5\n3 4 6 5",
+     "nash": "1 _6 5\n_3 4 6 5",
      "i0": 7,
      "i1": 8,
      "call": "",
@@ -7982,7 +8004,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 6 5\n3 4 6 5 1",
+     "nash": "1 _6 5\n_3 4 6 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -8015,7 +8037,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 300.0
+     "t": 300
     },
     {
      "name": "Fin",
@@ -8061,7 +8083,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Dan Luiten »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Dan Luiten, 84 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Outro, Fin (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Dan Luiten, 84 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Outro, Fin (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -8106,7 +8129,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 24,
-       "nash": "1 6 5\n3 4 6 5 1",
+       "nash": "1 _6 5\n_3 4 6 5 1",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -8145,7 +8168,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 24,
-       "nash": "1 6 5\n3 4 6 5 1",
+       "nash": "1 _6 5\n_3 4 6 5 1",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -8171,7 +8194,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "1 6 5\n3 4 6 5",
+       "nash": "1 _6 5\n_3 4 6 5",
        "i0": 5,
        "i1": 6,
        "call": "",
@@ -8184,7 +8207,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "1 6 5\n3 4 6 5",
+       "nash": "1 _6 5\n_3 4 6 5",
        "i0": 6,
        "i1": 6.5,
        "call": "",
@@ -8197,7 +8220,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "1 6 5\n3 4 6 5",
+       "nash": "1 _6 5\n_3 4 6 5",
        "i0": 6.5,
        "i1": 7,
        "call": "",
@@ -8210,7 +8233,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "1 6 5\n3 4 6 5",
+       "nash": "1 _6 5\n_3 4 6 5",
        "i0": 7,
        "i1": 8,
        "call": "",
@@ -8223,7 +8246,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 24,
-       "nash": "1 6 5\n3 4 6 5 1",
+       "nash": "1 _6 5\n_3 4 6 5 1",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -8280,10 +8303,11 @@
      "sections": null,
      "dur": "≈ 6:01",
      "url": "https://www.multitracks.com/songs/Dan-Luiten/Sur-la-terre-(Live)/Dieu-de-l'infini/",
-     "bpm": 84.0
+     "bpm": 84
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-dieu-est-parmi-nous",
@@ -8755,7 +8779,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -8768,7 +8792,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 20.0
+     "t": 20
     },
     {
      "name": "Pré-refrain",
@@ -8781,7 +8805,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Refrain",
@@ -8794,7 +8818,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 50.0
+     "t": 50
     },
     {
      "name": "Interlude",
@@ -8807,7 +8831,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 70.0
+     "t": 70
     },
     {
      "name": "Couplet 2",
@@ -8820,7 +8844,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Pré-refrain",
@@ -8833,7 +8857,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 100.0
+     "t": 100
     },
     {
      "name": "Refrain",
@@ -8846,7 +8870,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 110.0
+     "t": 110
     },
     {
      "name": "Refrain",
@@ -8859,7 +8883,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 130.0
+     "t": 130
     },
     {
      "name": "Breakdown",
@@ -8872,7 +8896,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 150.0
+     "t": 150
     },
     {
      "name": "Pont",
@@ -8885,7 +8909,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 170.0
+     "t": 170
     },
     {
      "name": "Pont",
@@ -8898,7 +8922,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 190.0
+     "t": 190
     },
     {
      "name": "Pont",
@@ -8911,7 +8935,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 210.0
+     "t": 210
     },
     {
      "name": "Refrain",
@@ -8924,7 +8948,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 230.0
+     "t": 230
     },
     {
      "name": "Refrain",
@@ -8937,7 +8961,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 250.0
+     "t": 250
     },
     {
      "name": "Outro",
@@ -8950,7 +8974,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 270.0
+     "t": 270
     },
     {
      "name": "Outro",
@@ -8963,7 +8987,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 280.0
+     "t": 280
     },
     {
      "name": "Fin",
@@ -8976,7 +9000,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 285.0
+     "t": 285
     }
    ],
    "bass": [
@@ -9207,7 +9231,7 @@
      "sections": null,
      "dur": "≈ 4:52",
      "url": "https://www.multitracks.com/songs/All-Sons-And-Daughters/All-Sons-And-Daughters-Live/Great-Are-You-Lord/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -9228,7 +9252,7 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 5,
-     "nash": "4 5 6 5 1",
+     "nash": "4 _5 6 5 1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -9241,7 +9265,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "4 5 6 5 1",
+     "nash": "4 _5 6 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -9254,7 +9278,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "4 5 6 5 1",
+     "nash": "4 _5 6 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -9267,7 +9291,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "4 5 6 5 1",
+     "nash": "4 _5 6 5 1",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -9280,7 +9304,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "4 5 6 5 1",
+     "nash": "4 _5 6 5 1",
      "i0": 7.5,
      "i1": 7.5,
      "call": "",
@@ -9312,10 +9336,12 @@
    "drums": [],
    "tips": [
     "Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).",
-    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier."
+    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "refSrc": "std"
+   "refSrc": "std",
+   "rev": 1796110963589
   },
   {
    "id": "lib-digne-est-ton-nom",
@@ -9340,7 +9366,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -9522,7 +9548,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 256.0
+     "t": 256
     },
     {
      "name": "Instrumental",
@@ -10211,13 +10237,13 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 11,
-     "nash": "1 1\n1 5\n4 5 6\n1 5 1",
+     "nash": "1 1\n1 5\n_4 5 6\n1 5 1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -10282,7 +10308,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 10,
-     "nash": "1 1\n1 5\n4 5 6\n1 5 1",
+     "nash": "1 1\n1 5\n_4 5 6\n1 5 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -10435,7 +10461,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Phil Wickham »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
-    "Mesures : song map officielle MultiTracks (Phil Wickham, 73.5 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Phil Wickham, 73.5 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -10454,7 +10481,7 @@
        "name": "Couplet",
        "kind": "couplet",
        "bars": 11,
-       "nash": "1 1\n1 5\n4 5 6\n1 5 1",
+       "nash": "1 1\n1 5\n_4 5 6\n1 5 1",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -10480,7 +10507,7 @@
        "name": "Couplet",
        "kind": "couplet",
        "bars": 10,
-       "nash": "1 1\n1 5\n4 5 6\n1 5 1",
+       "nash": "1 1\n1 5\n_4 5 6\n1 5 1",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -10514,7 +10541,8 @@
      "bpm": 73.5
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-echo",
@@ -10792,7 +10820,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Refrain B",
@@ -11490,7 +11518,7 @@
      "sections": null,
      "dur": "≈ 6:10",
      "url": "https://www.multitracks.com/songs/Hillsong-United/People/Echoes-(Till-We-See-the-Other-Side)/",
-     "bpm": 142.0
+     "bpm": 142
     }
    ],
    "ver": "mt"
@@ -11537,7 +11565,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 8,
-     "nash": "4 1 5 6 5 1",
+     "nash": "4 _1 5 _6 5 1",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -11615,7 +11643,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 8,
-     "nash": "4 1 5 6 5 1",
+     "nash": "4 _1 5 _6 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -11628,7 +11656,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 5 6 5 1 (2×)",
+     "nash": "4 _1 5 _6 5 1 (2×)",
      "i0": 5,
      "i1": 6,
      "call": "",
@@ -11641,7 +11669,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 5 6 5 1 (2×)",
+     "nash": "4 _1 5 _6 5 1 (2×)",
      "i0": 6,
      "i1": 7,
      "call": "",
@@ -11654,7 +11682,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 5 6 5 1 (2×)",
+     "nash": "4 _1 5 _6 5 1 (2×)",
      "i0": 7,
      "i1": 8,
      "call": "",
@@ -11707,11 +11735,13 @@
    "tips": [
     "Structure de Planning Center (arrangement « GCO »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures recalées sur la durée Planning Center (7:15 à 68 BPM) : à vérifier (mode Relever)."
+    "Mesures recalées sur la durée Planning Center (7:15 à 68 BPM) : à vérifier (mode Relever).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree"
+   "barsSrc": "duree",
+   "rev": 1796110963589
   },
   {
    "id": "lib-espoir-se-leve",
@@ -11729,7 +11759,7 @@
      "name": "Intro 1",
      "kind": "intro",
      "bars": 16,
-     "nash": "4 1 4 1 4 6 5 (2×)",
+     "nash": "4 1 4 1 4 _6 5 (2×)",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -11742,7 +11772,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 24,
-     "nash": "1 5 6 4 1 5 (2×)",
+     "nash": "1 5 _6 4 _1 5 (2×)",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -11755,7 +11785,7 @@
      "name": "Refrain 1",
      "kind": "refrain",
      "bars": 24,
-     "nash": "4 6 5 1 4 5 (6 5) (2×)",
+     "nash": "4 _6 5 _1 4 5 (6 5) (2×)",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -11768,7 +11798,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 32,
-     "nash": "1 5 6 4 1 5 (2×)",
+     "nash": "1 5 _6 4 _1 5 (2×)",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -11781,7 +11811,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 4,
-     "nash": "Déroulé  : ■ 2× → ■ → ■ → ■ → ■ → ■",
+     "nash": "Déroulé : ■ 2× → ■ → ■ → ■ → ■ → ■",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -11807,7 +11837,7 @@
      "name": "Pont 1",
      "kind": "pont",
      "bars": 24,
-     "nash": "4 6 5\n4 6 5 6 5 4",
+     "nash": "4 6 5\n4 _6 5 6 _5 _4",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -11833,7 +11863,7 @@
      "name": "Refrain 3",
      "kind": "refrain",
      "bars": 4,
-     "nash": "Déroulé  : ■ 2× → ■ → ■ → ■ → ■ → ■",
+     "nash": "Déroulé : ■ 2× → ■ → ■ → ■ → ■ → ■",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -11894,11 +11924,13 @@
    "tips": [
     "Structure de Planning Center (arrangement « Gilbert Chellembrom »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures recalées sur la durée Planning Center (5:18 à 110 BPM) : à vérifier (mode Relever)."
+    "Mesures recalées sur la durée Planning Center (5:18 à 110 BPM) : à vérifier (mode Relever).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree"
+   "barsSrc": "duree",
+   "rev": 1796110963589
   },
   {
    "id": "lib-even-though-i-walk",
@@ -11923,7 +11955,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -11955,7 +11987,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+     "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -11968,7 +12000,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+     "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -11994,7 +12026,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+     "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -12007,7 +12039,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+     "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
      "i0": 7.5,
      "i1": 7.5,
      "call": "",
@@ -12027,7 +12059,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 128.0
+     "t": 128
     },
     {
      "name": "Pont",
@@ -12111,7 +12143,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+     "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -12124,7 +12156,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+     "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -12144,7 +12176,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 256.0
+     "t": 256
     },
     {
      "name": "Pont",
@@ -12261,7 +12293,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 384.0
+     "t": 384
     },
     {
      "name": "Outro",
@@ -12344,7 +12376,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Bethel Music, 67.5 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Bethel Music, 67.5 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -12402,7 +12435,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+       "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -12415,7 +12448,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+       "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -12441,7 +12474,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+       "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -12454,7 +12487,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+       "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
        "i0": 7.5,
        "i1": 7.5,
        "call": "",
@@ -12558,7 +12591,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+       "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -12571,7 +12604,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "6 1 4   6 1 4   3 4 5   6 1 4",
+       "nash": "6 1 4 6 1 4 _3 _4 _5 6 1 4",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -12709,7 +12742,8 @@
      "bpm": 67.5
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-feu-du-fondeur",
@@ -12727,7 +12761,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 14,
-     "nash": "1 7 6 2m7\n5sus 5 5sus 5\n1 7 6 2m7\n1/5 5",
+     "nash": "1 7 6 2m7\n_5sus _5 _5sus _5\n1 7 6 2m7\n1/5 5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -12753,7 +12787,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 14,
-     "nash": "1 7 6 2m7\n5sus 5 5sus 5\n1 7 6 2m7\n1/5 5",
+     "nash": "1 7 6 2m7\n_5sus _5 _5sus _5\n1 7 6 2m7\n1/5 5",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -12835,10 +12869,12 @@
    "drums": [],
    "tips": [
     "Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).",
-    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier."
+    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "refSrc": "std"
+   "refSrc": "std",
+   "rev": 1796110963589
   },
   {
    "id": "lib-firm-foundation",
@@ -12856,7 +12892,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 24,
-     "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers 1  : 4 3 2",
+     "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -12869,7 +12905,7 @@
      "name": "Refrain 1",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 1 6 5 4 6 5 4\n1 1 6 5 4 6 5 1 3 4",
+     "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -12882,7 +12918,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 24,
-     "nash": "1 6 5 2 (2×)\n4 3 6 5 (2×)\nDescente vers 1  : 4 3 2",
+     "nash": "1 6 5 2 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -12895,7 +12931,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 1 6 5 4 6 5 4\n1 1 6 5 4 6 5 1 3 4",
+     "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -12908,7 +12944,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 24,
-     "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers 1  : 4 3 2",
+     "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 4.5,
      "i1": 4.5,
      "call": "",
@@ -12921,7 +12957,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 1 6 5 4 6 5 4\n1 1 6 5 4 6 5 1 3 4",
+     "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -13038,7 +13074,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 24,
-     "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers 1  : 4 3 2",
+     "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -13051,7 +13087,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 24,
-     "nash": "1 1 6 5 4 6 5 4\n1 1 6 5 4 6 5 1 3 4",
+     "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -13103,11 +13139,13 @@
    "tips": [
     "Structure de Planning Center (arrangement « Cody Carnes »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures recalées sur la durée Planning Center (6:18 à 75 BPM) : à vérifier (mode Relever)."
+    "Mesures recalées sur la durée Planning Center (6:18 à 75 BPM) : à vérifier (mode Relever).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree"
+   "barsSrc": "duree",
+   "rev": 1796110963589
   },
   {
    "id": "lib-forever",
@@ -13132,7 +13170,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -13210,7 +13248,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Pré-refrain",
@@ -13249,7 +13287,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.0
+     "t": 200
     },
     {
      "name": "Instrumental",
@@ -13275,7 +13313,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Pont",
@@ -13314,7 +13352,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 280.0
+     "t": 280
     },
     {
      "name": "Pont",
@@ -13353,7 +13391,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320.0
+     "t": 320
     },
     {
      "name": "Vamp",
@@ -13405,7 +13443,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 390.0
+     "t": 390
     }
    ],
    "bass": [
@@ -13704,7 +13742,7 @@
      "sections": null,
      "dur": "≈ 6:43",
      "url": "https://www.multitracks.com/songs/Kari-Jobe/Majestic/Forever-(Live-Version)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -13732,7 +13770,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -13764,7 +13802,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -13816,7 +13854,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -13829,7 +13867,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -13855,7 +13893,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 6,
-     "nash": "5 6 4 1 3",
+     "nash": "5 6 4 _1 _3",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -13868,7 +13906,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -13881,7 +13919,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -13894,7 +13932,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -13907,7 +13945,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 3,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -13933,7 +13971,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+     "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -13995,7 +14033,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Jeremy Riddle »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Jeremy Riddle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Intro, Interlude (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Jeremy Riddle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Intro, Interlude (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -14079,7 +14118,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+       "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -14118,7 +14157,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+       "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -14131,7 +14170,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+       "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -14170,7 +14209,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 6,
-       "nash": "5 6 4 1 3",
+       "nash": "5 6 4 _1 _3",
        "i0": 5,
        "i1": 6.5,
        "call": "",
@@ -14183,7 +14222,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 6,
-       "nash": "5 6 4 1 3",
+       "nash": "5 6 4 _1 _3",
        "i0": 6.5,
        "i1": 8,
        "call": "",
@@ -14222,7 +14261,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 12,
-       "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+       "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -14235,7 +14274,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "1 1 1 3 (1×)\n6 4 3 5 (1) (G) ↶",
+       "nash": "1 1 1 _3 (1×)\n6 4 3 5 (1) (G) ↶",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -14253,10 +14292,11 @@
      "sections": null,
      "dur": "≈ 5:47",
      "url": "https://www.multitracks.com/songs/Jeremy-Riddle/Joy-to-the-World-(Live)/All-Hail-King-Jesus/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-gloire-gloire-gloire",
@@ -14395,20 +14435,20 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 4,
-     "nash": "1 4 1 4 6 4 1",
+     "nash": "1 4 1 _4 6 4 1",
      "i0": 3,
      "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 1 4 6 4 1",
+     "nash": "1 4 1 _4 6 4 1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -14460,7 +14500,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 1 4 6 4 1",
+     "nash": "1 4 1 _4 6 4 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -14512,7 +14552,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 4,
-     "nash": "6 4 1 4 6 4 1",
+     "nash": "6 _4 1 _4 6 _4 1",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -14590,7 +14630,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 1 4 6 4 1",
+     "nash": "1 4 1 _4 6 4 1",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -14603,7 +14643,7 @@
      "name": "Fin",
      "kind": "fin",
      "bars": 2,
-     "nash": "1 4 1 4 6 4 1",
+     "nash": "1 4 1 _4 6 4 1",
      "i0": 3,
      "i1": 2,
      "call": "",
@@ -14639,7 +14679,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Hillsong United, 71 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Hillsong United, 71 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -14658,7 +14699,7 @@
        "name": "Intro",
        "kind": "intro",
        "bars": 4,
-       "nash": "1 4 1 4 6 4 1",
+       "nash": "1 4 1 _4 6 4 1",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -14671,7 +14712,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 1 4 6 4 1",
+       "nash": "1 4 1 _4 6 4 1",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -14723,7 +14764,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 1 4 6 4 1",
+       "nash": "1 4 1 _4 6 4 1",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -14775,7 +14816,7 @@
        "name": "Instrumental",
        "kind": "intro",
        "bars": 4,
-       "nash": "6 4 1 4 6 4 1",
+       "nash": "6 _4 1 _4 6 _4 1",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -14853,7 +14894,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 1 4 6 4 1",
+       "nash": "1 4 1 _4 6 4 1",
        "i0": 4,
        "i1": 4,
        "call": "",
@@ -14866,7 +14907,7 @@
        "name": "Fin",
        "kind": "fin",
        "bars": 2,
-       "nash": "1 4 1 4 6 4 1",
+       "nash": "1 4 1 _4 6 4 1",
        "i0": 3,
        "i1": 2,
        "call": "",
@@ -14884,10 +14925,11 @@
      "sections": null,
      "dur": "≈ 5:58",
      "url": "https://www.multitracks.com/songs/Hillsong-United/People/Good-Grace/",
-     "bpm": 71.0
+     "bpm": 71
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-gratitude-version-a",
@@ -14912,7 +14954,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -14931,7 +14973,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 12,
-     "nash": "À la fin  : 1 5 4 4",
+     "nash": "À la fin : 1 5 4 4",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -14944,7 +14986,7 @@
      "name": "Refrain 1",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 5 4 6 5",
+     "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -14957,7 +14999,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 5 4 6 5",
+     "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -14983,7 +15025,7 @@
      "name": "Couplet 3",
      "kind": "couplet",
      "bars": 12,
-     "nash": "À la fin  : 1 5 4 4",
+     "nash": "À la fin : 1 5 4 4",
      "i0": 4.5,
      "i1": 4.5,
      "call": "",
@@ -14996,7 +15038,7 @@
      "name": "Refrain 1",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 5 4 6 5",
+     "nash": "1 5 _4 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -15009,7 +15051,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 5 4 6 5",
+     "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -15113,7 +15155,7 @@
      "name": "Refrain 1",
      "kind": "refrain",
      "bars": 13,
-     "nash": "1 5 4 6 5",
+     "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -15126,7 +15168,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 14,
-     "nash": "1 5 4 6 5",
+     "nash": "1 5 _4 _6 _5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -15179,7 +15221,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Brandon Lake »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Brandon Lake, 78 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Refrain 2 (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Brandon Lake, 78 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Refrain 2 (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -15211,7 +15254,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 12,
-       "nash": "À la fin  : 1 5 4 4",
+       "nash": "À la fin : 1 5 4 4",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -15224,7 +15267,7 @@
        "name": "Refrain 1",
        "kind": "refrain",
        "bars": 12,
-       "nash": "1 5 4 6 5",
+       "nash": "1 5 _4 _6 _5",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -15237,7 +15280,7 @@
        "name": "Couplet 3",
        "kind": "couplet",
        "bars": 12,
-       "nash": "À la fin  : 1 5 4 4",
+       "nash": "À la fin : 1 5 4 4",
        "i0": 4.5,
        "i1": 4.5,
        "call": "",
@@ -15250,7 +15293,7 @@
        "name": "Refrain 1",
        "kind": "refrain",
        "bars": 12,
-       "nash": "1 5 4 6 5",
+       "nash": "1 5 _4 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -15328,7 +15371,7 @@
        "name": "Refrain 2",
        "kind": "refrain",
        "bars": 12,
-       "nash": "1 5 4 6 5",
+       "nash": "1 5 _4 _6 _5",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -15346,10 +15389,11 @@
      "sections": null,
      "dur": "≈ 5:32",
      "url": "https://www.multitracks.com/songs/Brandon-Lake/House-of-Miracles/Gratitude/",
-     "bpm": 78.0
+     "bpm": 78
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-graves-into-gardens",
@@ -15984,7 +16028,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 5 6 3 (7)",
+     "nash": "_4 5 6 3 (7)",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -15997,7 +16041,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 5 6 3 (7)",
+     "nash": "_4 5 6 3 (7)",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -16088,7 +16132,7 @@
      "name": "Breakdown",
      "kind": "pont",
      "bars": 8,
-     "nash": "4 5 6 3 (7)",
+     "nash": "_4 5 6 3 (7)",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -16140,7 +16184,8 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Phil Wickham »).",
-    "Mesures : song map officielle MultiTracks (Phil Wickham, 102 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Phil Wickham, 102 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -16149,7 +16194,8 @@
     "songID": "10175",
     "url": "https://www.multitracks.com/songs/Phil-Wickham/Living-Hope/Great-Things/",
     "bpm": 102
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-holy-hands",
@@ -16174,7 +16220,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Interlude",
@@ -16755,7 +16801,7 @@
      "sections": null,
      "dur": "≈ 7:02",
      "url": "https://www.multitracks.com/songs/Paul-McClure/After-Your-Heart/Holy-Hands-(Live)/",
-     "bpm": 71.0
+     "bpm": 71
     }
    ],
    "ver": "mt"
@@ -16776,7 +16822,7 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 4,
-     "nash": "1 5 6 4\n3 5 6 7 1 2 1  !",
+     "nash": "1 5 6 4\n3 5 6 7 1 2 _1 !",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -17126,7 +17172,8 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Paul Baloche »).",
-    "Mesures : song map officielle MultiTracks (Paul Baloche, 113.9 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Paul Baloche, 113.9 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -17135,7 +17182,8 @@
     "songID": "1675",
     "url": "https://www.multitracks.com/songs/Paul-Baloche/Paul-Baloche-Live/Hosanna---Praise-is-Rising-(Live)/",
     "bpm": 113.9
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-hosanna-exo",
@@ -17451,7 +17499,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -17464,7 +17512,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -17542,7 +17590,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -17555,7 +17603,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
      "i0": 6.5,
      "i1": 7.5,
      "call": "",
@@ -17568,7 +17616,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 6,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
      "i0": 7.5,
      "i1": 8,
      "call": "",
@@ -17625,7 +17673,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Charity Gayle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Pont (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Charity Gayle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Pont (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -17634,7 +17683,8 @@
     "songID": "21798",
     "url": "https://www.multitracks.com/songs/Charity-Gayle/Endless-Praise/I-Speak-Jesus/",
     "bpm": 74
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-i-thank-god",
@@ -18039,7 +18089,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -18052,7 +18102,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 8.0
+     "t": 8
     },
     {
      "name": "Couplet 1",
@@ -18065,7 +18115,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 16.0
+     "t": 16
     },
     {
      "name": "Couplet 2",
@@ -18078,7 +18128,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 32.0
+     "t": 32
     },
     {
      "name": "Refrain",
@@ -18091,7 +18141,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 48.0
+     "t": 48
     },
     {
      "name": "Refrain B",
@@ -18104,7 +18154,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 64.0
+     "t": 64
     },
     {
      "name": "Refrain B",
@@ -18117,7 +18167,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 72.0
+     "t": 72
     },
     {
      "name": "Vamp",
@@ -18130,7 +18180,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Couplet 3",
@@ -18143,7 +18193,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 82.0
+     "t": 82
     },
     {
      "name": "Refrain",
@@ -18156,7 +18206,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 98.0
+     "t": 98
     },
     {
      "name": "Refrain B",
@@ -18169,7 +18219,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 114.0
+     "t": 114
     },
     {
      "name": "Refrain B",
@@ -18182,7 +18232,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 122.0
+     "t": 122
     },
     {
      "name": "Refrain B",
@@ -18195,7 +18245,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 130.0
+     "t": 130
     },
     {
      "name": "Refrain B",
@@ -18208,7 +18258,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 138.0
+     "t": 138
     },
     {
      "name": "Refrain",
@@ -18221,7 +18271,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 146.0
+     "t": 146
     },
     {
      "name": "Refrain",
@@ -18234,7 +18284,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 162.0
+     "t": 162
     },
     {
      "name": "Refrain B",
@@ -18247,7 +18297,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 178.0
+     "t": 178
     },
     {
      "name": "Refrain B",
@@ -18260,7 +18310,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 186.0
+     "t": 186
     },
     {
      "name": "Refrain B",
@@ -18273,7 +18323,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 194.0
+     "t": 194
     },
     {
      "name": "Refrain B",
@@ -18286,7 +18336,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 202.0
+     "t": 202
     },
     {
      "name": "Fin",
@@ -18299,7 +18349,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 210.0
+     "t": 210
     }
    ],
    "bass": [
@@ -18478,7 +18528,7 @@
      "sections": null,
      "dur": "≈ 3:52",
      "url": "https://www.multitracks.com/songs/Dan-Luiten/Sur-la-terre-(Live)/Il-est-la-vie/",
-     "bpm": 120.0
+     "bpm": 120
     }
    ],
    "ver": "mt"
@@ -18506,7 +18556,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -18965,7 +19015,7 @@
      "sections": null,
      "dur": "≈ 4:38",
      "url": "https://www.multitracks.com/songs/Jesus-Culture/Let-It-Echo/In-The-River/",
-     "bpm": 118.0
+     "bpm": 118
     }
    ],
    "ver": "mt"
@@ -18993,7 +19043,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -19385,7 +19435,7 @@
      "sections": null,
      "dur": "≈ 5:09",
      "url": "https://www.multitracks.com/songs/Impact/Infiniment-grand/Infiniment-grand/",
-     "bpm": 76.0
+     "bpm": 76
     }
    ],
    "ver": "mt"
@@ -20059,7 +20109,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -20137,7 +20187,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 115.0
+     "t": 115
     },
     {
      "name": "Interlude",
@@ -20163,7 +20213,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 155.0
+     "t": 155
     },
     {
      "name": "Pont",
@@ -20202,7 +20252,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 235.0
+     "t": 235
     },
     {
      "name": "Refrain 2",
@@ -20438,7 +20488,7 @@
      "sections": null,
      "dur": "≈ 5:00",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/God-I'm-Just-Grateful/God-I'm-Just-Grateful-(Live)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -20589,7 +20639,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 9,
-     "nash": "2 4 1 5\n2 4 1 6 5",
+     "nash": "2 4 1 5\n2 4 1 _6 5",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -20602,7 +20652,7 @@
      "name": "Refrain 2",
      "kind": "refrain",
      "bars": 9,
-     "nash": "2 4 1 5\n2 4 1 6 5",
+     "nash": "2 4 1 5\n2 4 1 _6 5",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -20654,7 +20704,7 @@
      "name": "Refrain 3",
      "kind": "refrain",
      "bars": 9,
-     "nash": "2 4 1 5\n2 4 1 6 5",
+     "nash": "2 4 1 5\n2 4 1 _6 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -20667,7 +20717,7 @@
      "name": "Refrain 4",
      "kind": "refrain",
      "bars": 9,
-     "nash": "2 4 1 5\n2 4 1 6 5",
+     "nash": "2 4 1 5\n2 4 1 _6 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -20735,10 +20785,12 @@
    "drums": [],
    "tips": [
     "Structure : ordre écrit dans l’arrangement Planning Center.",
-    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier."
+    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "refSrc": "pc"
+   "refSrc": "pc",
+   "rev": 1796110963589
   },
   {
    "id": "lib-jeleve-un-alleluia-raise-a-hal",
@@ -21232,7 +21284,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -21336,7 +21388,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 144.0
+     "t": 144
     },
     {
      "name": "Refrain",
@@ -21388,7 +21440,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 216.0
+     "t": 216
     },
     {
      "name": "Pont 1",
@@ -21479,7 +21531,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 312.0
+     "t": 312
     },
     {
      "name": "Pont 1",
@@ -21557,7 +21609,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 408.0
+     "t": 408
     },
     {
      "name": "Pont 1",
@@ -22005,7 +22057,7 @@
      "sections": null,
      "dur": "≈ 8:30",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/Graves-Into-Gardens/The-Blessing/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
    "ver": "mt"
@@ -22247,7 +22299,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -22494,7 +22546,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 216.0
+     "t": 216
     },
     {
      "name": "Outro",
@@ -22917,7 +22969,7 @@
      "sections": null,
      "dur": "≈ 5:18",
      "url": "https://www.multitracks.com/songs/Dan-Luiten/Seule-ta-grâce/Laissons-entrer/",
-     "bpm": 130.0
+     "bpm": 130
     }
    ],
    "ver": "mt"
@@ -23684,7 +23736,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -24382,7 +24434,7 @@
      "sections": null,
      "dur": "≈ 5:42",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/Lion/LION-(feat.-Chris-Brown-And-Brandon-Lake)/",
-     "bpm": 67.0
+     "bpm": 67
     }
    ],
    "ver": "mt"
@@ -24645,7 +24697,7 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 4,
-     "nash": "4 3 5 3",
+     "nash": "4 3 5 _3",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -24658,7 +24710,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 3 5 3  4 1 5 3\n4 6 5",
+     "nash": "4 3 5 _3 4 1 5 _3\n4 6 5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -24671,7 +24723,7 @@
      "name": "Pré-refrain",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 3.5,
      "i1": 5,
      "call": "",
@@ -24684,7 +24736,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -24697,7 +24749,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 3 5 3  4 1 5 3\n4 6 5",
+     "nash": "4 3 5 _3 4 1 5 _3\n4 6 5",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -24710,7 +24762,7 @@
      "name": "Pré-refrain",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 3.5,
      "i1": 5,
      "call": "",
@@ -24723,7 +24775,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -24736,7 +24788,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -24788,7 +24840,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -24801,7 +24853,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -24840,7 +24892,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -24853,7 +24905,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4  1 5 6 5",
+     "nash": "1 _5 6 4 1 _5 6 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -24914,7 +24966,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Hillsong Worship, 94 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Hillsong Worship, 94 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -24923,7 +24976,8 @@
     "songID": "6067",
     "url": "https://www.multitracks.com/songs/Hillsong-Worship/Let-There-Be-Light/Love-So-Great/",
     "bpm": 94
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-make-room",
@@ -24948,7 +25002,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Refrain",
@@ -25466,7 +25520,7 @@
      "sections": null,
      "dur": "≈ 6:09",
      "url": "https://www.multitracks.com/songs/Community-Music/New/Make-Room-(NEW-Version)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -25494,7 +25548,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet",
@@ -25676,7 +25730,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Pont 1",
@@ -25780,7 +25834,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 360.0
+     "t": 360
     },
     {
      "name": "Pont 2",
@@ -26268,7 +26322,7 @@
      "sections": null,
      "dur": "≈ 8:46",
      "url": "https://www.multitracks.com/songs/Bethel-Music/Marvelous/Marvelous/",
-     "bpm": 68.0
+     "bpm": 68
     }
    ],
    "ver": "mt"
@@ -26289,20 +26343,20 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 2 1 5     } 2×",
+     "nash": "4 _2 1 _5 6\n4 _2 1 5 } 2×",
      "i0": 3,
      "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 2 1 5     } 2×",
+     "nash": "4 _2 1 _5 6\n4 _2 1 5 } 2×",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -26315,7 +26369,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 2 1 5",
+     "nash": "4 _2 1 _5 6\n4 _2 1 5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -26328,7 +26382,7 @@
      "name": "Couplet 3",
      "kind": "couplet",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 1",
+     "nash": "4 _2 1 _5 6\n4 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -26341,7 +26395,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 2 1 5",
+     "nash": "4 _2 1 _5 6\n4 _2 1 5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -26354,7 +26408,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 2 1 5",
+     "nash": "4 _2 1 _5 6\n4 _2 1 5",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -26380,20 +26434,20 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 16,
-     "nash": "1 4 2\n1 3 5 6",
+     "nash": "_1 4 _2\n1 3 _5 6",
      "i0": 5,
      "i1": 7.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 2 1 5 6\n4 2 1 5",
+     "nash": "4 _2 1 _5 6\n4 _2 1 5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -26406,7 +26460,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 8,
-     "nash": "4 2 1 3 5 6",
+     "nash": "4 2 1 3 _5 6",
      "i0": 6,
      "i1": 6,
      "call": "",
@@ -26419,7 +26473,7 @@
      "name": "Breakdown",
      "kind": "pont",
      "bars": 7,
-     "nash": "1 4 2\n1 3 5 6",
+     "nash": "_1 4 _2\n1 3 _5 6",
      "i0": 6,
      "i1": 7.5,
      "call": "",
@@ -26484,7 +26538,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Default Arrangement »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
-    "Mesures : song map officielle MultiTracks (Impact, 70 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Impact, 70 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -26503,7 +26558,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "4 2 1 5 6\n4 2 1 5     } 2×",
+       "nash": "4 _2 1 _5 6\n4 _2 1 5 } 2×",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -26516,7 +26571,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 2 1 5 6\n4 2 1 5",
+       "nash": "4 _2 1 _5 6\n4 _2 1 5",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -26529,7 +26584,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "4 2 1 5 6\n4 1",
+       "nash": "4 _2 1 _5 6\n4 1",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -26542,7 +26597,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 2 1 5 6\n4 2 1 5",
+       "nash": "4 _2 1 _5 6\n4 _2 1 5",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -26555,7 +26610,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 2 1 5 6\n4 2 1 5",
+       "nash": "4 _2 1 _5 6\n4 _2 1 5",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -26568,7 +26623,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 16,
-       "nash": "1 4 2\n1 3 5 6",
+       "nash": "_1 4 _2\n1 3 _5 6",
        "i0": 5,
        "i1": 7.5,
        "call": "",
@@ -26581,7 +26636,7 @@
        "name": "Instrumental",
        "kind": "intro",
        "bars": 8,
-       "nash": "4 2 1 3 5 6",
+       "nash": "4 2 1 3 _5 6",
        "i0": 6,
        "i1": 6,
        "call": "",
@@ -26594,7 +26649,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 7,
-       "nash": "1 4 2\n1 3 5 6",
+       "nash": "_1 4 _2\n1 3 _5 6",
        "i0": 6,
        "i1": 7.5,
        "call": "",
@@ -26607,7 +26662,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 2 1 5 6\n4 2 1 5",
+       "nash": "4 _2 1 _5 6\n4 _2 1 5",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -26625,10 +26680,11 @@
      "sections": null,
      "dur": "≈ 5:36",
      "url": "https://www.multitracks.com/songs/Impact/Sola-Gratia/Merveilleux-nom/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-miracles",
@@ -26653,7 +26709,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -26679,7 +26735,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Interlude",
@@ -26705,7 +26761,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Refrain",
@@ -26744,7 +26800,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Pont",
@@ -26783,7 +26839,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Refrain",
@@ -26822,7 +26878,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320.0
+     "t": 320
     },
     {
      "name": "Pont",
@@ -26861,7 +26917,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 400.0
+     "t": 400
     },
     {
      "name": "Refrain",
@@ -27200,7 +27256,7 @@
      "sections": null,
      "dur": "≈ 8:12",
      "url": "https://www.multitracks.com/songs/Jesus-Culture/Let-It-Echo/Miracles/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -27228,7 +27284,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -27679,7 +27735,7 @@
      "sections": null,
      "dur": "≈ 4:27",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/Graves-Into-Gardens/My-Testimony/",
-     "bpm": 97.0
+     "bpm": 97
     }
    ],
    "ver": "mt"
@@ -27707,7 +27763,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -27733,7 +27789,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Couplet 2",
@@ -27759,7 +27815,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 70.0
+     "t": 70
     },
     {
      "name": "Refrain",
@@ -27785,7 +27841,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 100.0
+     "t": 100
     },
     {
      "name": "Couplet 3",
@@ -27811,7 +27867,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 130.0
+     "t": 130
     },
     {
      "name": "Refrain",
@@ -27837,7 +27893,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Couplet 4",
@@ -27863,7 +27919,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 190.0
+     "t": 190
     },
     {
      "name": "Refrain",
@@ -27889,7 +27945,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 220.0
+     "t": 220
     },
     {
      "name": "Tag",
@@ -27915,7 +27971,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 230.0
+     "t": 230
     }
    ],
    "bass": [
@@ -28207,7 +28263,7 @@
      "sections": null,
      "dur": "≈ 4:06",
      "url": "https://www.multitracks.com/songs/Hillsong-Worship/O-Praise-the-Name-(Anástasis)/O-Praise-The-Name-(Anástasis)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -28280,7 +28336,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 6,
-     "nash": "4 5 6 5 6 7",
+     "nash": "4 5 6 5 _6 _7",
      "i0": 5,
      "i1": 7.5,
      "call": "",
@@ -28386,10 +28442,12 @@
    "drums": [],
    "tips": [
     "Structure : forme standard reconstituée (ni séquence Planning Center ni song map trouvée).",
-    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier."
+    "Grilles de ta fiche. Intensités en arc (couplets bas, refrains qui montent, pont en montée) : **suggestion, à ajuster.** Mesures estimées : à vérifier.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "refSrc": "std"
+   "refSrc": "std",
+   "rev": 1796110963589
   },
   {
    "id": "lib-one-way",
@@ -28414,7 +28472,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -28714,7 +28772,7 @@
      "sections": null,
      "dur": "≈ 3:40",
      "url": "https://www.multitracks.com/songs/Integrity-Worship-Tools/Integrity-Worship-Tools/One-Way/",
-     "bpm": 134.0
+     "bpm": 134
     }
    ],
    "ver": "mt"
@@ -28742,7 +28800,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -28787,7 +28845,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 2 6 5 (2×)",
+     "nash": "4 _3 2 6 5 (2×)",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -28826,7 +28884,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 2 6 5 (2×)",
+     "nash": "4 _3 2 6 5 (2×)",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -28839,7 +28897,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 2 6 5 (2×)",
+     "nash": "4 _3 2 6 5 (2×)",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -28852,7 +28910,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 2 6 5 (2×)",
+     "nash": "4 _3 2 6 5 (2×)",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -28865,7 +28923,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 2 6 5 (2×)",
+     "nash": "4 _3 2 6 5 (2×)",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -28885,7 +28943,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Instrumental",
@@ -28950,7 +29008,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 336.0
+     "t": 336
     },
     {
      "name": "Instrumental",
@@ -28969,7 +29027,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "4 3 2 6 5 (2×)",
+     "nash": "4 _3 2 6 5 (2×)",
      "i0": 6,
      "i1": 6,
      "call": "",
@@ -29031,7 +29089,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Bethel Music, 70 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Bethel Music, 70 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -29102,7 +29161,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 3 2 6 5 (2×)",
+       "nash": "4 _3 2 6 5 (2×)",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -29141,7 +29200,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 3 2 6 5 (2×)",
+       "nash": "4 _3 2 6 5 (2×)",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -29154,7 +29213,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 16,
-       "nash": "4 3 2 6 5 (2×)",
+       "nash": "4 _3 2 6 5 (2×)",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -29167,7 +29226,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "4 3 2 6 5 (2×)",
+       "nash": "4 _3 2 6 5 (2×)",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -29271,7 +29330,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 4,
-       "nash": "4 3 2 6 5 (2×)",
+       "nash": "4 _3 2 6 5 (2×)",
        "i0": 6,
        "i1": 6,
        "call": "",
@@ -29315,10 +29374,11 @@
      "sections": null,
      "dur": "≈ 6:55",
      "url": "https://www.multitracks.com/songs/Bethel-Music/For-The-Sake-Of-The-World/Our-Father/",
-     "bpm": 70.0
+     "bpm": 70
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-personne-nest-comme-lui",
@@ -29343,7 +29403,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -29395,7 +29455,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 80.0
+     "t": 80
     },
     {
      "name": "Couplet",
@@ -29434,7 +29494,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Pont 1",
@@ -29460,7 +29520,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 200.0
+     "t": 200
     },
     {
      "name": "Pont 1",
@@ -29499,7 +29559,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Refrain",
@@ -29551,7 +29611,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 320.0
+     "t": 320
     },
     {
      "name": "Refrain B",
@@ -29590,7 +29650,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 360.0
+     "t": 360
     },
     {
      "name": "Refrain B",
@@ -29629,7 +29689,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 400.0
+     "t": 400
     },
     {
      "name": "Refrain",
@@ -29655,7 +29715,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 440.0
+     "t": 440
     },
     {
      "name": "Outro",
@@ -30039,7 +30099,7 @@
      "sections": null,
      "dur": "≈ 8:18",
      "url": "https://www.multitracks.com/songs/Bethel-Music/We-Must-Respond/No-One-Like-The-Lord-(Live)/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -30053,7 +30113,7 @@
    "bpm": "127",
    "meter": "4/4",
    "lead": "",
-   "dur": "≈ 4:54",
+   "dur": "",
    "fromFiche": true,
    "sections": [
     {
@@ -30067,33 +30127,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
-    },
-    {
-     "name": "Refrain B",
-     "kind": "refrain",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 7.56
-    },
-    {
-     "name": "Refrain B",
-     "kind": "refrain",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 15.12
+     "t": null
     },
     {
      "name": "Couplet 1",
@@ -30106,7 +30140,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 22.68
+     "t": null
     },
     {
      "name": "Couplet 2",
@@ -30119,7 +30153,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 37.8
+     "t": null
     },
     {
      "name": "Pré-refrain",
@@ -30132,7 +30166,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 52.91
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30145,7 +30179,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 56.69
+     "t": null
     },
     {
      "name": "Couplet 3",
@@ -30158,7 +30192,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 71.81
+     "t": null
     },
     {
      "name": "Couplet 4",
@@ -30171,7 +30205,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 86.93
+     "t": null
     },
     {
      "name": "Pré-refrain",
@@ -30184,7 +30218,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 102.05
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30197,7 +30231,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 105.83
+     "t": null
     },
     {
      "name": "Refrain 2",
@@ -30210,7 +30244,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.95
+     "t": null
     },
     {
      "name": "Interlude",
@@ -30223,20 +30257,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 136.06
-    },
-    {
-     "name": "Interlude",
-     "kind": "intro",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 143.62
+     "t": null
     },
     {
      "name": "Pont",
@@ -30249,7 +30270,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 151.18
+     "t": null
     },
     {
      "name": "Pont",
@@ -30262,7 +30283,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 166.3
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30275,7 +30296,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 181.42
+     "t": null
     },
     {
      "name": "Refrain 1",
@@ -30288,7 +30309,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 196.53
+     "t": null
     },
     {
      "name": "Refrain 2",
@@ -30301,7 +30322,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 211.65
+     "t": null
     },
     {
      "name": "Refrain 2",
@@ -30314,36 +30335,10 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 226.77
+     "t": null
     },
     {
-     "name": "Instrumental",
-     "kind": "intro",
-     "bars": 4,
-     "nash": "",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 241.89
-    },
-    {
-     "name": "Instrumental",
-     "kind": "intro",
-     "bars": 4,
-     "nash": "",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 249.45
-    },
-    {
-     "name": "Refrain B",
+     "name": "Post-refrain",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30353,10 +30348,10 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 257.01
+     "t": null
     },
     {
-     "name": "Refrain B",
+     "name": "Post-refrain",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30366,10 +30361,10 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 264.57
+     "t": null
     },
     {
-     "name": "Refrain B",
+     "name": "Post-refrain",
      "kind": "refrain",
      "bars": 4,
      "nash": "6 4 1 5",
@@ -30379,20 +30374,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 272.13
-    },
-    {
-     "name": "Refrain B",
-     "kind": "refrain",
-     "bars": 4,
-     "nash": "6 4 1 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": 279.69
+     "t": null
     },
     {
      "name": "Fin",
@@ -30405,7 +30387,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 287.24
+     "t": null
     }
    ],
    "bass": [
@@ -30452,6 +30434,11 @@
     {
      "id": "pc",
      "label": "Planning Center",
+     "sections": null
+    },
+    {
+     "id": "mt",
+     "label": "MultiTracks · Elevation Worship",
      "sections": [
       {
        "name": "Intro",
@@ -30464,7 +30451,33 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 0
+      },
+      {
+       "name": "Refrain B",
+       "kind": "refrain",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 5.5,
+       "i1": 5.5,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 7.56
+      },
+      {
+       "name": "Refrain B",
+       "kind": "refrain",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 5.5,
+       "i1": 5.5,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 15.12
       },
       {
        "name": "Couplet 1",
@@ -30477,7 +30490,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 22.68
       },
       {
        "name": "Couplet 2",
@@ -30490,7 +30503,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 37.8
       },
       {
        "name": "Pré-refrain",
@@ -30503,7 +30516,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 52.91
       },
       {
        "name": "Refrain 1",
@@ -30516,7 +30529,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 56.69
       },
       {
        "name": "Couplet 3",
@@ -30529,7 +30542,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 71.81
       },
       {
        "name": "Couplet 4",
@@ -30542,7 +30555,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 86.93
       },
       {
        "name": "Pré-refrain",
@@ -30555,7 +30568,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 102.05
       },
       {
        "name": "Refrain 1",
@@ -30568,7 +30581,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 105.83
       },
       {
        "name": "Refrain 2",
@@ -30581,7 +30594,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 120.95
       },
       {
        "name": "Interlude",
@@ -30594,7 +30607,20 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 136.06
+      },
+      {
+       "name": "Interlude",
+       "kind": "intro",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 5.5,
+       "i1": 5.5,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 143.62
       },
       {
        "name": "Pont",
@@ -30607,7 +30633,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 151.18
       },
       {
        "name": "Pont",
@@ -30620,7 +30646,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 166.3
       },
       {
        "name": "Refrain 1",
@@ -30633,7 +30659,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 181.42
       },
       {
        "name": "Refrain 1",
@@ -30646,7 +30672,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 196.53
       },
       {
        "name": "Refrain 2",
@@ -30659,7 +30685,7 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 211.65
       },
       {
        "name": "Refrain 2",
@@ -30672,10 +30698,36 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 226.77
       },
       {
-       "name": "Post-refrain",
+       "name": "Instrumental",
+       "kind": "intro",
+       "bars": 4,
+       "nash": "",
+       "i0": 8,
+       "i1": 8,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 241.89
+      },
+      {
+       "name": "Instrumental",
+       "kind": "intro",
+       "bars": 4,
+       "nash": "",
+       "i0": 8,
+       "i1": 8,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 249.45
+      },
+      {
+       "name": "Refrain B",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
@@ -30685,10 +30737,10 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 257.01
       },
       {
-       "name": "Post-refrain",
+       "name": "Refrain B",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
@@ -30698,20 +30750,33 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 264.57
       },
       {
-       "name": "Post-refrain",
+       "name": "Refrain B",
        "kind": "refrain",
        "bars": 4,
        "nash": "6 4 1 5",
-       "i0": 8,
-       "i1": 8,
-       "call": "",
+       "i0": 4.5,
+       "i1": 4.5,
+       "call": "DRUM",
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 272.13
+      },
+      {
+       "name": "Refrain B",
+       "kind": "refrain",
+       "bars": 4,
+       "nash": "6 4 1 5",
+       "i0": 4.5,
+       "i1": 4.5,
+       "call": "DRUM",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": 279.69
       },
       {
        "name": "Fin",
@@ -30724,21 +30789,16 @@
        "cue": "",
        "note": "",
        "mark": "none",
-       "t": null
+       "t": 287.24
       }
      ],
-     "dur": ""
-    },
-    {
-     "id": "mt",
-     "label": "MultiTracks · Elevation Worship",
-     "sections": null,
      "dur": "≈ 4:54",
      "url": "https://www.multitracks.com/songs/Elevation-Worship/CAN-YOU-IMAGINE-/Praise/",
-     "bpm": 127.0
+     "bpm": 127
     }
    ],
-   "ver": "mt"
+   "ver": "pc",
+   "rev": 1796109897135
   },
   {
    "id": "lib-promises",
@@ -30763,7 +30823,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -30808,7 +30868,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 24,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -30821,7 +30881,7 @@
      "name": "Turnaround",
      "kind": "intro",
      "bars": 6,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -30834,7 +30894,7 @@
      "name": "Turnaround",
      "kind": "intro",
      "bars": 6,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -30873,7 +30933,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 24,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -30886,7 +30946,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 6,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -30899,7 +30959,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 6,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -30912,7 +30972,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 6,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -30925,7 +30985,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 6,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -30938,7 +30998,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 5,
      "i1": 6,
      "call": "",
@@ -30951,7 +31011,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -30964,7 +31024,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6.5,
      "i1": 7,
      "call": "",
@@ -30977,7 +31037,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 7,
      "i1": 8,
      "call": "",
@@ -30990,7 +31050,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 3,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31016,7 +31076,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 24,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -31029,7 +31089,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -31042,7 +31102,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6.5,
      "i1": 7,
      "call": "",
@@ -31055,7 +31115,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 7,
      "i1": 7.5,
      "call": "",
@@ -31068,7 +31128,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+     "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 7.5,
      "i1": 8,
      "call": "",
@@ -31081,7 +31141,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 3,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31107,7 +31167,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 18,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -31120,7 +31180,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31133,7 +31193,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31146,7 +31206,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31159,7 +31219,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31172,7 +31232,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31185,7 +31245,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 18,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -31198,7 +31258,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -31211,7 +31271,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 24,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -31224,7 +31284,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 24,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -31237,7 +31297,7 @@
      "name": "Instrumental",
      "kind": "intro",
      "bars": 24,
-     "nash": "6 4 1 5\n4 1 6 5",
+     "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -31250,7 +31310,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 18,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -31263,7 +31323,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31276,7 +31336,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 6,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -31289,7 +31349,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+     "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -31358,7 +31418,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Maverick City Music, 86 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Vamp, Fin (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Maverick City Music, 86 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Vamp, Fin (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -31429,7 +31490,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 24,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -31442,7 +31503,7 @@
        "name": "Turnaround",
        "kind": "intro",
        "bars": 6,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 4,
        "i1": 4,
        "call": "",
@@ -31455,7 +31516,7 @@
        "name": "Turnaround",
        "kind": "intro",
        "bars": 6,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 4,
        "i1": 4,
        "call": "",
@@ -31494,7 +31555,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 24,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -31507,7 +31568,7 @@
        "name": "Interlude",
        "kind": "intro",
        "bars": 6,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -31520,7 +31581,7 @@
        "name": "Interlude",
        "kind": "intro",
        "bars": 6,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -31533,7 +31594,7 @@
        "name": "Interlude",
        "kind": "intro",
        "bars": 6,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -31546,7 +31607,7 @@
        "name": "Interlude",
        "kind": "intro",
        "bars": 6,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -31559,7 +31620,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 5,
        "i1": 6,
        "call": "",
@@ -31572,7 +31633,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6,
        "i1": 6.5,
        "call": "",
@@ -31585,7 +31646,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6.5,
        "i1": 7,
        "call": "",
@@ -31598,7 +31659,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 7,
        "i1": 8,
        "call": "",
@@ -31611,7 +31672,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 3,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -31637,7 +31698,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 24,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -31650,7 +31711,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6,
        "i1": 6.5,
        "call": "",
@@ -31663,7 +31724,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6.5,
        "i1": 7,
        "call": "",
@@ -31676,7 +31737,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 7,
        "i1": 7.5,
        "call": "",
@@ -31689,7 +31750,7 @@
        "name": "Pont",
        "kind": "pont",
        "bars": 12,
-       "nash": "4 1 6 5\nou  : 3 3 7 1 7 5",
+       "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 7.5,
        "i1": 8,
        "call": "",
@@ -31702,7 +31763,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 3,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -31728,7 +31789,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 18,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -31741,7 +31802,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 18,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -31754,7 +31815,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 12,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -31767,7 +31828,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 18,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -31780,7 +31841,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 6,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -31793,7 +31854,7 @@
        "name": "Instrumental",
        "kind": "intro",
        "bars": 24,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -31806,7 +31867,7 @@
        "name": "Instrumental",
        "kind": "intro",
        "bars": 24,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -31819,7 +31880,7 @@
        "name": "Instrumental",
        "kind": "intro",
        "bars": 24,
-       "nash": "6 4 1 5\n4 1 6 5",
+       "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
        "call": "",
@@ -31832,7 +31893,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 18,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -31845,7 +31906,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 12,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -31858,7 +31919,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 5,
-       "nash": "6 3 4 1 (2×)\n6 5 4 1 (2×)",
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -31889,10 +31950,11 @@
      "sections": null,
      "dur": "≈ 10:37",
      "url": "https://www.multitracks.com/songs/Maverick-City-Music/Maverick-City-Vol.-3,-Part-1/Promises/",
-     "bpm": 86.0
+     "bpm": 86
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-quand-je-contemple",
@@ -31910,7 +31972,7 @@
      "name": "Couplet",
      "kind": "couplet",
      "bars": 9,
-     "nash": "5 1 4\n1 4\n1 3 4 5",
+     "nash": "_5 1 4\n1 4\n1 3 4 5",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -31923,7 +31985,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 6\n2 5 1 2 3",
+     "nash": "4 3 6\n2 5 _1 _2 _3",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -31936,7 +31998,7 @@
      "name": "Couplet",
      "kind": "couplet",
      "bars": 9,
-     "nash": "5 1 4\n1 4\n1 3 4 5",
+     "nash": "_5 1 4\n1 4\n1 3 4 5",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -31949,7 +32011,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 6\n2 5 1 2 3",
+     "nash": "4 3 6\n2 5 _1 _2 _3",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -31962,7 +32024,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 5\n3 6 5 4 3 2 1\n4 5\n1",
+     "nash": "4 5\n3 6 _5 _4 _3 _2 _1\n4 5\n1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -31975,7 +32037,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 12,
-     "nash": "4 5\n3 6 5 4 3 2 1\n4 5\n1",
+     "nash": "4 5\n3 6 _5 _4 _3 _2 _1\n4 5\n1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -31988,7 +32050,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "4 3 6\n2 5 1 2 3",
+     "nash": "4 3 6\n2 5 _1 _2 _3",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -32039,11 +32101,13 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Default Arrangement »).",
-    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**"
+    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "ok"
+   "barsSrc": "ok",
+   "rev": 1796110963589
   },
   {
    "id": "lib-que-ton-regne-vienne",
@@ -32068,7 +32132,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Pré-refrain",
@@ -32094,7 +32158,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Couplet 2",
@@ -32159,7 +32223,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 160.0
+     "t": 160
     },
     {
      "name": "Pont",
@@ -32351,7 +32415,7 @@
      "sections": null,
      "dur": "≈ 3:56",
      "url": "https://www.multitracks.com/songs/Horizon-Louange/Déclaration-Live/Que-ton-règne-vienne-Version-Studio/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
    "ver": "mt"
@@ -32502,7 +32566,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 1 1 1\n6 4 1 5 4 1",
+     "nash": "1 1 1 1\n6 _4 1 5 4 1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -32515,7 +32579,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 1 1 1\n6 4 1 5 4 1",
+     "nash": "1 1 1 1\n6 _4 1 5 4 1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -32632,7 +32696,8 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Phil Wickham »).",
-    "Mesures : song map officielle MultiTracks (Phil Wickham, 86 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Phil Wickham, 86 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -32641,7 +32706,8 @@
     "songID": "19568",
     "url": "https://www.multitracks.com/songs/Phil-Wickham/Hymn-of-Heaven/House-of-the-Lord/",
     "bpm": 86
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-qui-dautre-est-digne-autre-ver",
@@ -33546,7 +33612,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -33689,7 +33755,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192.0
+     "t": 192
     },
     {
      "name": "Pont 2",
@@ -34096,7 +34162,7 @@
      "sections": null,
      "dur": "≈ 7:11",
      "url": "https://www.multitracks.com/songs/Tiffany-Hudson/When-You're-In-The-Room/Room/",
-     "bpm": 65.0
+     "bpm": 65
     }
    ],
    "ver": "mt"
@@ -34124,7 +34190,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -34143,7 +34209,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "(1×)\n1 5 3 4 2 1",
+     "nash": "(1×)\n1 5 _3 4 _2 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -34156,7 +34222,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 6,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -34182,7 +34248,7 @@
      "name": "Couplet 3",
      "kind": "couplet",
      "bars": 6,
-     "nash": "(1×)\n1 5 3 4 2 1",
+     "nash": "(1×)\n1 5 _3 4 _2 1",
      "i0": 4.5,
      "i1": 4.5,
      "call": "",
@@ -34195,7 +34261,7 @@
      "name": "Couplet 4",
      "kind": "couplet",
      "bars": 8,
-     "nash": "(1×)\n1 5 3 4 2 1",
+     "nash": "(1×)\n1 5 _3 4 _2 1",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -34208,7 +34274,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 5,
      "i1": 5,
      "call": "",
@@ -34221,7 +34287,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -34273,7 +34339,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -34286,7 +34352,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -34299,7 +34365,7 @@
      "name": "Tag",
      "kind": "tag",
      "bars": 2,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -34338,7 +34404,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 8,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -34351,7 +34417,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 6,
-     "nash": "6 4 1 3\n6 4 2 1",
+     "nash": "6 4 1 3\n6 4 _2 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -34424,7 +34490,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Phil Wickham, 116 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Phil Wickham, 116 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -34469,7 +34536,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 8,
-       "nash": "(1×)\n1 5 3 4 2 1",
+       "nash": "(1×)\n1 5 _3 4 _2 1",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -34482,7 +34549,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 6,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -34508,7 +34575,7 @@
        "name": "Couplet 3",
        "kind": "couplet",
        "bars": 6,
-       "nash": "(1×)\n1 5 3 4 2 1",
+       "nash": "(1×)\n1 5 _3 4 _2 1",
        "i0": 4.5,
        "i1": 4.5,
        "call": "",
@@ -34521,7 +34588,7 @@
        "name": "Couplet 4",
        "kind": "couplet",
        "bars": 8,
-       "nash": "(1×)\n1 5 3 4 2 1",
+       "nash": "(1×)\n1 5 _3 4 _2 1",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -34534,7 +34601,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 5,
        "i1": 5,
        "call": "",
@@ -34547,7 +34614,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -34599,7 +34666,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -34612,7 +34679,7 @@
        "name": "Refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -34625,7 +34692,7 @@
        "name": "Tag",
        "kind": "tag",
        "bars": 2,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 7,
        "i1": 7,
        "call": "",
@@ -34664,7 +34731,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 8,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -34677,7 +34744,7 @@
        "name": "Post-refrain",
        "kind": "refrain",
        "bars": 6,
-       "nash": "6 4 1 3\n6 4 2 1",
+       "nash": "6 4 1 3\n6 4 _2 1",
        "i0": 5.5,
        "i1": 5.5,
        "call": "",
@@ -34708,10 +34775,11 @@
      "sections": null,
      "dur": "≈ 4:26",
      "url": "https://www.multitracks.com/songs/Phil-Wickham/Song-Of-The-Saints-(Deluxe)/So-So-Good/",
-     "bpm": 116.0
+     "bpm": 116
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-sola-gratia",
@@ -34736,7 +34804,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -35139,7 +35207,7 @@
      "sections": null,
      "dur": "≈ 4:25",
      "url": "https://www.multitracks.com/songs/Impact/Sola-Gratia/Sola-Gratia/",
-     "bpm": 111.0
+     "bpm": 111
     }
    ],
    "ver": "mt"
@@ -35495,7 +35563,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 16,
-     "nash": "1 4 6 5 4",
+     "nash": "1 4 6 5 _4",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -35534,7 +35602,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 14,
-     "nash": "1 4 6 5 4",
+     "nash": "1 4 6 5 _4",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -35648,7 +35716,8 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Phil Wickham, 98 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Phil Wickham, 98 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "refSrc": "mt",
@@ -35657,7 +35726,8 @@
     "songID": "1482",
     "url": "https://www.multitracks.com/songs/Phil-Wickham/The-Ascension/This-Is-Amazing-Grace/",
     "bpm": 98
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-tout-est-accompli",
@@ -35727,7 +35797,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "1 5 6 4 2",
+     "nash": "_1 _5 _6 _4 2",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -35779,7 +35849,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "1 5 6 4 2",
+     "nash": "_1 _5 _6 _4 2",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -35792,7 +35862,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "1 5 6 4 2",
+     "nash": "_1 _5 _6 _4 2",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -35831,7 +35901,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "1 5 6 4 2",
+     "nash": "_1 _5 _6 _4 2",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -35844,7 +35914,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 5,
-     "nash": "1 5 6 4 2",
+     "nash": "_1 _5 _6 _4 2",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -35956,10 +36026,12 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Sophie Bernard »).",
-    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**"
+    "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
-   "pcStructure": true
+   "pcStructure": true,
+   "rev": 1796110963589
   },
   {
    "id": "lib-tremble",
@@ -35984,13 +36056,13 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "6 4 1 3 (1×)",
+     "nash": "6 4 1 _3 (1×)",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -36016,7 +36088,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 4,
-     "nash": "6 4 1 3 (1×)",
+     "nash": "6 4 1 _3 (1×)",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -36259,7 +36331,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Mosaic MSC »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Mosaic MSC, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Refrain (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Mosaic MSC, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Refrain (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -36291,7 +36364,7 @@
        "name": "Couplet 1",
        "kind": "couplet",
        "bars": 8,
-       "nash": "6 4 1 3 (1×)",
+       "nash": "6 4 1 _3 (1×)",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -36317,7 +36390,7 @@
        "name": "Couplet 2",
        "kind": "couplet",
        "bars": 4,
-       "nash": "6 4 1 3 (1×)",
+       "nash": "6 4 1 _3 (1×)",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -36543,10 +36616,11 @@
      "sections": null,
      "dur": "≈ 5:11",
      "url": "https://www.multitracks.com/songs/Mosaic-MSC/Glory-And-Wonder/Tremble/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-tu-es-tres-saint",
@@ -37447,7 +37521,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -37486,7 +37560,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -37499,7 +37573,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 7,
      "i1": 7,
      "call": "",
@@ -37551,7 +37625,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -37564,7 +37638,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -37590,7 +37664,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -37603,7 +37677,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 3 4 1\n4 3 2\n5 5\n3 4 1\n4 3 5 5 1",
+     "nash": "1 3 _4 1\n_4 _3 2\n5 5\n3 4 1\n_4 _3 5 5 1",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -37652,11 +37726,13 @@
    "tips": [
     "Structure de Planning Center (arrangement « Planetshakers »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures recalées sur la durée Planning Center (8:37 à 77 BPM) : à vérifier (mode Relever)."
+    "Mesures recalées sur la durée Planning Center (8:37 à 77 BPM) : à vérifier (mode Relever).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
-   "barsSrc": "duree"
+   "barsSrc": "duree",
+   "rev": 1796110963589
   },
   {
    "id": "lib-way-maker-version-g",
@@ -37681,7 +37757,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -37811,7 +37887,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 240.0
+     "t": 240
     },
     {
      "name": "Refrain",
@@ -38329,7 +38405,7 @@
      "sections": null,
      "dur": "≈ 8:12",
      "url": "https://www.multitracks.com/songs/Leeland/Better-Word/Way-Maker/",
-     "bpm": 68.0
+     "bpm": 68
     }
    ],
    "ver": "mt"
@@ -38402,7 +38478,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 14,
-     "nash": "1 5 6 4 (2×)\n1 3 6 4 1 5",
+     "nash": "1 5 6 4 (2×)\n_1 _3 _6 _4 1 5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -38441,7 +38517,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 14,
-     "nash": "1 5 6 4 (2×)\n1 3 6 4 1 5",
+     "nash": "1 5 6 4 (2×)\n_1 _3 _6 _4 1 5",
      "i0": 6.5,
      "i1": 6.5,
      "call": "",
@@ -38493,7 +38569,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 8,
-     "nash": "1 5 6 4 (2×)\n1 3 6 4 1 5",
+     "nash": "1 5 6 4 (2×)\n_1 _3 _6 _4 1 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -38506,7 +38582,7 @@
      "name": "Refrain",
      "kind": "refrain",
      "bars": 12,
-     "nash": "1 5 6 4 (2×)\n1 3 6 4 1 5",
+     "nash": "1 5 6 4 (2×)\n_1 _3 _6 _4 1 5",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -38584,7 +38660,8 @@
    "drums": [],
    "tips": [
     "Structure de Planning Center (arrangement « Matt Redman »).",
-    "Mesures : song map officielle MultiTracks (Matt Redman, 145 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Matt Redman, 145 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -38593,7 +38670,8 @@
     "songID": "724",
     "url": "https://www.multitracks.com/songs/Matt-Redman/10,000-Reasons/We-Are-The-Free/",
     "bpm": 145
-   }
+   },
+   "rev": 1796110963589
   },
   {
    "id": "lib-with-everything",
@@ -38618,7 +38696,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -39077,7 +39155,7 @@
      "sections": null,
      "dur": "≈ 7:19",
      "url": "https://www.multitracks.com/songs/Hillsong/This-Is-Our-God/With-Everything/",
-     "bpm": 137.0
+     "bpm": 137
     }
    ],
    "ver": "mt"
@@ -39105,13 +39183,13 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
+     "nash": "1 4 3\n4 5 1\n_5 6 5 4\n2 3 5   } 2×",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -39124,7 +39202,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
+     "nash": "1 4 3\n4 5 1\n_5 6 5 4\n2 3 5   } 2×",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -39176,7 +39254,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
+     "nash": "1 4 3\n4 5 1\n_5 6 5 4\n2 3 5   } 2×",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -39189,7 +39267,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
+     "nash": "1 4 3\n4 5 1\n_5 6 5 4\n2 3 5   } 2×",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -39345,7 +39423,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Default Arrangement »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster.**",
-    "Mesures : song map officielle MultiTracks (Hillsong Chapel, 69 BPM), relevée automatiquement le 30.11.2026."
+    "Mesures : song map officielle MultiTracks (Hillsong Chapel, 69 BPM), relevée automatiquement le 30.11.2026.",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -39377,7 +39456,7 @@
        "name": "Couplet",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
+       "nash": "1 4 3\n4 5 1\n_5 6 5 4\n2 3 5   } 2×",
        "i0": 3,
        "i1": 3,
        "call": "",
@@ -39403,7 +39482,7 @@
        "name": "Couplet",
        "kind": "couplet",
        "bars": 8,
-       "nash": "1 4 3\n4 5 1\n5 6 5 4\n2 3 5   } 2×",
+       "nash": "1 4 3\n4 5 1\n_5 6 5 4\n2 3 5   } 2×",
        "i0": 3.5,
        "i1": 3.5,
        "call": "",
@@ -39434,10 +39513,11 @@
      "sections": null,
      "dur": "≈ 5:35",
      "url": "https://www.multitracks.com/songs/Hillsong-Chapel/Amazing-Grace/Worthy-Is-The-Lamb/",
-     "bpm": 69.0
+     "bpm": 69
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-worthy-of-it-all-version-g",
@@ -39724,7 +39804,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -39906,7 +39986,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 256.0
+     "t": 256
     },
     {
      "name": "Instrumental",
@@ -40659,7 +40739,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Intro",
@@ -40776,7 +40856,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Couplet 2",
@@ -40997,7 +41077,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 360.0
+     "t": 360
     },
     {
      "name": "Instrumental",
@@ -41211,7 +41291,7 @@
      "sections": null,
      "dur": "≈ 7:21",
      "url": "https://www.multitracks.com/songs/Alessandro-Vilas-Boas/Yeshua/Yeshua/",
-     "bpm": 68.0
+     "bpm": 68
     }
    ],
    "ver": "mt"
@@ -41239,7 +41319,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -41258,20 +41338,20 @@
      "name": "Pré-refrain 1",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+     "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
      "i0": 7,
      "i1": 8,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 40.0
+     "t": 40
     },
     {
      "name": "Pré-refrain 2",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+     "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
      "i0": 7,
      "i1": 8,
      "call": "",
@@ -41317,7 +41397,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Refrain 1",
@@ -41349,20 +41429,20 @@
      "name": "Pré-refrain 1",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+     "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
      "i0": 7,
      "i1": 8,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 180.0
+     "t": 180
     },
     {
      "name": "Pré-refrain 2",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+     "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
      "i0": 8,
      "i1": 8,
      "call": "",
@@ -41375,7 +41455,7 @@
      "name": "Pré-refrain 1",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+     "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
      "i0": 7,
      "i1": 8,
      "call": "",
@@ -41388,14 +41468,14 @@
      "name": "Pré-refrain 2",
      "kind": "prerefrain",
      "bars": 4,
-     "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+     "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
      "i0": 7,
      "i1": 8,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 220.0
+     "t": 220
     },
     {
      "name": "Refrain 1",
@@ -41421,7 +41501,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 260.0
+     "t": 260
     },
     {
      "name": "Tag",
@@ -41484,7 +41564,8 @@
    "tips": [
     "Structure de Planning Center (arrangement « Chris Tomlin »).",
     "Grilles de ta fiche quand elle existe, sinon celles de Planning Center. **Intensités en arc : suggestion, à ajuster. Mesures estimées : à vérifier.**",
-    "Mesures : song map officielle MultiTracks (Chris Tomlin, 72 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Post-refrain (absentes de la song map ou pas en mesures entières)."
+    "Mesures : song map officielle MultiTracks (Chris Tomlin, 72 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Post-refrain (absentes de la song map ou pas en mesures entières).",
+    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
    ],
    "next": "",
    "pcStructure": true,
@@ -41594,7 +41675,7 @@
        "name": "Pré-refrain",
        "kind": "prerefrain",
        "bars": 4,
-       "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+       "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
        "i0": 7,
        "i1": 8,
        "call": "",
@@ -41607,7 +41688,7 @@
        "name": "Pré-refrain",
        "kind": "prerefrain",
        "bars": 4,
-       "nash": "4 6 5 6 5 4\n4 6 5 6 5 (2)",
+       "nash": "4 _6 5 6 5 4\n4 6 5 6 5 (2)",
        "i0": 8,
        "i1": 8,
        "call": "",
@@ -41651,10 +41732,11 @@
      "sections": null,
      "dur": "≈ 5:06",
      "url": "https://www.multitracks.com/songs/Chris-Tomlin/Always/Holy-Forever/",
-     "bpm": 72.0
+     "bpm": 72
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796110963589
   },
   {
    "id": "lib-a-lagneau-de-dieu",
@@ -41822,7 +41904,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -41926,7 +42008,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 120.0
+     "t": 120
     },
     {
      "name": "Pont",
@@ -41991,7 +42073,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 180.0
+     "t": 180
     },
     {
      "name": "Outro",
@@ -42309,7 +42391,7 @@
      "sections": null,
      "dur": "≈ 3:48",
      "url": "https://www.multitracks.com/songs/Phil-Wickham/Response/At-Your-Name/",
-     "bpm": 84.0
+     "bpm": 84
     }
    ],
    "ver": "mt"
@@ -42662,7 +42744,7 @@
      "cue": "",
      "note": "",
      "mark": "fill",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 1",
@@ -43524,7 +43606,7 @@
      "sections": null,
      "dur": "≈ 7:42",
      "url": "https://www.multitracks.com/songs/Bethel-Music/Victory/Raise-a-Hallelujah/",
-     "bpm": 82.0
+     "bpm": 82
     }
    ],
    "ver": "mt"
@@ -43551,7 +43633,7 @@
      "cue": "",
      "note": "toms seuls, pas de CC",
      "mark": "stop",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Refrain",
@@ -43925,7 +44007,7 @@
      "cue": "",
      "note": "sans batterie",
      "mark": "none",
-     "t": 0.0
+     "t": 0
     },
     {
      "name": "Couplet 2",
@@ -44451,7 +44533,7 @@
      "sections": null,
      "dur": "≈ 5:47",
      "url": "https://www.multitracks.com/songs/Jeremy-Riddle/Joy-to-the-World-(Live)/All-Hail-King-Jesus/",
-     "bpm": 74.0
+     "bpm": 74
     }
    ],
    "ver": "mt"

@@ -9,6 +9,9 @@ function toChords(str,key){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,
  if(!q&&!acc&&(d===2||d===3||d===6))qu='m';if(!q&&!acc&&d===7)qu='°';if(q==='⁹')qu='(9)';
  return r+qu+(sl?'/'+d2n(key,+d2,(a2==='♭'||a2==='b')?'b':(a2?'#':'')):'')})}
 const show=(s,k)=>chords?toChords(s,k):String(s??'');
+// accents : « _5 » = 5 souligné (comme sur les fiches). À appliquer sur du texte DÉJÀ échappé.
+// Les accents qui se suivent partagent un même trait : « 4 5 _1 _3 _6 _5 » -> 4 5 <u>1 3 6 5</u>
+function ACC(h){return String(h).replace(/_([^\s()_<>]+)((?:[ \u00a0]+_[^\s()_<>]+)*)/g,(m,a,b)=>`<u class="acc">${a}${b.replace(/_/g,'')}</u>`)}
 function relTable(song){const base=[1,2,3,4,5,6,7].map(d=>[String(d),toChords(String(d),song.key)]);const extra=new Set();
  const all=[...song.sections.map(x=>x.nash),...song.bass.map(b=>b[1]),...(song.intro?song.intro.chords:[])].join(' ');
  (all.match(TOK)||[]).forEach(t=>{if(/[\/♭b#♯m°⁹9]|maj|sus/.test(t)&&!/^[1-7]$/.test(t))extra.add(t)});
