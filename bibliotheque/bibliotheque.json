@@ -1,5 +1,5 @@
 {
- "version": 17,
+ "version": 18,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -17500,7 +17500,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -17513,7 +17513,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -17591,7 +17591,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -17604,7 +17604,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
      "i0": 6.5,
      "i1": 7.5,
      "call": "",
@@ -17617,7 +17617,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 6,
-     "nash": "1 6 4 1\n2e bout : 1 _7 _3 6\n_5 _1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
      "i0": 7.5,
      "i1": 8,
      "call": "",
@@ -17674,8 +17674,7 @@
    "tips": [
     "Structure : song map MultiTracks de la version de référence (pas de séquence dans Planning Center).",
     "Intensités en arc : suggestion, à ajuster.",
-    "Mesures : song map officielle MultiTracks (Charity Gayle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Pont (absentes de la song map ou pas en mesures entières).",
-    "Accents (degrés soulignés) repris de la fiche Word, 01.12.2026."
+    "Mesures : song map officielle MultiTracks (Charity Gayle, 74 BPM), relevée automatiquement le 30.11.2026 — à vérifier : Pont (absentes de la song map ou pas en mesures entières)."
    ],
    "next": "",
    "refSrc": "mt",
@@ -17685,7 +17684,7 @@
     "url": "https://www.multitracks.com/songs/Charity-Gayle/Endless-Praise/I-Speak-Jesus/",
     "bpm": 74
    },
-   "rev": 1796110963589
+   "rev": 1796113960364
   },
   {
    "id": "lib-i-thank-god",
