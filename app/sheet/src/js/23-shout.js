@@ -1,9 +1,9 @@
-// ---------- « Vas-y Mic » : message géant chez tous les musiciens ----------
+// ---------- message géant chez les musiciens (réception seulement : plus de bouton côté MD) ----------
 const SHOUT='🔥 Vas-y Mic, envoie du pâté, faut que ça masse là !';
 function showShout(t){const el=$('#shout');if(!el)return;el.textContent=t||SHOUT;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),4500)}
 function sendShout(){showShout(SHOUT);if(room&&!viewer)try{room.emit('shout',{txt:SHOUT})}catch(e){}}
 function startNext(){const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(n)liveStart(n.id)}
-$('#hNextSong').onclick=startNext;$('#hGlideEnd').onclick=glideEnd;$('#hShout').onclick=sendShout;$('#hGlide').onclick=glideNext;
+$('#hNextSong').onclick=startNext;$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
 const PRESETS=[['Intense',[[1,'6 3 5 2'],[2,'6 5 1/3 4'],[3,'2 6 1 5'],[4,'2 6 5 5']]],['Pas trop intense',[[6,'4 6 1 5'],[7,'4 1 5 6'],[8,'4 1 5 2']]],['Plein d\'espoir',[[11,'1 2 6 4'],[12,'1/3 4 6 5'],[13,'1 6 5 4'],[14,'1 4 1/3 4']]]];
 function impTokens(){return (live.impro||'').split(' ').filter(Boolean)}
 function impSet(t){live.impro=t.join(' ').slice(0,80);impPaintPad();paintImpro();if(room&&!live.follow&&!viewer)try{room.emit('impro',{id:live.id,impro:live.impro})}catch(e){}}
