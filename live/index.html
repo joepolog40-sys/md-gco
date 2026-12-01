@@ -1138,7 +1138,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-listen]');
  ensureAC();buildFx().then(()=>{const F=FXB[k];playSub(ac.currentTime+.05+(F?F.hit:0),k)})});
 
 // ---------- Guide vocal (façon MultiTracks) : annonce la section suivante 1 mesure avant, décompte vocal possible ----------
-var GUIDE=Object.assign({on:true,vol:.9,cnt:true,voice:'tom',notes:false,vcAll:true,d2:1},(g=>{if(g&&!g.d2){g.vcAll=true;g.notes=false;g.d2=1}return g})(LS.get('guide'))||{}),GBUF={},gReady=false,gBusy=false;
+var GUIDE=Object.assign({on:true,vol:.9,cnt:true,voice:'tom',notes:false,vcAll:!viewer,d2:1,d3:1},(g=>{if(g&&!g.d2){g.vcAll=true;g.notes=false;g.d2=1}if(g&&!g.d3){if(viewer)g.vcAll=false;g.d3=1}return g})(LS.get('guide'))||{}),GBUF={},gReady=false,gBusy=false;
 async function buildGuide(){if(gReady||gBusy||!window.GSAMP||!ac)return;gBusy=true;try{for(const v of Object.keys(GSAMP)){GBUF[v]={};for(const[k,b64]of Object.entries(GSAMP[v])){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const buf=await ac.decodeAudioData(u.buffer);const d=buf.getChannelData(0);let o=0;while(o<d.length&&Math.abs(d[o])<.03)o++;let pc=0;if(/^n\d$/.test(k)){const sr=buf.sampleRate,w=Math.round(sr*.005),end=Math.min(d.length,o+Math.round(sr*.4)),env=[];for(let i=o;i<end;i+=w){let a=0;for(let j=i;j<Math.min(end,i+w);j++)a+=d[j]*d[j];env.push(Math.sqrt(a/w))}const pk=Math.max(...env);const i50=env.findIndex(x=>x>=.5*pk);pc=Math.min(.12,Math.max(0,i50*w/sr-.01))}GBUF[v][k]={buf,off:Math.max(0,o/buf.sampleRate-.004),pc}}}gReady=true;preloadNotes()}catch(e){}gBusy=false}
 var GRATE=1;// voix à vitesse normale (bien compréhensible) ; accélérée seulement si l'annonce ne tient pas avant le décompte
 const GFAST=1.35;// limite d'accélération
@@ -1431,7 +1431,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=125;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=126;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
