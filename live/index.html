@@ -943,7 +943,7 @@ function renderArc(si){const el=document.querySelector(`.arc[data-arc="${si}"]`)
 function restoreHere(){const h=LS.get('here',{});Object.entries(h).forEach(([id,i])=>{document.querySelectorAll(`#${id} .blk`).forEach(b=>b.classList.toggle('here',+b.dataset.i===i))})}
 let io=null;function observe(){if(!('IntersectionObserver' in window))return;if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cur=en.target.id;markNav()}}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section.song').forEach(s=>io.observe(s))}
 function markNav(){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.id===(viewer?cur:ownView)))}
-function renderAll(){try{const d=state.meta&&state.meta.date;document.title='MD · '+(d?d.replace(/^./,c=>c.toUpperCase()):'Louange')}catch(e){}renderHead();renderOverview();renderSide();$('#songs').innerHTML=state.songs.map(songHTML).join('');restoreHere();observe();applySel();fitSoon();if(live.on)liveDraw(true)}
+function renderAll(){try{padSyncMD()}catch(e){}try{const d=state.meta&&state.meta.date;document.title='MD · '+(d?d.replace(/^./,c=>c.toUpperCase()):'Louange')}catch(e){}renderHead();renderOverview();renderSide();$('#songs').innerHTML=state.songs.map(songHTML).join('');restoreHere();observe();applySel();fitSoon();if(live.on)liveDraw(true)}
 // ---------- events ----------
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest('main,header'))return;
  if(t.dataset.f){pushUndo();let v=t.value;if(t.dataset.num)v=clamp(num(v),0,t.dataset.f.endsWith('bars')?999:10);setP(t.dataset.f,v);commit();
@@ -1243,7 +1243,7 @@ function padUI(){return `<span class="clk"><button data-pad="on" class="${PAD.on
 function padToggle(){PAD.on=!PAD.on;LS.set('pad',PAD);if(PAD.on){ensureAC();const s=live.on&&!live.follow?state.songs[live.si]:state.songs.find(x=>x.id===(viewer?selId:ownView));if(s)padSwitch(s.key,ac.currentTime+.05);if(!live.on)setTimeout(()=>{if(!live.on)padStop(3)},6000)}else padStop(2.5);paintClk()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pad="on"]');if(b)padToggle()});
 document.addEventListener('change',e=>{const b=e.target.closest('[data-pad="when"]');if(!b)return;PAD.when=b.value;LS.set('pad',PAD)});
-document.addEventListener('input',e=>{const b=e.target.closest('[data-pad="vol"],[data-pad="bright"]');if(!b)return;PAD[b.dataset.pad]=+b.value;LS.set('pad',PAD);if(ac&&BUS.pad)BUS.pad.g.gain.value=PAD.vol;if(b.dataset.pad==='bright')padBright(padCur)});
+document.addEventListener('input',e=>{const b=e.target.closest('[data-pad="vol"],[data-pad="bright"]');if(!b)return;PAD[b.dataset.pad]=+b.value;if(b.dataset.pad==='bright'){if(viewer)PAD.ub=true;else padSyncMD()}LS.set('pad',PAD);if(ac&&BUS.pad)BUS.pad.g.gain.value=PAD.vol;if(b.dataset.pad==='bright')padBright(padCur)});
 function guideBeat(t,s,si,sec,bar,beat){if(!GUIDE.on||!gReady)return;const q=s.sections[sec],bars=+q.bars||1,bpb=live.bpb;if(bar===0&&beat===0&&bars>1)live.gSaid=null;
  const early=GUIDE.vcAll&&bars>=2;
  if(early&&bar===bars-2){const N=gNext(s,si,sec);if(!N.q&&!N.song)return;const key=[si,sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|');if(live.gSaid===key)return;
@@ -1296,6 +1296,12 @@ window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.cl
 
 
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&editing){e.preventDefault();$('#bUndo').click()}},true);
+// brillance du pad : les musiciens prennent celle de la feuille MD, tant qu'ils ne l'ont pas changée eux-mêmes
+let padSyncT=null;
+function padSyncMD(){try{if(!state.meta)return;
+ if(!viewer){if(state.meta.padBright!==PAD.bright){state.meta.padBright=PAD.bright;clearTimeout(padSyncT);padSyncT=setTimeout(commit,600)}return}
+ const v=state.meta.padBright;if(PAD.ub||typeof v!=='number'||v===PAD.bright)return;PAD.bright=v;padBright(padCur);document.querySelectorAll('[data-pad="bright"]').forEach(x=>{x.value=v})}catch(e){}}
+
 // ---------- LIVE ----------
 var live={on:false,id:null,sec:0,bar:0,beat:0,count:0,bpm:80,bpb:4,t0:0,n:0,tm:null,loops:LS.get('loops',{}),wl:null};
 const bpmOf=s=>num(String(s.bpm).split(' ')[0])||80;
@@ -1443,7 +1449,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=130;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=131;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}

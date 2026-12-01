@@ -24,7 +24,7 @@ function padUI(){return `<span class="clk"><button data-pad="on" class="${PAD.on
 function padToggle(){PAD.on=!PAD.on;LS.set('pad',PAD);if(PAD.on){ensureAC();const s=live.on&&!live.follow?state.songs[live.si]:state.songs.find(x=>x.id===(viewer?selId:ownView));if(s)padSwitch(s.key,ac.currentTime+.05);if(!live.on)setTimeout(()=>{if(!live.on)padStop(3)},6000)}else padStop(2.5);paintClk()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pad="on"]');if(b)padToggle()});
 document.addEventListener('change',e=>{const b=e.target.closest('[data-pad="when"]');if(!b)return;PAD.when=b.value;LS.set('pad',PAD)});
-document.addEventListener('input',e=>{const b=e.target.closest('[data-pad="vol"],[data-pad="bright"]');if(!b)return;PAD[b.dataset.pad]=+b.value;LS.set('pad',PAD);if(ac&&BUS.pad)BUS.pad.g.gain.value=PAD.vol;if(b.dataset.pad==='bright')padBright(padCur)});
+document.addEventListener('input',e=>{const b=e.target.closest('[data-pad="vol"],[data-pad="bright"]');if(!b)return;PAD[b.dataset.pad]=+b.value;if(b.dataset.pad==='bright'){if(viewer)PAD.ub=true;else padSyncMD()}LS.set('pad',PAD);if(ac&&BUS.pad)BUS.pad.g.gain.value=PAD.vol;if(b.dataset.pad==='bright')padBright(padCur)});
 function guideBeat(t,s,si,sec,bar,beat){if(!GUIDE.on||!gReady)return;const q=s.sections[sec],bars=+q.bars||1,bpb=live.bpb;if(bar===0&&beat===0&&bars>1)live.gSaid=null;
  const early=GUIDE.vcAll&&bars>=2;
  if(early&&bar===bars-2){const N=gNext(s,si,sec);if(!N.q&&!N.song)return;const key=[si,sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|');if(live.gSaid===key)return;
@@ -77,3 +77,8 @@ window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.cl
 
 
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&editing){e.preventDefault();$('#bUndo').click()}},true);
+// brillance du pad : les musiciens prennent celle de la feuille MD, tant qu'ils ne l'ont pas changée eux-mêmes
+let padSyncT=null;
+function padSyncMD(){try{if(!state.meta)return;
+ if(!viewer){if(state.meta.padBright!==PAD.bright){state.meta.padBright=PAD.bright;clearTimeout(padSyncT);padSyncT=setTimeout(commit,600)}return}
+ const v=state.meta.padBright;if(PAD.ub||typeof v!=='number'||v===PAD.bright)return;PAD.bright=v;padBright(padCur);document.querySelectorAll('[data-pad="bright"]').forEach(x=>{x.value=v})}catch(e){}}
