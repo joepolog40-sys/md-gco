@@ -535,3 +535,4 @@ u.acc{text-decoration:underline;text-decoration-thickness:.13em;text-underline-o
 .rst.st-ref{color:#4cc38a;border-color:#2e6b4f;background:#173326}
 .rst.st-mod{color:var(--gold);border-color:#7a6227;background:#33291a}
 .rst.st-perso{color:#9aa4b2;border-color:#3a414d;background:#20252d}
+.edref.percall{appearance:auto;max-width:210px}

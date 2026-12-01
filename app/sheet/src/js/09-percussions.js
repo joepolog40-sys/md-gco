@@ -97,3 +97,11 @@ document.addEventListener('input',e=>{const f=e.target.closest('[data-perc="fx"]
 document.addEventListener('click',e=>{const b=e.target.closest('[data-listen]');if(!b)return;e.preventDefault();e.stopPropagation();if(live.on){toast('Écoute impossible pendant le live');return}const k=b.dataset.k;
  if(b.dataset.listen==='perc'){previewPerc(k,+b.dataset.s||0);return}
  ensureAC();buildFx().then(()=>{const F=FXB[k];playSub(ac.currentTime+.05+(F?F.hit:0),k)})});
+
+// 🥁 percus sur tout le chant : un même motif partout, ou « auto » selon le type et l'intensité de chaque section
+const PAUTO={intro:'shk8',couplet:'shk8',prerefrain:'shk16',refrain:'combo',pont:'shk16f',tag:'combo',fin:'none'};
+function percAuto(q){const k=PAUTO[q.kind]||'shk8';if(k==='none')return null;const i=Math.max(+q.i0||0,+q.i1||0);if(i<3.5&&q.kind!=='refrain')return null;if(q.kind==='refrain'&&i<5)return 'shk16';return k}
+function percAllSel(si){if(viewer)return '';return `<select class="edref percall" data-percall="${si}" title="Mettre les percus sur toutes les sections du chant"><option value="">🥁 Percus du chant…</option><option value="auto">✨ Auto selon les sections</option>${Object.entries(PATS).filter(([k])=>k!=='none').map(([k,v])=>`<option value="${k}">Partout : ${v.n}</option>`).join('')}<option value="none">✕ Aucune percu</option></select>`}
+document.addEventListener('change',e=>{const t=e.target.closest('[data-percall]');if(!t||!t.value)return;const si=+t.dataset.percall,s=state.songs[si];if(!s)return;pushUndo();let n=0;
+ s.sections.forEach(q=>{const k=t.value==='auto'?percAuto(q):t.value==='none'?null:t.value;if(k){q.perc=k;n++}else delete q.perc});
+ commit();renderSong(si);toast(t.value==='none'?'🥁 Percus retirées de tout le chant':`🥁 Percus sur ${n} section${n>1?'s':''} sur ${s.sections.length} (Ctrl+Z pour annuler)`)});

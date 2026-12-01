@@ -665,6 +665,7 @@ u.acc{text-decoration:underline;text-decoration-thickness:.13em;text-underline-o
 .rst.st-ref{color:#4cc38a;border-color:#2e6b4f;background:#173326}
 .rst.st-mod{color:var(--gold);border-color:#7a6227;background:#33291a}
 .rst.st-perso{color:#9aa4b2;border-color:#3a414d;background:#20252d}
+.edref.percall{appearance:auto;max-width:210px}
 </style>
 </head>
 <body>
@@ -921,7 +922,7 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
    <div><label>BPM</label><input data-f="${P}.bpm" value="${esc(s.bpm)}"></div><div><label>Durée</label><input data-f="${P}.dur" value="${esc(s.dur)}"></div>
    <div style="grid-column:1/-1"><label>Version / référence</label><input data-f="${P}.ref" value="${esc(s.ref)}"></div><div style="grid-column:1/-1"><label>Moment du culte</label><input data-f="${P}.slot" value="${esc(s.slot)}"></div>${verUI(s,si)}</div>`:'';
  return `<section class="song" id="${s.id}" data-si="${si}">
- <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${viewer?'':`<span class="rsts" data-rsts="${esc(s.id)}">${RSTC[s.id]?RSTC[s.id].h:''}</span>`}${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}${resetBtn(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
+ <div class="sh"><div class="n">${s.n}</div><div><h2>${esc(s.title)} ${viewer?'':`<span class="rsts" data-rsts="${esc(s.id)}">${RSTC[s.id]?RSTC[s.id].h:''}</span>`}${editing?`<button class="edone" data-edclose="1">✓ Terminer</button>${refBtn(si)}${resetBtn(si)}${percAllSel(si)}`:`<button class="ico songedit" data-edsong="${s.id}" title="Modifier le chant (titre, tona, BPM, grille, batterie, tips, sections)">✏️</button>`}</h2><div class="o">${s.orig?esc(s.orig)+' · ':''}${esc(s.ref)}</div></div>
   <div class="badges"><div class="badge"><small>Tona</small><span class="big">${esc(s.key)}</span></div>${editing?`<div class="badge bpmed"><small>BPM</small><div class="bstep"><button data-act="bpm" data-s="${si}" data-d="-1">−</button><span class="big">${esc(String(s.bpm).match(/\d+/)?.[0]||'')}</span><button data-act="bpm" data-s="${si}" data-d="1">+</button></div></div>`:`<div class="badge"><small>BPM</small><span class="big">${esc(String(s.bpm).split(' ')[0])}</span></div>`}
    ${verBadge(s,si)}<div class="badge cinb"><small>Décompte au début</small><select data-cin="${si}">${CINO(s.cin,'général ('+(CIN()?CIN()+' mes.':'aucun')+')')}</select></div><div class="badge bdur"><small>Durée</small><span class="big" style="font-size:22px">${esc(String(s.dur).replace('≈ ',''))}</span></div>
    </div></div>
@@ -1136,6 +1137,14 @@ document.addEventListener('input',e=>{const f=e.target.closest('[data-perc="fx"]
 document.addEventListener('click',e=>{const b=e.target.closest('[data-listen]');if(!b)return;e.preventDefault();e.stopPropagation();if(live.on){toast('Écoute impossible pendant le live');return}const k=b.dataset.k;
  if(b.dataset.listen==='perc'){previewPerc(k,+b.dataset.s||0);return}
  ensureAC();buildFx().then(()=>{const F=FXB[k];playSub(ac.currentTime+.05+(F?F.hit:0),k)})});
+
+// 🥁 percus sur tout le chant : un même motif partout, ou « auto » selon le type et l'intensité de chaque section
+const PAUTO={intro:'shk8',couplet:'shk8',prerefrain:'shk16',refrain:'combo',pont:'shk16f',tag:'combo',fin:'none'};
+function percAuto(q){const k=PAUTO[q.kind]||'shk8';if(k==='none')return null;const i=Math.max(+q.i0||0,+q.i1||0);if(i<3.5&&q.kind!=='refrain')return null;if(q.kind==='refrain'&&i<5)return 'shk16';return k}
+function percAllSel(si){if(viewer)return '';return `<select class="edref percall" data-percall="${si}" title="Mettre les percus sur toutes les sections du chant"><option value="">🥁 Percus du chant…</option><option value="auto">✨ Auto selon les sections</option>${Object.entries(PATS).filter(([k])=>k!=='none').map(([k,v])=>`<option value="${k}">Partout : ${v.n}</option>`).join('')}<option value="none">✕ Aucune percu</option></select>`}
+document.addEventListener('change',e=>{const t=e.target.closest('[data-percall]');if(!t||!t.value)return;const si=+t.dataset.percall,s=state.songs[si];if(!s)return;pushUndo();let n=0;
+ s.sections.forEach(q=>{const k=t.value==='auto'?percAuto(q):t.value==='none'?null:t.value;if(k){q.perc=k;n++}else delete q.perc});
+ commit();renderSong(si);toast(t.value==='none'?'🥁 Percus retirées de tout le chant':`🥁 Percus sur ${n} section${n>1?'s':''} sur ${s.sections.length} (Ctrl+Z pour annuler)`)});
 
 // ---------- Guide vocal (façon MultiTracks) : annonce la section suivante 1 mesure avant, décompte vocal possible ----------
 var GUIDE=Object.assign({on:true,vol:.9,cnt:true,voice:'tom',notes:false,vcAll:!viewer,d2:1,d3:1},(g=>{if(g&&!g.d2){g.vcAll=true;g.notes=false;g.d2=1}if(g&&!g.d3){if(viewer)g.vcAll=false;g.d3=1}return g})(LS.get('guide'))||{}),GBUF={},gReady=false,gBusy=false;
@@ -1431,7 +1440,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=126;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=127;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
