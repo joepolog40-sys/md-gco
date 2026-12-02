@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -17414,7 +17414,7 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 6,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -17427,7 +17427,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -17440,7 +17440,7 @@
      "name": "Couplet 2",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 3.5,
      "i1": 3.5,
      "call": "",
@@ -17466,7 +17466,7 @@
      "name": "Couplet 3",
      "kind": "couplet",
      "bars": 8,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 4.5,
      "i1": 4.5,
      "call": "",
@@ -17557,7 +17557,7 @@
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 6,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -17570,7 +17570,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 4,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -17583,7 +17583,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 4,
-     "nash": "1 6 4",
+     "nash": "1 6 4 1",
      "i0": 4,
      "i1": 4,
      "call": "",
@@ -17689,7 +17689,7 @@
     "url": "https://www.multitracks.com/songs/Charity-Gayle/Endless-Praise/I-Speak-Jesus/",
     "bpm": 74
    },
-   "rev": 1796113960364
+   "rev": 1796221269353
   },
   {
    "id": "lib-i-thank-god",
