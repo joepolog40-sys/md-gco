@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30139,7 +30139,7 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 3,
      "i1": 3,
      "call": "",
@@ -30153,7 +30153,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -30167,7 +30167,7 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -30231,7 +30231,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "combo"
+     "perc": "shk16f"
     },
     {
      "name": "Couplet 3",
@@ -30287,7 +30287,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "combo"
+     "perc": "shk16f"
     },
     {
      "name": "Refrain 2",
@@ -30301,13 +30301,13 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "combo"
+     "perc": "shk16f"
     },
     {
      "name": "Interlude",
      "kind": "intro",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -30321,7 +30321,7 @@
      "name": "Interlude",
      "kind": "intro",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
@@ -30335,7 +30335,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1\n1 2 6 4",
+     "nash": "1 2 6 4",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -30349,7 +30349,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1\n1 2 6 4",
+     "nash": "1 2 6 4",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -30447,10 +30447,10 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 8,
      "i1": 8,
-     "call": "",
+     "call": "DRUM + VOCAL",
      "cue": "",
      "note": "",
      "mark": "none",
@@ -30461,10 +30461,10 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 8,
      "i1": 8,
-     "call": "",
+     "call": "DRUM + VOCAL",
      "cue": "",
      "note": "",
      "mark": "none",
@@ -30475,10 +30475,10 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 4.5,
      "i1": 4.5,
-     "call": "DRUM",
+     "call": "DRUM + VOCAL",
      "cue": "",
      "note": "",
      "mark": "none",
@@ -30489,10 +30489,10 @@
      "name": "Refrain B",
      "kind": "refrain",
      "bars": 4,
-     "nash": "6 4 1 5",
+     "nash": "1",
      "i0": 4.5,
      "i1": 4.5,
-     "call": "DRUM",
+     "call": "DRUM + VOCAL",
      "cue": "",
      "note": "",
      "mark": "none",
@@ -30845,7 +30845,7 @@
     }
    ],
    "ver": "mt",
-   "rev": 1796115181427
+   "rev": 1796220974263
   },
   {
    "id": "lib-promises",
