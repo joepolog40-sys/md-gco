@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -40481,7 +40481,8 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": null
+     "t": null,
+     "perc": "combo"
     },
     {
      "name": "Refrain",
@@ -40495,7 +40496,7 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "shk16"
+     "perc": "combo"
     },
     {
      "name": "Pont",
@@ -40548,7 +40549,8 @@
      "note": "",
      "mark": "none",
      "t": null,
-     "perc": "combo"
+     "perc": "combo",
+     "sub": true
     },
     {
      "name": "Refrain",
@@ -40603,7 +40605,7 @@
    ],
    "next": "",
    "refSrc": "std",
-   "rev": 1796113975227
+   "rev": 1796287647677
   },
   {
    "id": "lib-yahweh-se-manifestera",
