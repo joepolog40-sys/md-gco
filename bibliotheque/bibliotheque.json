@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -33652,14 +33652,14 @@
      "name": "Intro",
      "kind": "intro",
      "bars": 4,
-     "nash": "",
+     "nash": "4 2 6 5",
      "i0": 3,
      "i1": 3,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 0
+     "t": null
     },
     {
      "name": "Couplet 1",
@@ -33672,7 +33672,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 14.77
+     "t": null
     },
     {
      "name": "Refrain",
@@ -33685,7 +33685,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 44.31
+     "t": null
     },
     {
      "name": "Refrain",
@@ -33698,20 +33698,20 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 59.08
+     "t": null
     },
     {
      "name": "Turnaround",
      "kind": "intro",
      "bars": 4,
-     "nash": "",
+     "nash": "4 2 6 5",
      "i0": 5.5,
      "i1": 5.5,
      "call": "",
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 73.85
+     "t": null
     },
     {
      "name": "Couplet 2",
@@ -33724,7 +33724,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 88.62
+     "t": null
     },
     {
      "name": "Refrain",
@@ -33737,7 +33737,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 118.15
+     "t": null
     },
     {
      "name": "Refrain",
@@ -33750,7 +33750,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 132.92
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33763,7 +33763,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 147.69
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33776,7 +33776,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 162.46
+     "t": null
     },
     {
      "name": "Interlude",
@@ -33789,7 +33789,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 177.23
+     "t": null
     },
     {
      "name": "Pont 2",
@@ -33802,7 +33802,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 192
+     "t": null
     },
     {
      "name": "Pont 2",
@@ -33815,7 +33815,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 206.77
+     "t": null
     },
     {
      "name": "Pont 2",
@@ -33828,7 +33828,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 221.54
+     "t": null
     },
     {
      "name": "Pont 2",
@@ -33841,7 +33841,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 236.31
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33854,7 +33854,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 251.08
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33867,7 +33867,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 265.85
+     "t": null
     },
     {
      "name": "Pont 2",
@@ -33880,7 +33880,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 280.62
+     "t": null
     },
     {
      "name": "Pont 2",
@@ -33893,7 +33893,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 295.38
+     "t": null
     },
     {
      "name": "Instrumental",
@@ -33906,7 +33906,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 310.15
+     "t": null
     },
     {
      "name": "Instrumental",
@@ -33919,7 +33919,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 324.92
+     "t": null
     },
     {
      "name": "Vamp",
@@ -33932,7 +33932,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 339.69
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33945,7 +33945,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 343.38
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33958,7 +33958,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 358.15
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33971,7 +33971,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 373.06
+     "t": null
     },
     {
      "name": "Pont 1",
@@ -33984,7 +33984,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 388.15
+     "t": null
     },
     {
      "name": "Outro",
@@ -33997,7 +33997,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 403.41
+     "t": null
     },
     {
      "name": "Fin",
@@ -34010,7 +34010,7 @@
      "cue": "",
      "note": "",
      "mark": "none",
-     "t": 419.94
+     "t": null
     }
    ],
    "bass": [
@@ -34212,7 +34212,8 @@
      "bpm": 65
     }
    ],
-   "ver": "mt"
+   "ver": "mt",
+   "rev": 1796289021665
   },
   {
    "id": "lib-so-so-good",
