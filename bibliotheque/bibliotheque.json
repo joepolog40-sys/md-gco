@@ -1,5 +1,5 @@
 {
- "version": 31,
+ "version": 32,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30136,6 +30136,20 @@
    "fromFiche": true,
    "sections": [
     {
+     "name": "INTRO DRUM UNIQUEMENT",
+     "kind": "intro",
+     "bars": 2,
+     "nash": "",
+     "i0": 3,
+     "i1": 3,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null,
+     "perc": "shk16"
+    },
+    {
      "name": "INTRO MUSICAL",
      "kind": "intro",
      "bars": 8,
@@ -31230,7 +31244,7 @@
     }
    ],
    "ver": "vmx7cf45g",
-   "rev": 1796290098216
+   "rev": 1796290423812
   },
   {
    "id": "lib-promises",
