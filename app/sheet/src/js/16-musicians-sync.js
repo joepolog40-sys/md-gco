@@ -1,5 +1,5 @@
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=133;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=134;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -17,7 +17,7 @@ function followPos(d){// musicien en répétition : dès que le MD lance la loua
  if(!d||!d.id||fol.optOut)return;if(HOSTED&&viewer&&+d.v>VER){const k='md29:rl';if(sessionStorage.getItem(k)!==String(d.v)){sessionStorage.setItem(k,String(d.v));location.replace(location.pathname+'?v='+d.v+location.hash);return}}if(live.on&&!live.follow)return;const si=state.songs.findIndex(s=>s.id===d.id);if(si<0)return;
  const s=state.songs[si],start=!live.follow||live.si!==si;if(start&&live.follow){fol.ns=false;if(d.gl)jumpFlash(`${s.title} · ${SN(s.sections[clamp(+d.sec||0,0,s.sections.length-1)])}`)}live.follow=true;live.on=true;live.id=d.id;live.si=si;live.bpb=clamp(+d.bpb||4,2,12);live.per=clamp(+d.per||.75,.25,2);
  live.loops=(d.loops&&typeof d.loops==='object')?d.loops:{};if(d.ns!=null)fol.ns=!!+d.ns;if(fol.jt!=null&&+d.sec===fol.jt&&!(+d.cin)){jumpFlash(SN(s.sections[fol.jt]))}if(d.jt!=null){const nj=+d.jt>=0?+d.jt:null;if(nj!==fol.jt){fol.jt=nj;paintJump()}}const sec=clamp(+d.sec||0,0,s.sections.length-1);fol.last=performance.now();
- fol.sb=d.sb&&typeof d.sb==='object'?{mode:d.sb.mode==='panic'?'panic':'click',target:clamp(+d.sb.target||0,0,s.sections.length-1),pending:!!d.sb.pending,end:!!d.sb.end}:null;fol.impro=typeof d.impro==='string'?d.impro.slice(0,80):'';
+ fol.sb=d.sb&&typeof d.sb==='object'?{mode:d.sb.mode==='panic'?'panic':'click',target:clamp(+d.sb.target||0,0,s.sections.length-1),pending:!!d.sb.pending,end:!!d.sb.end,full:!!d.sb.full}:null;fol.impro=typeof d.impro==='string'?d.impro.slice(0,80):'';
  document.body.classList.toggle('standby',!!fol.sb);document.body.classList.toggle('panic',!!fol.sb&&fol.sb.mode==='panic');
  if(!fol.sb){document.querySelectorAll('.blk.target').forEach(b=>b.classList.remove('target'));const cin=clamp(+d.cin||0,0,4);live.countN=clamp(+d.cinN||0,0,4)*live.bpb;fol.a={sec,gl:!!d.gl,nb0:cin?-Math.round(cin*live.bpb):null,bar:cin?-cin:clamp(+d.bar||0,0,(+s.sections[sec].bars||1)-1),t0:performance.now()+clamp(+d.in||0,0,3)*1000-80}}
  if(start){cur=d.id;document.body.classList.add('living','following');$('#hud').hidden=false;renderSong(si);markNav();const ar=document.querySelector(`section.song[data-si="${si}"] .road`);ar&&ar.scrollIntoView({block:'start',behavior:'smooth'});toast('👁 Tu suis le live du MD')}

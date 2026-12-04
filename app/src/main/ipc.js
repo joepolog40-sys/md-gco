@@ -68,7 +68,8 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.handle('lib:resetInfo', (e, song) => {
     const L = findLib(store.getLibrary(), song); if (!L) return { found: false };
     const V = Array.isArray(L.versions) && L.versions.length ? L.versions : [{ id: L.ver || 'pc', label: 'Version de base', sections: null }];
-    return { found: true, libId: L.id, title: L.title, key: L.key, bpm: L.bpm, ver: L.ver || V[0].id,
+    const dv = L.def && V.some(v => v.id === L.def) ? L.def : (L.ver || V[0].id);
+    return { found: true, libId: L.id, title: L.title, key: L.key, bpm: L.bpm, ver: dv,
       versions: V.map(v => ({ id: v.id, label: v.label, n: (v.id === (L.ver || V[0].id) ? L.sections : v.sections || []).length })) };
   });
   ipcMain.handle('lib:reset', (e, song, verId, keep) => {

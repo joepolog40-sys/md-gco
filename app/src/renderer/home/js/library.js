@@ -1,5 +1,5 @@
 // Onglet Bibliothèque : liste des chants et fiche d'un chant (réglages, sections).
-import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, reloadLib, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, switchVer, addVer, delVer } from './core.js';
+import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, reloadLib, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, defVer, switchVer, addVer, delVer } from './core.js';
 import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
 import { openMeasure, initMeasure } from './measure.js';
@@ -153,13 +153,15 @@ initMeasure();
 
 // ---------- versions de structure (Planning Center par défaut, MultiTracks, versions perso) ----------
 function verBar(s) {
-  const V = versionsOf(s), a = activeVer(s), cur = V.find(v => v.id === a) || V[0];
-  return `<div class="vers"><span class="muted">Structure :</span>${V.map(v => `<button class="vchip${v.id === a ? ' on' : ''}" data-ver="${esc(v.id)}" title="${v.id === a ? 'Version utilisée' : 'Utiliser cette structure'}${v.url ? ' — ' + esc(v.url) : ''}">${esc(v.label)}${v.id === a ? '' : ` <small>${(v.sections || []).length} sect.</small>`}</button>`).join('')}
+  const V = versionsOf(s), a = activeVer(s), d = defVer(s), cur = V.find(v => v.id === a) || V[0];
+  return `<div class="vers"><span class="muted">Structure :</span>${V.map(v => `<button class="vchip${v.id === a ? ' on' : ''}" data-ver="${esc(v.id)}" title="${v.id === a ? 'Version affichée' : 'Afficher / modifier cette structure'}${v.id === d ? ' · ★ version par défaut (prise quand on ajoute le chant à une setlist)' : ''}${v.url ? ' — ' + esc(v.url) : ''}">${v.id === d && V.length > 1 ? '★ ' : ''}${esc(v.label)}${v.id === a ? '' : ` <small>${(v.sections || []).length} sect.</small>`}</button>`).join('')}
+    ${V.length > 1 ? (a === d ? `<span class="muted vdef" title="Un chant ajouté à une setlist reçoit cette structure">★ par défaut</span>` : `<button class="vchip" id="gVerDef" title="Les chants ajoutés à une setlist recevront cette structure">★ Mettre par défaut</button>`) : ''}
     <button class="vchip add" id="gVerAdd" title="Nouvelle version : copie de la structure affichée, que tu peux modifier">＋ Version</button>
     ${cur && !['pc', 'mt'].includes(cur.id) ? `<input id="gVerName" value="${esc(cur.label)}" size="16" title="Nom de cette version"><button class="vchip del" id="gVerDel" title="Supprimer cette version">✕</button>` : ''}</div>`;
 }
 function bindVer(s) {
   document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { if (switchVer(s, b.dataset.ver)) { libSave(); renderSong(); toast('Structure : ' + b.textContent.replace(/\d+ sect\./, '').trim()); } });
+  if ($('#gVerDef')) $('#gVerDef').onclick = () => { s.def = activeVer(s); libSave(); renderSong(); toast('★ « ' + ((versionsOf(s).find(v => v.id === s.def) || {}).label || '') + ' » = version par défaut' + (isAdmin() ? ' · publie le chant comme référence pour la donner à tout le monde' : '')); };
   if ($('#gVerAdd')) $('#gVerAdd').onclick = () => { addVer(s); libSave(); renderSong(); toast('Nouvelle version créée (copie) : modifie-la librement'); };
   if ($('#gVerName')) $('#gVerName').oninput = e => { const v = versionsOf(s).find(x => x.id === activeVer(s)); if (v) { v.label = e.target.value; libSave(); } };
   if ($('#gVerDel')) $('#gVerDel').onclick = () => { if (delVer(s, activeVer(s))) { libSave(); renderSong(); toast('Version supprimée'); } };

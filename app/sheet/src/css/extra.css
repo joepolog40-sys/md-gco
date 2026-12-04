@@ -537,3 +537,29 @@ u.acc{text-decoration:underline;text-decoration-thickness:.13em;text-underline-o
 .rst.st-perso{color:#9aa4b2;border-color:#3a414d;background:#20252d}
 .edref.percall{appearance:auto;max-width:210px}
 .blk .pbadge{width:fit-content;align-self:flex-start;justify-self:start}
+/* Breakdown (04.12.2026) : flèche affichée seulement */
+.bkbadge{align-self:flex-start;font-size:11.5px;font-weight:900;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-top:4px}
+body.viewer .bkbadge{font-size:15px;padding:3px 10px}
+/* note de passage (2') : plus petite, un peu plus claire */
+small.pas{font-size:.62em;font-weight:700;opacity:.8;vertical-align:.12em;margin:0 .04em}
+/* Standby = structure libre (04.12.2026) */
+.free{display:none}
+body.standby .free:not(:empty){display:block;margin:10px 0 12px}
+body.standby:not(.sbfull) section.song .free:not(:empty)+.road{display:none!important}
+.free .fhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border:2px dashed #e6a100;border-radius:12px;background:color-mix(in srgb,#e6a100 10%,transparent)}
+.free .fhead b{color:#e6a100;font-size:15px}.free .fhead span{color:var(--mute);font-size:13px;flex:1}
+.free .fbtn{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+body.panic .free .fhead{border-color:var(--red)}body.panic .free .fhead b{color:var(--red)}
+.free .ftiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.free .ftile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;min-height:120px;padding:10px 14px;border-radius:14px;background:var(--panel);border:2px solid var(--line);border-left:10px solid var(--c);cursor:pointer;color:var(--ink);transition:transform .12s,box-shadow .12s}
+.free .ftile:hover{transform:translateY(-1px)}
+.free .ftile.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c),0 0 22px color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 16%,var(--panel))}
+.free .ftile .fl{font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:var(--c)}
+.free .ftile .fl i{font-style:normal;color:var(--mute);font-weight:700}.free .ftile .fl em{font-style:normal;color:#e6a100;margin-left:6px;font-size:12px}
+.free .ftile .fn{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:34px;line-height:1.12;white-space:nowrap;overflow:hidden;word-spacing:.3em;color:var(--c);filter:brightness(1.15)}
+.free .ftile .fn .nl,.free .ftile .fc .nl{display:block}
+.free .ftile .fc{font-weight:700;font-size:18px;color:var(--mute);white-space:nowrap;overflow:hidden;word-spacing:.25em}
+.free .ftile .fe{color:var(--mute)}
+body.viewer .free .ftile{cursor:default}body.viewer .free .ftile .fn{font-size:40px}
+.badge.freeb{font:inherit;cursor:pointer;border:1px solid var(--line)}.badge.freeb.on{border-color:#e6a100;box-shadow:0 0 0 2px #e6a100 inset}
+@media print{.free{display:none!important}}

@@ -13,13 +13,13 @@ const SUNDAY = new Set(['key', 'bpm', 'lead', 'next']);
 const SONG_LABEL = {
   title: 'Titre', orig: 'Titre original', ref: 'Version de référence', key: 'Tonalité', bpm: 'BPM', meter: 'Chiffrage',
   dur: 'Durée', lead: 'Lead', next: 'Enchaînement vers le chant suivant', bass: 'Grille basse', drums: 'Batterie',
-  tips: 'Conseils', intro: 'Intro spécifique (pêches)'
+  tips: 'Conseils', intro: 'Intro spécifique (pêches)', def: '★ Version par défaut'
 };
 // champs de section jamais comparés (position dans l'enregistrement de référence)
 const SEC_SKIP = new Set(['t']);
 const SEC_LABEL = {
   bars: 'mesures', nash: 'grille', i0: 'intensité début', i1: 'intensité fin', call: 'appel', cue: 'repère paroles',
-  note: 'note', mark: 'marque', dropAt: 'drop', perc: 'percussions', name: 'nom', kind: 'type'
+  note: 'note', mark: 'breakdown / stop', dropAt: 'temps du drop', sub: 'drop', subk: 'son du drop', perc: 'percussions', name: 'nom', kind: 'type'
 };
 
 const verId = o => o.ver || ((o.versions || [])[0] || {}).id || 'pc';

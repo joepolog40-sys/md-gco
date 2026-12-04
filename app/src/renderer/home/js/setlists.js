@@ -1,5 +1,5 @@
 // Onglet Setlists : liste, détail d'une setlist, ordre des chants, copie vers la bibliothèque.
-import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars, isAdmin, publishRef, versionsOf, activeVer, switchVer } from './core.js';
+import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, toast, totalBars, isAdmin, publishRef, versionsOf, activeVer, defVer, switchVer } from './core.js';
 import { openPick } from './picker.js';
 import { rstChip } from './library.js';
 
@@ -148,6 +148,7 @@ export function toLib(s) { // copie « propre » d'un chant pour la bibliothèqu
 }
 export function fromLib(L) { // copie d'un chant de la bibliothèque dans la setlist
   const c = clone(L); c.libId = L.id;
+  { const d = defVer(L); if (d !== activeVer(c)) switchVer(c, d); } // ★ version par défaut
   const used = new Set(ctx.cur.state.songs.map(x => x.id)); let id = slug(L.title); while (used.has(id)) id = slug(L.title) + '-' + rid();
   c.id = id; c.n = ctx.cur.state.songs.length + 1; return c;
 }

@@ -24,8 +24,9 @@ let chords=LS.get('chords',false),theme=LS.get('theme','dark'),sound=LS.get('sou
 let cur=state.songs[0]?state.songs[0].id:null;
 const KC={intro:'--intro',couplet:'--couplet',prerefrain:'--prerefrain',refrain:'--refrain',pont:'--pont',tag:'--tag',fin:'--fin'};
 const KL={intro:'Intro / instru',couplet:'Couplet',prerefrain:'Pré-refrain',refrain:'Refrain',pont:'Pont',tag:'Tag',fin:'Fin'};
-const MARKS={none:'—',cresc:'on monte',descente:'on redescend',drop:'DROP',stop:'STOP',fill:'fill'};
+const MARKS={none:'—',cresc:'on monte',descente:'on redescend',drop:'Breakdown : flèche affichée seulement (aucun son, aucun compte à rebours)',stop:'STOP',fill:'fill'};
 // temps par mesure : 6/8, 9/8, 12/8 se battent à la noire pointée (2, 3, 4 temps) — le BPM est celui de la noire pointée
+const TERN=m=>{const[a,b]=String(m||'4/4').split('/').map(x=>parseInt(x));return b===8&&a%3===0&&a>3};
 const BPB=m=>{const[a,b]=String(m||'4/4').split('/').map(x=>parseInt(x));return b===8&&a%3===0&&a>3?a/3:(a||4)};
 const KEYS=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
 const WORD=v=>v<=0?'silence':v<=2?'très doux':v<=4?'doux':v<=6?'moyen':v<=8?'fort':'max';

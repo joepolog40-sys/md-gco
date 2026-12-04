@@ -37,7 +37,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-live],[dat
  if(a==='std'){const Q=S.sections[i];S.sections.forEach(x=>{if(x.kind===Q.kind)delete x.std});Q.std=true;commit();renderSong(si);toast('⭐ '+SN(Q)+' = section de la touche '+(Q.kind==='refrain'?'R':Q.kind==='couplet'?'C':'P'));return}
  if(a==='qloop'){const Q=S.sections[i],v=t.dataset.v;if(!v)delete Q.loop;else Q.loop=v==='inf'?'inf':+v;commit();renderSong(si);return}
  if(a==='perc'){const Q=S.sections[i];if(Q.perc&&PK(Q.perc)!=='none')delete Q.perc;else Q.perc='combo';commit();renderSong(si);return}
- if(a==='sub'){const Q=S.sections[i];if(Q.sub)delete Q.sub;else Q.sub=true;commit();renderSong(si);return}
+ if(a==='sub'){const Q=S.sections[i];if(Q.sub)delete Q.sub;else{Q.sub=true;if(Q.dropAt==null||Q.dropAt==='')Q.dropAt=1;if(!Q.subk)Q.subk='ccm'}commit();renderSong(si);return}
  if(a==='tonext'){const Q=S.sections[i];if(Q.toNext)delete Q.toNext;else Q.toNext=true;commit();renderSong(si);return}
  if(a==='dropat'){S.sections[i].dropAt=num(t.dataset.v);commit();renderSong(si);return}
  if(a==='mark'){const q=S.sections[i];q.mark=q.mark===t.dataset.m?'none':t.dataset.m;commit();renderSong(si);return}

@@ -58,6 +58,8 @@ export function versionsOf(s) {
   return [{ id: 'pc', label: s.pcStructure || /Planning Center/.test(tips) ? 'Planning Center' : 'Version de base', sections: null }];
 }
 export const activeVer = s => s.ver || versionsOf(s)[0].id;
+/** Version par défaut (★) : celle que reçoit un chant ajouté à une setlist. Sans choix : la version affichée. */
+export const defVer = s => (s.def && versionsOf(s).some(v => v.id === s.def)) ? s.def : activeVer(s);
 /** Passe à la version `id` : la structure en cours est rangée dans sa version, la nouvelle devient active. */
 export function switchVer(s, id) {
   const V = versionsOf(s); s.versions = V;
@@ -78,5 +80,5 @@ export function addVer(s, label) {
 export function delVer(s, id) {
   const V = versionsOf(s); if (V.length < 2 || id === 'pc') return false;
   if (activeVer(s) === id) switchVer(s, V.find(v => v.id !== id).id);
-  s.versions = V.filter(v => v.id !== id); return true;
+  s.versions = V.filter(v => v.id !== id); if (s.def === id) delete s.def; return true;
 }

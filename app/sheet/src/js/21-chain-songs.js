@@ -3,11 +3,11 @@
 function glideEnd(){if(!live.on||live.follow)return;const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(!n){toast('Pas de chant suivant');return}
  if(live.sb){glideNext();return}
  if(!live.glideEnd)oneOrder('glide');live.glideEnd=!live.glideEnd;if(live.glideEnd){live.glideReq=false;live.glideManual=false;live.jumpTo=null;paintJump()}else if(live.ramp&&live.ramp.pre){live.per=live.base=live.ramp.from;live.ramp=null}paintGlide();liveDraw(true);
- toast(live.glideEnd?`⤳ « ${n.title} » à la fin de la section · reclique pour annuler`:'Enchaînement annulé');if(GUIDE.on&&gReady&&ac){gHush();if(live.glideEnd){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}
+ toast(live.glideEnd?`⤳ « ${n.title} » à la fin de la section · reclique pour annuler`:'Enchaînement annulé');if(GUIDE.on&&gReady&&ac){if(!GUIDE.chg)quietChange();else{gHush();if(live.glideEnd){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}}
  if(room&&!viewer)try{room.emit('jump',{id:live.id,jt:-1,ns:live.glideEnd?1:0})}catch(e){}flash()}
 function glideNext(){if(!live.on||live.follow)return;const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(!n){toast('Pas de chant suivant');return}
  if(live.sb&&live.sb.mode==='panic'){toast('En Panic : relance d’abord le clic (F)');return}
- if(!live.glideReq)oneOrder('glide');live.glideReq=!live.glideReq;live.glideManual=live.glideReq;if(GUIDE.on&&gReady&&ac){gHush();if(live.glideReq){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}if(live.glideReq){live.glideEnd=false}paintGlide();const b0=fBpm(60/live.per),b1=fBpm((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n));
+ if(!live.glideReq)oneOrder('glide');live.glideReq=!live.glideReq;live.glideManual=live.glideReq;if(GUIDE.on&&gReady&&ac){if(!GUIDE.chg)quietChange();else{gHush();if(live.glideReq){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}}if(live.glideReq){live.glideEnd=false}paintGlide();const b0=fBpm(60/live.per),b1=fBpm((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n));
  toast(live.glideReq?`⤳ « ${n.title} » au prochain 1 : tempo ${b0} → ${b1} BPM, puis décompte`:'Enchaînement annulé');flash()}
 function doGlide(t){const i=live.si,n=state.songs[i+1];live.glideReq=false;if(!n)return;
  const from=live.per,to=60/((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n)),bpb=BPB(n.meter),st=clamp(+live.glideSec||0,0,n.sections.length-1),pre=!!live.rampDone;live.glideSec=0;live.rampDone=false;

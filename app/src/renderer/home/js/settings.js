@@ -47,7 +47,7 @@ export function renderSettings() {
     <div class="scard"><h3>🥁 Percus</h3>
       ${toggle('perc2', 'on', p.on, 'Percus activées')}
       ${slider('perc2', 'vol', p.vol, 'Volume')}
-      ${slider('perc2', 'fx', p.fx, 'Risers / subdrops')}
+      ${slider('perc2', 'fx', p.fx, 'Sons des drops')}
     </div>
     <div class="scard"><h3>🎹 Pad</h3>
       ${toggle('pad', 'on', d.on, 'Pad activé')}
