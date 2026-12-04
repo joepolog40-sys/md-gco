@@ -677,8 +677,7 @@ body.viewer .bkbadge{font-size:15px;padding:3px 10px}
 small.pas{font-size:.62em;font-weight:700;opacity:.8;vertical-align:.12em;margin:0 .04em}
 /* Standby = structure libre (04.12.2026) */
 .free{display:none}
-body.standby .free:not(:empty){display:block;margin:10px 0 12px}
-body.standby:not(.sbfull) section.song .free:not(:empty)+.road{display:none!important}
+body.standby .free:not(:empty){display:block;margin:8px 0 2px}
 .free .fhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border:2px dashed #e6a100;border-radius:12px;background:color-mix(in srgb,#e6a100 10%,transparent)}
 .free .fhead b{color:#e6a100;font-size:15px}.free .fhead span{color:var(--mute);font-size:13px;flex:1}
 .free .fbtn{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -695,6 +694,12 @@ body.panic .free .fhead{border-color:var(--red)}body.panic .free .fhead b{color:
 .free .ftile .fe{color:var(--mute)}
 body.viewer .free .ftile{cursor:default}body.viewer .free .ftile .fn{font-size:40px}
 .badge.freeb{font:inherit;cursor:pointer;border:1px solid var(--line)}.badge.freeb.on{border-color:#e6a100;box-shadow:0 0 0 2px #e6a100 inset}
+/* cases du panneau live (standby) : compactes */
+.hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+@media(max-width:600px){.hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.hfree .ftile .fn{font-size:18px}}
+.hfree .ftile{min-height:0;padding:6px 10px;gap:2px;border-left-width:7px;border-radius:10px}
+.hfree .ftile .fl{font-size:12px}.hfree .ftile .fn{font-size:22px}.hfree .ftile .fc{font-size:13px}
+body.viewer .hfree .ftile .fn{font-size:24px}body.viewer.living .hfree .ftiles{grid-template-columns:1fr}
 @media print{.free{display:none!important}}
 </style>
 </head>
@@ -739,6 +744,7 @@ body.viewer .free .ftile{cursor:default}body.viewer .free .ftile .fn{font-size:4
    <span class="hkeyb" title="Tonalité du chant en cours"><small>TONA</small><b id="hKey"></b></span><span class="hbpm"><button id="hMinus">−</button><b id="hBpm"></b><small>BPM</small><button id="hPlus">+</button></span>
    <span class="hkeys">Entrée standby · ← → section · R C P refrain/couplet/pont · Espace ↻1 · Maj+Espace ∞ · D début · 1 caler le 1 · B percus · T tap</span><button id="hStop" class="stop" title="Arrêter (Échap)">■</button>
   </div></div>
+ <div id="hFree" class="free hfree"></div>
  <div id="imp" class="imp" hidden></div>
 </div>
 <div id="setm" class="setm" hidden><div class="setp"><div class="sethd"><b>⚙️ Réglages</b><button id="setX" title="Fermer">✕</button></div><div class="setsec" id="hostLink" hidden><h4>📱 Lien pour les musiciens</h4><div class="hostrow"><input id="hostUrl" readonly><button id="hostCopy">Copier</button></div><small>Ils ouvrent ce lien sur leur téléphone : la setlist et le live arrivent tout seuls.</small></div><div class="setsec"><h4>💾 Sauvegarde</h4><span class="clk"><button data-backup="1">💾 Télécharger une sauvegarde complète</button></span><p class="seth2">Un seul fichier .html avec <b>toutes tes modifications</b>, les sons et les voix. Il suffit de l'ouvrir pour tout retrouver.</p></div><div class="setsec"><h4>⏱ Décompte au début des chants (général)</h4><span class="clk"><button id="bCount">Décompte : off</button></span><p class="seth2">Chaque chant peut avoir son propre réglage (menu « Décompte au début » sous le titre).</p></div><div id="setBody"></div></div></div><div id="toast" class="toast"></div><div id="shout" class="shout"></div><div id="jflash" class="jflash"></div>
@@ -962,7 +968,6 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
  ${s.suggest?'<div class="sugg">Pas d\'analyse du live : structure du plan, intensités proposées par le MD.</div>':''}
  ${arc(s,si)}
  ${peches(s,si)}
-<div class="free" data-free-of="${si}"></div>
  <div class="road">${s.sections.map((q,i)=>(editing||EDIT.sec===si+':'+i)?blockED(s,si,q,i):blockRO(s,q,i)).join('')}</div>${editing?`<div class="palette"><span>Ajouter :</span>${Object.keys(KL).map(k=>`<button class="pchip" style="--c:var(${KC[k]})" data-act="sec-new" data-s="${si}" data-k="${k}">+ ${KL[k]}</button>`).join('')}${clip?`<button class="pchip paste" data-act="paste" data-s="${si}">📋 Coller « ${esc(clip.name)} »</button>`:''}<span class="ehelp">⠿ glisser = déplacer (aussi vers un autre chant) · Alt/Ctrl + glisser = copier · tirer le bord droit = mesures · ○ ● dans la case = intensité</span></div>`:''}
  <div class="cols">
   <div class="card"><h3>Grille basse${chords?' (accords)':' (Nashville)'} · ${esc(s.key)} ${editing?'':`<button class="ico" data-edsong="${s.id}" title="Modifier">✏️</button>`}</h3>${editing?s.bass.map(([k,v],i)=>`<div class="bline ed"><select data-f="${P}.bass.${i}.0" data-re="1">${Object.keys(KL).map(x=>`<option value="${x}" ${x===k?'selected':''}>${KL[x]}</option>`).join('')}</select><input class="nashin" style="--c:var(${KC[k]})" data-f="${P}.bass.${i}.1" value="${esc(v)}"><button class="mini" data-act="bass-del" data-s="${si}" data-i="${i}">✕</button></div>`).join('')+`<button class="mini" data-act="bass-add" data-s="${si}">+ ligne</button>`
@@ -1490,7 +1495,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=135;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=136;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1536,7 +1541,7 @@ function sbExit(){const tg=live.sb.target;
 function sbTarget(i,fromClick){const S=state.songs[live.si].sections;i=clamp(i,0,S.length-1);if(live.sb.t0==null)live.sb.t0=live.sb.target;
  if(fromClick&&live.sb.picked&&i===live.sb.target){live.sb.picked=false;i=live.sb.t0;toast('Sélection annulée · reprise sur « '+SN(S[i])+' »')}else live.sb.picked=fromClick?true:i!==live.sb.t0;live.sb.target=i;live.sb.free=i;if(live.sbPending!=null)live.sbPending=live.sb.target;liveDraw(true);leadEmitSb()}
 // noEmit : le clic vient d'être relancé et a déjà envoyé sa position calée aux musiciens (ne pas la remplacer par une moins précise)
-function sbClear(noEmit){impOpen(false);document.body.classList.remove('sbfull');document.querySelectorAll('.free').forEach(f=>f.innerHTML='');if(live.impro)impSet([]);document.body.classList.remove('standby','panic');document.querySelectorAll('.blk.target').forEach(b=>b.classList.remove('target'));paintSb();lastSec=-1;liveDraw(true);if(live.view&&!noEmit)leadEmit({sec:live.sec,bar:0})}
+function sbClear(noEmit){impOpen(false);document.body.classList.remove('sbfull');document.querySelectorAll('.free').forEach(f=>{f.innerHTML='';delete f.dataset.h});if(live.impro)impSet([]);document.body.classList.remove('standby','panic');document.querySelectorAll('.blk.target').forEach(b=>b.classList.remove('target'));paintSb();lastSec=-1;liveDraw(true);if(live.view&&!noEmit)leadEmit({sec:live.sec,bar:0})}
 function paintSb(){const a=$('#hSb'),b=$('#hPanic');if(!a)return;const sb=live.sb;
  a.textContent=!sb?'⏸ Standby':sb.mode==='panic'?'⏸ Clic seul':live.sbPending!=null?'⏳ fin de mesure…':'▶ Repartir';a.classList.toggle('on',!!sb&&sb.mode!=='panic');
  b.textContent=sb&&sb.mode==='panic'?'▶ Repartir':'⛔ Panic';b.classList.toggle('on',!!sb&&sb.mode==='panic')}
@@ -1547,7 +1552,7 @@ function sbDraw(){const s=state.songs[live.si];if(!s)return;const S=s.sections,s
  $('#hBar').textContent=panic?'clic coupé':pend?'reprise au prochain 1':'le clic continue';
  const V=live.view;$('#hBeats').innerHTML=panic||live.follow?'':Array.from({length:live.bpb},(_,k)=>`<i class="${V&&V.sb&&k===V.beat?'on':''}${k===0?' one':''}"></i>`).join('');
  $('#hCall').textContent=`Reprise : ${SN(tq)}${freeOcc(s,sb.target)}${tq.call?' · '+tq.call:''}`;{const nh=$('#hNash');if(nh){nh.hidden=false;nh.innerHTML='<b class="sbfollow">👁 Suivre MD / Leader</b>'}const hj=$('#hJump'),hd=$('#hDrop');if(hj)hj.hidden=true;if(hd)hd.hidden=true}
- $('#hNext').innerHTML=live.follow?(pend?'<b>On repart au prochain 1</b>':'Le MD a mis en pause · attends son signe'):panic?'Clique la section de reprise (ou ← →) · <b>X</b> = repartir sur ton appui (ou F = remettre le clic)':pend?`Au prochain 1 : <b>${esc(SN(tq))}</b>`:(sb.picked?'<b>Entrée</b> = reprise au prochain 1 · <b>X</b> = repartir tout de suite, le 1 sur ton appui':'Clique la section de reprise · <b>Entrée</b> = repartir au prochain 1 · X = panic');
+ $('#hNext').innerHTML=live.follow?(pend?'<b>On repart au prochain 1</b>':'Le MD a mis en pause · attends son signe'):panic?'Clique la section de reprise (ou ← →) · <b>X</b> = repartir sur ton appui (ou F = remettre le clic)':pend?`Au prochain 1 : <b>${esc(SN(tq))}</b>`:(sb.picked?'<b>Entrée</b> = reprise au prochain 1 · <b>X</b> = repartir tout de suite, le 1 sur ton appui':'Clique une case ci-dessous ou la structure · <b>Entrée</b> = repartir au prochain 1 · X = panic');
  if(sb.end&&!pend){const nx=state.songs[state.songs.indexOf(s)+1];$('#hNext').innerHTML=live.follow?'Fin du chant · le clic continue · attends le signe du MD':`${nx?`Chant suivant : <b>${esc(nx.title)}</b> → <b>N</b> ou ▶ Chant suivant · `:''}<b>Entrée</b> = reprendre ce chant au début`}
  $('#hNext').classList.toggle('soon',!!pend);const nb=$('#hNextSong');if(nb)nb.hidden=!(sb.end&&!live.follow&&state.songs[state.songs.indexOf(s)+1]);paintImpro();
  const root=document.getElementById(s.id);if(root)root.querySelectorAll('.blk').forEach(b=>b.classList.toggle('target',+b.dataset.i===sb.target));paintFree(s,sb)}
@@ -1820,10 +1825,10 @@ document.addEventListener('change',async e=>{const b=e.target.closest('[data-ver
  pushUndo();state.songs[si]=r.song;delete LIBV[s.id];try{splitRepeats({songs:[r.song]})}catch(err){}commit();renderSong(si);toast('Structure : '+b.selectedOptions[0].textContent+' (reprise de la bibliothèque)')});
 
 // ---------- Standby = structure libre (04.12.2026) ----------
-// En standby, la structure complète est remplacée par une case par grille différente (Couplet, Refrain, Pont…),
+// En standby, la structure complète reste affichée et le panneau live montre une case par grille différente (Couplet, Refrain, Pont…),
 // accords en grand, sans doublons. Clic sur une case = on joue ça (montré à tous) ; la reprise (F / Entrée)
 // part de la prochaine fois que cette section revient après l'endroit quitté ; ← → = autre passage (Refrain · 2/3).
-// « Structure complète » = l'affichage habituel pour viser un endroit précis.
+// Clic dans la structure = viser un endroit précis.
 // Option du chant (s.free) : le live démarre directement ici (clic + percus seuls, pas de décompte).
 function freeGroups(s){const G=[],by={};(s.sections||[]).forEach((q,i)=>{const k=(q.kind||'')+'|'+String(q.nash||'').replace(/\s+/g,' ').trim();let g=by[k];if(!g){g=by[k]={idx:[],q};G.push(g)}g.idx.push(i)});
  const seen={};G.forEach(g=>{const b=SN(g.q)||'Section';seen[b]=(seen[b]||0)+1;g.label=b;g.n=seen[b]});
@@ -1832,22 +1837,19 @@ const freeOf=(G,i)=>G.find(g=>g.idx.includes(i));
 function freeOcc(s,i){const g=freeOf(freeGroups(s),i);return g&&g.idx.length>1?` · ${g.idx.indexOf(i)+1}/${g.idx.length}`:''}
 // prochain passage d'un groupe après la section quittée (sinon le premier)
 function freeNext(g,from){return g.idx.find(x=>x>from)??g.idx[0]}
-function paintFree(s,sb){const si=state.songs.indexOf(s),box=document.querySelector(`.free[data-free-of="${si}"]`);document.body.classList.toggle('sbfull',!!sb.full);if(!box)return;
+function paintFree(s,sb){const box=document.getElementById('hFree');document.body.classList.remove('sbfull');if(!box)return;
+ // standby (Jo, 04.12.2026) : la structure complète reste affichée ; les sections différentes s'ajoutent dans le panneau live
  const G=freeGroups(s),tg=freeOf(G,sb.target),ctl=!viewer||rep;
- const head=`<div class="fhead"><b>${sb.mode==='panic'?'⛔ Panic · clic coupé':'🆓 Structure libre · le clic continue'}</b><span>${ctl?(sb.full?'Clique la section de reprise':'Clique ce que vous jouez · F ou Entrée = reprendre au prochain 1 · ← → = autre passage'):'Le MD montre la section jouée'}</span>${ctl?`<button class="fbtn" data-sbfull="1">${sb.full?'🆓 Vue libre':'☰ Structure complète'}</button>`:''}</div>`;
- if(sb.full){if(box.dataset.h!=='full'){box.innerHTML=head;box.dataset.h='full'}else box.querySelector('.fhead').outerHTML=head;return}
- const html=head+`<div class="ftiles">${G.map((g,k)=>{const q=g.q,on=g===tg,big=show(q.nash||'',s.key),small=chords?q.nash||'':toChords(q.nash||'',s.key);
-  return `<button class="ftile${on?' on':''}" data-fg="${k}" style="--c:var(${KC[q.kind]||'--intro'})" ${ctl?'':'tabindex="-1"'}><small class="fl">${esc(g.label)}${g.idx.length>1?` <i>×${g.idx.length}</i>`:''}${on&&g.idx.length>1?` <em>reprise ${g.idx.indexOf(sb.target)+1}/${g.idx.length}</em>`:''}</small>${q.nash?`<div class="fn">${NL(big)}</div>${viewer&&small!==big?`<div class="fc">${NL(small)}</div>`:''}`:'<div class="fn fe">—</div>'}</button>`}).join('')}</div>`;
- if(box.dataset.h!==html){const was=box.dataset.on;box.innerHTML=html;box.dataset.h=html;fitFree(box);const on=box.querySelector('.ftile.on');box.dataset.on=on?on.dataset.fg:'';if(on&&viewer&&was!==box.dataset.on)on.scrollIntoView({block:'center',behavior:'smooth'})}}
+ const html=`<div class="ftiles">${G.map((g,k)=>{const q=g.q,on=g===tg,big=show(q.nash||'',s.key),small=chords?q.nash||'':toChords(q.nash||'',s.key);
+  return `<button class="ftile${on?' on':''}" data-fg="${k}" style="--c:var(${KC[q.kind]||'--intro'})" ${ctl?'':'tabindex="-1"'}><small class="fl">${esc(g.label)}${g.idx.length>1?` <i>×${g.idx.length}</i>`:''}${on&&g.idx.length>1?` <em>${g.idx.indexOf(sb.target)+1}/${g.idx.length}</em>`:''}</small>${q.nash?`<div class="fn">${NL(big)}</div>${viewer&&small!==big?`<div class="fc">${NL(small)}</div>`:''}`:'<div class="fn fe">—</div>'}</button>`}).join('')}</div>`;
+ if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html;fitFree(box)}}
 function fitFree(box){box.querySelectorAll('.fn,.fc').forEach(el=>{el.style.fontSize='';const w=el.clientWidth,sw=el.scrollWidth;if(w>0&&sw>w+1){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(12,Math.floor(f*w/sw*10)/10)+'px'}})}
-// ← → en standby : vue libre = autre passage de la même section ; structure complète = section voisine
-function sbArrow(d){if(!live.sb)return;if(live.sb.full){sbTarget(live.sb.target+d);return}const s=state.songs[live.si],g=s&&freeOf(freeGroups(s),live.sb.target);
- if(!g||g.idx.length<2){toast('Une seule fois dans le chant');return}const k=g.idx.indexOf(live.sb.target);sbTarget(g.idx[(k+d+g.idx.length)%g.idx.length],true);flash()}
+// ← → en standby : section voisine dans la structure (un 2e clic sur une case du panneau = passage suivant)
+function sbArrow(d){if(!live.sb)return;sbTarget(live.sb.target+d)}
 document.addEventListener('click',e=>{
  const f=e.target.closest('[data-fg]');if(f){if(!live.on||live.follow||!live.sb||(viewer&&!rep))return;e.preventDefault();e.stopPropagation();const s=state.songs[live.si],G=freeGroups(s),g=G[+f.dataset.fg];if(!g)return;
   const cg=freeOf(G,live.sb.target);let i;if(cg===g&&g.idx.length>1){const k=g.idx.indexOf(live.sb.target);i=g.idx[(k+1)%g.idx.length]}else i=freeNext(g,live.sb.from??live.sec);
   live.sb.picked=true;if(live.sb.t0==null)live.sb.t0=live.sb.target;live.sb.target=i;live.sb.free=i;if(live.sbPending!=null)live.sbPending=i;liveDraw(true);leadEmitSb();flash();return}
- if(e.target.closest('[data-sbfull]')){if(!live.on||live.follow||!live.sb)return;live.sb.full=!live.sb.full;liveDraw(true);leadEmitSb();return}
  const b=e.target.closest('[data-freesong]');if(b&&!viewer){const si=+b.dataset.freesong,s=state.songs[si];if(!s)return;pushUndo();if(s.free)delete s.free;else s.free=true;commit();renderSong(si);toast(s.free?'🆓 Structure libre : le live de ce chant démarre en standby (clic seul) · F = reprendre la structure':'Structure normale : le live avance section par section')}});
 
 // ---------- démarrage de la feuille (toujours en dernier : ferme le bloc ouvert dans 01-core.js) ----------

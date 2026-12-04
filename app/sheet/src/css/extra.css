@@ -544,8 +544,7 @@ body.viewer .bkbadge{font-size:15px;padding:3px 10px}
 small.pas{font-size:.62em;font-weight:700;opacity:.8;vertical-align:.12em;margin:0 .04em}
 /* Standby = structure libre (04.12.2026) */
 .free{display:none}
-body.standby .free:not(:empty){display:block;margin:10px 0 12px}
-body.standby:not(.sbfull) section.song .free:not(:empty)+.road{display:none!important}
+body.standby .free:not(:empty){display:block;margin:8px 0 2px}
 .free .fhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border:2px dashed #e6a100;border-radius:12px;background:color-mix(in srgb,#e6a100 10%,transparent)}
 .free .fhead b{color:#e6a100;font-size:15px}.free .fhead span{color:var(--mute);font-size:13px;flex:1}
 .free .fbtn{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -562,4 +561,10 @@ body.panic .free .fhead{border-color:var(--red)}body.panic .free .fhead b{color:
 .free .ftile .fe{color:var(--mute)}
 body.viewer .free .ftile{cursor:default}body.viewer .free .ftile .fn{font-size:40px}
 .badge.freeb{font:inherit;cursor:pointer;border:1px solid var(--line)}.badge.freeb.on{border-color:#e6a100;box-shadow:0 0 0 2px #e6a100 inset}
+/* cases du panneau live (standby) : compactes */
+.hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+@media(max-width:600px){.hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.hfree .ftile .fn{font-size:18px}}
+.hfree .ftile{min-height:0;padding:6px 10px;gap:2px;border-left-width:7px;border-radius:10px}
+.hfree .ftile .fl{font-size:12px}.hfree .ftile .fn{font-size:22px}.hfree .ftile .fc{font-size:13px}
+body.viewer .hfree .ftile .fn{font-size:24px}body.viewer.living .hfree .ftiles{grid-template-columns:1fr}
 @media print{.free{display:none!important}}
