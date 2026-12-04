@@ -23,4 +23,16 @@ function describeRelease(release, current, platform) {
   return { current, latest, newer: !!a && isNewer(latest, current), name: a && a.name, url: a && a.browser_download_url, size: a && a.size, page: release.html_url, date: release.published_at };
 }
 
-module.exports = { isNewer, pickAsset, describeRelease };
+/** Liste de releases (GitHub /releases) : la version la plus récente qui a un installeur pour ce système.
+ *  (Mac : les installeurs .dmg ne sont pas dans chaque release.) */
+function describeLatest(releases, current, platform) {
+  const list = (Array.isArray(releases) ? releases : [releases]).filter(r => r && !r.draft && !r.prerelease);
+  let best = null;
+  for (const r of list) {
+    const d = describeRelease(r, current, platform);
+    if (d.url && (!best || isNewer(d.latest, best.latest))) best = d;
+  }
+  return best || { current, latest: current, newer: false, page: list[0] && list[0].html_url };
+}
+
+module.exports = { isNewer, pickAsset, describeRelease, describeLatest };

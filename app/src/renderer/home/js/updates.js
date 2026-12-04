@@ -21,6 +21,8 @@ export async function checkUpd(manual) {
     $('#updP').textContent = r.quit ? 'L\'installeur s\'ouvre, l\'app va se fermer…' : 'Glisse « MD » dans Applications (remplace l\'ancienne), puis rouvre l\'app. Fichier : ' + r.file.split(/[\\/]/).pop();
   };
 }
+// « Installer maintenant » dans le popup : même chemin que le bouton de la bande
+if (API.onUpdInstall) API.onUpdInstall(async () => { await checkUpd(false); const go = $('#updGo'); if (go && !go.disabled) go.click(); });
 API.onUpdProg(p => { const go = $('#updGo'); if (go && p < 1) go.textContent = 'Téléchargement… ' + Math.round(p * 100) + ' %'; });
 $('#bUpd').onclick = async () => {
   checkUpd(true);

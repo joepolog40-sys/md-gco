@@ -51,6 +51,7 @@ if (sid) {
     updCheck: () => ipcRenderer.invoke('upd:check'),
     updGet: () => ipcRenderer.invoke('upd:get'),
     updPage: () => ipcRenderer.invoke('upd:page'),
-    onUpdProg: fn => ipcRenderer.on('upd:prog', (e, p) => fn(p))
+    onUpdProg: fn => ipcRenderer.on('upd:prog', (e, p) => fn(p)),
+    onUpdInstall: fn => ipcRenderer.on('upd:install', () => fn())
   });
 }

@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { isNewer, pickAsset, describeRelease } = require('../src/main/versions');
+const { isNewer, pickAsset, describeRelease, describeLatest } = require('../src/main/versions');
 
 test('comparaison de versions', () => {
   assert.equal(isNewer('1.10.0', '1.9.3'), true);
@@ -24,4 +24,16 @@ test('lecture de la dernière version publiée', () => {
   const r = describeRelease(release, '1.2.1', 'win32');
   assert.equal(r.latest, '1.3.0'); assert.equal(r.newer, true); assert.equal(r.url, 'u-exe');
   assert.equal(describeRelease(release, '1.3.0', 'darwin').newer, false);
+});
+
+test('liste de releases : Mac prend la dernière qui a un .dmg', () => {
+  const win = { name: 'App MD', tag_name: 'app-v58', html_url: 'p58', assets: [
+    { name: 'MD-1.10.3-win.zip', browser_download_url: 'z', size: 1 }, { name: 'MD.Setup.1.10.3.exe', browser_download_url: 'e3', size: 1 }] };
+  const both = { name: 'App MD', tag_name: 'app-v51', html_url: 'p51', assets: [
+    { name: 'MD-1.9.10-universal.dmg', browser_download_url: 'd', size: 1 }, { name: 'MD.Setup.1.9.10.exe', browser_download_url: 'e', size: 1 }] };
+  assert.equal(describeLatest([win, both], '1.9.0', 'win32').url, 'e3');
+  const m = describeLatest([win, both], '1.9.0', 'darwin');
+  assert.equal(m.latest, '1.9.10'); assert.equal(m.url, 'd'); assert.equal(m.newer, true);
+  assert.equal(describeLatest([win], '1.9.0', 'darwin').newer, false);
+  assert.equal(describeLatest(win, '1.10.2', 'win32').newer, true);
 });

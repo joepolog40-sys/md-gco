@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { app, net, shell } = require('electron');
 const C = require('./config');
-const { describeRelease } = require('./versions');
+const { describeLatest } = require('./versions');
 
 class Updater {
   constructor({ beforeInstall } = {}) { this.info = null; this.beforeInstall = beforeInstall || (() => {}); }
@@ -13,7 +13,7 @@ class Updater {
     try {
       const r = await net.fetch(C.UPDATE_URL, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'MD-app' } });
       if (!r.ok) return { error: 'GitHub a répondu ' + r.status };
-      this.info = describeRelease(await r.json(), app.getVersion(), process.platform);
+      this.info = describeLatest(await r.json(), app.getVersion(), process.platform);
       return this.info;
     } catch (e) { return { error: 'pas de connexion (' + e.message + ')' }; }
   }

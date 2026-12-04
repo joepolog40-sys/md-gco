@@ -15,7 +15,7 @@ module.exports = {
   /** relais publics MQTT (WebSocket sécurisé) ; MD_MQTT = relais local pour les tests */
   MQTT: process.env.MD_MQTT ? [process.env.MD_MQTT] : ['wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'],
   /** dernière version publiée ; MD_UPD_URL = faux serveur pour les tests */
-  UPDATE_URL: process.env.MD_UPD_URL || 'https://api.github.com/repos/joepolog40-sys/md-gco/releases/latest',
+  UPDATE_URL: process.env.MD_UPD_URL || 'https://api.github.com/repos/joepolog40-sys/md-gco/releases?per_page=30',
   /** bibliothèque partagée (dépôt GitHub) ; MD_LIB_URL = faux serveur pour les tests */
   LIB_REPO: 'joepolog40-sys/md-gco',
   LIB_PATH: 'bibliotheque/bibliotheque.json',
