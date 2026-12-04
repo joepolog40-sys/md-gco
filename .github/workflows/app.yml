@@ -7,11 +7,11 @@ on:
       mac:
         description: 'Construire aussi l installeur Mac'
         type: boolean
-        default: false
+        default: true
       macos:
-        description: 'Machine Mac de GitHub (si macos-latest reste en file : macos-14, macos-15, macos-13)'
+        description: 'Machine Mac de GitHub (macos-15-intel par défaut ; macos-latest = puce Apple, souvent en file)'
         type: string
-        default: 'macos-latest'
+        default: 'macos-15-intel'
 permissions:
   contents: write
 jobs:
@@ -32,8 +32,9 @@ jobs:
     needs: test
     strategy:
       matrix:
-        # Mac mis de côté (runners GitHub toujours bloqués) : seulement si on le demande à la main
-        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.mac) && format('["windows-latest","{0}"]', inputs.macos || 'macos-latest') || '["windows-latest"]') }}
+        # Mac à chaque livraison, sur machine Intel (les Mac à puce Apple de GitHub restent en file) : le .dmg reste universel.
+        # Lancement manuel : mac=false = Windows seul ; macos = autre machine Mac.
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && !inputs.mac) && '["windows-latest"]' || format('["windows-latest","{0}"]', inputs.macos || 'macos-15-intel')) }}
       fail-fast: false
     runs-on: ${{ matrix.os }}
     defaults:
