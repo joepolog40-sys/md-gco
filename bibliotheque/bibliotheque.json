@@ -1,5 +1,5 @@
 {
- "version": 32,
+ "version": 33,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -17505,7 +17505,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2ième fois  : 1 7' 3' 6\n5' 1' 4 2 1\n1 4 5 7 1",
      "i0": 5,
      "i1": 6.5,
      "call": "",
@@ -17518,7 +17518,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2ième fois  : 1 7' 3' 6\n5' 1' 4 2 1\n1 4 5 7 1",
      "i0": 6.5,
      "i1": 8,
      "call": "",
@@ -17596,7 +17596,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2ième fois  : 1 7' 3' 6\n5' 1' 4 2 1\n1 4 5 7 1",
      "i0": 6,
      "i1": 6.5,
      "call": "",
@@ -17609,7 +17609,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 8,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2ième fois  : 1 7' 3' 6\n5' 1' 4 2 1\n1 4 5 7 1",
      "i0": 6.5,
      "i1": 7.5,
      "call": "",
@@ -17622,7 +17622,7 @@
      "name": "Pont",
      "kind": "pont",
      "bars": 6,
-     "nash": "1 6 4 1\n2e bout  : 1 7 3 6\n5 1 4 2 1\n1 4 5 7 1",
+     "nash": "1 6 4 1\n2ième fois  : 1 7' 3' 6\n5' 1' 4 2 1\n1 4 5 7 1",
      "i0": 7.5,
      "i1": 8,
      "call": "",
@@ -17689,7 +17689,7 @@
     "url": "https://www.multitracks.com/songs/Charity-Gayle/Endless-Praise/I-Speak-Jesus/",
     "bpm": 74
    },
-   "rev": 1796221269353
+   "rev": 1796385098272
   },
   {
    "id": "lib-i-thank-god",
