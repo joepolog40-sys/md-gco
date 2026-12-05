@@ -203,7 +203,7 @@ body.viewer .imp{display:none!important}
 
 /* barre de lecture au repos */
 body.idle main{padding-bottom:190px}
-body.idle .hbtns>*:not(#hPlay):not(.hbpm):not(.hkeyb){display:none}
+body.idle .hbtns>*:not(#hPlay):not(#hClick):not(.hbpm):not(.hkeyb){display:none}
 body:not(.idle) #hPlay{display:none}
 .hbtns .play{background:#1f8a3b!important;color:#fff!important;border-color:#1f8a3b!important;font-size:20px!important;padding:0 22px;min-width:120px}
 .blk.pick{outline:3px solid #1f8a3b!important;outline-offset:1px}
@@ -568,3 +568,11 @@ body.viewer .free .ftile{cursor:default}body.viewer .free .ftile .fn{font-size:4
 .hfree .ftile .fl{font-size:12px}.hfree .ftile .fn{font-size:22px}.hfree .ftile .fc{font-size:13px}
 body.viewer .hfree .ftile .fn{font-size:24px}body.viewer.living .hfree .ftiles{grid-template-columns:1fr}
 @media print{.free{display:none!important}}
+
+/* 🔊 Clic seul (05.12.2026) : visible à côté de Play ; pendant le clic seul, Play reste et lance le décompte */
+.hbtns .clkonly{font-size:18px!important;padding:0 16px;border-color:#e6a100!important;color:#e6a100!important}
+body:not(.idle) #hClick{display:none}
+body.starter.living #hPlay{display:inline-flex}
+body.starter.living #hClick{display:inline-flex;background:#e6a100!important;color:#000!important}
+body.starter.living .hbtns>*:not(#hPlay):not(#hClick):not(.hbpm):not(.hkeyb):not(#hStop){display:none}
+body.starter.living #hFree{display:none}

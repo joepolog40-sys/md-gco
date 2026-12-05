@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.11.2
+- ✨ Bouton **🔊 Clic seul** dans la barre live, à côté de ▶ Play : le clic démarre seul au tempo du chant. Ensuite ▶ Play (ou L / Entrée) : on finit la mesure, puis le décompte habituel, puis le chant. ■ = arrêter le clic.
+- 🔧 Le choix « starter » du décompte est retiré : il est remplacé par le bouton Clic seul.
+
 ## 1.11.1
 - ✨ « Voir les détails » d'une mise à jour affiche maintenant dans l'app la liste des nouveautés et des corrections (toutes les versions depuis la tienne).
 - ✨ (Rappel de la 1.11.0) Départ « starter » : le clic tourne seul avant le chant, Entrée = la 1re section part au prochain 1.
