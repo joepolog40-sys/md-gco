@@ -1517,7 +1517,7 @@ function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){s
  $('#hBar').textContent=V.count>0?`${V.glide?'⤳ Enchaînement · '+fBpm(60/live.per)+' BPM':'Décompte'}${((live.countN||0)-(live.slideN||0))>live.bpb&&!V.glide?` · mes. ${(V.cbar||0)+1}/${Math.round((live.countN-(live.slideN||0))/live.bpb)}`:''} · ${V.beat+1}`:`mes. ${V.bar+1} / ${bars}`;
  $('#hBeats').innerHTML=Array.from({length:bpb},(_,k)=>`<i class="${V.count>0?(k===V.beat?'on c':''):(k===V.beat?'on':'')}${k===0?' one':''}"></i>`).join('');
  $('#hCall').textContent=q.call||'';paintNash(q,s,V.count===0&&left<=1&&!L&&nx?nx:null,nsOn&&JT==null?NSS.key:null);
- $('#hNext').innerHTML=JT!=null&&S[JT]&&V.count===0?`<b class="jumpi">⤳ SAUT → ${esc(SN(S[JT]))}</b> à la fin de la section · dans ${left} mes.`:L==='inf'?(live.follow?'<b class="loopi">∞ en boucle</b> · on sort sur signe du MD':'<b class="loopi">∞ en boucle</b> · Maj+Espace pour sortir'):typeof L==='number'?`<b class="loopi">↻ encore ${L}×</b> ${live.follow?'':'(Espace = annuler)'} puis → ${esc(nx?SN(nx):'fin')}`:nx?`→ <b>${esc(SN(nx))}</b> dans ${left} mes.${nx.call?` · ${esc(nx.call)}`:''}`:`→ <b>fin</b> dans ${left} mes.`;
+ $('#hNext').innerHTML=JT!=null&&S[JT]&&V.count===0?`<b class="jumpi">⤳ SAUT → ${esc(SN(S[JT]))}</b> · dans ${left} mes.`:L==='inf'?(live.follow?'<b class="loopi">∞ en boucle</b> · on sort sur signe du MD':'<b class="loopi">∞ en boucle</b> · Maj+Espace pour sortir'):typeof L==='number'?`<b class="loopi">↻ encore ${L}×</b> ${live.follow?'':'(Espace = annuler)'} puis → ${esc(nx?SN(nx):'fin')}`:nx?`→ <b>${esc(SN(nx))}</b> dans ${left} mes.${nx.call?` · ${esc(nx.call)}`:''}`:`→ <b>fin</b> dans ${left} mes.`;
  $('#hNext').classList.toggle('soon',(JT!=null||!L)&&left<=2&&V.count===0);paintDrop(q,nx,left,V,L);{const MAN=live.follow?fol.ns:live.glideEnd,NS=MAN||(q.toNext&&!L&&JT==null&&!!state.songs[live.si+1]),ns=NS&&V.count===0?state.songs[live.si+1]:null,st=ns?clamp(MAN?0:(+q.toNextSec||0),0,ns.sections.length-1):0;paintJumpHud(ns?{name:`${ns.title} · ${SN(ns.sections[st])}`,kind:'intro',ns:1}:JT!=null&&V.count===0?S[JT]:null,(bars-V.bar)*bpb-V.beat-1,bpb)}
  $('#hProg').style.width=(done/tot*100).toFixed(1)+'%';$('#hBpm').textContent=fBpm(60/live.per);
  const sec=done*bpb*live.per,tsec=tot*bpb*live.per;$('#hTime').textContent=`${mmss(sec)} / ${mmss(tsec)}`;
@@ -1575,7 +1575,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=142;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=143;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1695,7 +1695,7 @@ function paintGlide(){}
 function quietChange(){if(!GUIDE.on||!gReady||!ac||live.follow)return;if(GACT.length)gHush();live.gSaid=null}
 function sayChange(){if(!GUIDE.on||!gReady||!ac||live.follow)return;if(!GUIDE.chg){quietChange();return}const s=state.songs[live.si];if(!s)return;const N=gNext(s,live.si,curSec());gHush();let x=ac.currentTime+.03;
  if(!N.q&&!N.song){sayText('Annulé',x);return}x=sayText('Changement, on part sur',x);if(N.song){x=sayList(['next'],x,GRATE);sayText(N.song.title,x)}else sayList(N.rep?['encore']:gKeys(N.q),x,GRATE);live.gSaid=null}
-function jumpSay(T){if(!GUIDE.on||!gReady||!ac||live.follow)return;if(!GUIDE.chg){quietChange();return}gHush();let x=ac.currentTime+.03;if(!T){sayChange();return}x=sayText('À la fin de la section, on part sur',x);x=sayList([...gKeys(T),...(isDrop(T)?['drop']:T.mark==='stop'?['stop']:[])],x,GRATE);live.gEnd=x;const s0=state.songs[live.si],V=live.view||live;live.gSaid=null;if(s0&&V.sec!=null){const q=s0.sections[V.sec];if(q&&V.bar===(+q.bars||1)-1){const N=gNext(s0,live.si,V.sec);live.gSaid=[live.si,V.sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|')}}}
+function jumpSay(T){if(!GUIDE.on||!gReady||!ac||live.follow)return;if(!GUIDE.chg){quietChange();return}gHush();let x=ac.currentTime+.03;if(!T){sayChange();return}/* plus de « À la fin de la section, on part sur » : c'est logique (Jo, 05.12.2026) */x=sayList([...gKeys(T),...(isDrop(T)?['drop']:T.mark==='stop'?['stop']:[])],x,GRATE);live.gEnd=x;const s0=state.songs[live.si],V=live.view||live;live.gSaid=null;if(s0&&V.sec!=null){const q=s0.sections[V.sec];if(q&&V.bar===(+q.bars||1)-1){const N=gNext(s0,live.si,V.sec);live.gSaid=[live.si,V.sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|')}}}
 // un seul ordre à la fois pour la fin de la section : le dernier demandé remplace les autres
 function emitLoops(){if(room&&!viewer&&!live.follow&&live.on){const lp={};Object.keys(live.loops).forEach(x=>{if(x.startsWith(live.id+':'))lp[x]=live.loops[x]});try{room.emit('loops',{id:live.id,loops:lp})}catch(e){}}}
 function oneOrder(keep){if(!live.on||live.follow)return;
