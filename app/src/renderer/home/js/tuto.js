@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.12.1';
+export const TUTO_VERSION = '1.12.2';
 
 const T = {
   live: {
@@ -34,8 +34,8 @@ const T = {
       ['Pendant le chant', `
         <table class="tkeys">
           <tr><td><kbd>Espace</kbd> ou <b>↻1</b></td><td>refaire la section en cours une fois de plus (re-appui = annuler)</td></tr>
-          <tr><td><kbd>Maj</kbd>+<kbd>Espace</kbd> ou <b>∞</b></td><td>boucler la section jusqu'à nouvel ordre (re-appui = arrêter la boucle)</td></tr>
-          <tr><td><kbd>→</kbd> <kbd>←</kbd> ou <b>⏭ ⏮</b></td><td>section suivante / précédente ; tu peux aussi cliquer une case pour y sauter</td></tr>
+          <tr><td><kbd>L</kbd> ou <b>∞</b></td><td>boucler la section jusqu'à nouvel ordre (re-appui sur <kbd>L</kbd> = sortir de la boucle, sans annonce spéciale)</td></tr>
+          <tr><td>clic sur une case</td><td>aller à cette section (les flèches du clavier ne changent pas de section)</td></tr>
           <tr><td><kbd>R</kbd> <kbd>C</kbd> <kbd>P</kbd></td><td>aller au refrain / couplet / pont</td></tr>
           <tr><td><kbd>↑</kbd> ou <kbd>D</kbd> ou <b>⤒ Début</b></td><td>« on est au début de cette section » (le groupe a recommencé la section)</td></tr>
           <tr><td><kbd>1</kbd> ou <b>⤓ Caler le 1</b></td><td>appuie pile sur un 1 du groupe : le clic se cale dessus</td></tr>

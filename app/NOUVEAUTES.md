@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.12.2
+- 🔧 Boucle ∞ : seulement la touche **L** (Maj+Espace ne fait plus rien). Re-appui sur L = sortir de la boucle.
+- 🔧 Les flèches ← → ne changent plus de section en live (ni en standby) : pour aller à une section, clique sa case (ou R / C / P).
+
 ## 1.12.1
 - 🔧 Saut vers une section (R, C, P…) : le guide ne dit plus « À la fin de la section, on part sur… », juste le nom de la section ; l'écran affiche « ⤳ SAUT → Refrain · dans 2 mes. ».
 
