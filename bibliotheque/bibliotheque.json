@@ -1,5 +1,5 @@
 {
- "version": 33,
+ "version": 34,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30138,7 +30138,7 @@
     {
      "name": "INTRO DRUM UNIQUEMENT",
      "kind": "intro",
-     "bars": 2,
+     "bars": 4,
      "nash": "",
      "i0": 3,
      "i1": 3,
@@ -30562,7 +30562,7 @@
    ],
    "next": "",
    "refSrc": "mt",
-   "barsSrc": "songmap",
+   "barsSrc": "releve",
    "mt": {
     "songID": "29111",
     "url": "https://www.multitracks.com/songs/Elevation-Worship/CAN-YOU-IMAGINE-/Praise/",
@@ -31244,7 +31244,7 @@
     }
    ],
    "ver": "vmx7cf45g",
-   "rev": 1796290423812
+   "rev": 1796456422028
   },
   {
    "id": "lib-promises",
