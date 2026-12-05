@@ -1,5 +1,5 @@
 // ---------- STANDBY (clic continue) / PANIC (clic coupé) ----------
-function standby(mode,ev){if(!live.on||live.follow)return;
+function standby(mode,ev){if(!live.on||live.follow)return;padKeep();
  if(live.sb){if(live.sb.mode===mode){sbExit(ev);return}
   // standby (le clic tourne) + section choisie + X : on repart tout de suite sur cette section, le 1 tombe sur ton appui
   if(mode==='panic'&&live.sb.mode==='click'&&(live.sb.picked||live.sb.starter)){const tg=live.sb.target;live.sb=null;live.sbPending=null;live.sec=tg;live.bar=0;live.beat=0;live.ended=false;live.countN=0;live.count=0;live.slideN=0;live.jumpTo=null;schedStart(liveBeat,true,pressAt(ev));sbClear(true);try{const S=state.songs[live.si].sections;jumpFlash(SN(S[tg]))}catch(e){}flash();return}
@@ -7,6 +7,8 @@ function standby(mode,ev){if(!live.on||live.follow)return;
   document.body.classList.toggle('panic',live.sb.mode==='panic');paintSb();liveDraw(true);leadEmitSb();flash();return}
  live.sb={mode,from:live.sec,target:clamp(live.pend?(live.jumpTo!=null?live.jumpTo:live.loops[live.id+':'+live.sec]?live.sec:live.sec+1):live.sec,0,state.songs[live.si].sections.length-1)};live.lastEnd=null;live.rewound=null;if(live.jumpTo!=null||live.glideEnd||live.glideReq){live.jumpTo=null;live.glideEnd=false;live.glideReq=false;live.glideManual=false;try{paintJump();paintGlide();if(room&&!viewer)room.emit('jump',{id:live.id,jt:-1,ns:0})}catch(e){}}live.sbPending=null;live.count=0;live.down=null;live.prevDown=null;if(mode==='panic')schedStop();
  document.body.classList.add('standby');document.body.classList.toggle('panic',mode==='panic');paintSb();liveDraw(true);leadEmitSb();flash()}
+// le pad ne s'arrête jamais en standby ni en panic (Jo, 05.12.2026)
+function padKeep(){try{if(PAD.on&&!padCur){const s=state.songs[live.si];if(s)padSwitch(s.key,ac.currentTime+.02)}}catch(e){}}
 function sbExit(ev){const tg=live.sb.target;
  if(live.sb.mode==='panic'){live.sb=null;live.sbPending=null;live.sec=tg;live.bar=0;live.beat=0;live.ended=false;live.countN=0;live.count=0;schedStart(liveBeat,true,pressAt(ev));sbClear(true);flash();return}
  const now=ac.currentTime-outLat(),g=.25*live.per,ok=d=>d!=null&&now>=d&&now-d<g;

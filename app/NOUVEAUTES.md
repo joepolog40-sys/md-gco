@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.11.3
+- 🐞 Clic seul : les percus ne démarrent plus, seul le clic tourne (elles reviennent avec le chant).
+- 🔧 Standby et Panic : le pad continue de jouer (et se lance s'il est activé mais pas encore parti).
+
 ## 1.11.2
 - ✨ Bouton **🔊 Clic seul** dans la barre live, à côté de ▶ Play : le clic démarre seul au tempo du chant. Ensuite ▶ Play (ou L / Entrée) : on finit la mesure, puis le décompte habituel, puis le chant. ■ = arrêter le clic.
 - 🔧 Le choix « starter » du décompte est retiré : il est remplacé par le bouton Clic seul.
