@@ -3,6 +3,13 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.12.0
+- ✨ Onglet **🥁 Métronome** dans la feuille MD (à côté de Vue d'ensemble) : juste le clic, avec tempo (−/+, barre, tap), mesure, son, accent, dédoublé, volume, et en option un **🎹 pad** dans la tonalité choisie et des **🥁 percus**. Un clic sur un chant reprend son tempo et sa tonalité.
+- ✨ Onglet **📖 Tutoriel** sur l'écran d'accueil : « Le live » et « Setlists et chants », pas à pas.
+- 🔧 Standby plus pratique : infos sur une seule ligne, ▶ Repartir et ⛔ Panic en premier, et les grilles d'accords en grandes cases (plus jamais coupées).
+- 🐞 Impro : le pavé s'ouvre maintenant en haut du panneau (il était caché sous les grilles) et les **chiffres du clavier tapent les degrés** (1–7, B = ♭, / , M, ⌫, Suppr). Avant, la touche 1 recalait le clic au lieu de taper le degré.
+- 🔧 Déboucler une section ne fait plus dire « Changement, on part sur… » au guide : la suite est annoncée normalement.
+
 ## 1.11.4
 - 🐞 Clic et percus vraiment séparés : couper le clic (🔇) ne coupait pas que le clic, les percus s'arrêtaient aussi. Maintenant clic + guide (gauche) et percus + drops (droite) s'allument et se coupent chacun de leur côté.
 - ✨ Un seul bouton **⏭ Chant suivant** dans la barre live (touche N, à tout moment) : la page passe au chant suivant, le clic part seul à son tempo et le pad passe dans sa tonalité. Entrée, L ou ▶ Play = départ avec le décompte.

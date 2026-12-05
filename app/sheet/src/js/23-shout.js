@@ -36,10 +36,12 @@ function impKey(k){let t=impTokens();const last=t[t.length-1]||'';
  if(k==='/'){if(last&&!last.endsWith('/')){t[t.length-1]=last+'/';impSet(t)}return}
  if(/^[1-7]$/.test(k)){const d=(impFlat?'♭':'')+k;impFlat=false;if(last.endsWith('/'))t[t.length-1]=last+d;else t.push(d);impSet(t);return}
  if(k==='m'){if(last&&!/m$/.test(last)){t[t.length-1]=last+'m';impSet(t)}return}}
-function impToggle(){const p=$('#imp');if(!p||viewer||!live.sb)return;p.hidden=!p.hidden;$('#hImp').classList.toggle('on',!p.hidden);impPaintPad()}
-function impOpen(on){const p=$('#imp');if(!p||viewer)return;p.hidden=!on;$('#hImp')&&$('#hImp').classList.toggle('on',on);if(on)impPaintPad()}
+function impToggle(){const p=$('#imp');if(!p||viewer||!live.sb)return;p.hidden=!p.hidden;document.body.classList.toggle('impopen',!p.hidden);$('#hImp').classList.toggle('on',!p.hidden);impPaintPad()}
+const impIsOpen=()=>{const p=$('#imp');return !!(p&&!p.hidden&&live.sb&&!viewer)};
+function impOpen(on){const p=$('#imp');if(!p||viewer)return;p.hidden=!on;document.body.classList.toggle('impopen',!!on);$('#hImp')&&$('#hImp').classList.toggle('on',on);if(on)impPaintPad()}
 function impPaintPad(){const p=$('#imp');if(!p)return;const s=state.songs[live.si];const key=s?s.key:'C';
- p.innerHTML=`<div class="improw"><b class="impseq">${esc(live.impro||'—')}</b><span class="impchd">${live.impro?esc(toChords(live.impro,key)):'tape les degrés, ça part tout de suite chez les musiciens'}</span></div>
+ p.innerHTML=`<div class="improw"><b class="impseq">${esc(live.impro||'—')}</b><span class="impchd">${live.impro?esc(toChords(live.impro,key)):'tape les degrés (clavier 1 à 7 ou boutons) : ça part tout de suite chez les musiciens'}</span></div>
+ <div class="impkb">Clavier : <b>1–7</b> degré · <b>B</b> ♭ · <b>/</b> renversement · <b>M</b> mineur · <b>⌫</b> dernier · <b>Suppr</b> tout effacer · <b>I</b> ou <b>Échap</b> fermer · <b>Entrée</b> repartir</div>
  <div class="improw keys">${['1','2','3','4','5','6','7'].map(k=>`<button data-imp="${k}">${k}<small>${esc(toChords(k,key))}</small></button>`).join('')}<button data-imp="♭" class="${impFlat?'on':''}">♭</button><button data-imp="/">/</button><button data-imp="bs">⌫</button><button data-imp="clr" class="clr">Effacer</button></div>
  <div class="impgrp">${PRESETS.map(([g,L])=>`<div class="improw"><span class="gl">${esc(g)}</span>${L.map(([n,x])=>`<button class="pre${live.impro===x?' on':''}" data-pre="${x}"><i>${n}.</i> ${x}<small>${esc(toChords(x,key))}</small></button>`).join('')}</div>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-imp],[data-pre]');if(!b||viewer)return;if(b.dataset.imp)impKey(b.dataset.imp);else impSet(b.dataset.pre.split(' '))});

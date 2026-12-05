@@ -1,0 +1,152 @@
+// Onglet Tutoriel : apprendre à se servir de l'app MD (le live, puis les setlists et les chants).
+// ⚠️ À METTRE À JOUR À CHAQUE LIVRAISON (Jo, 05.12.2026) : dès qu'un bouton, une touche ou un écran change,
+// corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
+import { $ } from './core.js';
+
+export const TUTO_VERSION = '1.12.0';
+
+const T = {
+  live: {
+    t: '🎛 Le live (pendant la louange)',
+    intro: 'Tout ce qu\'il faut pour diriger la louange depuis l\'ordi : le clic, la voix guide, les percus, le pad, et les musiciens qui suivent sur leur téléphone.',
+    steps: [
+      ['Avant de commencer', `
+        <ul>
+          <li>Branche ton casque (filaire de préférence : le Bluetooth a du retard).</li>
+          <li>Si tu sors en stéréo séparée (in-ears / façade) : <b>clic + voix guide à gauche</b>, <b>percus + pad à droite</b>. Ça se règle dans <b>⚙️ Réglages → 🎧 Sorties &amp; décompte</b>. Chaque côté s'allume et se coupe séparément.</li>
+          <li>Dans <b>🗂 Setlists</b>, choisis la setlist du jour et clique <b>📱 Lien musiciens</b> : le lien est copié, envoie-le sur WhatsApp. Les musiciens l'ouvrent sur leur téléphone et suivent tout seuls (rien à toucher pour eux).</li>
+          <li>Clique <b>🎛 Ouvrir la feuille MD</b>.</li>
+        </ul>`],
+      ['Se repérer dans la feuille MD', `
+        <ul>
+          <li>En haut, une rangée d'onglets : <b>☰ Vue d'ensemble</b> (déroulé), <b>🥁 Métronome</b>, puis <b>un onglet par chant</b>. Cliquer un chant l'affiche aussi chez les musiciens.</li>
+          <li>Chaque chant = une bande de cases colorées (une case par section) : nom, degrés Nashville en grand, appel du MD, intensité en filigrane.</li>
+          <li>Le bouton <b>1 4 5 ⇄ G C D</b> passe des degrés aux accords.</li>
+          <li>Barre du haut : <b>🔊 Clic</b>, <b>♪♪</b> (clic dédoublé), <b>🗣 Guide</b> (la voix qui annonce les sections), <b>💬 Indic. MD</b> (la voix lit aussi tes indications), <b>🥁 Percus</b>, <b>🎹 Pad</b>, <b>⚙️</b> (tous les réglages).</li>
+        </ul>`],
+      ['Lancer un chant', `
+        <ul>
+          <li>Clique l'onglet du chant, puis (si tu veux partir ailleurs qu'au début) clique la case de départ.</li>
+          <li><b>▶ Play</b> (ou <kbd>L</kbd>) : décompte (2 mesures par défaut), puis le chant démarre.</li>
+          <li>Ou <b>🔊 Clic seul</b> : le clic tourne tout seul au tempo du chant, le temps que le groupe se prépare. Puis <b>▶ Play</b>, <kbd>L</kbd> ou <kbd>Entrée</kbd> : on finit la mesure, décompte, et c'est parti. <b>■ Arrêter le clic</b> pour annuler.</li>
+          <li>En bas, le panneau live affiche la section en cours, la mesure, les temps, ton appel et la section suivante. La voix guide annonce la section suivante une mesure avant.</li>
+        </ul>`],
+      ['Pendant le chant', `
+        <table class="tkeys">
+          <tr><td><kbd>Espace</kbd> ou <b>↻1</b></td><td>refaire la section en cours une fois de plus (re-appui = annuler)</td></tr>
+          <tr><td><kbd>Maj</kbd>+<kbd>Espace</kbd> ou <b>∞</b></td><td>boucler la section jusqu'à nouvel ordre (re-appui = arrêter la boucle)</td></tr>
+          <tr><td><kbd>→</kbd> <kbd>←</kbd> ou <b>⏭ ⏮</b></td><td>section suivante / précédente ; tu peux aussi cliquer une case pour y sauter</td></tr>
+          <tr><td><kbd>R</kbd> <kbd>C</kbd> <kbd>P</kbd></td><td>aller au refrain / couplet / pont</td></tr>
+          <tr><td><kbd>↑</kbd> ou <kbd>D</kbd> ou <b>⤒ Début</b></td><td>« on est au début de cette section » (le groupe a recommencé la section)</td></tr>
+          <tr><td><kbd>1</kbd> ou <b>⤓ Caler le 1</b></td><td>appuie pile sur un 1 du groupe : le clic se cale dessus</td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd> · <kbd>T</kbd></td><td>tempo +1 / −1 · tap tempo (tape les noires avec le groupe)</td></tr>
+          <tr><td><kbd>B</kbd> ou <b>🥁 Fade out</b></td><td>fondu des percus sur une mesure (re-appui = elles reviennent)</td></tr>
+          <tr><td><kbd>M</kbd> ou <b>📣 Message</b></td><td>message géant sur l'écran de tous les musiciens</td></tr>
+          <tr><td><kbd>Échap</kbd></td><td>tout arrêter</td></tr>
+        </table>`],
+      ['Quand ça ne se passe pas comme prévu', `
+        <ul>
+          <li><b>⏸ Standby</b> (<kbd>F</kbd>) : le chant s'arrête mais <b>le clic, les percus et le pad continuent</b>. Le panneau du bas s'agrandit : en haut <b>▶ Repartir</b> et <b>⛔ Panic</b>, puis <b>une grande case par grille d'accords</b> du chant (×3 = nombre de passages). Clique ce que le groupe joue (ou une case de la structure en haut), puis <b>▶ Repartir</b>, <kbd>F</kbd> ou <kbd>Entrée</kbd> : la section repart pile sur le prochain 1.</li>
+          <li><b>⛔ Panic</b> (<kbd>X</kbd>) : tout s'arrête, clic compris. <kbd>X</kbd> à nouveau = on repart <b>tout de suite</b>, le 1 tombe sur ton appui. <kbd>F</kbd> depuis Panic = juste remettre le clic.</li>
+          <li><b>🎹 Impro</b> (<kbd>I</kbd>, en standby) : pour une suite d'accords qui n'est pas dans la structure (moment spontané). Le pavé s'ouvre en haut du panneau. Tape les degrés <b>au clavier</b> (<kbd>1</kbd> à <kbd>7</kbd>, <kbd>B</kbd> = ♭, <kbd>/</kbd> = renversement, <kbd>M</kbd> = mineur, <kbd>⌫</kbd> = effacer le dernier, <kbd>Suppr</kbd> = tout effacer) ou avec les boutons, ou choisis une suite toute faite. Chaque appui part tout de suite : la suite s'affiche en grand chez tous les musiciens, avec les accords. <kbd>I</kbd> ou <kbd>Échap</kbd> ferme le pavé, <kbd>Entrée</kbd> fait repartir le chant.</li>
+        </ul>`],
+      ['Fin du chant et chant suivant', `
+        <ul>
+          <li>À la fin d'un chant, l'app passe en « ■ FIN DU CHANT » : <b>le clic continue</b>. <kbd>Entrée</kbd> = reprendre ce chant au début.</li>
+          <li><b>⏭ Chant suivant</b> (ou <kbd>N</kbd>, à tout moment) : la page passe au chant suivant, le clic part seul à son tempo et le pad dans sa tonalité. Puis <kbd>Entrée</kbd>, <kbd>L</kbd> ou <b>▶ Play</b> = départ avec le décompte. Les musiciens basculent tout seuls.</li>
+        </ul>`],
+      ['🥁 Le métronome seul', `
+        <ul>
+          <li>Onglet <b>🥁 Métronome</b> (à côté de Vue d'ensemble) : juste le clic, sans chant. Pratique pour un temps de prière, une répé ou s'échauffer.</li>
+          <li><b>▶ Démarrer</b> ou <kbd>Espace</kbd>. Tempo : <b>−1 / +1 / −5 / +5</b>, la barre, <kbd>+</kbd> <kbd>−</kbd> ou les flèches (<kbd>Maj</kbd> = de 5 en 5), ou <b>👆 Tap</b> / <kbd>T</kbd>.</li>
+          <li>Choisis la mesure (4/4, 6/8…), le son, l'accent, le dédoublé et le volume.</li>
+          <li><b>🎹 Pad</b> + la tonalité : une nappe tenue avec le clic. <b>🥁 Percus</b> : shaker, tambourin… joués avec le clic (à droite, comme en live).</li>
+          <li>« Tempo et tona d'un chant » : un clic reprend le tempo, la tonalité et la mesure d'un chant de la setlist.</li>
+          <li>Il joue même si le clic du live est coupé, continue si tu changes d'onglet, et s'arrête tout seul dès que tu lances un chant.</li>
+        </ul>`],
+      ['Les musiciens', `
+        <ul>
+          <li>Ils ouvrent le lien reçu sur WhatsApp : ils voient le chant que tu as choisi, la section en cours, les degrés (ou les accords) et les messages.</li>
+          <li>Ils peuvent passer en <b>🎧 Répétition</b> pour s'entraîner seuls : dès que tu lances la louange, ils repassent automatiquement en live.</li>
+        </ul>`]
+    ]
+  },
+  sets: {
+    t: '🗂 Setlists et chants',
+    intro: 'Préparer le dimanche : créer la setlist, choisir et ajuster les chants, et entretenir la bibliothèque.',
+    steps: [
+      ['Créer une setlist', `
+        <ul>
+          <li>Onglet <b>🗂 Setlists</b> → <b>＋ Nouvelle setlist</b>.</li>
+          <li>Choisis la <b>date</b> : le nom se remplit tout seul (tu peux le changer). Ajoute un thème ou une remarque si tu veux.</li>
+          <li>Tout s'enregistre tout seul, il n'y a jamais de bouton « Enregistrer ».</li>
+        </ul>`],
+      ['Ajouter des chants', `
+        <ul>
+          <li><b>＋ Ajouter des chants</b> : cherche par titre ou tonalité, clique un chant pour l'ajouter (re-clic = le retirer), puis <b>Terminé</b>.</li>
+          <li>Ordre : attrape la poignée <b>⋮⋮</b> et glisse le chant à sa place.</li>
+          <li>Sur chaque ligne : <b>Tona</b> et <b>BPM</b> pour ce dimanche, et le menu de <b>structure</b> si le chant en a plusieurs versions.</li>
+          <li><b>✕</b> retire le chant (2 clics).</li>
+        </ul>
+        <p class="tnote">📌 Chaque setlist garde <b>sa propre copie</b> des chants : ce que tu changes pour ce dimanche ne touche ni la bibliothèque ni les autres setlists.</p>`],
+      ['Ajuster un chant pour ce dimanche', `
+        <ul>
+          <li><b>🎛 Ouvrir la feuille MD</b>, clique l'onglet du chant, puis <b>✏️ Mode édition</b>.</li>
+          <li>Clique un texte d'une case (nom, degrés, appel, repère, note) pour le changer.</li>
+          <li>Glisse une case par sa poignée pour la déplacer (<kbd>Alt</kbd>/<kbd>Ctrl</kbd> + glisser = la copier). Tire le bord droit pour changer le nombre de mesures.</li>
+          <li>Intensité : glisse les poignées de début / fin dans la case (<b>＋ point</b> pour un point au milieu).</li>
+          <li><b>⬇ Drop</b> : choisis le temps exact où il tombe et son son ; en live il y a un compte à rebours. <b>Breakdown</b> = flèche affichée seulement.</li>
+          <li><b>🥁</b> sur une case = les percus de cette section (bouton 🔊 pour écouter). Le menu « 🥁 Percus » du chant les met partout d'un coup (« auto » selon les sections).</li>
+          <li>Ajouter une section : les boutons <b>+ Couplet / + Refrain…</b> l'insèrent après la case choisie. <kbd>Ctrl</kbd>+<kbd>D</kbd> dupliquer, <kbd>Suppr</kbd> supprimer, <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler.</li>
+          <li>Option du chant <b>🆓 Structure libre</b> : le live démarre directement en standby (pour un chant spontané).</li>
+          <li><b>✓ Terminer</b> (ou <kbd>Échap</kbd>) quand c'est fini.</li>
+        </ul>`],
+      ['Garder ou partager la setlist', `
+        <ul>
+          <li><b>📱 Lien musiciens</b> : copie le lien à envoyer à l'équipe.</li>
+          <li><b>🔒 Verrouiller</b> : plus rien ne bouge (pratique le dimanche matin). Pour déverrouiller : 2 clics.</li>
+          <li><b>⧉ Dupliquer</b> : repartir d'une ancienne setlist. <b>⬇︎ Exporter</b> / <b>⬆︎ Importer</b> : passer une setlist à un autre ordi.</li>
+          <li><b>⟲</b> sur un chant : le reprendre tel qu'il est dans la bibliothèque (tona, BPM et lead de ce dimanche gardés).</li>
+          <li><b>↥ Biblio</b> sur un chant : enregistrer ta version dans la bibliothèque, pour les prochaines fois.</li>
+        </ul>`],
+      ['La bibliothèque', `
+        <ul>
+          <li>Onglet <b>📚 Bibliothèque</b> : tous les chants. Cherche, clique un chant pour l'ouvrir. <b>＋</b> = nouveau chant.</li>
+          <li>En haut du chant : titre, titre original, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b> (4/4, 6/8…).</li>
+          <li>Chaque section : type (couleur), nom, <b>Mes.</b> (nombre de mesures), <b>Intensité</b> début → fin (0 à 10), et les <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit).</li>
+          <li><b>＋ Section</b> pour ajouter, <b>⋮⋮</b> pour déplacer. Le graphique « Structure &amp; intensité » se règle aussi en glissant ses points.</li>
+          <li><b>＋ Version</b> : une autre structure du même chant (ex. version courte). <b>★ Mettre par défaut</b> : celle que reçoivent les nouvelles setlists.</li>
+          <li><b>🎯 Relever les mesures</b> : lance la vidéo de référence, appuie sur <kbd>Espace</kbd> au début de chaque section, puis <b>Appliquer</b>. L'app calcule les mesures.</li>
+          <li><b>＋ Ajouter à « … »</b> : met le chant dans la setlist ouverte.</li>
+        </ul>`],
+      ['La bibliothèque partagée', `
+        <ul>
+          <li>Tout le monde a la même bibliothèque de référence. L'app la met à jour toute seule (au démarrage, toutes les 6 h, ou avec <b>⟳</b>).</li>
+          <li>À côté de chaque chant : <b>✓ Référence</b> (identique), <b>✎ Modifié</b> (tu l'as changé), <b>★ Perso</b> (à toi seul).</li>
+          <li>Tes modifications ne sont <b>jamais écrasées</b> : si une nouvelle référence arrive, l'app te propose <b>Prendre la référence</b> ou <b>Garder la mienne</b>.</li>
+          <li>Les setlists ne changent jamais toutes seules.</li>
+          <li>Admin seulement (⚙️ Réglages → Administration) : <b>☁️ Publier comme référence</b> envoie ta version à tout le monde.</li>
+        </ul>`],
+      ['Les réglages', `
+        <ul>
+          <li><b>⚙️ Réglages</b> : son et volume du clic, voix guide (homme / femme, 1-2-3-4), percus et sons des drops, pad, sorties gauche / droite, décompte (2 mesures, 1 ou aucun).</li>
+          <li>Ils valent pour toutes les setlists. Ce que tu changes pendant le live se retrouve ici.</li>
+          <li><b>⟳ Mises à jour</b> (en haut) : l'app propose aussi elle-même les nouvelles versions ; « Voir les détails » montre ce qui a changé.</li>
+        </ul>`]
+    ]
+  }
+};
+
+let which = localStorage.getItem('home:tuto') || 'live';
+export function renderTuto() {
+  const el = $('#tuto'); if (!el) return;
+  const G = T[which] || T.live;
+  el.innerHTML = `
+  <div class="tuhead"><h2>📖 Tutoriel</h2><div class="tuswitch">${Object.entries(T).map(([k, x]) => `<button data-tu="${k}" class="${k === which ? 'primary' : ''}">${x.t}</button>`).join('')}</div>
+   <p class="muted">${G.intro}</p></div>
+  <nav class="tutoc">${G.steps.map((s, i) => `<a href="#tu${i}" data-go="${i}">${i + 1}. ${s[0]}</a>`).join('')}</nav>
+  ${G.steps.map((s, i) => `<article class="tustep" id="tu${i}"><h3><span class="tun">${i + 1}</span>${s[0]}</h3>${s[1]}</article>`).join('')}
+  <p class="muted tuver">Tutoriel à jour pour la version ${TUTO_VERSION} de l'app.</p>`;
+  el.querySelectorAll('[data-tu]').forEach(b => b.onclick = () => { which = b.dataset.tu; localStorage.setItem('home:tuto', which); renderTuto(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); const t = el.querySelector('#tu' + a.dataset.go); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+}

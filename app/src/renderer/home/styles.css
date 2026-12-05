@@ -155,3 +155,22 @@ body.upd main{height:calc(100% - 109px)}
 .updnotes h3{margin:14px 0 6px;font-size:16px}.updnotes h3:first-child{margin-top:0}.updnotes h3 small{color:var(--mute);font-weight:400;font-size:12px;margin-left:8px}
 .updnotes ul{margin:0;padding-left:4px;list-style:none;display:flex;flex-direction:column;gap:6px}.updnotes li{line-height:1.4}
 .updnotes p.muted{color:var(--mute)}.updnotes a{color:var(--gold)}
+
+/* ---------- 📖 Tutoriel ---------- */
+#tuto{max-width:900px;line-height:1.55}
+#tuto .tuhead h2{margin:4px 0 10px;font-size:26px}
+#tuto .tuswitch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#tuto .tuswitch button{font-size:16px;padding:9px 16px}
+#tuto .tutoc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+#tuto .tutoc a{color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:13px}
+#tuto .tutoc a:hover{border-color:var(--acc)}
+#tuto .tustep{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin:0 0 14px}
+#tuto .tustep h3{margin:2px 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}
+#tuto .tun{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;flex:none}
+#tuto ul{margin:4px 0;padding-left:22px}#tuto li{margin:5px 0}
+#tuto kbd{background:var(--card2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 13px/1.6 ui-monospace,Consolas,monospace}
+#tuto code{background:var(--card2);border-radius:4px;padding:0 4px}
+#tuto .tkeys{border-collapse:collapse;width:100%}#tuto .tkeys td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}#tuto .tkeys td:first-child{white-space:nowrap;width:1%}
+#tuto .tnote{background:rgba(242,193,78,.1);border-left:3px solid var(--gold);padding:8px 12px;border-radius:6px;margin:10px 0 2px}
+#tuto .tuver{text-align:center;font-size:12px;margin:20px 0}
+#tab-tuto.on{grid-template-columns:1fr}#tab-tuto .col{height:100%}

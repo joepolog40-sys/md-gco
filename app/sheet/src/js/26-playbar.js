@@ -2,7 +2,7 @@
 let selSec=0;
 const myView=()=>viewer?selId:ownView;
 function selectSec(i){const S=state.songs.find(x=>x.id===myView());if(!S)return;selSec=clamp(i,0,S.sections.length-1);idleDraw()}
-function playSel(e){if(live.on){if(live.sb&&live.sb.starter&&!live.follow){if(live.sbPending==null)sbExit(e);return}if(!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home')return;liveStart(v,selSec)}
+function playSel(e){if(live.on){if(live.sb&&live.sb.starter&&!live.follow){if(live.sbPending==null)sbExit(e);return}if(!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home')return;if(v==='metro'){metToggle();return}liveStart(v,selSec)}
 function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll('.blk.pick').forEach(b=>b.classList.remove('pick'));
  if(live.on)return;const S=state.songs.find(x=>x.id===myView());
  if((viewer&&!rep)||editing||!S){hud.hidden=true;document.body.classList.remove('idle');return}
@@ -15,5 +15,5 @@ function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll
  $('#hProg').style.width='0%';{const hc=$('#hClick');if(hc)hc.textContent='🔊 Clic seul'}$('#hBpm').textContent=fBpm((live.bpmOver&&live.bpmOver[S.id])||bpmOf(S));$('#hTime').textContent='';}
 $('#hPlay').onclick=playSel;
 // 🔊 Clic seul (Jo, 05.12.2026) : le clic démarre au tempo du chant ; ▶ Play = fin de la mesure, puis décompte et chant
-function clickOnly(){if(live.on){if(live.sb&&live.sb.starter&&!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home')return;liveStart(v,selSec,{starter:true})}
+function clickOnly(){if(live.on){if(live.sb&&live.sb.starter&&!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home'||v==='metro')return;liveStart(v,selSec,{starter:true})}
 $('#hClick').onclick=clickOnly;$('#hFade').onclick=percFade;paintFade();

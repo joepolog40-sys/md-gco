@@ -20,6 +20,7 @@
  <div class="overview" id="ov"></div>
  <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (structure libre : le clic et les percus continuent, une case par grille ; clique ce que vous jouez, ← → = autre passage, F pour reprendre la structure) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · <b>N = ⏭ chant suivant</b> (à tout moment : page, clic et pad du chant suivant, puis Entrée = départ) · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
  <div id="songs"></div>
+ <section id="metro" class="metrov" hidden></section>
  <div class="legend" id="legend"></div>
 </main>
 
@@ -37,8 +38,8 @@
    <span class="hkeyb" title="Tonalité du chant en cours"><small>TONA</small><b id="hKey"></b></span><span class="hbpm"><button id="hMinus">−</button><b id="hBpm"></b><small>BPM</small><button id="hPlus">+</button></span>
    <span class="hkeys">Entrée standby · ← → section · R C P refrain/couplet/pont · Espace ↻1 · Maj+Espace ∞ · D début · 1 caler le 1 · B percus · T tap</span><button id="hStop" class="stop" title="Arrêter (Échap)">■</button>
   </div></div>
- <div id="hFree" class="free hfree"></div>
  <div id="imp" class="imp" hidden></div>
+ <div id="hFree" class="free hfree"></div>
 </div>
 <div id="setm" class="setm" hidden><div class="setp"><div class="sethd"><b>⚙️ Réglages</b><button id="setX" title="Fermer">✕</button></div><div class="setsec" id="hostLink" hidden><h4>📱 Lien pour les musiciens</h4><div class="hostrow"><input id="hostUrl" readonly><button id="hostCopy">Copier</button></div><small>Ils ouvrent ce lien sur leur téléphone : la setlist et le live arrivent tout seuls.</small></div><div class="setsec"><h4>💾 Sauvegarde</h4><span class="clk"><button data-backup="1">💾 Télécharger une sauvegarde complète</button></span><p class="seth2">Un seul fichier .html avec <b>toutes tes modifications</b>, les sons et les voix. Il suffit de l'ouvrir pour tout retrouver.</p></div><div class="setsec"><h4>⏱ Décompte au début des chants (général)</h4><span class="clk"><button id="bCount">Décompte : off</button></span><p class="seth2">Chaque chant peut avoir son propre réglage (menu « Décompte au début » sous le titre).</p></div><div id="setBody"></div></div></div><div id="toast" class="toast"></div><div id="shout" class="shout"></div><div id="jflash" class="jflash"></div>
 <button id="edDone" class="eddone" data-edclose="1" title="Terminer la modification (Échap)">✓ Terminer</button>

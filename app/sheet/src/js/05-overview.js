@@ -8,7 +8,7 @@ function renderHead(){fixMeta(state);const M=state.meta,editing=EDIT.side;
   ($('#team')||{}).innerHTML=`<div class="ed card" style="flex:1"><label>Équipe (une ligne : nom — rôle)</label><textarea data-lines="meta.team" data-split="team">${esc(M.team.map(([n,r])=>`${n} — ${r}`).join('\n'))}</textarea></div>`}
  else{$('#sched').innerHTML=M.schedule.map(([d,h,w])=>`<span class="chip"><b>${esc(d)} ${esc(h)}</b> · ${esc(w)}</span>`).join('');
   ($('#team')||{}).innerHTML=M.team.map(([n,r])=>`<span class="chip ${/pas encore|absent|\?/.test(r)?'warn':''}"><b>${esc(n)}</b> · ${esc(r)}</span>`).join('')}
- $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
+ $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a><a href="#metro" data-id="metro" class="metnav${ownView==='metro'?' cur':''}">🥁 Métronome</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
  ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});
  $('#bEdit').classList.toggle('on',editing);$('#bEdit').textContent=editing?'✓ Terminer l\'édition':'✏️ Mode édition';
  $('#bTheme').classList.toggle('on',theme==='dark');document.body.classList.toggle('editing',editing);document.documentElement.dataset.theme=theme}

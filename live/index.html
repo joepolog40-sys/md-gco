@@ -709,6 +709,68 @@ body.starter.living #hPlay{display:inline-flex}
 body.starter.living #hClick{display:inline-flex;background:#e6a100!important;color:#000!important}
 body.starter.living .hbtns>*:not(#hPlay):not(#hClick):not(.hbpm):not(.hkeyb):not(#hStop){display:none}
 body.starter.living #hFree{display:none}
+
+/* ---------- 🥁 onglet Métronome (05.12.2026) ---------- */
+body.viewer #nav a[data-id="metro"]{display:none}
+#nav a.metnav.run::after{content:" ●";color:var(--red)}
+.metrov{max-width:760px;margin:18px auto 120px;padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center}
+.metrov[hidden]{display:none}
+.metrov h2{margin:0;font-size:34px}.metrov .muted{color:var(--mute);margin:4px 0 14px}
+.metrov .mbig{display:flex;align-items:center;justify-content:center;gap:10px}
+.metrov .mbpm{min-width:190px}.metrov .mbpm b{display:block;font:800 110px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}.metrov .mbpm small{color:var(--mute);letter-spacing:3px}
+.metrov button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:8px 12px}
+.metrov button.on{border-color:var(--gold);color:var(--gold)}
+.metrov .mstep{font-size:22px;font-weight:700;min-width:62px}
+.metrov input[type=range]#metRange{width:100%;margin:14px 0 6px}
+.metrov .mdots{display:flex;justify-content:center;gap:14px;margin:16px 0}
+.metrov .mdot{width:34px;height:34px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);transition:background .08s}
+.metrov .mdot.one{border-color:var(--red)}.metrov .mdot.hit{background:var(--gold)}.metrov .mdot.one.hit{background:var(--red)}
+.metrov .mrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.metrov .mgo{font-size:26px;font-weight:800;padding:14px 34px;background:var(--couplet);color:#fff;border:0}.metrov .mgo.on{background:var(--red);color:#fff}
+.metrov .mtap{font-size:22px;padding:14px 26px}
+.metrov .mopts label{display:flex;align-items:center;gap:6px}.metrov select{font:inherit;padding:6px;border-radius:8px}
+.metrov .msongs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:18px;font-size:14px}
+.metrov .msongs button{padding:5px 9px}
+@media print{.metrov{display:none!important}}
+body.metro .legend{display:none}
+
+/* ---------- STANDBY du MD : panneau réorganisé pour bien voir les grilles (Jo, 05.12.2026) ---------- */
+/* 1 ligne compacte d'infos + 1 ligne de boutons (Repartir et Panic en premier), puis les cases de grilles en grand */
+body.standby:not(.viewer) .hud{max-height:68vh;padding-top:6px}
+body.standby:not(.viewer) .hud .hprog{display:none}
+body.standby:not(.viewer) .hmain{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:start}
+body.standby:not(.viewer) .hl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+body.standby:not(.viewer) .hsec{font-size:30px}
+body.standby:not(.viewer) .hsub{font-size:15px}
+body.standby:not(.viewer) .hnash{margin:0}body.standby:not(.viewer) .hnash b{font-size:30px}body.standby:not(.viewer) .hnash span{display:inline;font-size:15px;margin-left:8px}
+body.standby:not(.viewer) .hcall{margin:0;font-size:15px}
+body.standby:not(.viewer) .hnext{flex-basis:100%;margin:0;font-size:14px}
+body.standby:not(.viewer) .hkeys{display:none!important}
+body.standby:not(.viewer) .hbtns{gap:6px;flex-wrap:wrap}
+body.standby:not(.viewer) .hbtns button{height:44px;font-size:15px!important;padding:0 14px}
+body.standby:not(.viewer) #hSb{order:-3;font-size:18px!important;padding:0 22px;min-width:150px}
+body.standby:not(.viewer) #hPanic{order:-2}
+body.standby:not(.viewer) .hbtns .hkeyb,body.standby:not(.viewer) .hbtns .hbpm{order:5}
+body.standby:not(.viewer) #hStop{order:6;margin-left:auto}
+body.standby:not(.viewer) #hNextSong{order:1}body.standby:not(.viewer) #hImp{order:2}body.standby:not(.viewer) #hFade{order:3}body.standby:not(.viewer) #hShout{order:4;max-width:none}
+/* les cases de grilles : grandes, jamais coupées */
+body.standby:not(.viewer) .hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;margin-top:8px}
+body.standby:not(.viewer) .hfree .ftile{padding:10px 14px;gap:4px;border-left-width:9px;border-radius:12px}
+body.standby:not(.viewer) .hfree .ftile .fl{font-size:14px}
+body.standby:not(.viewer) .hfree .ftile .fn{font-size:32px;white-space:normal;overflow:visible;line-height:1.08}
+body.standby:not(.viewer) .hfree .ftile .fc{font-size:16px;white-space:normal;overflow:visible}
+@media(max-width:1100px){body.standby:not(.viewer) #hStop{margin-left:0}body.standby:not(.viewer) .hbtns button{padding:0 10px}body.standby:not(.viewer) #hSb{min-width:0}body.standby:not(.viewer) .hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}body.standby:not(.viewer) .hfree .ftile .fn{font-size:27px}body.standby:not(.viewer) .hud{max-height:72vh}}
+@media(max-width:600px){body.standby:not(.viewer) .hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}body.standby:not(.viewer) .hfree .ftile .fn{font-size:22px}}
+
+/* Impro (05.12.2026) : pavé en haut du panneau, suite en grand, grilles réduites pendant la saisie */
+body.standby:not(.viewer) .imp{margin-top:6px;padding:8px 10px;border:2px solid #e6a100;border-radius:12px;background:color-mix(in srgb,#e6a100 10%,var(--panel))}
+.imp .impseq{font-family:'Barlow Condensed',Arial,sans-serif;font-size:44px;line-height:1;color:var(--ink)}.imp .impchd{font-size:20px}
+.imp .impkb{font-size:12px;color:var(--mute);margin:2px 0 4px}.imp .impkb b{color:var(--ink)}
+body.standby:not(.viewer) .himpro{flex-basis:100%;font-size:20px}body.standby:not(.viewer) .himpro b{font-size:40px}
+body.impopen:not(.viewer) .hud .himpro{display:none}
+body.standby.impopen:not(.viewer) .hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+body.standby.impopen:not(.viewer) .hfree .ftile{padding:6px 10px}
+body.standby.impopen:not(.viewer) .hfree .ftile .fn{font-size:20px}
 </style>
 </head>
 <body>
@@ -735,6 +797,7 @@ body.starter.living #hFree{display:none}
  <div class="overview" id="ov"></div>
  <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (structure libre : le clic et les percus continuent, une case par grille ; clique ce que vous jouez, ← → = autre passage, F pour reprendre la structure) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · <b>N = ⏭ chant suivant</b> (à tout moment : page, clic et pad du chant suivant, puis Entrée = départ) · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
  <div id="songs"></div>
+ <section id="metro" class="metrov" hidden></section>
  <div class="legend" id="legend"></div>
 </main>
 
@@ -752,8 +815,8 @@ body.starter.living #hFree{display:none}
    <span class="hkeyb" title="Tonalité du chant en cours"><small>TONA</small><b id="hKey"></b></span><span class="hbpm"><button id="hMinus">−</button><b id="hBpm"></b><small>BPM</small><button id="hPlus">+</button></span>
    <span class="hkeys">Entrée standby · ← → section · R C P refrain/couplet/pont · Espace ↻1 · Maj+Espace ∞ · D début · 1 caler le 1 · B percus · T tap</span><button id="hStop" class="stop" title="Arrêter (Échap)">■</button>
   </div></div>
- <div id="hFree" class="free hfree"></div>
  <div id="imp" class="imp" hidden></div>
+ <div id="hFree" class="free hfree"></div>
 </div>
 <div id="setm" class="setm" hidden><div class="setp"><div class="sethd"><b>⚙️ Réglages</b><button id="setX" title="Fermer">✕</button></div><div class="setsec" id="hostLink" hidden><h4>📱 Lien pour les musiciens</h4><div class="hostrow"><input id="hostUrl" readonly><button id="hostCopy">Copier</button></div><small>Ils ouvrent ce lien sur leur téléphone : la setlist et le live arrivent tout seuls.</small></div><div class="setsec"><h4>💾 Sauvegarde</h4><span class="clk"><button data-backup="1">💾 Télécharger une sauvegarde complète</button></span><p class="seth2">Un seul fichier .html avec <b>toutes tes modifications</b>, les sons et les voix. Il suffit de l'ouvrir pour tout retrouver.</p></div><div class="setsec"><h4>⏱ Décompte au début des chants (général)</h4><span class="clk"><button id="bCount">Décompte : off</button></span><p class="seth2">Chaque chant peut avoir son propre réglage (menu « Décompte au début » sous le titre).</p></div><div id="setBody"></div></div></div><div id="toast" class="toast"></div><div id="shout" class="shout"></div><div id="jflash" class="jflash"></div>
 <button id="edDone" class="eddone" data-edclose="1" title="Terminer la modification (Échap)">✓ Terminer</button>
@@ -875,7 +938,7 @@ function renderHead(){fixMeta(state);const M=state.meta,editing=EDIT.side;
   ($('#team')||{}).innerHTML=`<div class="ed card" style="flex:1"><label>Équipe (une ligne : nom — rôle)</label><textarea data-lines="meta.team" data-split="team">${esc(M.team.map(([n,r])=>`${n} — ${r}`).join('\n'))}</textarea></div>`}
  else{$('#sched').innerHTML=M.schedule.map(([d,h,w])=>`<span class="chip"><b>${esc(d)} ${esc(h)}</b> · ${esc(w)}</span>`).join('');
   ($('#team')||{}).innerHTML=M.team.map(([n,r])=>`<span class="chip ${/pas encore|absent|\?/.test(r)?'warn':''}"><b>${esc(n)}</b> · ${esc(r)}</span>`).join('')}
- $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
+ $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a><a href="#metro" data-id="metro" class="metnav${ownView==='metro'?' cur':''}">🥁 Métronome</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
  ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});
  $('#bEdit').classList.toggle('on',editing);$('#bEdit').textContent=editing?'✓ Terminer l\'édition':'✏️ Mode édition';
  $('#bTheme').classList.toggle('on',theme==='dark');document.body.classList.toggle('editing',editing);document.documentElement.dataset.theme=theme}
@@ -1351,6 +1414,9 @@ function toggleMetro(id){const stop=mid===id;if(mid&&!live.on)schedStop();mid=nu
 window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#shm,.setm')&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(viewer&&!rep)return;if(viewer&&!live.on&&!/^( |l|enter)$/i.test(e.key))return;if(typing())return;const S=state.songs,si=S.findIndex(x=>x.id===cur);
  if(live.follow){if(e.key==='Escape'){fol.optOut=true;paintFollow();followStop()}return}
  if(live.on){const k=e.key.toLowerCase();if(live.sb&&live.sb.starter&&(k==='l'||k==='enter')){e.preventDefault();e.stopImmediatePropagation();playSel(e);flash();return}if(k===' '&&e.shiftKey){e.preventDefault();setLoop(live.id,curSec(),'inf');flash();return}
+ if(impIsOpen()){const ik=k==='b'?'♭':k==='backspace'?'bs':k==='delete'?'clr':/^[1-7]$/.test(k)||k==='/'||k==='m'?k:null;
+  if(ik){e.preventDefault();e.stopImmediatePropagation();impKey(ik);flash();return}
+  if(k==='escape'||k==='i'){e.preventDefault();e.stopImmediatePropagation();impOpen(false);return}}
  const H={m:()=>shoutOpen(),' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>live.sb?sbArrow(1):liveJump(curSec()+1),arrowleft:()=>live.sb?sbArrow(-1):liveJump(curSec()-1),f:()=>standby('click',e),x:()=>standby('panic',e),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>startNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click'),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(1),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-1)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
  if(e.key.toLowerCase()==='l'&&!editing&&myView()&&myView()!=='home'){e.preventDefault();playSel();return}
 
@@ -1373,7 +1439,7 @@ function setLoop(id,i,m){const k=id+':'+i,L=live.loops[k];
  if(unRewind(id,i,m))return;const rw=lateRewind(id,i);if(rw){i=rw-1;const k=id+':'+i;oneOrder('loop');if(m==='inf'){live.loops[k]='inf';LS.set('loops',live.loops)}paintLoops();if(GUIDE.on&&gReady&&ac){if(GUIDE.chg){gHush(true);say('encore',ac.currentTime+.02,GRATE)}else quietChange()}const sn={sec:live.sec,bar:live.bar,beat:live.beat,count:0};SCH.q.push({t:ac.currentTime+.05,run:()=>{live.view=Object.assign({},live.view||sn,{sec:i});liveDraw(true)}});try{leadEmit({sec:live.sec,bar:live.bar},0)}catch(e){}toast(m==='inf'?'∞ On reste sur cette section':'↻ On refait la section');loopFlash(m==='inf'?'inf':1);return}
  if(m==='inf')live.loops[k]=L==='inf'?undefined:'inf';else live.loops[k]=typeof L==='number'?undefined:1;
  if(live.loops[k]===undefined)delete live.loops[k];else{const kk=live.loops[k];oneOrder('loop');live.loops[k]=kk}LS.set('loops',live.loops);paintLoops();liveDraw(true);
- {const v=live.loops[k];loopFlash(v);let spoke=false;try{spoke=lateAnn(id,i)}catch(e){}if(!spoke&&live.on&&!live.follow&&GUIDE.on&&gReady&&ac&&live.id===id){gHush();if(v&&GUIDE.chg)sayText(v==='inf'?'En boucle':'On va refaire cette section',ac.currentTime+.03);else sayChange()}}if(room&&!viewer&&!live.follow&&live.on){const lp={};Object.keys(live.loops).forEach(x=>{if(x.startsWith(live.id+':'))lp[x]=live.loops[x]});try{room.emit('loops',{id:live.id,loops:lp})}catch(e){}}}
+ {const v=live.loops[k];loopFlash(v);let spoke=false;try{spoke=lateAnn(id,i)}catch(e){}if(!spoke&&live.on&&!live.follow&&GUIDE.on&&gReady&&ac&&live.id===id){gHush();if(v&&GUIDE.chg)sayText(v==='inf'?'En boucle':'On va refaire cette section',ac.currentTime+.03);else if(v)sayChange();else quietChange()/* déboucler = normal : pas de « Changement » (Jo, 05.12.2026) */}}if(room&&!viewer&&!live.follow&&live.on){const lp={};Object.keys(live.loops).forEach(x=>{if(x.startsWith(live.id+':'))lp[x]=live.loops[x]});try{room.emit('loops',{id:live.id,loops:lp})}catch(e){}}}
 // appui juste après le passage à la section suivante (≤ ½ temps) : on revient quand même en arrière
 // 2e appui juste après un retour en arrière = on annule le retour (on repart sur la section suivante)
 function unRewind(id,i,m){const W=live.rewound;if(!W||!live.on||live.follow||live.sb||W.id!==id||live.id!==id||live.sec!==W.from||live.bar!==0||live.count>0||(i!==W.from&&i!==W.to))return false;if(ac.currentTime>W.t+Math.max(.9,1.2*live.per)){live.rewound=null;return false}
@@ -1509,7 +1575,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=141;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=142;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1600,14 +1666,14 @@ async function mqttBus(){if(!window.mqtt||!CFG.mqtt)return null;const T=CFG.topi
 
 // ---------- musiciens : un seul chant à l'écran (celui du MD) ----------
 let selId=null;
-function applySel(){fitSoon();if(!viewer){const home=ownView==='home';document.body.classList.toggle('home',home);document.querySelectorAll('section.song').forEach(x=>x.classList.toggle('vsel',x.id===ownView));if(!home)cur=ownView;markNav();return}
+function applySel(){fitSoon();if(!viewer){const home=ownView==='home',met=ownView==='metro';document.body.classList.toggle('home',home);document.body.classList.toggle('metro',met);{const m=$('#metro');if(m){m.hidden=!met;if(met)metPaint()}}document.querySelectorAll('section.song').forEach(x=>x.classList.toggle('vsel',x.id===ownView));if(!home&&!met)cur=ownView;markNav();return}
  const id=selId||(state.songs[0]&&state.songs[0].id);let hit=false;
  document.querySelectorAll('section.song').forEach(x=>{const on=x.id===id;x.classList.toggle('vsel',on);if(on)hit=true});
  if(!hit){const f=document.querySelector('section.song');f&&f.classList.add('vsel')}}
 function showSong(id){if(!id||!state.songs.some(s=>s.id===id))return;const ch=selId!==id;selId=id;applySel();if(ch&&viewer)window.scrollTo({top:0})}
 function leadSel(id){if(!room||viewer||live.follow||!id)return;try{room.emit('sel',{id},true)}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest('#nav a,.overview a.sc');if(!a||(viewer&&!rep))return;e.preventDefault();const id=(a.dataset.id||a.getAttribute('href')||'').replace('#','');if(viewer){if(id==='home')return;if(live.on)liveStop(true);selId=null;showSong(id);cur=id;markNav();selSec=0;idleDraw();return}goView(id)});
-function goView(id){if(id!=='home'&&!state.songs.some(s=>s.id===id))return;if(ownView!==id)selSec=0;ownView=id;LS.set('view',id);applySel();window.scrollTo({top:0});if(id!=='home')leadSel(id);
+function goView(id){if(id!=='home'&&id!=='metro'&&!state.songs.some(s=>s.id===id))return;if(ownView!==id)selSec=0;ownView=id;LS.set('view',id);applySel();window.scrollTo({top:0});if(id!=='home'&&id!=='metro')leadSel(id);
  const a=document.querySelector(`#nav a[data-id="${id}"]`);a&&a.scrollIntoView({inline:'center',block:'nearest'});idleDraw()}
 (async()=>{for(let k=0;k<40&&!room;k++)await new Promise(r=>setTimeout(r,500));if(!room)return;room.on('sel',a=>{const d=unwrap(a);if(d&&d.id){mdSel=String(d.id);if(!rep)showSong(mdSel)}});room.on('pos',a=>{const d=unwrap(a);if(d&&d.id&&viewer&&!rep){mdSel=String(d.id);showSong(mdSel)}})})();
 
@@ -1690,10 +1756,12 @@ function impKey(k){let t=impTokens();const last=t[t.length-1]||'';
  if(k==='/'){if(last&&!last.endsWith('/')){t[t.length-1]=last+'/';impSet(t)}return}
  if(/^[1-7]$/.test(k)){const d=(impFlat?'♭':'')+k;impFlat=false;if(last.endsWith('/'))t[t.length-1]=last+d;else t.push(d);impSet(t);return}
  if(k==='m'){if(last&&!/m$/.test(last)){t[t.length-1]=last+'m';impSet(t)}return}}
-function impToggle(){const p=$('#imp');if(!p||viewer||!live.sb)return;p.hidden=!p.hidden;$('#hImp').classList.toggle('on',!p.hidden);impPaintPad()}
-function impOpen(on){const p=$('#imp');if(!p||viewer)return;p.hidden=!on;$('#hImp')&&$('#hImp').classList.toggle('on',on);if(on)impPaintPad()}
+function impToggle(){const p=$('#imp');if(!p||viewer||!live.sb)return;p.hidden=!p.hidden;document.body.classList.toggle('impopen',!p.hidden);$('#hImp').classList.toggle('on',!p.hidden);impPaintPad()}
+const impIsOpen=()=>{const p=$('#imp');return !!(p&&!p.hidden&&live.sb&&!viewer)};
+function impOpen(on){const p=$('#imp');if(!p||viewer)return;p.hidden=!on;document.body.classList.toggle('impopen',!!on);$('#hImp')&&$('#hImp').classList.toggle('on',on);if(on)impPaintPad()}
 function impPaintPad(){const p=$('#imp');if(!p)return;const s=state.songs[live.si];const key=s?s.key:'C';
- p.innerHTML=`<div class="improw"><b class="impseq">${esc(live.impro||'—')}</b><span class="impchd">${live.impro?esc(toChords(live.impro,key)):'tape les degrés, ça part tout de suite chez les musiciens'}</span></div>
+ p.innerHTML=`<div class="improw"><b class="impseq">${esc(live.impro||'—')}</b><span class="impchd">${live.impro?esc(toChords(live.impro,key)):'tape les degrés (clavier 1 à 7 ou boutons) : ça part tout de suite chez les musiciens'}</span></div>
+ <div class="impkb">Clavier : <b>1–7</b> degré · <b>B</b> ♭ · <b>/</b> renversement · <b>M</b> mineur · <b>⌫</b> dernier · <b>Suppr</b> tout effacer · <b>I</b> ou <b>Échap</b> fermer · <b>Entrée</b> repartir</div>
  <div class="improw keys">${['1','2','3','4','5','6','7'].map(k=>`<button data-imp="${k}">${k}<small>${esc(toChords(k,key))}</small></button>`).join('')}<button data-imp="♭" class="${impFlat?'on':''}">♭</button><button data-imp="/">/</button><button data-imp="bs">⌫</button><button data-imp="clr" class="clr">Effacer</button></div>
  <div class="impgrp">${PRESETS.map(([g,L])=>`<div class="improw"><span class="gl">${esc(g)}</span>${L.map(([n,x])=>`<button class="pre${live.impro===x?' on':''}" data-pre="${x}"><i>${n}.</i> ${x}<small>${esc(toChords(x,key))}</small></button>`).join('')}</div>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-imp],[data-pre]');if(!b||viewer)return;if(b.dataset.imp)impKey(b.dataset.imp);else impSet(b.dataset.pre.split(' '))});
@@ -1728,7 +1796,7 @@ function paintLoopBadge(s,sec,L){const h=$('#hLoop');if(h){h.hidden=!L;if(L){h.c
 let selSec=0;
 const myView=()=>viewer?selId:ownView;
 function selectSec(i){const S=state.songs.find(x=>x.id===myView());if(!S)return;selSec=clamp(i,0,S.sections.length-1);idleDraw()}
-function playSel(e){if(live.on){if(live.sb&&live.sb.starter&&!live.follow){if(live.sbPending==null)sbExit(e);return}if(!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home')return;liveStart(v,selSec)}
+function playSel(e){if(live.on){if(live.sb&&live.sb.starter&&!live.follow){if(live.sbPending==null)sbExit(e);return}if(!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home')return;if(v==='metro'){metToggle();return}liveStart(v,selSec)}
 function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll('.blk.pick').forEach(b=>b.classList.remove('pick'));
  if(live.on)return;const S=state.songs.find(x=>x.id===myView());
  if((viewer&&!rep)||editing||!S){hud.hidden=true;document.body.classList.remove('idle');return}
@@ -1741,7 +1809,7 @@ function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll
  $('#hProg').style.width='0%';{const hc=$('#hClick');if(hc)hc.textContent='🔊 Clic seul'}$('#hBpm').textContent=fBpm((live.bpmOver&&live.bpmOver[S.id])||bpmOf(S));$('#hTime').textContent='';}
 $('#hPlay').onclick=playSel;
 // 🔊 Clic seul (Jo, 05.12.2026) : le clic démarre au tempo du chant ; ▶ Play = fin de la mesure, puis décompte et chant
-function clickOnly(){if(live.on){if(live.sb&&live.sb.starter&&!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home')return;liveStart(v,selSec,{starter:true})}
+function clickOnly(){if(live.on){if(live.sb&&live.sb.starter&&!live.follow)liveStop();return}if(viewer&&!rep)return;const v=myView();if(!v||v==='home'||v==='metro')return;liveStart(v,selSec,{starter:true})}
 $('#hClick').onclick=clickOnly;$('#hFade').onclick=percFade;paintFade();
 
 // ---------- Mode Répétition (musiciens) : jouer soi-même pour s'entraîner, sans suivre le MD ----------
@@ -1872,6 +1940,68 @@ document.addEventListener('click',e=>{
   const cg=freeOf(G,live.sb.target);let i;if(cg===g&&g.idx.length>1){const k=g.idx.indexOf(live.sb.target);i=g.idx[(k+1)%g.idx.length]}else i=freeNext(g,live.sb.from??live.sec);
   live.sb.picked=true;if(live.sb.t0==null)live.sb.t0=live.sb.target;live.sb.target=i;live.sb.free=i;if(live.sbPending!=null)live.sbPending=i;liveDraw(true);leadEmitSb();flash();return}
  const b=e.target.closest('[data-freesong]');if(b&&!viewer){const si=+b.dataset.freesong,s=state.songs[si];if(!s)return;pushUndo();if(s.free)delete s.free;else s.free=true;commit();renderSong(si);toast(s.free?'🆓 Structure libre : le live de ce chant démarre en standby (clic seul) · F = reprendre la structure':'Structure normale : le live avance section par section')}});
+
+// ---------- 🥁 Métronome (Jo, 05.12.2026) : un onglet comme un chant, qui joue juste le clic ----------
+// Tempo, mesure, son, accent, dédoublé, tap. Joue même si le clic du live est coupé ; s'arrête dès qu'un chant démarre.
+const MET=Object.assign({bpm:80,meter:'4/4',pad:false,key:'C',perc:'none'},LS.get('metro',{}));MET.on=false;let metFn=null,metBeat=0,metTaps=[];
+const METERS=['2/4','3/4','4/4','5/4','6/8','12/8'];const MKEYS=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];let metPadOn=false;
+function metSave(){LS.set('metro',{bpm:MET.bpm,meter:MET.meter,pad:MET.pad,key:MET.key,perc:MET.perc})}
+// 🎹 pad avec le métronome (Jo, 05.12.2026) : nappe dans la tonalité choisie, même si le pad du live est désactivé
+async function metPad(){if(!ac)return;if(MET.pad&&metRunning()){try{await buildPad()}catch(e){}if(!(MET.pad&&metRunning()))return;const was=PAD.on;PAD.on=true;padSwitch(MET.key,ac.currentTime+.05);PAD.on=was;metPadOn=true}else if(metPadOn){metPadOn=false;if(!live.on)padStop(2.5)}}
+function metBpb(){return BPB(MET.meter)}
+function metStart(){if(live.on)liveStop(true);if(mid)toggleMetro(mid);ensureAC();metBeat=0;if(MET.perc!=='none')buildSamples();pLvl=1;if(BUS.perc)setPercGain(.02);
+ metFn=t=>{const per=60/MET.bpm,bpb=metBpb(),b=metBeat%bpb,was=sound;sound=true;clickAt(t,b===0);
+  if(CLK.sub){const n=TERN(MET.meter)?3:2;for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}sound=was;
+  if(MET.perc&&MET.perc!=='none'){const po=PERC.on;PERC.on=true;sound=true;try{percBeat(t,{perc:MET.perc},b,per,bpb)}catch(e){}PERC.on=po;sound=was}
+  SCH.q.push({t,run:()=>metDot(b)});metBeat++;return per};
+ MET.on=schedStart(metFn)!==false;metPad();metPaint()}
+function metStop(){if(MET.on&&SCH.fn===metFn)schedStop();MET.on=false;metFn=null;metPad();metPaint()}
+function metToggle(){if(metRunning())metStop();else metStart()}
+const metRunning=()=>MET.on&&!!metFn&&SCH.fn===metFn;
+function metSetBpm(v){MET.bpm=clamp(Math.round(+v||MET.bpm),30,260);metSave();metPaint()}
+function metTap(){const now=performance.now();metTaps=metTaps.filter(x=>now-x<2500);metTaps.push(now);if(metTaps.length<2)return metPaint(true);
+ const d=[];for(let i=1;i<metTaps.length;i++)d.push(metTaps[i]-metTaps[i-1]);const av=d.slice(-4).reduce((a,x)=>a+x,0)/Math.min(4,d.length);metSetBpm(60000/av)}
+function metDot(b){document.querySelectorAll('#metro .mdot').forEach((x,i)=>{x.classList.toggle('hit',i===b)});const d=document.querySelector('#metro .mdots');if(d){d.classList.remove('beat');void d.offsetWidth;d.classList.add('beat')}}
+function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&ownView!=='metro')return;
+ const on=metRunning();if(!on)MET.on=false;
+ if(!el.dataset.built){el.dataset.built='1';el.innerHTML=`
+  <div class="mhead"><h2>🥁 Métronome</h2><p class="muted">Le clic sans chant, avec pad et percus si tu veux. Espace = démarrer / arrêter · + − ou ↑ ↓ = tempo (Maj = 5) · T = tap tempo</p></div>
+  <div class="mbig"><button class="mstep" data-met="-5" title="−5 (Maj + −)">−5</button><button class="mstep" data-met="-1">−1</button>
+   <div class="mbpm"><b id="metBpm"></b><small>BPM</small></div><button class="mstep" data-met="+1">+1</button><button class="mstep" data-met="+5" title="+5 (Maj + +)">+5</button></div>
+  <input type="range" id="metRange" min="30" max="260" step="1" aria-label="Tempo">
+  <div class="mdots" id="metDots"></div>
+  <div class="mrow"><button id="metGo" class="mgo"></button><button id="metTap" class="mtap" title="Tape les noires (T)">👆 Tap</button></div>
+  <div class="mrow mopts"><label>Mesure <select id="metMeter">${METERS.map(m=>`<option>${m}</option>`).join('')}</select></label>
+   <label>Son <select id="metSnd">${Object.entries(CLKS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+   <button id="metPad" title="Nappe de pad dans la tonalité choisie, avec le métronome"></button><select id="metKey" title="Tonalité du pad">${MKEYS.map(k=>`<option>${k}</option>`).join('')}</select>
+   <label>🥁 Percus <select id="metPerc">${Object.entries(PATS).map(([k,P])=>`<option value="${k}">${k==='none'?'aucune':esc(P.s||P.n)}</option>`).join('')}</select></label>
+   <button id="metAcc"></button><button id="metSub"></button>
+   <label class="mvol">Volume <input type="range" id="metVol" min="0" max="1" step="0.05"></label></div>
+  <div class="msongs" id="metSongs"></div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.met){metSetBpm(MET.bpm+(+b.dataset.met));return}
+   if(b.id==='metGo')return metToggle();if(b.id==='metTap')return metTap();
+   if(b.id==='metPad'){MET.pad=!MET.pad;metSave();metPad();return metPaint()}
+   if(b.id==='metAcc'){CLK.accent=!CLK.accent;LS.set('clk',CLK);paintClk();return metPaint()}
+   if(b.id==='metSub'){CLK.sub=!CLK.sub;LS.set('clk',CLK);paintClk();return metPaint()}
+   if(b.dataset.msong){const s=state.songs.find(x=>x.id===b.dataset.msong);if(s){MET.meter=METERS.includes(s.meter)?s.meter:'4/4';if(MKEYS.includes(s.key))MET.key=s.key;metSetBpm(bpmOf(s));metPad()}}});
+  el.addEventListener('input',e=>{const t=e.target;if(t.id==='metRange'){MET.bpm=+t.value;metSave();$('#metBpm').textContent=MET.bpm}else if(t.id==='metVol'){CLK.vol=+t.value;LS.set('clk',CLK)}});
+  el.addEventListener('change',e=>{const t=e.target;if(t.id==='metMeter'){MET.meter=t.value;metSave();metBeat=0;metPaint()}else if(t.id==='metSnd'){CLK.type=t.value;LS.set('clk',CLK);paintClk();if(!metRunning())previewClk()}else if(t.id==='metPerc'){MET.perc=t.value;metSave();if(MET.perc!=='none')buildSamples()}else if(t.id==='metKey'){MET.key=t.value;metSave();metPad()}else if(t.id==='metRange')metPaint()})}
+ $('#metBpm').textContent=MET.bpm;$('#metRange').value=MET.bpm;$('#metMeter').value=MET.meter;$('#metSnd').value=CLK.type;$('#metVol').value=CLK.vol;$('#metKey').value=MET.key;$('#metPerc').value=PATS[MET.perc]?MET.perc:'none';{const p=$('#metPad');p.classList.toggle('on',!!MET.pad);p.textContent=MET.pad?'🎹 Pad : oui':'🎹 Pad : non'}
+ const ac_=$('#metAcc');ac_.classList.toggle('on',!!CLK.accent);ac_.textContent=CLK.accent?'Accent sur le 1 : oui':'Accent sur le 1 : non';
+ const sb=$('#metSub');sb.classList.toggle('on',!!CLK.sub);sb.textContent=CLK.sub?'♪♪ Dédoublé : oui':'♪♪ Dédoublé : non';
+ const g=$('#metGo');g.textContent=on?'■ Arrêter':'▶ Démarrer';g.classList.toggle('on',on);
+ const n=metBpb(),D=$('#metDots');if(D.children.length!==n)D.innerHTML=Array.from({length:n},(_,i)=>`<i class="mdot${i===0?' one':''}"></i>`).join('');
+ if(!on)D.querySelectorAll('.mdot').forEach(x=>x.classList.remove('hit'));
+ $('#metSongs').innerHTML=state.songs.length?`<span class="muted">Tempo et tona d'un chant :</span>`+state.songs.map(s=>`<button data-msong="${esc(s.id)}">${esc(s.title)} · ${fBpm(bpmOf(s))}${s.key?' · '+esc(s.key):''}${s.meter&&s.meter!=='4/4'?' · '+esc(s.meter):''}</button>`).join(''):'';
+ const a=document.querySelector('#nav a[data-id="metro"]');if(a)a.classList.toggle('run',on)}
+// clavier dans l'onglet Métronome (hors live et hors champ de saisie)
+window.addEventListener('keydown',e=>{if(ownView!=='metro'||live.on||viewer||editing)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;
+ const k=e.key.toLowerCase(),st=e.shiftKey?5:1;let done=true;
+ if(k===' '||k==='enter')metToggle();else if(k==='+'||k==='arrowup'||k==='arrowright')metSetBpm(MET.bpm+st);else if(k==='-'||k==='arrowdown'||k==='arrowleft')metSetBpm(MET.bpm-st);else if(k==='t')metTap();else if(k==='escape'||k==='s')metStop();else done=false;
+ if(done){e.preventDefault();e.stopImmediatePropagation()}},true);
+// le métronome s'arrête de lui-même quand un chant démarre (le live reprend l'horloge) : on remet l'affichage à jour
+setInterval(()=>{if(MET.on&&!metRunning()){MET.on=false;if(metPadOn){metPadOn=false;if(!PAD.on)padStop(2.5)}metPaint()}},500);
 
 // ---------- démarrage de la feuille (toujours en dernier : ferme le bloc ouvert dans 01-core.js) ----------
 if(HOSTED)document.body.classList.add('hosted');
