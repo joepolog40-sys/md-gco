@@ -1,5 +1,5 @@
 {
- "version": 34,
+ "version": 35,
  "songs": [
   {
    "id": "lib-j-eleve-un-alleluia",
@@ -30178,20 +30178,6 @@
      "perc": "shk16"
     },
     {
-     "name": "INTRO MUSICAL",
-     "kind": "refrain",
-     "bars": 8,
-     "nash": "6 1 4 5",
-     "i0": 5.5,
-     "i1": 5.5,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": null,
-     "perc": "shk16"
-    },
-    {
      "name": "Couplet 1",
      "kind": "couplet",
      "bars": 8,
@@ -31244,7 +31230,7 @@
     }
    ],
    "ver": "vmx7cf45g",
-   "rev": 1796456422028
+   "rev": 1796457440456
   },
   {
    "id": "lib-promises",
