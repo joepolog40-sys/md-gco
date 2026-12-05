@@ -57,7 +57,7 @@ export function renderSettings() {
     </div>
     <div class="scard"><h3>🎧 Sorties &amp; décompte</h3>
       ${toggle('sep', 'on', s.on, 'Clic + guide à gauche, percus + pad à droite', 'pour la sortie stéréo séparée (in-ears / façade)')}
-      ${select('countin2', '', cin, 'Décompte au début du chant', { 2: '2 mesures', 1: '1 mesure', 0: 'aucun' })}
+      ${select('countin2', '', cin, 'Décompte au début du chant', { 2: '2 mesures', 1: '1 mesure', 0: 'aucun', 3: 'starter (clic seul, Entrée = départ)' })}
       ${select('chords', '', ch ? 1 : 0, 'Affichage des grilles', { 0: 'Degrés Nashville (1 4 5)', 1: 'Accords (G C D)' })}
     </div>
     <div class="scard"><h3>🔑 Administration</h3>

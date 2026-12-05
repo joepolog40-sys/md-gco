@@ -41,5 +41,5 @@ document.addEventListener('keydown',e=>{if(!editing||typing())return;const k=e.k
  else if(k==='delete'||k==='backspace'){e.preventDefault();pushUndo();lastUndoAt=0;const x=S.sections.splice(i,1)[0];sel=null;commit();renderSong(si);renderOverview();toast(`« ${x.name} » supprimée · Ctrl+Z pour revenir`)}
  else if(e.altKey&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();const j=clamp(i+(k==='arrowright'?1:-1),0,S.sections.length-1);if(j===i)return;pushUndo();lastUndoAt=0;const x=S.sections.splice(i,1)[0];S.sections.splice(j,0,x);sel=[si,j];commit();renderSong(si);renderOverview()}
  else if(k==='escape')selectBlk(-1,-1)},true);
-const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:'Décompte : off';$('#bCount').classList.toggle('on',n>0)};
-$('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
+const cin=()=>{const n=CIN();$('#bCount').textContent=n===STARTER?'Départ : starter (clic seul)':n?`Décompte : ${n} mes.`:'Décompte : off';$('#bCount').title='Début du chant : 2 mes. → 1 mes. → aucun → starter (le clic tourne seul, Entrée = départ au prochain 1)';$('#bCount').classList.toggle('on',n>0)};
+$('#bCount').onclick=()=>{LS.set('countin2',({2:1,1:0,0:STARTER,3:2})[CIN()]);cin()};cin();

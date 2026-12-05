@@ -13,10 +13,13 @@ const md=v=>esc(v).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const LSK=k=>'md29:'+(MDSID&&/^(state|loops|view|lock|owner)$/.test(k)?MDSID+':':'')+k;
 const LS={get(k,d){try{const v=localStorage.getItem(LSK(k));return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch(e){}}};
 let ownView=(()=>{const v=(()=>{try{return JSON.parse(localStorage.getItem(LSK('view')))}catch(e){return null}})();return v||'home'})();
-const CIN=()=>{const v=LS.get('countin2',2);return [0,1,2].includes(v)?v:2};
+// 3 = Starter (Jo, 05.12.2026) : seul le clic tourne avant le chant, Entrée = la 1re section part au prochain 1
+const STARTER=3,CINV=[0,1,2,3];
+const CIN=()=>{const v=LS.get('countin2',2);return CINV.includes(v)?v:2};
 // décompte : réglage de la section de départ > réglage du chant > réglage général
-const cinOf=(s,from)=>{const q=s&&s.sections[from||0],v=q&&q.cin!=null&&q.cin!==''?+q.cin:(s&&s.cin!=null&&s.cin!==''?+s.cin:CIN());return [0,1,2].includes(v)?v:CIN()};
-const CINO=(v,def)=>`<option value="" ${v==null||v===''?'selected':''}>${def}</option>`+[[2,'2 mes.'],[1,'1 mes.'],[0,'aucun']].map(([k,l])=>`<option value="${k}" ${v!=null&&v!==''&&+v===k?'selected':''}>${l}</option>`).join('');
+const cinOf=(s,from)=>{const q=s&&s.sections[from||0],v=q&&q.cin!=null&&q.cin!==''?+q.cin:(s&&s.cin!=null&&s.cin!==''?+s.cin:CIN());return CINV.includes(v)?v:CIN()};
+const cinBars=v=>v===STARTER?0:v;
+const CINO=(v,def)=>`<option value="" ${v==null||v===''?'selected':''}>${def}</option>`+[[2,'2 mes.'],[1,'1 mes.'],[0,'aucun'],[3,'starter (clic seul)']].map(([k,l])=>`<option value="${k}" ${v!=null&&v!==''&&+v===k?'selected':''}>${l}</option>`).join('');
 const EDIT={song:null,sec:null,side:false};
 let state=(()=>{const c=LS.get('state',null);return c&&c.rev>=(ORIG.rev||0)?c:JSON.parse(JSON.stringify(ORIG))})();
 if(splitRepeats(state))setTimeout(()=>{try{if(!viewer)commit();else renderAll()}catch(e){}},0);
