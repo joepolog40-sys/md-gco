@@ -733,7 +733,7 @@ body.starter.living #hFree{display:none}
 <nav class="songs"><div class="wrap navw"><div id="nav" class="navl"></div><button id="bRep" class="repbtn" title="Jouer toi-même pour t'entraîner (tu ne suis plus le MD)">🎧 Répétition</button><button id="bChords2" class="chordsbtn" title="Basculer degrés Nashville / accords">1 4 5 ⇄ G C D</button></div></nav>
 <main class="wrap">
  <div class="overview" id="ov"></div>
- <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (structure libre : le clic et les percus continuent, une case par grille ; clique ce que vous jouez, ← → = autre passage, F pour reprendre la structure) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · fin de chant : le clic continue, <b>N</b> = chant suivant · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
+ <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · Maj+Espace ou L = boucle ∞ · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (structure libre : le clic et les percus continuent, une case par grille ; clique ce que vous jouez, ← → = autre passage, F pour reprendre la structure) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · <b>N = ⏭ chant suivant</b> (à tout moment : page, clic et pad du chant suivant, puis Entrée = départ) · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · → ← section · Entrée = recaler sur le 1 · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
  <div id="songs"></div>
  <div class="legend" id="legend"></div>
 </main>
@@ -745,7 +745,7 @@ body.starter.living #hFree{display:none}
   <div class="hl"><div id="hSec" class="hsec"></div><div class="hsub"><span id="hBar"></span><span id="hBeats" class="hbeats"></span></div><div id="hJump" class="hjump" hidden></div><div id="hDrop" class="hdrop" hidden></div><div id="hLoop" class="hloop" hidden></div><div id="hImpro" class="himpro" hidden></div><div id="hNash" class="hnash" hidden></div><div id="hCall" class="hcall"></div><div id="hNext" class="hnext"></div></div>
   <div class="hbtns">
    <button id="hClick" class="clkonly" title="Démarrer le clic seul ; ▶ Play ensuite = fin de la mesure, décompte, puis le chant">🔊 Clic seul</button><button id="hPlay" class="play" title="Lancer depuis la section choisie (L)">▶ Play</button>
-   <button id="hShout" class="shoutb" title="Envoyer un message géant chez tous les musiciens (M)">📣 Message</button><button id="hGlide" class="gld" hidden title="Passer direct au chant suivant : le clic glisse vers le nouveau tempo (G)">⤳ Enchaîner</button><button id="hGlideEnd" class="gld" hidden title="Passer au chant suivant à la fin de la section en cours (Maj+G)">⤳ Suivant en fin de section</button><button id="hNextSong" class="nxs" hidden title="Lancer le chant suivant (N)">▶ Chant suivant</button><button id="hImp" title="Indiquer une suite d'accords improvisée (I)">🎹 Impro</button><button id="hFade" class="fade" title="Fondu des percus (P)">🥁 Fade out</button><button id="hSb" class="sbb" title="Standby : tout s'arrête sauf le clic, choisis la section de reprise (F)">⏸ Standby</button><button id="hPanic" class="pnb" title="Panic : tout s'arrête, clic compris (X)">⛔ Panic</button>
+   <button id="hShout" class="shoutb" title="Envoyer un message géant chez tous les musiciens (M)">📣 Message</button><button id="hNextSong" class="nxs" hidden title="Préparer le chant suivant : la page passe au nouveau chant, le clic part à son tempo et le pad dans sa tonalité ; Entrée ou ▶ Play = départ avec le décompte (N)">⏭ Chant suivant</button><button id="hImp" title="Indiquer une suite d'accords improvisée (I)">🎹 Impro</button><button id="hFade" class="fade" title="Fondu des percus (P)">🥁 Fade out</button><button id="hSb" class="sbb" title="Standby : tout s'arrête sauf le clic, choisis la section de reprise (F)">⏸ Standby</button><button id="hPanic" class="pnb" title="Panic : tout s'arrête, clic compris (X)">⛔ Panic</button>
    <button id="hPrev" title="Section précédente (←)">⏮</button><button id="hNextB" title="Section suivante (→)">⏭</button>
    <button id="hL1" title="Refaire la section 1× de plus (Espace)">↻1 <small>espace</small></button><button id="hLi" title="Boucler la section (Maj+Espace ou L)">∞</button>
    <button id="hStart" title="On est au début de la section en cours (↑ ou D)">⤒ Début</button><button id="hSync" class="sync" title="Appuie pile sur un 1 du groupe : le clic se cale dessus (touche C)">⤓ Caler le 1</button><button id="hTap" title="Tape les noires avec le groupe (T) : tempo + calage">Tap</button>
@@ -1119,7 +1119,7 @@ function playS(t,s,v){if(!s||SCH.mute)return;const n=ac.createBufferSource(),g=a
  const st=t-s.pre,now=ac.currentTime;if(st>=now)n.start(st);else if(now-st<s.pre+.05)n.start(now,now-st)}
 function percHit(t,P,v,strong){if(!smpReady)return;try{if(P.snd==='shk'&&!strong){playS(t,pickS('shkc'),v);return}
  if(P.snd==='tamb')playS(t,pickS(strong?'tamb':'tshk'),strong?v:v*1.1);else playS(t,pickS(P.snd),v)}catch(e){}}
-function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!(PERC.on||PERC._fadeOff)||!k||k==='none'||!sound)return;const P=PATS[k];if(!P||!P.st)return;if(!smpReady){buildSamples();return}
+function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!(PERC.on||PERC._fadeOff)||!k||k==='none')return;/* indépendant du bouton Clic : clic/guide à gauche et percus/drop à droite se coupent séparément (Jo, 05.12.2026) */const P=PATS[k];if(!P||!P.st)return;if(!smpReady){buildSamples();return}
  if(P.st==='b24'){if(beat%2===1)percHit(t,P,1,true);return}
  if(P.tamb24&&beat%2===1)percHit(t,PATS.tamb24,.9,true);
  const st=P.st,n=st.length;for(let j=0;j<n;j++){const tt=t+j*per/n;if(P.hit24&&j===0&&beat%2===1){percHit(tt,P,1,true);continue}percHit(tt,P,st[j],false)}}
@@ -1351,7 +1351,7 @@ function toggleMetro(id){const stop=mid===id;if(mid&&!live.on)schedStop();mid=nu
 window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#shm,.setm')&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(viewer&&!rep)return;if(viewer&&!live.on&&!/^( |l|enter)$/i.test(e.key))return;if(typing())return;const S=state.songs,si=S.findIndex(x=>x.id===cur);
  if(live.follow){if(e.key==='Escape'){fol.optOut=true;paintFollow();followStop()}return}
  if(live.on){const k=e.key.toLowerCase();if(live.sb&&live.sb.starter&&(k==='l'||k==='enter')){e.preventDefault();e.stopImmediatePropagation();playSel(e);flash();return}if(k===' '&&e.shiftKey){e.preventDefault();setLoop(live.id,curSec(),'inf');flash();return}
- const H={m:()=>shoutOpen(),' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>live.sb?sbArrow(1):liveJump(curSec()+1),arrowleft:()=>live.sb?sbArrow(-1):liveJump(curSec()-1),f:()=>standby('click',e),x:()=>standby('panic',e),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>{if(live.sb&&live.sb.end)startNext()},g:()=>e.shiftKey?glideEnd():glideNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click'),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(1),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-1)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
+ const H={m:()=>shoutOpen(),' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>live.sb?sbArrow(1):liveJump(curSec()+1),arrowleft:()=>live.sb?sbArrow(-1):liveJump(curSec()-1),f:()=>standby('click',e),x:()=>standby('panic',e),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>startNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click'),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(1),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-1)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
  if(e.key.toLowerCase()==='l'&&!editing&&myView()&&myView()!=='home'){e.preventDefault();playSel();return}
 
 
@@ -1435,7 +1435,7 @@ function onOnset(t){if(!live.on||live.count>0||!SCH.fn)return;const per=live.per
 function paintMic(){const b=$('#hMic');if(!b)return;b.classList.toggle('on',MIC.on);const ok=MIC.on&&performance.now()-MIC.lock<2500;b.classList.toggle('lock',ok);b.textContent=MIC.on?(ok?'🎤 calé':'🎤 écoute…'):'🎤 Suivre'}
 setInterval(()=>MIC.on&&paintMic(),700);
 let lastSec=-1;
-function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){sbDraw();return}paintImpro();{const nb=$('#hNextSong');if(nb)nb.hidden=true}paintGlide();let V=live.view||{sec:live.sec,bar:live.bar,beat:live.beat,count:live.count};const s=state.songs[live.si];if(!s)return;const S=s.sections;if(!S[V.sec])V={sec:clamp(live.sec,0,S.length-1),bar:0,beat:0,count:live.count};const q=S[V.sec],bars=+q.bars||1,bpb=live.bpb;
+function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){sbDraw();return}paintImpro();paintNextBtn();let V=live.view||{sec:live.sec,bar:live.bar,beat:live.beat,count:live.count};const s=state.songs[live.si];if(!s)return;const S=s.sections;if(!S[V.sec])V={sec:clamp(live.sec,0,S.length-1),bar:0,beat:0,count:live.count};const q=S[V.sec],bars=+q.bars||1,bpb=live.bpb;
  const fr=(V.bar*bpb+(V.count>0?0:V.beat+1))/(bars*bpb);
  const root=document.getElementById(s.id);if(!root)return;
  if(force||lastSec!==V.sec||!root.querySelector('.blk.live')){root.querySelectorAll('.blk').forEach(b=>b.classList.toggle('live',+b.dataset.i===V.sec));
@@ -1509,7 +1509,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=140;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=141;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1575,8 +1575,8 @@ function sbDraw(){const s=state.songs[live.si];if(!s)return;const S=s.sections,s
  $('#hCall').textContent=`Reprise : ${SN(tq)}${freeOcc(s,sb.target)}${tq.call?' · '+tq.call:''}`;{const nh=$('#hNash');if(nh){nh.hidden=false;nh.innerHTML='<b class="sbfollow">👁 Suivre MD / Leader</b>'}const hj=$('#hJump'),hd=$('#hDrop');if(hj)hj.hidden=true;if(hd)hd.hidden=true}
  $('#hNext').innerHTML=live.follow?(pend?'<b>On repart au prochain 1</b>':'Le MD a mis en pause · attends son signe'):panic?'Clique la section de reprise (ou ← →) · <b>X</b> = repartir sur ton appui (ou F = remettre le clic)':pend?`Au prochain 1 : <b>${esc(SN(tq))}</b>`:(sb.picked?'<b>Entrée</b> = reprise au prochain 1 · <b>X</b> = repartir tout de suite, le 1 sur ton appui':'Clique une case ci-dessous ou la structure · <b>Entrée</b> = repartir au prochain 1 · X = panic');
  if(sb.starter&&!panic){const n=cinOf(s,sb.target);$('#hNext').innerHTML=live.follow?(pend?'Décompte au prochain 1':'Le clic tourne · on part au signe du MD'):pend?`Fin de la mesure${n?`, puis ${n} mes. de décompte`:''} → <b>${esc(SN(tq))}</b>`:`<b>▶ Play</b> = on finit la mesure${n?`, ${n} mes. de décompte`:''}, puis <b>${esc(SN(tq))}</b> · ■ = arrêter le clic`}
- if(sb.end&&!pend){const nx=state.songs[state.songs.indexOf(s)+1];$('#hNext').innerHTML=live.follow?'Fin du chant · le clic continue · attends le signe du MD':`${nx?`Chant suivant : <b>${esc(nx.title)}</b> → <b>N</b> ou ▶ Chant suivant · `:''}<b>Entrée</b> = reprendre ce chant au début`}
- $('#hNext').classList.toggle('soon',!!pend);{const hc=$('#hClick');if(hc)hc.textContent=sb.starter?'■ Arrêter le clic':'🔊 Clic seul'}const nb=$('#hNextSong');if(nb)nb.hidden=!(sb.end&&!live.follow&&state.songs[state.songs.indexOf(s)+1]);paintImpro();
+ if(sb.end&&!pend){const nx=state.songs[state.songs.indexOf(s)+1];$('#hNext').innerHTML=live.follow?'Fin du chant · le clic continue · attends le signe du MD':`${nx?`Chant suivant : <b>${esc(nx.title)}</b> → <b>N</b> ou ⏭ Chant suivant · `:''}<b>Entrée</b> = reprendre ce chant au début`}
+ $('#hNext').classList.toggle('soon',!!pend);{const hc=$('#hClick');if(hc)hc.textContent=sb.starter?'■ Arrêter le clic':'🔊 Clic seul'}paintNextBtn();paintImpro();
  const root=document.getElementById(s.id);if(root)root.querySelectorAll('.blk').forEach(b=>b.classList.toggle('target',+b.dataset.i===sb.target));paintFree(s,sb)}
 
 // ---------- publier la feuille pour l'équipe (lien public, sans compte) ----------
@@ -1614,16 +1614,7 @@ function goView(id){if(id!=='home'&&!state.songs.some(s=>s.id===id))return;if(ow
 function nextSong(){if(viewer)return;const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(!n)return;goView(n.id);toast(`Chant suivant : ${n.title} · ● LIVE ou L pour lancer`)}
 
 // ---------- fin de chant / impro ----------
-// ---------- Enchaîner : passer direct au chant suivant, le clic glisse du tempo actuel vers le nouveau (1 mesure si tempo quasi identique, sinon 2) ----------
-function glideEnd(){if(!live.on||live.follow)return;const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(!n){toast('Pas de chant suivant');return}
- if(live.sb){glideNext();return}
- if(!live.glideEnd)oneOrder('glide');live.glideEnd=!live.glideEnd;if(live.glideEnd){live.glideReq=false;live.glideManual=false;live.jumpTo=null;paintJump()}else if(live.ramp&&live.ramp.pre){live.per=live.base=live.ramp.from;live.ramp=null}paintGlide();liveDraw(true);
- toast(live.glideEnd?`⤳ « ${n.title} » à la fin de la section · reclique pour annuler`:'Enchaînement annulé');if(GUIDE.on&&gReady&&ac){if(!GUIDE.chg)quietChange();else{gHush();if(live.glideEnd){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}}
- if(room&&!viewer)try{room.emit('jump',{id:live.id,jt:-1,ns:live.glideEnd?1:0})}catch(e){}flash()}
-function glideNext(){if(!live.on||live.follow)return;const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(!n){toast('Pas de chant suivant');return}
- if(live.sb&&live.sb.mode==='panic'){toast('En Panic : relance d’abord le clic (F)');return}
- if(!live.glideReq)oneOrder('glide');live.glideReq=!live.glideReq;live.glideManual=live.glideReq;if(GUIDE.on&&gReady&&ac){if(!GUIDE.chg)quietChange();else{gHush();if(live.glideReq){let x=sayList(['next'],ac.currentTime+.05,GRATE);sayText(n.title,x)}else sayChange()}}if(live.glideReq){live.glideEnd=false}paintGlide();const b0=fBpm(60/live.per),b1=fBpm((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n));
- toast(live.glideReq?`⤳ « ${n.title} » au prochain 1 : tempo ${b0} → ${b1} BPM, puis décompte`:'Enchaînement annulé');flash()}
+// ---------- enchaînement automatique (option « enchaîner » d’une section) : le clic glisse du tempo actuel vers le nouveau ----------
 function doGlide(t){const i=live.si,n=state.songs[i+1];live.glideReq=false;if(!n)return;
  const from=live.per,to=60/((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n)),bpb=BPB(n.meter),st=clamp(+live.glideSec||0,0,n.sections.length-1),pre=!!live.rampDone;live.glideSec=0;live.rampDone=false;
  const prev=i;live.sb=null;live.sbPending=null;live.jumpTo=null;live.glideEnd=false;live.id=n.id;live.si=i+1;live.sec=st;live.bar=0;live.beat=0;live.ended=false;live.bpb=bpb;live.countN=live.count=0;live.slideN=0;live.glide=null;live.down=null;live.prevDown=null;live.glFlag=true;const man=!!live.glideManual;live.glideManual=false;
@@ -1631,7 +1622,7 @@ function doGlide(t){const i=live.si,n=state.songs[i+1];live.glideReq=false;if(!n
  else if(!pre&&Math.abs(60/to-60/from)>.5){const K=Math.abs(60/to-60/from)<=2?1:2;live.ramp={from,to,n:K*bpb,i:0}}else{live.ramp=null;live.per=live.base=to}
  const fl=`${n.title} · ${SN(n.sections[st])}`;applyPresetLoops(n);if(PAD.on)padSwitch(n.key,t);
  SCH.q.push({t,run:()=>{impOpen(false);if(live.impro)impSet([]);document.body.classList.remove('standby','panic');document.querySelectorAll('.blk.target').forEach(b=>b.classList.remove('target'));paintSb();lastSec=-1;cur=n.id;if(!viewer&&ownView!==n.id){ownView=n.id;LS.set('view',n.id)}if(viewer)selId=n.id;applySel();renderSong(prev);renderSong(live.si);markNav();leadSel(n.id);paintGlide();jumpFlash(fl);const ar=document.querySelector(`section.song[data-si="${live.si}"] .road`);ar&&ar.scrollIntoView({block:'start',behavior:'smooth'})}})}
-function paintGlide(){const b=$('#hGlide');if(!b)return;const i=state.songs.findIndex(x=>x.id===live.id);b.hidden=!(live.on&&!live.follow&&state.songs[i+1]);const e=$('#hGlideEnd');if(e){e.hidden=b.hidden||!!live.sb;e.classList.toggle('on',!!live.glideEnd);e.textContent=live.glideEnd?'⤳ Fin de section… (annuler)':'⤳ Suivant en fin de section'}b.classList.toggle('on',!!live.glideReq);b.textContent=live.glideReq?'⤳ Au prochain 1…':'⤳ Enchaîner'}
+function paintGlide(){}
 // ---------- Saut programmé : clic sur une autre case en live = on y va à la fin de la section en cours ----------
 // voix : « À la fin de la section, on part sur … » (ou « Saut annulé »), en coupant ce qu'elle disait
 // annonces de changement désactivées (par défaut) : on coupe la phrase en cours ; le guide redira seulement le nom de la nouvelle section (et le décompte)
@@ -1681,8 +1672,13 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-shsend]');
  if(e.target.closest('[data-shx]')){shoutClose();return}
  const m=$('#shm');if(m&&!m.hidden&&!e.target.closest('#shm')&&!e.target.closest('#hShout'))shoutClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shoutClose()});
-function startNext(){const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(n)liveStart(n.id)}
-$('#hNextSong').onclick=startNext;$('#hShout').onclick=()=>{const m=$('#shm');if(m&&!m.hidden)shoutClose();else shoutOpen()};$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
+// ⏭ Chant suivant (Jo, 05.12.2026, remplace « Enchaîner » et « Suivant en fin de section ») : la page passe au chant suivant,
+// le clic part seul à son tempo (mode Clic seul) et le pad passe dans sa tonalité ; Entrée / L / ▶ Play = départ au prochain 1 avec le décompte
+function nextOf(){const i=state.songs.findIndex(x=>x.id===live.id);return i<0?null:state.songs[i+1]||null}
+function paintNextBtn(){const nb=$('#hNextSong');if(nb)nb.hidden=!(live.on&&!live.follow&&!viewer&&nextOf()&&!(live.sb&&live.sb.mode==='panic'))}
+async function startNext(){if(!live.on||live.follow||viewer)return;const n=nextOf();if(!n){toast('Pas de chant suivant');return}
+ await liveStart(n.id,0,{starter:true});if(PAD.on&&ac)padSwitch(n.key,ac.currentTime+.05);toast(`⏭ ${n.title} · clic à ${fBpm((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n))} BPM · Entrée = départ`);flash()}
+$('#hNextSong').onclick=startNext;$('#hShout').onclick=()=>{const m=$('#shm');if(m&&!m.hidden)shoutClose();else shoutOpen()};
 const PRESETS=[['Intense',[[1,'6 3 5 2'],[2,'6 5 1/3 4'],[3,'2 6 1 5'],[4,'2 6 5 5']]],['Pas trop intense',[[6,'4 6 1 5'],[7,'4 1 5 6'],[8,'4 1 5 2']]],['Plein d\'espoir',[[11,'1 2 6 4'],[12,'1/3 4 6 5'],[13,'1 6 5 4'],[14,'1 4 1/3 4']]]];
 function impTokens(){return (live.impro||'').split(' ').filter(Boolean)}
 function impSet(t){live.impro=t.join(' ').slice(0,80);impPaintPad();paintImpro();if(room&&!live.follow&&!viewer)try{room.emit('impro',{id:live.id,impro:live.impro})}catch(e){}}

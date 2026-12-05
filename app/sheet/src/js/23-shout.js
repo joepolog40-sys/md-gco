@@ -18,8 +18,13 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-shsend]');
  if(e.target.closest('[data-shx]')){shoutClose();return}
  const m=$('#shm');if(m&&!m.hidden&&!e.target.closest('#shm')&&!e.target.closest('#hShout'))shoutClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shoutClose()});
-function startNext(){const i=state.songs.findIndex(x=>x.id===live.id),n=state.songs[i+1];if(n)liveStart(n.id)}
-$('#hNextSong').onclick=startNext;$('#hShout').onclick=()=>{const m=$('#shm');if(m&&!m.hidden)shoutClose();else shoutOpen()};$('#hGlideEnd').onclick=glideEnd;$('#hGlide').onclick=glideNext;
+// ⏭ Chant suivant (Jo, 05.12.2026, remplace « Enchaîner » et « Suivant en fin de section ») : la page passe au chant suivant,
+// le clic part seul à son tempo (mode Clic seul) et le pad passe dans sa tonalité ; Entrée / L / ▶ Play = départ au prochain 1 avec le décompte
+function nextOf(){const i=state.songs.findIndex(x=>x.id===live.id);return i<0?null:state.songs[i+1]||null}
+function paintNextBtn(){const nb=$('#hNextSong');if(nb)nb.hidden=!(live.on&&!live.follow&&!viewer&&nextOf()&&!(live.sb&&live.sb.mode==='panic'))}
+async function startNext(){if(!live.on||live.follow||viewer)return;const n=nextOf();if(!n){toast('Pas de chant suivant');return}
+ await liveStart(n.id,0,{starter:true});if(PAD.on&&ac)padSwitch(n.key,ac.currentTime+.05);toast(`⏭ ${n.title} · clic à ${fBpm((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n))} BPM · Entrée = départ`);flash()}
+$('#hNextSong').onclick=startNext;$('#hShout').onclick=()=>{const m=$('#shm');if(m&&!m.hidden)shoutClose();else shoutOpen()};
 const PRESETS=[['Intense',[[1,'6 3 5 2'],[2,'6 5 1/3 4'],[3,'2 6 1 5'],[4,'2 6 5 5']]],['Pas trop intense',[[6,'4 6 1 5'],[7,'4 1 5 6'],[8,'4 1 5 2']]],['Plein d\'espoir',[[11,'1 2 6 4'],[12,'1/3 4 6 5'],[13,'1 6 5 4'],[14,'1 4 1/3 4']]]];
 function impTokens(){return (live.impro||'').split(' ').filter(Boolean)}
 function impSet(t){live.impro=t.join(' ').slice(0,80);impPaintPad();paintImpro();if(room&&!live.follow&&!viewer)try{room.emit('impro',{id:live.id,impro:live.impro})}catch(e){}}

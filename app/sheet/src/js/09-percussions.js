@@ -30,7 +30,7 @@ function playS(t,s,v){if(!s||SCH.mute)return;const n=ac.createBufferSource(),g=a
  const st=t-s.pre,now=ac.currentTime;if(st>=now)n.start(st);else if(now-st<s.pre+.05)n.start(now,now-st)}
 function percHit(t,P,v,strong){if(!smpReady)return;try{if(P.snd==='shk'&&!strong){playS(t,pickS('shkc'),v);return}
  if(P.snd==='tamb')playS(t,pickS(strong?'tamb':'tshk'),strong?v:v*1.1);else playS(t,pickS(P.snd),v)}catch(e){}}
-function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!(PERC.on||PERC._fadeOff)||!k||k==='none'||!sound)return;const P=PATS[k];if(!P||!P.st)return;if(!smpReady){buildSamples();return}
+function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!(PERC.on||PERC._fadeOff)||!k||k==='none')return;/* indépendant du bouton Clic : clic/guide à gauche et percus/drop à droite se coupent séparément (Jo, 05.12.2026) */const P=PATS[k];if(!P||!P.st)return;if(!smpReady){buildSamples();return}
  if(P.st==='b24'){if(beat%2===1)percHit(t,P,1,true);return}
  if(P.tamb24&&beat%2===1)percHit(t,PATS.tamb24,.9,true);
  const st=P.st,n=st.length;for(let j=0;j<n;j++){const tt=t+j*per/n;if(P.hit24&&j===0&&beat%2===1){percHit(tt,P,1,true);continue}percHit(tt,P,st[j],false)}}

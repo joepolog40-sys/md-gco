@@ -3,6 +3,11 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.11.4
+- 🐞 Clic et percus vraiment séparés : couper le clic (🔇) ne coupait pas que le clic, les percus s'arrêtaient aussi. Maintenant clic + guide (gauche) et percus + drops (droite) s'allument et se coupent chacun de leur côté.
+- ✨ Un seul bouton **⏭ Chant suivant** dans la barre live (touche N, à tout moment) : la page passe au chant suivant, le clic part seul à son tempo et le pad passe dans sa tonalité. Entrée, L ou ▶ Play = départ avec le décompte.
+- 🔧 Les boutons « ⤳ Enchaîner » et « ⤳ Suivant en fin de section » (touches G et Maj+G) sont retirés.
+
 ## 1.11.3
 - 🐞 Clic seul : les percus ne démarrent plus, seul le clic tourne (elles reviennent avec le chant).
 - 🔧 Standby et Panic : le pad continue de jouer (et se lance s'il est activé mais pas encore parti).

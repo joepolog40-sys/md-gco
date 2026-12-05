@@ -71,7 +71,7 @@ function onOnset(t){if(!live.on||live.count>0||!SCH.fn)return;const per=live.per
 function paintMic(){const b=$('#hMic');if(!b)return;b.classList.toggle('on',MIC.on);const ok=MIC.on&&performance.now()-MIC.lock<2500;b.classList.toggle('lock',ok);b.textContent=MIC.on?(ok?'🎤 calé':'🎤 écoute…'):'🎤 Suivre'}
 setInterval(()=>MIC.on&&paintMic(),700);
 let lastSec=-1;
-function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){sbDraw();return}paintImpro();{const nb=$('#hNextSong');if(nb)nb.hidden=true}paintGlide();let V=live.view||{sec:live.sec,bar:live.bar,beat:live.beat,count:live.count};const s=state.songs[live.si];if(!s)return;const S=s.sections;if(!S[V.sec])V={sec:clamp(live.sec,0,S.length-1),bar:0,beat:0,count:live.count};const q=S[V.sec],bars=+q.bars||1,bpb=live.bpb;
+function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){sbDraw();return}paintImpro();paintNextBtn();let V=live.view||{sec:live.sec,bar:live.bar,beat:live.beat,count:live.count};const s=state.songs[live.si];if(!s)return;const S=s.sections;if(!S[V.sec])V={sec:clamp(live.sec,0,S.length-1),bar:0,beat:0,count:live.count};const q=S[V.sec],bars=+q.bars||1,bpb=live.bpb;
  const fr=(V.bar*bpb+(V.count>0?0:V.beat+1))/(bars*bpb);
  const root=document.getElementById(s.id);if(!root)return;
  if(force||lastSec!==V.sec||!root.querySelector('.blk.live')){root.querySelectorAll('.blk').forEach(b=>b.classList.toggle('live',+b.dataset.i===V.sec));
