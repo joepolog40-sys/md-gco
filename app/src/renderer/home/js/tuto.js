@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.12.2';
+export const TUTO_VERSION = '1.12.3';
 
 const T = {
   live: {
@@ -46,7 +46,7 @@ const T = {
         </table>`],
       ['Quand ça ne se passe pas comme prévu', `
         <ul>
-          <li><b>⏸ Standby</b> (<kbd>F</kbd>) : le chant s'arrête mais <b>le clic, les percus et le pad continuent</b>. Le panneau du bas s'agrandit : en haut <b>▶ Repartir</b> et <b>⛔ Panic</b>, puis <b>une grande case par grille d'accords</b> du chant (×3 = nombre de passages). Clique ce que le groupe joue (ou une case de la structure en haut), puis <b>▶ Repartir</b>, <kbd>F</kbd> ou <kbd>Entrée</kbd> : la section repart pile sur le prochain 1.</li>
+          <li><b>⏸ Standby</b> (<kbd>F</kbd>) : le chant s'arrête mais <b>le clic, les percus et le pad continuent</b> (les percus restent celles de la section que tu as quittée, même quand tu choisis une autre section). Le panneau du bas s'agrandit : en haut <b>▶ Repartir</b> et <b>⛔ Panic</b>, puis <b>une grande case par grille d'accords</b> du chant (×3 = nombre de passages). Clique ce que le groupe joue (ou une case de la structure en haut), puis <b>▶ Repartir</b>, <kbd>F</kbd> ou <kbd>Entrée</kbd> : la section repart pile sur le prochain 1.</li>
           <li><b>⛔ Panic</b> (<kbd>X</kbd>) : tout s'arrête, clic compris. <kbd>X</kbd> à nouveau = on repart <b>tout de suite</b>, le 1 tombe sur ton appui. <kbd>F</kbd> depuis Panic = juste remettre le clic.</li>
           <li><b>🎹 Impro</b> (<kbd>I</kbd>, en standby) : pour une suite d'accords qui n'est pas dans la structure (moment spontané). Le pavé s'ouvre en haut du panneau. Tape les degrés <b>au clavier</b> (<kbd>1</kbd> à <kbd>7</kbd>, <kbd>B</kbd> = ♭, <kbd>/</kbd> = renversement, <kbd>M</kbd> = mineur, <kbd>⌫</kbd> = effacer le dernier, <kbd>Suppr</kbd> = tout effacer) ou avec les boutons, ou choisis une suite toute faite. Chaque appui part tout de suite : la suite s'affiche en grand chez tous les musiciens, avec les accords. <kbd>I</kbd> ou <kbd>Échap</kbd> ferme le pavé, <kbd>Entrée</kbd> fait repartir le chant.</li>
         </ul>`],
