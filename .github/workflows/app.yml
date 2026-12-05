@@ -72,6 +72,23 @@ jobs:
     if: ${{ !cancelled() && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: app
+      - name: Nouveautés de la version (app/NOUVEAUTES.md)
+        run: |
+          V=$(node -p "require('./app/package.json').version")
+          {
+            echo "## Nouveautés de la version $V"
+            echo "<!-- notes -->"
+            awk -v v="## $V" '$0==v{on=1;next} /^## /{on=0} on' app/NOUVEAUTES.md
+            echo "<!-- /notes -->"
+            echo
+            echo "**Installeurs**"
+            echo "- Windows : MD Setup ….exe (ou la version .zip sans installation)"
+            echo "- Mac : MD-….dmg (au premier lancement : clic droit sur l'app > Ouvrir)"
+          } > release-body.md
+          cat release-body.md
       - uses: actions/download-artifact@v4
         with:
           path: out
@@ -80,8 +97,5 @@ jobs:
         with:
           tag_name: app-v${{ github.run_number }}
           name: App MD (version ${{ github.run_number }})
-          body: |
-            Installeurs de l'app MD.
-            - Windows : MD Setup ….exe (ou la version .zip sans installation)
-            - Mac : MD-….dmg (au premier lancement : clic droit sur l'app > Ouvrir)
+          body_path: release-body.md
           files: out/**/*

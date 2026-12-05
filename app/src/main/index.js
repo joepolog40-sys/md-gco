@@ -41,6 +41,12 @@ app.whenReady().then(() => {
 
 // Mise à jour : popup automatique (Jo, 04.12.2026). Vérifié au démarrage puis toutes les heures.
 // Jamais par-dessus la feuille MD (live possible) : la question attend le retour à l'accueil.
+// quelques lignes de nouveautés dans le popup (le détail complet : « Voir les détails »)
+function notesBrief(u) {
+  const lines = []; for (const n of u.notes || []) for (const l of n.text.split(/\r?\n/)) { const t = l.replace(/^\s*[-*]\s*/, '').replace(/\*\*/g, '').trim(); if (t) lines.push(t.length > 110 ? t.slice(0, 107) + '…' : t); }
+  if (!lines.length) return '';
+  return '\n\nNouveautés :\n' + lines.slice(0, 5).map(t => '• ' + t).join('\n') + (lines.length > 5 ? `\n… et ${lines.length - 5} de plus (Voir les détails)` : '');
+}
 function autoUpdates(updater) {
   let pending = null, open = false; const asked = new Set();
   const onHome = () => { const w = windows.main; return !!w && !w.isDestroyed() && /[\\/]home[\\/]index\.html/i.test(decodeURIComponent(w.webContents.getURL())); };
@@ -52,12 +58,12 @@ function autoUpdates(updater) {
     const r = await dialog.showMessageBox(w, {
       type: 'info', title: 'Mise à jour de MD',
       message: `Nouvelle version ${u.latest} disponible`,
-      detail: `Tu as la version ${u.current}.` + (mac ? '\n\nAprès le téléchargement, glisse « MD » dans Applications (remplace l\'ancienne), puis rouvre l\'app.' : '\n\nL\'installeur s\'ouvre et l\'app se ferme toute seule.'),
+      detail: `Tu as la version ${u.current}.` + notesBrief(u) + (mac ? '\n\nAprès le téléchargement, glisse « MD » dans Applications (remplace l\'ancienne), puis rouvre l\'app.' : '\n\nL\'installeur s\'ouvre et l\'app se ferme toute seule.'),
       buttons: ['⬇︎ Installer maintenant', 'Plus tard', 'Voir les détails'], defaultId: 0, cancelId: 1, noLink: true
     }).catch(() => ({ response: 1 }));
     open = false;
     if (r.response === 0 && !w.isDestroyed()) w.webContents.send('upd:install');
-    else if (r.response === 2) updater.openPage();
+    else if (r.response === 2 && !w.isDestroyed()) w.webContents.send('upd:notes');
   };
   const check = async () => { const u = await updater.check(); if (u && !u.error && u.newer) { pending = u; ask(); } };
   if (windows.main) windows.main.webContents.on('did-finish-load', () => setTimeout(ask, 800));

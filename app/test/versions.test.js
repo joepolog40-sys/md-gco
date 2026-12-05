@@ -37,3 +37,13 @@ test('liste de releases : Mac prend la dernière qui a un .dmg', () => {
   assert.equal(describeLatest([win], '1.9.0', 'darwin').newer, false);
   assert.equal(describeLatest(win, '1.10.2', 'win32').newer, true);
 });
+
+test('nouveautés : toutes les versions depuis la mienne, la plus récente d\'abord', () => {
+  const { notesSince, releaseNotes } = require('../src/main/versions');
+  const R = (v, notes) => ({ name: 'App MD', tag_name: 'x', body: notes == null ? 'Installeurs' : `<!-- notes -->\n${notes}\n<!-- /notes -->\nInstalleurs`, assets: [{ name: `MD.Setup.${v}.exe`, browser_download_url: `u${v}` }, { name: `MD-${v}-win.zip` }] });
+  const list = [R('1.11.1', '- ✨ b'), R('1.11.0', '- ✨ a'), R('1.10.4'), R('1.10.3', '- 🐞 vieux')];
+  assert.equal(releaseNotes('rien'), '');
+  assert.deepEqual(notesSince(list, '1.10.4', '1.11.1').map(n => n.version), ['1.11.1', '1.11.0']);
+  assert.deepEqual(notesSince(list, '1.11.0', '1.11.1').map(n => n.text), ['- ✨ b']);
+  assert.equal(describeLatest(list, '1.10.4', 'win32').notes.length, 2);
+});

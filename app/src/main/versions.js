@@ -32,7 +32,32 @@ function describeLatest(releases, current, platform) {
     const d = describeRelease(r, current, platform);
     if (d.url && (!best || isNewer(d.latest, best.latest))) best = d;
   }
-  return best || { current, latest: current, newer: false, page: list[0] && list[0].html_url };
+  const out = best || { current, latest: current, newer: false, page: list[0] && list[0].html_url };
+  out.notes = notesSince(list, current, out.latest);
+  return out;
 }
 
-module.exports = { isNewer, pickAsset, describeRelease, describeLatest };
+/** Texte des nouveautés d'une release (entre <!-- notes --> et <!-- /notes --> dans la description GitHub). */
+function releaseNotes(body) {
+  const m = String(body || '').match(/<!--\s*notes\s*-->([\s\S]*?)<!--\s*\/notes\s*-->/i);
+  return m ? m[1].trim() : '';
+}
+
+/** Version d'une release (nom d'un installeur, sinon titre / tag). */
+function releaseVersion(r) {
+  for (const a of r.assets || []) { const m = a.name.match(/(\d+\.\d+\.\d+)/); if (m) return m[1]; }
+  const m = String(r.name || '').match(/(\d+\.\d+\.\d+)/); return m ? m[1] : null;
+}
+
+/** Nouveautés de toutes les versions plus récentes que la mienne (jusqu'à latest), la plus récente d'abord. */
+function notesSince(releases, current, latest) {
+  const seen = new Set(), out = [];
+  for (const r of releases || []) {
+    const v = releaseVersion(r), text = releaseNotes(r.body);
+    if (!v || !text || seen.has(v) || !isNewer(v, current) || isNewer(v, latest)) continue;
+    seen.add(v); out.push({ version: v, date: r.published_at || null, text });
+  }
+  return out.sort((a, b) => (isNewer(a.version, b.version) ? -1 : 1));
+}
+
+module.exports = { isNewer, pickAsset, describeRelease, describeLatest, releaseNotes, notesSince };
