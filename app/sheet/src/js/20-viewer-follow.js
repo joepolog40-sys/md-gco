@@ -1,6 +1,6 @@
 // ---------- musiciens : un seul chant à l'écran (celui du MD) ----------
 let selId=null;
-function applySel(){fitSoon();if(!viewer){const home=ownView==='home',met=ownView==='metro';document.body.classList.toggle('home',home);document.body.classList.toggle('metro',met);{const m=$('#metro');if(m){m.hidden=!met;if(met)metPaint()}}document.querySelectorAll('section.song').forEach(x=>x.classList.toggle('vsel',x.id===ownView));if(!home&&!met)cur=ownView;markNav();return}
+function applySel(){fitSoon();if(!viewer){const home=ownView==='home',met=ownView==='metro';document.body.classList.toggle('home',home);document.body.classList.toggle('metro',met);{const m=$('#metro');if(m){m.hidden=!met;if(met){metPaint();metWarm()}}}document.querySelectorAll('section.song').forEach(x=>x.classList.toggle('vsel',x.id===ownView));if(!home&&!met)cur=ownView;markNav();return}
  const id=selId||(state.songs[0]&&state.songs[0].id);let hit=false;
  document.querySelectorAll('section.song').forEach(x=>{const on=x.id===id;x.classList.toggle('vsel',on);if(on)hit=true});
  if(!hit){const f=document.querySelector('section.song');f&&f.classList.add('vsel')}}

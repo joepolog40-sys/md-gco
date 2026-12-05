@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.12.4
+- 🔧 Métronome : il part **immédiatement**. Le premier clic tombe sur l'appui (dès que tu enfonces le bouton ou la touche Espace, sans attendre le relâchement), et le son est préparé dès que tu ouvres l'onglet.
+
 ## 1.12.3
 - 🐞 Standby : choisir une section ne change plus les percus. Elles restent celles de la section que tu as quittée jusqu'à la reprise.
 

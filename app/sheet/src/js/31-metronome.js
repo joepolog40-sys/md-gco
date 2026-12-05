@@ -6,14 +6,16 @@ function metSave(){LS.set('metro',{bpm:MET.bpm,meter:MET.meter,pad:MET.pad,key:M
 // 🎹 pad avec le métronome (Jo, 05.12.2026) : nappe dans la tonalité choisie, même si le pad du live est désactivé
 async function metPad(){if(!ac)return;if(MET.pad&&metRunning()){try{await buildPad()}catch(e){}if(!(MET.pad&&metRunning()))return;const was=PAD.on;PAD.on=true;padSwitch(MET.key,ac.currentTime+.05);PAD.on=was;metPadOn=true}else if(metPadOn){metPadOn=false;if(!live.on)padStop(2.5)}}
 function metBpb(){return BPB(MET.meter)}
-function metStart(){if(live.on)liveStop(true);if(mid)toggleMetro(mid);ensureAC();metBeat=0;if(MET.perc!=='none')buildSamples();pLvl=1;if(BUS.perc)setPercGain(.02);
+// départ IMMÉDIAT (Jo, 05.12.2026) : le 1er clic tombe sur l'appui (pointerdown / keydown, pas au relâchement), contexte audio préparé dès l'ouverture de l'onglet
+async function metStart(ev){if(live.on)liveStop(true);if(mid)toggleMetro(mid);ensureAC();if(ac&&ac.state!=='running'){try{await ac.resume()}catch(e){}}metBeat=0;if(MET.perc!=='none')buildSamples();pLvl=1;if(BUS.perc)setPercGain(.02);
  metFn=t=>{const per=60/MET.bpm,bpb=metBpb(),b=metBeat%bpb,was=sound;sound=true;clickAt(t,b===0);
   if(CLK.sub){const n=TERN(MET.meter)?3:2;for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}sound=was;
   if(MET.perc&&MET.perc!=='none'){const po=PERC.on;PERC.on=true;sound=true;try{percBeat(t,{perc:MET.perc},b,per,bpb)}catch(e){}PERC.on=po;sound=was}
   SCH.q.push({t,run:()=>metDot(b)});metBeat++;return per};
- MET.on=schedStart(metFn)!==false;metPad();metPaint()}
+ MET.on=schedStart(metFn,true,ev?pressAt(ev):null)!==false;metPad();metPaint()}
 function metStop(){if(MET.on&&SCH.fn===metFn)schedStop();MET.on=false;metFn=null;metPad();metPaint()}
-function metToggle(){if(metRunning())metStop();else metStart()}
+function metToggle(ev){if(metRunning())metStop();else metStart(ev)}
+function metWarm(){try{ensureAC();if(MET.perc&&MET.perc!=='none')buildSamples();if(MET.pad&&window.buildPad)buildPad()}catch(e){}}
 const metRunning=()=>MET.on&&!!metFn&&SCH.fn===metFn;
 function metSetBpm(v){MET.bpm=clamp(Math.round(+v||MET.bpm),30,260);metSave();metPaint()}
 function metTap(){const now=performance.now();metTaps=metTaps.filter(x=>now-x<2500);metTaps.push(now);if(metTaps.length<2)return metPaint(true);
@@ -37,11 +39,13 @@ function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&own
   <div class="msongs" id="metSongs"></div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.met){metSetBpm(MET.bpm+(+b.dataset.met));return}
-   if(b.id==='metGo')return metToggle();if(b.id==='metTap')return metTap();
+   if(b.id==='metGo')return;/* géré au pointerdown */if(b.id==='metTap')return metTap();
    if(b.id==='metPad'){MET.pad=!MET.pad;metSave();metPad();return metPaint()}
    if(b.id==='metAcc'){CLK.accent=!CLK.accent;LS.set('clk',CLK);paintClk();return metPaint()}
    if(b.id==='metSub'){CLK.sub=!CLK.sub;LS.set('clk',CLK);paintClk();return metPaint()}
    if(b.dataset.msong){const s=state.songs.find(x=>x.id===b.dataset.msong);if(s){MET.meter=METERS.includes(s.meter)?s.meter:'4/4';if(MKEYS.includes(s.key))MET.key=s.key;metSetBpm(bpmOf(s));metPad()}}});
+  el.addEventListener('pointerdown',e=>{const b=e.target.closest('#metGo');if(!b||e.button>0)return;e.preventDefault();metToggle(e)});
+  el.addEventListener('keydown',e=>{if(e.target.id==='metGo'&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
   el.addEventListener('input',e=>{const t=e.target;if(t.id==='metRange'){MET.bpm=+t.value;metSave();$('#metBpm').textContent=MET.bpm}else if(t.id==='metVol'){CLK.vol=+t.value;LS.set('clk',CLK)}});
   el.addEventListener('change',e=>{const t=e.target;if(t.id==='metMeter'){MET.meter=t.value;metSave();metBeat=0;metPaint()}else if(t.id==='metSnd'){CLK.type=t.value;LS.set('clk',CLK);paintClk();if(!metRunning())previewClk()}else if(t.id==='metPerc'){MET.perc=t.value;metSave();if(MET.perc!=='none')buildSamples()}else if(t.id==='metKey'){MET.key=t.value;metSave();metPad()}else if(t.id==='metRange')metPaint()})}
  $('#metBpm').textContent=MET.bpm;$('#metRange').value=MET.bpm;$('#metMeter').value=MET.meter;$('#metSnd').value=CLK.type;$('#metVol').value=CLK.vol;$('#metKey').value=MET.key;$('#metPerc').value=PATS[MET.perc]?MET.perc:'none';{const p=$('#metPad');p.classList.toggle('on',!!MET.pad);p.textContent=MET.pad?'🎹 Pad : oui':'🎹 Pad : non'}
@@ -55,7 +59,7 @@ function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&own
 // clavier dans l'onglet Métronome (hors live et hors champ de saisie)
 window.addEventListener('keydown',e=>{if(ownView!=='metro'||live.on||viewer||editing)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;
  const k=e.key.toLowerCase(),st=e.shiftKey?5:1;let done=true;
- if(k===' '||k==='enter')metToggle();else if(k==='+'||k==='arrowup'||k==='arrowright')metSetBpm(MET.bpm+st);else if(k==='-'||k==='arrowdown'||k==='arrowleft')metSetBpm(MET.bpm-st);else if(k==='t')metTap();else if(k==='escape'||k==='s')metStop();else done=false;
+ if(k===' '||k==='enter'){if(!e.repeat)metToggle(e)}else if(k==='+'||k==='arrowup'||k==='arrowright')metSetBpm(MET.bpm+st);else if(k==='-'||k==='arrowdown'||k==='arrowleft')metSetBpm(MET.bpm-st);else if(k==='t')metTap();else if(k==='escape'||k==='s')metStop();else done=false;
  if(done){e.preventDefault();e.stopImmediatePropagation()}},true);
 // le métronome s'arrête de lui-même quand un chant démarre (le live reprend l'horloge) : on remet l'affichage à jour
 setInterval(()=>{if(MET.on&&!metRunning()){MET.on=false;if(metPadOn){metPadOn=false;if(!PAD.on)padStop(2.5)}metPaint()}},500);

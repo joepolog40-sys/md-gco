@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.12.3';
+export const TUTO_VERSION = '1.12.4';
 
 const T = {
   live: {
@@ -58,7 +58,7 @@ const T = {
       ['🥁 Le métronome seul', `
         <ul>
           <li>Onglet <b>🥁 Métronome</b> (à côté de Vue d'ensemble) : juste le clic, sans chant. Pratique pour un temps de prière, une répé ou s'échauffer.</li>
-          <li><b>▶ Démarrer</b> ou <kbd>Espace</kbd>. Tempo : <b>−1 / +1 / −5 / +5</b>, la barre, <kbd>+</kbd> <kbd>−</kbd> ou les flèches (<kbd>Maj</kbd> = de 5 en 5), ou <b>👆 Tap</b> / <kbd>T</kbd>.</li>
+          <li><b>▶ Démarrer</b> ou <kbd>Espace</kbd> : le premier clic part <b>tout de suite, sur ton appui</b>. Tempo : <b>−1 / +1 / −5 / +5</b>, la barre, <kbd>+</kbd> <kbd>−</kbd> ou les flèches (<kbd>Maj</kbd> = de 5 en 5), ou <b>👆 Tap</b> / <kbd>T</kbd>.</li>
           <li>Choisis la mesure (4/4, 6/8…), le son, l'accent, le dédoublé et le volume.</li>
           <li><b>🎹 Pad</b> + la tonalité : une nappe tenue avec le clic. <b>🥁 Percus</b> : shaker, tambourin… joués avec le clic (à droite, comme en live).</li>
           <li>« Tempo et tona d'un chant » : un clic reprend le tempo, la tonalité et la mesure d'un chant de la setlist.</li>
