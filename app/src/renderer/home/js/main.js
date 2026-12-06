@@ -14,6 +14,12 @@ export function setTab(t) {
   if (t === 'lib') renderLib(); else if (t === 'settings') renderSettings(); else if (t === 'tuto') renderTuto(); else renderSets();
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+// ❓ aide optionnelle (Jo, 06.12.2026) : les petites explications ne s'affichent que si elle est activée (même réglage que la feuille MD)
+const aideOn = () => { try { return JSON.parse(localStorage.getItem('md29:aide') || 'false'); } catch (e) { return false; } };
+export function aideApply() { document.body.classList.toggle('aide', aideOn()); const b = document.getElementById('bAide'); if (b) b.classList.toggle('on', aideOn()); const c = document.getElementById('sAide'); if (c) c.checked = aideOn(); }
+document.getElementById('bAide').onclick = () => { localStorage.setItem('md29:aide', JSON.stringify(!aideOn())); aideApply(); toast(aideOn() ? '❓ Aide affichée' : 'Aide masquée'); };
+window.addEventListener('storage', e => { if (e.key === 'md29:aide') aideApply(); });
+aideApply();
 loadSets().then(() => setTab(ctx.tab));
 API.onLibChanged(r => { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); toast(libMsg(r)); });
 

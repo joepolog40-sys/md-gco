@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.12.4';
+export const TUTO_VERSION = '1.13.0';
 
 const T = {
   live: {
@@ -22,6 +22,7 @@ const T = {
           <li>En haut, une rangée d'onglets : <b>☰ Vue d'ensemble</b> (déroulé), <b>🥁 Métronome</b>, puis <b>un onglet par chant</b>. Cliquer un chant l'affiche aussi chez les musiciens.</li>
           <li>Chaque chant = une bande de cases colorées (une case par section) : nom, degrés Nashville en grand, appel du MD, intensité en filigrane.</li>
           <li>Le bouton <b>1 4 5 ⇄ G C D</b> passe des degrés aux accords.</li>
+          <li><b>❓</b> (en haut, ici et dans la feuille MD) : affiche ou cache les petites explications sous les boutons. Elles sont cachées par défaut pour garder l'écran épuré.</li>
           <li>Barre du haut : <b>🔊 Clic</b>, <b>♪♪</b> (clic dédoublé), <b>🗣 Guide</b> (la voix qui annonce les sections), <b>💬 Indic. MD</b> (la voix lit aussi tes indications), <b>🥁 Percus</b>, <b>🎹 Pad</b>, <b>⚙️</b> (tous les réglages).</li>
         </ul>`],
       ['Lancer un chant', `
@@ -32,6 +33,7 @@ const T = {
           <li>En bas, le panneau live affiche la section en cours, la mesure, les temps, ton appel et la section suivante. La voix guide annonce la section suivante une mesure avant.</li>
         </ul>`],
       ['Pendant le chant', `
+        <p>Touches d'origine ci-dessous : tu peux toutes les changer dans <b>⚙️ Réglages → ⌨️ Raccourcis du live</b>.</p>
         <table class="tkeys">
           <tr><td><kbd>Espace</kbd> ou <b>↻1</b></td><td>refaire la section en cours une fois de plus (re-appui = annuler)</td></tr>
           <tr><td><kbd>L</kbd> ou <b>∞</b></td><td>boucler la section jusqu'à nouvel ordre (re-appui sur <kbd>L</kbd> = sortir de la boucle, sans annonce spéciale)</td></tr>

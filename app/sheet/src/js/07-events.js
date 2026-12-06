@@ -69,7 +69,7 @@ $('#bUndo').onclick=()=>{const p=undo.pop();if(!p)return;state=JSON.parse(p);com
 $('#bChords2').onclick=()=>{chords=!chords;LS.set('chords',chords);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
 $('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('theme',theme);renderHead()};
 
-$('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
+{const ba=$('#bAide');if(ba)ba.onclick=aideToggle}$('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
 $('#bFile').onclick=async()=>{const html=cleanSrc();
  try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:'MD - '+((state.meta&&state.meta.date)||'setlist')+'.html'});const w=await h.createWritable();await w.write(html);await w.close();status('ok','Copie .html enregistrée');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='MD - '+((state.meta&&state.meta.date)||'setlist')+'.html';document.body.appendChild(a);a.click();a.remove();

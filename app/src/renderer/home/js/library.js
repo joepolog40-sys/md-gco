@@ -40,7 +40,7 @@ let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = 
 let stT = null;
 export function renderSong() {
   const el = $('#songDetail'); const s = ctx.song;
-  if (!s) { el.innerHTML = `<div class="hero"><h2>📚 Ta bibliothèque</h2><p>${ctx.lib.songs.length} chants. Choisis-en un à gauche pour le voir ou le modifier.</p><p class="muted">Ce que tu changes ici sert de point de départ quand tu ajoutes le chant à une setlist. Les setlists déjà faites ne bougent pas.</p></div>`; return; }
+  if (!s) { el.innerHTML = `<div class="hero"><h2>📚 Ta bibliothèque</h2><p>${ctx.lib.songs.length} chants. Choisis-en un à gauche pour le voir ou le modifier.</p><p class="muted aide">Ce que tu changes ici sert de point de départ quand tu ajoutes le chant à une setlist. Les setlists déjà faites ne bougent pas.</p></div>`; return; }
   el.innerHTML = `
   <div class="sethead">
     <input class="title" id="gTitle" value="${esc(s.title)}">
@@ -63,7 +63,7 @@ export function renderSong() {
   <p class="refst" id="gRefSt"></p>
   ${s.ref ? `<p class="muted refl">📖 ${esc(s.ref)}</p>` : ''}
   ${barsInfo(s)}
-  <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
+  <div class="arcbox"><div class="archead"><b>Structure &amp; intensité</b><span class="muted aide">glisse les points ○ début / ● fin pour régler · clique une section pour la retrouver</span></div><div id="gArc"></div><div class="arcleg">${KINDS.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${n}</span>`).join('')}</div></div>
   <div class="songshead"><h3>Sections <small>${totalBars(s)} mes. ${durOf(s)}</small></h3><button id="gAddSec">＋ Section</button></div>
   <div class="secs">${(s.sections || []).map((q, i) => `
     <div class="sec" id="sec${i}" data-si="${i}" style="--c:${KCOL[q.kind] || '#888'}"><span class="sgrip" data-grip="${i}" title="Glisser pour déplacer la section">⋮⋮</span>

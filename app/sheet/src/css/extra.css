@@ -638,3 +638,8 @@ body.impopen:not(.viewer) .hud .himpro{display:none}
 body.standby.impopen:not(.viewer) .hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 body.standby.impopen:not(.viewer) .hfree .ftile{padding:6px 10px}
 body.standby.impopen:not(.viewer) .hfree .ftile .fn{font-size:20px}
+
+/* ---------- ❓ aide optionnelle (06.12.2026) : les petites explications ne s'affichent que si l'aide est activée ---------- */
+body:not(.aide) .aide{display:none!important}
+#bAide.on{background:var(--gold);color:#111}
+body.viewer #bAide{display:none}

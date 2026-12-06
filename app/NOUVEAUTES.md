@@ -3,6 +3,11 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.13.0
+- ✨ **⌨️ Raccourcis personnalisables** : Réglages → Raccourcis du live. Clique une action, appuie sur la nouvelle touche ; « ↺ Touches d'origine » pour revenir en arrière.
+- ✨ **❓ Aide** (bouton en haut de l'accueil et de la feuille MD, ou dans Réglages) : affiche les petites explications. Elles sont cachées par défaut.
+- 🔧 Écrans épurés : plus de liste de raccourcis au-dessus du titre ni en bas du panneau live, plus de « (accords) / (Nashville) » à côté de « Grille basse », plus de remarques explicatives dans le live, le standby, le métronome, les setlists, la bibliothèque et les réglages (elles reviennent avec ❓).
+
 ## 1.12.4
 - 🔧 Métronome : il part **immédiatement**. Le premier clic tombe sur l'appui (dès que tu enfonces le bouton ou la touche Espace, sans attendre le relâchement), et le son est préparé dès que tu ouvres l'onglet.
 

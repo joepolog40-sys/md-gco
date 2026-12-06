@@ -174,3 +174,13 @@ body.upd main{height:calc(100% - 109px)}
 #tuto .tnote{background:rgba(242,193,78,.1);border-left:3px solid var(--gold);padding:8px 12px;border-radius:6px;margin:10px 0 2px}
 #tuto .tuver{text-align:center;font-size:12px;margin:20px 0}
 #tab-tuto.on{grid-template-columns:1fr}#tab-tuto .col{height:100%}
+
+/* ---------- ❓ aide optionnelle et ⌨️ raccourcis (06.12.2026) ---------- */
+body:not(.aide) .aide{display:none!important}
+#bAide.on{background:var(--gold);color:#111}
+.keyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.keyrow:first-of-type{border-top:0}
+.keyrow button.kbtn{min-width:92px;font:600 14px ui-monospace,Consolas,monospace}
+.keyrow button.kbtn.wait{background:var(--gold);color:#111}
+.keyrow button.kbtn.chg{border-color:var(--acc)}
+.scard.keys{grid-column:1/-1}.scard.keys .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}

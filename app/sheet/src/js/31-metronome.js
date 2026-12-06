@@ -24,7 +24,7 @@ function metDot(b){document.querySelectorAll('#metro .mdot').forEach((x,i)=>{x.c
 function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&ownView!=='metro')return;
  const on=metRunning();if(!on)MET.on=false;
  if(!el.dataset.built){el.dataset.built='1';el.innerHTML=`
-  <div class="mhead"><h2>🥁 Métronome</h2><p class="muted">Le clic sans chant, avec pad et percus si tu veux. Espace = démarrer / arrêter · + − ou ↑ ↓ = tempo (Maj = 5) · T = tap tempo</p></div>
+  <div class="mhead"><h2>🥁 Métronome</h2><p class="muted aide">Le clic sans chant, avec pad et percus si tu veux. Espace = démarrer / arrêter · + − ou ↑ ↓ = tempo (Maj = 5) · T = tap tempo</p></div>
   <div class="mbig"><button class="mstep" data-met="-5" title="−5 (Maj + −)">−5</button><button class="mstep" data-met="-1">−1</button>
    <div class="mbpm"><b id="metBpm"></b><small>BPM</small></div><button class="mstep" data-met="+1">+1</button><button class="mstep" data-met="+5" title="+5 (Maj + +)">+5</button></div>
   <input type="range" id="metRange" min="30" max="260" step="1" aria-label="Tempo">
@@ -54,7 +54,7 @@ function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&own
  const g=$('#metGo');g.textContent=on?'■ Arrêter':'▶ Démarrer';g.classList.toggle('on',on);
  const n=metBpb(),D=$('#metDots');if(D.children.length!==n)D.innerHTML=Array.from({length:n},(_,i)=>`<i class="mdot${i===0?' one':''}"></i>`).join('');
  if(!on)D.querySelectorAll('.mdot').forEach(x=>x.classList.remove('hit'));
- $('#metSongs').innerHTML=state.songs.length?`<span class="muted">Tempo et tona d'un chant :</span>`+state.songs.map(s=>`<button data-msong="${esc(s.id)}">${esc(s.title)} · ${fBpm(bpmOf(s))}${s.key?' · '+esc(s.key):''}${s.meter&&s.meter!=='4/4'?' · '+esc(s.meter):''}</button>`).join(''):'';
+ $('#metSongs').innerHTML=state.songs.length?``+state.songs.map(s=>`<button data-msong="${esc(s.id)}">${esc(s.title)} · ${fBpm(bpmOf(s))}${s.key?' · '+esc(s.key):''}${s.meter&&s.meter!=='4/4'?' · '+esc(s.meter):''}</button>`).join(''):'';
  const a=document.querySelector('#nav a[data-id="metro"]');if(a)a.classList.toggle('run',on)}
 // clavier dans l'onglet Métronome (hors live et hors champ de saisie)
 window.addEventListener('keydown',e=>{if(ownView!=='metro'||live.on||viewer||editing)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;

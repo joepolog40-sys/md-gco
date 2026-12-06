@@ -38,7 +38,7 @@ export function renderSetListOnly() {
 }
 export function renderSetDetail() {
   const el = $('#setDetail');
-  if (!ctx.cur) { el.innerHTML = '<div class="hero"><h2>Bienvenue 👋</h2><p>Crée ta première setlist : tu choisis les chants dans ta bibliothèque, tu ajustes, et tu ouvres la feuille MD pour le live.</p><button class="primary" id="bHeroNew">＋ Nouvelle setlist</button></div>'; $('#bHeroNew').onclick = newSet; return; }
+  if (!ctx.cur) { el.innerHTML = '<div class="hero"><h2>Bienvenue 👋</h2><p class="aide">Crée ta première setlist : tu choisis les chants dans ta bibliothèque, tu ajustes, et tu ouvres la feuille MD pour le live.</p><button class="primary" id="bHeroNew">＋ Nouvelle setlist</button></div>'; $('#bHeroNew').onclick = newSet; return; }
   const st = ctx.cur.state, songs = st.songs, lk = !!(st.meta && st.meta.locked);
   // BPM entiers (01.12.2026) : 72.5 → 73
   let rb = false; songs.forEach(x => { const b = String(x.bpm ?? ''), m = /(\d+)[.,](\d+)/.exec(b); if (m) { x.bpm = b.replace(m[0], String(Math.round(+(m[1] + '.' + m[2])))); rb = true; } }); if (rb) saveCur();
@@ -89,7 +89,7 @@ export function songRow(s, i) {
   return `<li class="srow" draggable="true" data-i="${i}">
     <span class="grip" title="Glisser pour déplacer">⋮⋮</span>
     <span class="num">${i + 1}</span>
-    <div class="sinfo"><b>${esc(s.title)}<span class="rsth" data-rst="${i}"></span></b><span class="secbar">${kinds}</span><small>${(s.sections || []).length} sections · ${totalBars(s)} mes. ${durOf(s) ? '· ' + durOf(s) : ''}${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}${verSel(s, i)}</small></div>
+    <div class="sinfo"><b>${esc(s.title)}<span class="rsth" data-rst="${i}"></span></b><span class="secbar">${kinds}</span><small>${durOf(s) ? durOf(s) : ''}<span class="aide"> · ${(s.sections || []).length} sections · ${totalBars(s)} mes.</span>${s.libId ? '' : ' · <em>pas dans la bibliothèque</em>'}${verSel(s, i)}</small></div>
     <label class="mini">Tona <select data-k="${i}">${KEYS.map(k => `<option${k === s.key ? ' selected' : ''}>${k}</option>`).join('')}${KEYS.includes(s.key) || !s.key ? '' : `<option selected>${esc(s.key)}</option>`}</select></label>
     <label class="mini">BPM <input data-b="${i}" value="${esc(s.bpm || '')}" size="4"></label>
     <div class="rbtn">

@@ -17,19 +17,25 @@ const DEF = {
   countin2: 2,
   chords: false
 };
+// ⌨️ raccourcis du live (Jo, 06.12.2026) : mêmes actions et touches d'origine que la feuille MD (sheet/src/js/32-keys.js)
+export const KEYDEF = { play: 'l', loop: 'l', rep1: ' ', standby: 'f', restart: 'enter', panic: 'x', stop: 'escape', next: 'n', impro: 'i', msg: 'm', fade: 'b', refrain: 'r', couplet: 'c', pont: 'p', debut: 'd', resync: '1', tap: 't', tplus: '+', tminus: '-' };
+const KEYLBL = { play: '▶ Lancer le chant (hors live) / départ après Clic seul', loop: '∞ Boucler la section', rep1: '↻ Refaire la section 1×', standby: '⏸ Standby', restart: 'Standby / repartir', panic: '⛔ Panic', stop: '■ Tout arrêter', next: '⏭ Chant suivant', impro: '🎹 Impro', msg: '📣 Message aux musiciens', fade: '🥁 Fondu des percus', refrain: 'Aller au refrain', couplet: 'Aller au couplet', pont: 'Aller au pont', debut: '⤒ Début de la section', resync: '⤓ Caler le clic sur le 1', tap: 'Tap tempo', tplus: 'Tempo +1', tminus: 'Tempo −1' };
+const kName = k => k === ' ' ? 'Espace' : k === 'enter' ? 'Entrée' : k === 'escape' ? 'Échap' : k === '' ? '—' : k.length === 1 ? k.toUpperCase() : k.replace(/^arrow/, 'Flèche ');
+const RESERVED = ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'pageup', 'pagedown', 'home', 'tab', 'shift', 'control', 'alt', 'meta', 'capslock', 's'];
 const CLKS = { bip: 'Bip', bois: 'Bois', clave: 'Clave', rim: 'Baguettes', hat: 'Charley', cloche: 'Cloche' };
 const get = k => (typeof DEF[k] === 'object' ? Object.assign({}, DEF[k], read(k, {}) || {}) : read(k, DEF[k]));
 
 const pct = v => Math.round(v * 100) + ' %';
 const slider = (k, f, v, label, max = 1) => `<label class="srow2"><span>${label}</span><input type="range" min="0" max="${max}" step="0.05" value="${v}" data-s="${k}.${f}"><b>${pct(v)}</b></label>`;
-const toggle = (k, f, v, label, hint) => `<label class="srow2 tg"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" data-s="${k}.${f}" ${v ? 'checked' : ''}></label>`;
+const toggle = (k, f, v, label, hint) => `<label class="srow2 tg"><span>${label}${hint ? `<small class="aide">${hint}</small>` : ''}</span><input type="checkbox" data-s="${k}.${f}" ${v ? 'checked' : ''}></label>`;
 const select = (k, f, v, label, opts) => `<label class="srow2"><span>${label}</span><select data-s="${k}.${f}">${Object.entries(opts).map(([o, l]) => `<option value="${o}" ${String(o) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
 
+const keys = () => Object.assign({}, KEYDEF, read('keys', {}) || {});
 export function renderSettings() {
   const c = get('clk'), g = get('guide'), p = get('perc2'), d = get('pad'), s = get('sep'), cin = get('countin2'), ch = get('chords');
   $('#settings').innerHTML = `
   <div class="sethead"><h2 class="stitle">⚙️ Réglages généraux</h2>
-    <p class="muted">Valables pour toutes tes setlists. Tu peux toujours les changer pendant le live : la feuille MD garde le dernier réglage.</p></div>
+    <p class="muted aide">Valables pour toutes tes setlists. Tu peux toujours les changer pendant le live : la feuille MD garde le dernier réglage.</p></div>
   <div class="sgrid">
     <div class="scard"><h3>🔊 Clic</h3>
       ${slider('clk', 'vol', c.vol, 'Volume')}
@@ -60,10 +66,13 @@ export function renderSettings() {
       ${select('countin2', '', cin, 'Décompte au début du chant', { 2: '2 mesures', 1: '1 mesure', 0: 'aucun' })}
       ${select('chords', '', ch ? 1 : 0, 'Affichage des grilles', { 0: 'Degrés Nashville (1 4 5)', 1: 'Accords (G C D)' })}
     </div>
+    <div class="scard"><h3>❓ Aide</h3>
+      <label class="srow2 tg"><span>Afficher les petites explications<small class="aide">sous les boutons, dans le live et les écrans (bouton ❓ en haut pour l'allumer / l'éteindre)</small></span><input type="checkbox" id="sAide"></label>
+    </div>
     <div class="scard"><h3>🔑 Administration</h3>
-      <label class="srow2 tg"><span>Mode admin<small>publier un chant comme référence de la bibliothèque partagée</small></span><input type="checkbox" id="sAdmin" ${read('admin', false) ? 'checked' : ''}></label>
+      <label class="srow2 tg"><span>Mode admin<small class="aide">publier un chant comme référence de la bibliothèque partagée</small></span><input type="checkbox" id="sAdmin" ${read('admin', false) ? 'checked' : ''}></label>
       <div id="sAdminBox" ${read('admin', false) ? '' : 'hidden'}>
-        <p class="muted small">« ☁️ Publier comme référence » ouvre GitHub dans ton navigateur avec le chant déjà rempli : tu cliques sur <b>Create</b> et la bibliothèque est mise à jour pour tout le monde (1 à 2 min). Il faut juste être connecté à GitHub dans ton navigateur.</p>
+        <p class="muted small aide">« ☁️ Publier comme référence » ouvre GitHub dans ton navigateur avec le chant déjà rempli : tu cliques sur <b>Create</b> et la bibliothèque est mise à jour pour tout le monde (1 à 2 min). Il faut juste être connecté à GitHub dans ton navigateur.</p>
         <details class="small"><summary class="muted">Avancé : publier directement depuis l'app (jeton GitHub)</summary>
           <p class="muted small" id="sTokState">…</p>
           <label class="srow2"><span>Jeton GitHub</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
@@ -72,6 +81,10 @@ export function renderSettings() {
       </div>
     </div>
   </div>
+  <div class="sgrid" style="margin-top:14px"><div class="scard keys"><h3>⌨️ Raccourcis du live</h3>
+    <p class="muted small aide">Clique une touche puis appuie sur la nouvelle (Échap = annuler). Les pédales (Page ↑ / Page ↓) restent toujours actives.</p>
+    <div class="kgrid">${Object.keys(KEYDEF).map(a => { const k = keys()[a]; return `<div class="keyrow"><span>${KEYLBL[a]}</span><button class="kbtn${k !== KEYDEF[a] ? ' chg' : ''}" data-key="${a}">${esc(kName(k))}</button></div>`; }).join('')}</div>
+    <div class="actions"><button id="sKeysReset" class="ghost">↺ Touches d'origine</button></div></div></div>
   <div class="actions" style="margin-top:16px"><button id="sReset" class="danger">↺ Revenir aux réglages d'origine</button></div>`;
   document.querySelectorAll('[data-s]').forEach(el => {
     const ev = el.type === 'range' ? 'oninput' : 'onchange';
@@ -85,6 +98,28 @@ export function renderSettings() {
       if (el.type === 'range') el.nextElementSibling.textContent = pct(v);
     };
   });
+  // ❓ aide
+  { const a = $('#sAide'); a.checked = !!read('aide', false); a.onchange = () => { write('aide', a.checked); document.body.classList.toggle('aide', a.checked); const b = document.getElementById('bAide'); if (b) b.classList.toggle('on', a.checked); }; }
+  // ⌨️ raccourcis : clic sur une touche, puis appui sur la nouvelle
+  let waitK = null;
+  document.querySelectorAll('[data-key]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-key].wait').forEach(x => { x.classList.remove('wait'); x.textContent = kName(keys()[x.dataset.key]); });
+    waitK = b.dataset.key; b.classList.add('wait'); b.textContent = 'Appuie…'; b.focus();
+  });
+  if (window.__keyCap) window.removeEventListener('keydown', window.__keyCap, true);
+  window.__keyCap = e => {
+    if (!waitK) return; e.preventDefault(); e.stopPropagation();
+    const a = waitK; waitK = null; const k = e.key.toLowerCase();
+    if (k === 'escape' && a !== 'stop') { renderSettings(); return; }
+    if (['shift', 'control', 'alt', 'meta'].includes(k)) { waitK = a; return; }
+    if (RESERVED.includes(k)) { toast('Touche réservée : ' + kName(k)); renderSettings(); return; }
+    const K = keys(); const other = Object.keys(K).find(x => x !== a && K[x] === k && !((a === 'play' && x === 'loop') || (a === 'loop' && x === 'play')));
+    if (other) { toast(`« ${kName(k)} » est déjà utilisée : ${KEYLBL[other]}`); renderSettings(); return; }
+    const saved = read('keys', {}) || {}; if (k === KEYDEF[a]) delete saved[a]; else saved[a] = k; write('keys', saved);
+    toast(`${KEYLBL[a]} : ${kName(k)}`); renderSettings();
+  };
+  window.addEventListener('keydown', window.__keyCap, true);
+  $('#sKeysReset').onclick = () => { write('keys', {}); renderSettings(); toast("Touches d'origine rétablies"); };
   // administration
   const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.innerHTML = h ? '✓ Jeton enregistré : publication directe, sans passer par le navigateur.' : 'Pas de jeton : la publication passe par le navigateur (c\'est très bien comme ça).'; };
   $('#sAdmin').onchange = e => { write('admin', e.target.checked); $('#sAdminBox').hidden = !e.target.checked; toast(e.target.checked ? 'Mode admin activé' : 'Mode admin désactivé'); };
