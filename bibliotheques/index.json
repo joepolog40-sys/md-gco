@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "libs": [
   {
    "id": "gco",
@@ -13,7 +13,14 @@
     "joepolog40-sys"
    ],
    "count": 116,
-   "updated": 1796551030812
+   "updated": 1796556081498,
+   "shares": [
+    {
+     "h": "36cc69fdce0d150a9bf9dd7f45a7d86d8197d8d621c22c10af0b1b594b4c788a",
+     "n": "Test"
+    }
+   ],
+   "closed": false
   }
  ]
 }
