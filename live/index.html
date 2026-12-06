@@ -771,6 +771,11 @@ body.impopen:not(.viewer) .hud .himpro{display:none}
 body.standby.impopen:not(.viewer) .hfree .ftiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 body.standby.impopen:not(.viewer) .hfree .ftile{padding:6px 10px}
 body.standby.impopen:not(.viewer) .hfree .ftile .fn{font-size:20px}
+
+/* ---------- ❓ aide optionnelle (06.12.2026) : les petites explications ne s'affichent que si l'aide est activée ---------- */
+body:not(.aide) .aide{display:none!important}
+#bAide.on{background:var(--gold);color:#111}
+body.viewer #bAide{display:none}
 </style>
 </head>
 <body>
@@ -785,7 +790,7 @@ body.standby.impopen:not(.viewer) .hfree .ftile .fn{font-size:20px}
    <button id="bLock" class="lockb" title="Verrouiller la feuille : plus aucune modification possible">🔓 Verrouiller</button>
    <button id="bTheme" title="Mode scène sombre / clair">Mode scène</button>
    <span class="clkbox"></span>
-   <button id="bPrint">Imprimer</button>
+   <button id="bAide" title="Aide : afficher les petites explications">❓</button>    <button id="bPrint">Imprimer</button>
    <button id="bFile" title="Enregistrer une copie .html avec tes modifications">💾 Fichier</button>
   </div>
  </div>
@@ -795,7 +800,7 @@ body.standby.impopen:not(.viewer) .hfree .ftile .fn{font-size:20px}
 <nav class="songs"><div class="wrap navw"><div id="nav" class="navl"></div><button id="bRep" class="repbtn" title="Jouer toi-même pour t'entraîner (tu ne suis plus le MD)">🎧 Répétition</button><button id="bChords2" class="chordsbtn" title="Basculer degrés Nashville / accords">1 4 5 ⇄ G C D</button></div></nav>
 <main class="wrap">
  <div class="overview" id="ov"></div>
- <details class="kbdhelp"><summary>⌨︎ Raccourcis clavier</summary><p class="kbd">Clavier : <b>L = ▶ Play</b> (depuis la case choisie). En live : <b>Espace = refaire la section 1×</b> (re-appui = annuler) · <b>L = boucle ∞</b> (re-appui = sortir) · <b>R / C / P = sauter au refrain / couplet / pont</b> (⭐ standard dans l'édition, sinon le premier) · <b>B = fade out / fade in des percus</b> · <b>F = standby</b> (structure libre : le clic et les percus continuent, une case par grille ; clique ce que vous jouez, re-clic = passage suivant, F pour reprendre la structure) · <b>X = panic</b> (clic coupé) ; en standby avec une section choisie, <b>X = repartir tout de suite</b> sur cette section (le 1 sur ton appui) · <b>I = impro</b> (en standby : degrés envoyés en direct) · <b>N = ⏭ chant suivant</b> (à tout moment : page, clic et pad du chant suivant, puis Entrée = départ) · Échap = stop · <b>1 = caler le clic sur le 1</b> (à tout moment, standby compris) · ↑ ou D = début de la section · T = tap tempo · Entrée = standby / repartir · + − tempo. En live, clique une case pour y sauter. Le live part toujours du début du chant, après le décompte.</p></details>
+ 
  <div id="songs"></div>
  <section id="metro" class="metrov" hidden></section>
  <div class="legend" id="legend"></div>
@@ -813,7 +818,7 @@ body.standby.impopen:not(.viewer) .hfree .ftile .fn{font-size:20px}
    <button id="hL1" title="Refaire la section 1× de plus (Espace)">↻1 <small>espace</small></button><button id="hLi" title="Boucler la section (L)">∞</button>
    <button id="hStart" title="On est au début de la section en cours (↑ ou D)">⤒ Début</button><button id="hSync" class="sync" title="Appuie pile sur un 1 du groupe : le clic se cale dessus (touche C)">⤓ Caler le 1</button><button id="hTap" title="Tape les noires avec le groupe (T) : tempo + calage">Tap</button>
    <span class="hkeyb" title="Tonalité du chant en cours"><small>TONA</small><b id="hKey"></b></span><span class="hbpm"><button id="hMinus">−</button><b id="hBpm"></b><small>BPM</small><button id="hPlus">+</button></span>
-   <span class="hkeys">Entrée standby · clic sur une case = y aller · R C P refrain/couplet/pont · Espace ↻1 · L ∞ · D début · 1 caler le 1 · B percus · T tap</span><button id="hStop" class="stop" title="Arrêter (Échap)">■</button>
+   <button id="hStop" class="stop" title="Arrêter (Échap)">■</button>
   </div></div>
  <div id="imp" class="imp" hidden></div>
  <div id="hFree" class="free hfree"></div>
@@ -896,7 +901,7 @@ function status(kind,txt){const s=$('#status');s.className='status '+kind;$('#st
 const hhmm=()=>new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});
 function pushUndo(){const now=Date.now();if(now-lastUndoAt>1500){undo.push(JSON.stringify(state));if(undo.length>40)undo.shift()}lastUndoAt=now}
 function commit(){try{HOST&&HOST.save(state)}catch(e){}try{if(gReady){clearTimeout(window.__gnT);window.__gnT=setTimeout(preloadNotes,900)}}catch(e){}state.rev=Date.now();LS.set('state',state);status('warn','Enregistrement…');clearTimeout(rtimer);rtimer=setTimeout(pushRemote,1000)}
-async function pushRemote(){if(HOSTED){if(room&&!viewer){try{room.emit('data',{json:JSON.stringify(state),rev:state.rev},true);status('ok',`Enregistré et envoyé à l'équipe · ${hhmm()}`)}catch(e){status('warn','Enregistré sur cet appareil (relais indisponible)')}}else status('ok',`Enregistré sur cet appareil · ${hhmm()}`);return}if(!ref){status('ok',inApp?`Enregistré sur cet appareil · ${hhmm()}`:`Enregistré dans ce navigateur · ${hhmm()} · 💾 pour une copie`);return}
+async function pushRemote(){if(HOSTED){if(room&&!viewer){try{room.emit('data',{json:JSON.stringify(state),rev:state.rev},true);status('ok',`Enregistré et envoyé à l'équipe · ${hhmm()}`)}catch(e){status('warn','Enregistré sur cet appareil (relais indisponible)')}}else status('ok',`Enregistré sur cet appareil · ${hhmm()}`);return}if(!ref){status('ok',`Enregistré · ${hhmm()}`);return}
  if(writing){again=true;return}writing=true;
  try{await ref.set({json:JSON.stringify(state),rev:state.rev,at:new Date().toISOString()});status('ok',`Enregistré et synchronisé · ${hhmm()}`)}
  catch(e){const c=e&&e.code;if(c==='unavailable'){setTimeout(pushRemote,1500+Math.random()*1000)}else{status('err',`Pas synchronisé (${c||'erreur'}) : gardé sur cet appareil`);if(c==='invalid_argument'||c==='not_granted'){readOnly=true;applyRO()}}}
@@ -977,7 +982,7 @@ function arc(s,si){const editing=EDIT.song===s.id,tot=s.sections.reduce((a,b)=>a
   g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="${H}" fill="transparent" data-arcsel="${i}" style="cursor:pointer"/>`;
   if(editing){g+=`<circle cx="${x0+7}" cy="${Y(q.i0)}" r="9" fill="var(--bg)" stroke="${c}" stroke-width="3" data-h="${i}:0" style="cursor:ns-resize"/><circle cx="${x1-7}" cy="${Y(q.i1)}" r="9" fill="${c}" stroke="var(--bg)" stroke-width="2" data-h="${i}:1" style="cursor:ns-resize"/>`}
   x+=b});
- return `<div class="arc" data-arc="${si}"><i class="ph"></i><svg viewBox="0 0 ${W} ${H}" data-top="${top}" data-base="${base}">${g}</svg>${editing?'<div class="hint">Glisse les poignées ○ (début) et ● (fin) de chaque section pour régler l\'intensité.</div>':''}</div>`}
+ return `<div class="arc" data-arc="${si}"><i class="ph"></i><svg viewBox="0 0 ${W} ${H}" data-top="${top}" data-base="${base}">${g}</svg>${editing?'<div class="hint aide">Glisse les poignées ○ (début) et ● (fin) de chaque section pour régler l\'intensité.</div>':''}</div>`}
 function meter(q){const m=Math.max(q.i0,q.i1);return `<div class="meter">${Array.from({length:10},(_,k)=>`<i class="${k<Math.round(m)?'f':''} ${k>=8&&k<Math.round(m)?'hi':''}"></i>`).join('')}</div>`}
 const lvlTxt=q=>q.i0===q.i1?`${q.i0}`:`${q.i0}→${q.i1}`;
 function peches(s,si){const editing=EDIT.song===s.id;const P=s.intro;if(!P)return '';const pk=P.pickup||0,N=pk+P.chords.length*16,W=1200,H=126,x0=8,x1=W-8,cw=(x1-x0)/N,g0=52,g1=92;
@@ -988,7 +993,7 @@ function peches(s,si){const editing=EDIT.song===s.id;const P=s.intro;if(!P)retur
  g+=`<text x="${x0+2}" y="14" font-size="11" fill="var(--mute)">levée</text>`;
  for(let i=pk;i<N;i++){const cx=x0+(i+.5)*cw;if(set.has(i))g+=`<circle cx="${cx}" cy="${(g0+g1)/2}" r="${Math.min(8,cw*.75)}" fill="var(--red)"/>`;if(editing)g+=`<rect x="${x0+i*cw}" y="${g0}" width="${cw}" height="${g1-g0}" fill="transparent" data-pk="${si}:${i-pk}" style="cursor:pointer"/>`}
  g+=`<text x="${x1}" y="${H-4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">→ STOP · couplet sur 2 et 4</text>`;
- return `<div class="card peches"><h3>${esc(P.title)}${editing?'':` <button class="ico" data-edsong="${s.id}" title="Modifier les pêches">✏️</button>`}${editing?' · clique une case pour ajouter / enlever une pêche':''}</h3>${editing?`<div class="ed" style="margin-bottom:6px"><label>Grille de l'intro (une case par mesure, séparées par des espaces)</label><input data-introchords="${si}" value="${esc(P.chords.join(' '))}"></div>`:''}<div class="scr"><svg viewBox="0 0 ${W} ${H}">${g}</svg></div><div class="kbd" style="margin-top:4px">${editing?`<input class="efield" data-f="songs.${si}.intro.note" value="${esc(P.note)}">`:esc(P.note)}</div></div>`}
+ return `<div class="card peches"><h3>${esc(P.title)}${editing?'':` <button class="ico" data-edsong="${s.id}" title="Modifier les pêches">✏️</button>`}${editing?'<span class="aide"> · clique une case pour ajouter / enlever une pêche</span>':''}</h3>${editing?`<div class="ed" style="margin-bottom:6px"><label>Grille de l'intro (une case par mesure, séparées par des espaces)</label><input data-introchords="${si}" value="${esc(P.chords.join(' '))}"></div>`:''}<div class="scr"><svg viewBox="0 0 ${W} ${H}">${g}</svg></div><div class="kbd" style="margin-top:4px">${editing?`<input class="efield" data-f="songs.${si}.intro.note" value="${esc(P.note)}">`:esc(P.note)}</div></div>`}
 const HOT=/DROP|STOP|SANS BATTERIE/i;const mmss=t=>t==null?'':`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
 const ARW=q=>q.i1>q.i0+.4?'↗':q.i1<q.i0-.4?'↘':'';
 // repères d'édition : niveau de fin de la section d'avant et de début de la suivante, à la même échelle que la case modifiée
@@ -1040,9 +1045,9 @@ function songHTML(s,si){const P=`songs.${si}`,editing=EDIT.song===s.id;
  ${s.suggest?'<div class="sugg">Pas d\'analyse du live : structure du plan, intensités proposées par le MD.</div>':''}
  ${arc(s,si)}
  ${peches(s,si)}
- <div class="road">${s.sections.map((q,i)=>(editing||EDIT.sec===si+':'+i)?blockED(s,si,q,i):blockRO(s,q,i)).join('')}</div>${editing?`<div class="palette"><span>Ajouter :</span>${Object.keys(KL).map(k=>`<button class="pchip" style="--c:var(${KC[k]})" data-act="sec-new" data-s="${si}" data-k="${k}">+ ${KL[k]}</button>`).join('')}${clip?`<button class="pchip paste" data-act="paste" data-s="${si}">📋 Coller « ${esc(clip.name)} »</button>`:''}<span class="ehelp">⠿ glisser = déplacer (aussi vers un autre chant) · Alt/Ctrl + glisser = copier · tirer le bord droit = mesures · ○ ● dans la case = intensité</span></div>`:''}
+ <div class="road">${s.sections.map((q,i)=>(editing||EDIT.sec===si+':'+i)?blockED(s,si,q,i):blockRO(s,q,i)).join('')}</div>${editing?`<div class="palette"><span>Ajouter :</span>${Object.keys(KL).map(k=>`<button class="pchip" style="--c:var(${KC[k]})" data-act="sec-new" data-s="${si}" data-k="${k}">+ ${KL[k]}</button>`).join('')}${clip?`<button class="pchip paste" data-act="paste" data-s="${si}">📋 Coller « ${esc(clip.name)} »</button>`:''}<span class="ehelp aide">⠿ glisser = déplacer (aussi vers un autre chant) · Alt/Ctrl + glisser = copier · tirer le bord droit = mesures · ○ ● dans la case = intensité</span></div>`:''}
  <div class="cols">
-  <div class="card"><h3>Grille basse${chords?' (accords)':' (Nashville)'} · ${esc(s.key)} ${editing?'':`<button class="ico" data-edsong="${s.id}" title="Modifier">✏️</button>`}</h3>${editing?s.bass.map(([k,v],i)=>`<div class="bline ed"><select data-f="${P}.bass.${i}.0" data-re="1">${Object.keys(KL).map(x=>`<option value="${x}" ${x===k?'selected':''}>${KL[x]}</option>`).join('')}</select><input class="nashin" style="--c:var(${KC[k]})" data-f="${P}.bass.${i}.1" value="${esc(v)}"><button class="mini" data-act="bass-del" data-s="${si}" data-i="${i}">✕</button></div>`).join('')+`<button class="mini" data-act="bass-add" data-s="${si}">+ ligne</button>`
+  <div class="card"><h3>Grille basse · ${esc(s.key)} ${editing?'':`<button class="ico" data-edsong="${s.id}" title="Modifier">✏️</button>`}</h3>${editing?s.bass.map(([k,v],i)=>`<div class="bline ed"><select data-f="${P}.bass.${i}.0" data-re="1">${Object.keys(KL).map(x=>`<option value="${x}" ${x===k?'selected':''}>${KL[x]}</option>`).join('')}</select><input class="nashin" style="--c:var(${KC[k]})" data-f="${P}.bass.${i}.1" value="${esc(v)}"><button class="mini" data-act="bass-del" data-s="${si}" data-i="${i}">✕</button></div>`).join('')+`<button class="mini" data-act="bass-add" data-s="${si}">+ ligne</button>`
    :s.bass.map(([k,v])=>`<div class="bl" style="--c:var(${KC[k]})"><small>${KL[k]}</small>${esc(show(v,s.key))}</div>`).join('')}</div>
  </div></section>`}
 function renderSong(si){const el=document.querySelector(`section.song[data-si="${si}"]`);if(!el)return;const tmp=document.createElement('div');tmp.innerHTML=songHTML(state.songs[si],si);el.replaceWith(tmp.firstElementChild);restoreHere();observe();applySel();if(!live.on)idleDraw();if(live.on&&state.songs[si]&&state.songs[si].id===live.id)liveDraw(true)}
@@ -1122,7 +1127,7 @@ $('#bUndo').onclick=()=>{const p=undo.pop();if(!p)return;state=JSON.parse(p);com
 $('#bChords2').onclick=()=>{chords=!chords;LS.set('chords',chords);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
 $('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('theme',theme);renderHead()};
 
-$('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
+{const ba=$('#bAide');if(ba)ba.onclick=aideToggle}$('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
 $('#bFile').onclick=async()=>{const html=cleanSrc();
  try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:'MD - '+((state.meta&&state.meta.date)||'setlist')+'.html'});const w=await h.createWritable();await w.write(html);await w.close();status('ok','Copie .html enregistrée');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='MD - '+((state.meta&&state.meta.date)||'setlist')+'.html';document.body.appendChild(a);a.click();a.remove();
@@ -1413,12 +1418,13 @@ function toggleMetro(id){const stop=mid===id;if(mid&&!live.on)schedStop();mid=nu
  schedStart(t=>{const down=beatN%4===0;clickAt(t,down);SCH.q.push({t,run:()=>{const dot=document.getElementById('dot-'+id);if(dot){dot.className='dot '+(down?'down':'beat');setTimeout(()=>dot&&(dot.className='dot'),90)}}});beatN++;return 60/bpm})}
 window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#shm,.setm')&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(viewer&&!rep)return;if(viewer&&!live.on&&!/^( |l|enter)$/i.test(e.key))return;if(typing())return;const S=state.songs,si=S.findIndex(x=>x.id===cur);
  if(live.follow){if(e.key==='Escape'){fol.optOut=true;paintFollow();followStop()}return}
- if(live.on){const k=e.key.toLowerCase();if(live.sb&&live.sb.starter&&(k==='l'||k==='enter')){e.preventDefault();e.stopImmediatePropagation();playSel(e);flash();return}if(k===' '&&e.shiftKey){e.preventDefault();return}/* boucle = L seulement (Jo, 05.12.2026) */
- if(impIsOpen()){const ik=k==='b'?'♭':k==='backspace'?'bs':k==='delete'?'clr':/^[1-7]$/.test(k)||k==='/'||k==='m'?k:null;
+ if(live.on){const raw=e.key.toLowerCase();if(live.sb&&live.sb.starter&&(isPlayKey(raw)||liveKey(raw)==='enter')){e.preventDefault();e.stopImmediatePropagation();playSel(e);flash();return}if(raw===' '&&e.shiftKey){e.preventDefault();return}/* boucle = L seulement (Jo, 05.12.2026) */
+ if(impIsOpen()){const k=raw,ik=k==='b'?'♭':k==='backspace'?'bs':k==='delete'?'clr':/^[1-7]$/.test(k)||k==='/'||k==='m'?k:null;
   if(ik){e.preventDefault();e.stopImmediatePropagation();impKey(ik);flash();return}
-  if(k==='escape'||k==='i'){e.preventDefault();e.stopImmediatePropagation();impOpen(false);return}}
+  if(k==='escape'||liveKey(k)==='i'){e.preventDefault();e.stopImmediatePropagation();impOpen(false);return}}
+ const k=liveKey(raw);/* touches personnalisées (Réglages → Raccourcis) */
  const H={m:()=>shoutOpen(),' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>{},arrowleft:()=>{},/* les flèches ne changent plus de section (Jo, 05.12.2026) : cliquer une case */f:()=>standby('click',e),x:()=>standby('panic',e),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>startNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click'),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(1),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-1)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
- if(e.key.toLowerCase()==='l'&&!editing&&myView()&&myView()!=='home'){e.preventDefault();playSel();return}
+ if(isPlayKey(e.key.toLowerCase())&&!editing&&myView()&&myView()!=='home'){e.preventDefault();playSel();return}
 
 
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&editing){e.preventDefault();$('#bUndo').click()}},true);
@@ -1517,7 +1523,7 @@ function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){s
  $('#hBar').textContent=V.count>0?`${V.glide?'⤳ Enchaînement · '+fBpm(60/live.per)+' BPM':'Décompte'}${((live.countN||0)-(live.slideN||0))>live.bpb&&!V.glide?` · mes. ${(V.cbar||0)+1}/${Math.round((live.countN-(live.slideN||0))/live.bpb)}`:''} · ${V.beat+1}`:`mes. ${V.bar+1} / ${bars}`;
  $('#hBeats').innerHTML=Array.from({length:bpb},(_,k)=>`<i class="${V.count>0?(k===V.beat?'on c':''):(k===V.beat?'on':'')}${k===0?' one':''}"></i>`).join('');
  $('#hCall').textContent=q.call||'';paintNash(q,s,V.count===0&&left<=1&&!L&&nx?nx:null,nsOn&&JT==null?NSS.key:null);
- $('#hNext').innerHTML=JT!=null&&S[JT]&&V.count===0?`<b class="jumpi">⤳ SAUT → ${esc(SN(S[JT]))}</b> · dans ${left} mes.`:L==='inf'?(live.follow?'<b class="loopi">∞ en boucle</b> · on sort sur signe du MD':'<b class="loopi">∞ en boucle</b> · L pour sortir'):typeof L==='number'?`<b class="loopi">↻ encore ${L}×</b> ${live.follow?'':'(Espace = annuler)'} puis → ${esc(nx?SN(nx):'fin')}`:nx?`→ <b>${esc(SN(nx))}</b> dans ${left} mes.${nx.call?` · ${esc(nx.call)}`:''}`:`→ <b>fin</b> dans ${left} mes.`;
+ $('#hNext').innerHTML=JT!=null&&S[JT]&&V.count===0?`<b class="jumpi">⤳ SAUT → ${esc(SN(S[JT]))}</b> · dans ${left} mes.`:L==='inf'?(live.follow?'<b class="loopi">∞ en boucle</b> · on sort sur signe du MD':'<b class="loopi">∞ en boucle</b>'):typeof L==='number'?`<b class="loopi">↻ encore ${L}×</b>  puis → ${esc(nx?SN(nx):'fin')}`:nx?`→ <b>${esc(SN(nx))}</b> dans ${left} mes.${nx.call?` · ${esc(nx.call)}`:''}`:`→ <b>fin</b> dans ${left} mes.`;
  $('#hNext').classList.toggle('soon',(JT!=null||!L)&&left<=2&&V.count===0);paintDrop(q,nx,left,V,L);{const MAN=live.follow?fol.ns:live.glideEnd,NS=MAN||(q.toNext&&!L&&JT==null&&!!state.songs[live.si+1]),ns=NS&&V.count===0?state.songs[live.si+1]:null,st=ns?clamp(MAN?0:(+q.toNextSec||0),0,ns.sections.length-1):0;paintJumpHud(ns?{name:`${ns.title} · ${SN(ns.sections[st])}`,kind:'intro',ns:1}:JT!=null&&V.count===0?S[JT]:null,(bars-V.bar)*bpb-V.beat-1,bpb)}
  $('#hProg').style.width=(done/tot*100).toFixed(1)+'%';$('#hBpm').textContent=fBpm(60/live.per);
  const sec=done*bpb*live.per,tsec=tot*bpb*live.per;$('#hTime').textContent=`${mmss(sec)} / ${mmss(tsec)}`;
@@ -1575,7 +1581,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=146;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=147;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1636,12 +1642,12 @@ function leadEmitSb(){if(!room||live.follow||viewer||!live.sb)return;const s=sta
 function sbDraw(){const s=state.songs[live.si];if(!s)return;const S=s.sections,sb=live.follow?fol.sb:live.sb;if(!sb)return;const tq=S[sb.target]||S[0],panic=sb.mode==='panic',pend=live.follow?sb.pending:live.sbPending!=null;
  $('#hSong').textContent=live.follow?'👁 En direct avec le MD':`${s.n}. ${s.title} · ${s.key}`;
  $('#hSec').textContent=panic?'⛔ PANIC':sb.end?'■ FIN DU CHANT':sb.starter?'🔊 CLIC SEUL':'⏸ STANDBY';$('#hSec').style.color=panic?'var(--red)':'#e6a100';
- $('#hBar').textContent=panic?'clic coupé':pend?'reprise au prochain 1':'le clic continue';
+ $('#hBar').textContent=panic?'clic coupé':pend?'reprise au prochain 1':'';
  const V=live.view;$('#hBeats').innerHTML=panic||live.follow?'':Array.from({length:live.bpb},(_,k)=>`<i class="${V&&V.sb&&k===V.beat?'on':''}${k===0?' one':''}"></i>`).join('');
- $('#hCall').textContent=`Reprise : ${SN(tq)}${freeOcc(s,sb.target)}${tq.call?' · '+tq.call:''}`;{const nh=$('#hNash');if(nh){nh.hidden=false;nh.innerHTML='<b class="sbfollow">👁 Suivre MD / Leader</b>'}const hj=$('#hJump'),hd=$('#hDrop');if(hj)hj.hidden=true;if(hd)hd.hidden=true}
- $('#hNext').innerHTML=live.follow?(pend?'<b>On repart au prochain 1</b>':'Le MD a mis en pause · attends son signe'):panic?'Clique la section de reprise · <b>X</b> = repartir sur ton appui (ou F = remettre le clic)':pend?`Au prochain 1 : <b>${esc(SN(tq))}</b>`:(sb.picked?'<b>Entrée</b> = reprise au prochain 1 · <b>X</b> = repartir tout de suite, le 1 sur ton appui':'Clique une case ci-dessous ou la structure · <b>Entrée</b> = repartir au prochain 1 · X = panic');
- if(sb.starter&&!panic){const n=cinOf(s,sb.target);$('#hNext').innerHTML=live.follow?(pend?'Décompte au prochain 1':'Le clic tourne · on part au signe du MD'):pend?`Fin de la mesure${n?`, puis ${n} mes. de décompte`:''} → <b>${esc(SN(tq))}</b>`:`<b>▶ Play</b> = on finit la mesure${n?`, ${n} mes. de décompte`:''}, puis <b>${esc(SN(tq))}</b> · ■ = arrêter le clic`}
- if(sb.end&&!pend){const nx=state.songs[state.songs.indexOf(s)+1];$('#hNext').innerHTML=live.follow?'Fin du chant · le clic continue · attends le signe du MD':`${nx?`Chant suivant : <b>${esc(nx.title)}</b> → <b>N</b> ou ⏭ Chant suivant · `:''}<b>Entrée</b> = reprendre ce chant au début`}
+ $('#hCall').textContent=`Reprise : ${SN(tq)}${freeOcc(s,sb.target)}${tq.call?' · '+tq.call:''}`;{const nh=$('#hNash');if(nh){nh.hidden=!(live.follow||viewer);nh.innerHTML='<b class="sbfollow">👁 Suivre MD / Leader</b>'}const hj=$('#hJump'),hd=$('#hDrop');if(hj)hj.hidden=true;if(hd)hd.hidden=true}
+ $('#hNext').innerHTML=live.follow?(pend?'<b>On repart au prochain 1</b>':'Le MD a mis en pause · attends son signe'):panic?`<span class="aide">Clique la section de reprise · <b>${keyName('panic')}</b> = repartir sur ton appui (ou ${keyName('standby')} = remettre le clic)</span>`:pend?`Au prochain 1 : <b>${esc(SN(tq))}</b>`:(sb.picked?`<span class="aide"><b>${keyName('restart')}</b> = reprise au prochain 1 · <b>${keyName('panic')}</b> = repartir tout de suite, le 1 sur ton appui</span>`:`<span class="aide">Clique une case ci-dessous ou la structure · <b>${keyName('restart')}</b> = repartir au prochain 1 · ${keyName('panic')} = panic</span>`);
+ if(sb.starter&&!panic){const n=cinOf(s,sb.target);$('#hNext').innerHTML=live.follow?(pend?'Décompte au prochain 1':'Le clic tourne · on part au signe du MD'):pend?`Fin de la mesure${n?`, puis ${n} mes. de décompte`:''} → <b>${esc(SN(tq))}</b>`:`<span class="aide"><b>▶ Play</b> = on finit la mesure${n?`, ${n} mes. de décompte`:''}, puis <b>${esc(SN(tq))}</b> · ■ = arrêter le clic</span>`}
+ if(sb.end&&!pend){const nx=state.songs[state.songs.indexOf(s)+1];$('#hNext').innerHTML=live.follow?'Fin du chant · le clic continue · attends le signe du MD':`${nx?`Chant suivant : <b>${esc(nx.title)}</b>`:''}<span class="aide">${nx?` → <b>${keyName('next')}</b> ou ⏭ Chant suivant · `:''}<b>${keyName('restart')}</b> = reprendre ce chant au début</span>`}
  $('#hNext').classList.toggle('soon',!!pend);{const hc=$('#hClick');if(hc)hc.textContent=sb.starter?'■ Arrêter le clic':'🔊 Clic seul'}paintNextBtn();paintImpro();
  const root=document.getElementById(s.id);if(root)root.querySelectorAll('.blk').forEach(b=>b.classList.toggle('target',+b.dataset.i===sb.target));paintFree(s,sb)}
 
@@ -1805,7 +1811,7 @@ function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll
  $('#hSong').textContent=`${S.n}. ${S.title} · ${S.key}`;$('#hKey').textContent=S.key||'';$('#hSec').textContent=SN(q);$('#hSec').style.color=`var(${KC[q.kind]||'--intro'})`;
  $('#hBar').textContent=selSec?`départ à la section ${selSec+1}`:'départ au début';$('#hBeats').innerHTML='';$('#hImpro').hidden=true;
  $('#hCall').textContent=q.call||'';paintNash(q,S);
- const n=cinOf(S,selSec);$('#hNext').innerHTML=`<b>▶ Play</b> (ou L)${n?` · ${n} mes. de décompte`:''} · <b>🔊 Clic seul</b> = le clic d'abord, Play ensuite · clique une case pour choisir où partir`;$('#hNext').classList.remove('soon');
+ const n=cinOf(S,selSec);$('#hNext').innerHTML=`<span class="aide"><b>▶ Play</b> (${keyName('play')})${n?` · ${n} mes. de décompte`:''} · <b>🔊 Clic seul</b> = le clic d'abord, Play ensuite · clique une case pour choisir où partir</span>`;$('#hNext').classList.remove('soon');
  $('#hProg').style.width='0%';{const hc=$('#hClick');if(hc)hc.textContent='🔊 Clic seul'}$('#hBpm').textContent=fBpm((live.bpmOver&&live.bpmOver[S.id])||bpmOf(S));$('#hTime').textContent='';}
 $('#hPlay').onclick=playSel;
 // 🔊 Clic seul (Jo, 05.12.2026) : le clic démarre au tempo du chant ; ▶ Play = fin de la mesure, puis décompte et chant
@@ -1967,7 +1973,7 @@ function metDot(b){document.querySelectorAll('#metro .mdot').forEach((x,i)=>{x.c
 function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&ownView!=='metro')return;
  const on=metRunning();if(!on)MET.on=false;
  if(!el.dataset.built){el.dataset.built='1';el.innerHTML=`
-  <div class="mhead"><h2>🥁 Métronome</h2><p class="muted">Le clic sans chant, avec pad et percus si tu veux. Espace = démarrer / arrêter · + − ou ↑ ↓ = tempo (Maj = 5) · T = tap tempo</p></div>
+  <div class="mhead"><h2>🥁 Métronome</h2><p class="muted aide">Le clic sans chant, avec pad et percus si tu veux. Espace = démarrer / arrêter · + − ou ↑ ↓ = tempo (Maj = 5) · T = tap tempo</p></div>
   <div class="mbig"><button class="mstep" data-met="-5" title="−5 (Maj + −)">−5</button><button class="mstep" data-met="-1">−1</button>
    <div class="mbpm"><b id="metBpm"></b><small>BPM</small></div><button class="mstep" data-met="+1">+1</button><button class="mstep" data-met="+5" title="+5 (Maj + +)">+5</button></div>
   <input type="range" id="metRange" min="30" max="260" step="1" aria-label="Tempo">
@@ -1997,7 +2003,7 @@ function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&own
  const g=$('#metGo');g.textContent=on?'■ Arrêter':'▶ Démarrer';g.classList.toggle('on',on);
  const n=metBpb(),D=$('#metDots');if(D.children.length!==n)D.innerHTML=Array.from({length:n},(_,i)=>`<i class="mdot${i===0?' one':''}"></i>`).join('');
  if(!on)D.querySelectorAll('.mdot').forEach(x=>x.classList.remove('hit'));
- $('#metSongs').innerHTML=state.songs.length?`<span class="muted">Tempo et tona d'un chant :</span>`+state.songs.map(s=>`<button data-msong="${esc(s.id)}">${esc(s.title)} · ${fBpm(bpmOf(s))}${s.key?' · '+esc(s.key):''}${s.meter&&s.meter!=='4/4'?' · '+esc(s.meter):''}</button>`).join(''):'';
+ $('#metSongs').innerHTML=state.songs.length?``+state.songs.map(s=>`<button data-msong="${esc(s.id)}">${esc(s.title)} · ${fBpm(bpmOf(s))}${s.key?' · '+esc(s.key):''}${s.meter&&s.meter!=='4/4'?' · '+esc(s.meter):''}</button>`).join(''):'';
  const a=document.querySelector('#nav a[data-id="metro"]');if(a)a.classList.toggle('run',on)}
 // clavier dans l'onglet Métronome (hors live et hors champ de saisie)
 window.addEventListener('keydown',e=>{if(ownView!=='metro'||live.on||viewer||editing)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;
@@ -2006,6 +2012,25 @@ window.addEventListener('keydown',e=>{if(ownView!=='metro'||live.on||viewer||edi
  if(done){e.preventDefault();e.stopImmediatePropagation()}},true);
 // le métronome s'arrête de lui-même quand un chant démarre (le live reprend l'horloge) : on remet l'affichage à jour
 setInterval(()=>{if(MET.on&&!metRunning()){MET.on=false;if(metPadOn){metPadOn=false;if(!PAD.on)padStop(2.5)}metPaint()}},500);
+
+// ---------- ⌨️ Raccourcis personnalisables + ❓ aide optionnelle (Jo, 06.12.2026) ----------
+// Les touches se changent dans l'accueil : Réglages → ⌨️ Raccourcis (clé 'keys', même stockage que la feuille).
+// En interne, le clavier du live garde ses touches d'origine : on traduit la touche appuyée vers celle d'origine.
+const KEYDEF={play:'l',loop:'l',rep1:' ',standby:'f',restart:'enter',panic:'x',stop:'escape',next:'n',impro:'i',msg:'m',fade:'b',refrain:'r',couplet:'c',pont:'p',debut:'d',resync:'1',tap:'t',tplus:'+',tminus:'-'};
+const KEYLIVE=Object.keys(KEYDEF).filter(a=>a!=='play');
+let HKEYS={},KMAP={},KDEAD=new Set();
+function keysLoad(){HKEYS=Object.assign({},KEYDEF,LS.get('keys',{})||{});KMAP={};KDEAD=new Set();
+ for(const a of KEYLIVE){const c=String(HKEYS[a]||'').toLowerCase();if(c)KMAP[c]=KEYDEF[a]}
+ for(const a of KEYLIVE){const d=KEYDEF[a];if(!(d in KMAP)&&String(HKEYS[a]).toLowerCase()!==d)KDEAD.add(d)}}
+// touche appuyée (minuscule) → touche d'origine de l'action ; '' = touche libérée (son action a été déplacée)
+function liveKey(k){if(k in KMAP)return KMAP[k];if(KDEAD.has(k))return '';return k}
+const isPlayKey=k=>k===String(HKEYS.play||'l').toLowerCase();
+function keyName(a){const k=String((HKEYS[a]??KEYDEF[a])||'');return k===' '?'Espace':k==='enter'?'Entrée':k==='escape'?'Échap':k.length===1?k.toUpperCase():k.replace(/^arrow/,'Flèche ')}
+// ❓ aide : les petites explications ne s'affichent que si l'aide est activée (désactivée par défaut)
+function aideApply(){document.body.classList.toggle('aide',!!LS.get('aide',false));const b=$('#bAide');if(b)b.classList.toggle('on',!!LS.get('aide',false))}
+function aideToggle(){LS.set('aide',!LS.get('aide',false));aideApply();toast(LS.get('aide',false)?'❓ Aide affichée':'Aide masquée')}
+keysLoad();aideApply();
+window.addEventListener('storage',e=>{if(!e.key)return;if(/keys$/.test(e.key))keysLoad();if(/aide$/.test(e.key))aideApply()});
 
 // ---------- démarrage de la feuille (toujours en dernier : ferme le bloc ouvert dans 01-core.js) ----------
 if(HOSTED)document.body.classList.add('hosted');
