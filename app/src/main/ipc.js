@@ -16,6 +16,7 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.on('lib:get', e => { e.returnValue = store.getLibrary(); });
   ipcMain.handle('lib:save', (e, lib) => store.saveLibrary(lib));
   ipcMain.handle('lib:sync', () => syncLibrary({ store, remote }));
+  const knownOf = cfg => (Array.isArray(cfg.known) ? Object.fromEntries(cfg.known.map(id => [id, ''])) : Object.assign({}, cfg.known));
   // 🌐 bibliothèques en ligne (1.15 : on est toujours connecté à UNE bibliothèque)
   let idxCache = null, idxAt = 0; const libCache = new Map();
   const indexCached = async (force) => {
@@ -40,7 +41,8 @@ function registerIpc({ store, windows, updater, remote }) {
       cfg = store.ensureConn();
     }
     const idx = await indexCached(); const e = cfg.conn ? L.findLib(idx, cfg.conn) : null;
-    return { github: cfg.github || '', conn: cfg.conn || '', connName: e ? e.name : cfg.conn || '', canEdit: !!(e && cfg.github && L.isOwner(e, cfg.github)), owners: e ? e.owners : [], gone: !!(cfg.conn && !e && idxCache) };
+    const seen = e && L.canSee(e, cfg.github, cfg.conn, knownOf(cfg));
+    return { github: cfg.github || '', conn: cfg.conn || '', connName: e ? e.name : cfg.conn || '', canEdit: !!(e && cfg.github && L.isOwner(e, cfg.github)), owners: e ? e.owners : [], gone: !!(cfg.conn && idxCache && !seen), closed: !!(e && e.closed), shared: !!(e && e.shareHash) };
   };
   const pubLinks = (e, batches) => { batches.forEach((b, i) => shell.openExternal(L.reqLink(C.LIB_REPO, `${e.name} : publier ${b.songs.length} chant(s)${batches.length > 1 ? ` (${i + 1}/${batches.length})` : ''}`, b))); };
   /** ☁️ Publier (tout, ou une liste de chants) dans la bibliothèque connectée. */
@@ -65,19 +67,24 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.handle('libs:setCfg', async (e, c) => { const n = {}; if (c && 'github' in c) n.github = L.cleanLogin(c.github); if (c && 'mine' in c) n.mine = String(c.mine || ''); if (c && 'conn' in c) n.conn = String(c.conn || ''); store.setLibCfg(n); return status(); });
   ipcMain.handle('libs:index', async (e, force) => {
     const idx = await indexCached(force); const m = store.getMine(); const cfg = store.libCfg(); const codes = cfg.codes || {};
-    const libs = L.visibleLibs(idx, cfg.github, cfg.conn, cfg.known).map(l => Object.assign({}, l, { code: l.shareHash && codes[l.shareHash] ? codes[l.shareHash] : ((cfg.pendShare || {})[l.id] || '') }));
+    const libs = L.visibleLibs(idx, cfg.github, cfg.conn, knownOf(cfg)).map(l => Object.assign({}, l, { code: l.closed && !(cfg.pendShare || {})[l.id] ? '' : l.shareHash && codes[l.shareHash] ? codes[l.shareHash] : ((cfg.pendShare || {})[l.id] || '') }));
     return { libs, offline: !idxCache, mes: m.songs.length };
   });
   // 🔗 partage par code : seule l'empreinte du code est en ligne
   ipcMain.handle('libs:addCode', async (e, code) => {
     const h = L.shareHash(code); const idx = await indexCached(true); const l = (idx.libs || []).find(x => x.shareHash === h);
     if (!L.normCode(code) || !l) return { ok: false };
-    const cfg = store.libCfg(); store.setLibCfg({ known: [...new Set([...(cfg.known || []), l.id])], codes: Object.assign({}, cfg.codes, { [h]: L.normCode(code).replace(/^(.{4})/, '$1-') }) });
+    const cfg = store.libCfg(); store.setLibCfg({ known: Object.assign(knownOf(cfg), { [l.id]: h }), codes: Object.assign({}, cfg.codes, { [h]: L.normCode(code).replace(/^(.{4})/, '$1-') }) });
     return { ok: true, id: l.id, name: l.name };
   });
-  ipcMain.handle('libs:share', async (e, renew) => {
+  ipcMain.handle('libs:share', async (e, renew) => { renew = renew === true || renew === 'renew' ? true : renew;
     const st = await status(); if (!st.canEdit) return { ok: false };
     const ent = L.findLib(await indexCached(true), st.conn); const cfg = store.libCfg(); const codes = cfg.codes || {};
+    if (renew === 'close') {
+      store.setLibCfg({ pendShare: Object.assign({}, cfg.pendShare, { [st.conn]: '' }) });
+      shell.openExternal(L.reqLink(C.LIB_REPO, 'Ne plus partager : ' + st.connName, { t: 'edit', lib: st.conn, fiche: {}, close: true }));
+      return { ok: true, closed: true, pending: true };
+    }
     const pend = (cfg.pendShare || {})[st.conn];
     if (!renew && ((ent.shareHash && codes[ent.shareHash]) || pend)) { const c = (ent.shareHash && codes[ent.shareHash]) || pend; clipboard.writeText(c); return { ok: true, code: c }; }
     const code = L.shareCode(); const h = L.shareHash(code);
@@ -88,7 +95,7 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.handle('libs:open', async (e, id) => { const lib = await libCached(id); return lib ? { songs: lib.songs, version: lib.version } : { error: 'bibliothèque indisponible (connexion ?)' }; });
   ipcMain.handle('libs:connect', async (e, id, carry) => {
     const lib = await libCached(id, true); if (!lib) return { ok: false, error: 'bibliothèque indisponible (connexion ?)' };
-    const r = store.connect(id, lib, !!carry); const cfg = store.libCfg(); store.setLibCfg({ known: [...new Set([...(cfg.known || []), id])] }); return Object.assign(r, await status());
+    const r = store.connect(id, lib, !!carry); const cfg = store.libCfg(); const K = knownOf(cfg); if (K[id] === undefined) K[id] = ''; store.setLibCfg({ known: K }); return Object.assign(r, await status());
   });
   ipcMain.handle('libs:import', async (e, id, songId, verId) => {
     const st = await status(); if (!st.canEdit) return { ok: false, error: 'connecte-toi à une bibliothèque que tu peux modifier' };
@@ -217,7 +224,9 @@ async function syncLibrary({ store, remote }) {
   const cfg = store.libCfg(); if (!cfg.conn) return { changed: false, none: true };
   const gi = await remote.getIndex(); if (gi.error) return { error: gi.error };
   store.setRef('_index', Object.assign({ songs: [] }, gi.index));
-  const e = L.findLib(gi.index, cfg.conn); if (!e) return { error: 'bibliothèque connectée introuvable' };
+  const e = L.findLib(gi.index, cfg.conn);
+  const K = Array.isArray(cfg.known) ? Object.fromEntries(cfg.known.map(id => [id, ''])) : (cfg.known || {});
+  if (!e || !L.canSee(e, cfg.github, cfg.conn, K)) return Object.assign(store.disconnect(), { name: e ? e.name : cfg.conn });
   const g = await remote.getLib(e); if (g.error) return { error: g.error };
   const r = store.applyConnected(cfg.conn, g.lib);
   return { changed: r.changed, added: r.added, updated: r.updated, removed: r.removed, proposed: r.proposed };

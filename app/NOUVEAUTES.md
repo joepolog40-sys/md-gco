@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.16.1
+- ✨ **Dé-partager une bibliothèque** (🌐 Explorer → ta bibliothèque) : **↻** nouveau code (l'ancien ne marche plus) ou **🚫** ne plus partager du tout. Chez ceux qui perdent l'accès, la bibliothèque disparaît (leurs setlists restent) et l'app leur propose d'en choisir une autre.
+
 ## 1.16.0
 - ✨ **Bibliothèques partagées par code** : dans 🌐 Explorer tu ne vois plus que tes bibliothèques, celle où tu es connecté et celles qu'on t'a partagées (＋ Code). Le propriétaire obtient le code avec 🔗 Partager (copié tout seul, à envoyer par WhatsApp).
 

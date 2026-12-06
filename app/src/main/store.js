@@ -100,6 +100,14 @@ class Store {
     writeJSON(this.libFile, r.lib); this.setLibCfg({ conn: id });
     return { ok: true, kept: mine.length, carried: base.songs.length };
   }
+  /** La bibliothèque connectée n'est plus partagée avec moi (ou supprimée) : ma copie est retirée (sauvegarde avant). */
+  disconnect() {
+    const lib = this.getLibrary(); const cfg = this.libCfg();
+    try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-retiree-' + (cfg.conn || 'x') + '-' + Date.now() + '.json')); } catch (e) { /* pas bloquant */ }
+    const mine = lib.songs.filter(s => s.edited || s.isNew); if (mine.length) this.keepMine(mine);
+    writeJSON(this.libFile, { version: 1, songs: [] }); this.setLibCfg({ conn: '' });
+    return { changed: true, disconnected: cfg.conn };
+  }
   applyConnected(id, remote) {
     this.setRef(id, remote);
     const r = syncConnected(this.getLibrary(), remote, id);

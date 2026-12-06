@@ -169,8 +169,26 @@ test('partage : on ne voit que ses bibliothèques, la connectée et celles dont 
   assert.deepEqual(L.visibleLibs(idx, 'paul', '', []).map(l => l.id), [id]);
   const found = idx.libs.find(l => l.shareHash === L.shareHash(code.toLowerCase().replace('-', ' ')));
   assert.equal(found.id, id);
-  assert.deepEqual(L.visibleLibs(idx, 'marc', 'gco', [id]).map(l => l.id).sort(), ['gco', id].sort());
+  assert.deepEqual(L.visibleLibs(idx, 'marc', 'gco', { [id]: L.shareHash(code) }).map(l => l.id).sort(), ['gco', id].sort());
   // nouveau code par la fiche
   const c2 = L.shareCode(); L.applyRequest({ t: 'edit', lib: id, fiche: {}, shareHash: L.shareHash(c2) }, 'paul', io);
   assert.equal(L.findLib(io.files[L.INDEX_PATH], id).shareHash, L.shareHash(c2));
+});
+
+test('dé-partager : nouveau code (les anciens perdent l\'accès) ou ne plus partager du tout', () => {
+  const io = memIO({ [L.INDEX_PATH]: L.seedIndex({ songs: [] }) });
+  const see = (who, conn, known) => L.visibleLibs(io.files[L.INDEX_PATH], who, conn, known).map(l => l.id);
+  // l'équipe connectée à GCO avant tout partage
+  assert.deepEqual(see('', 'gco', {}), ['gco']);
+  const c1 = L.shareCode(); L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, shareHash: L.shareHash(c1) }, 'joepolog40-sys', io);
+  assert.deepEqual(see('', 'gco', {}), ['gco']);                        // premier partage : l'équipe garde l'accès
+  assert.deepEqual(see('', '', { gco: L.shareHash(c1) }), ['gco']);      // un nouveau avec le code
+  const c2 = L.shareCode(); L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, shareHash: L.shareHash(c2) }, 'joepolog40-sys', io);
+  assert.deepEqual(see('', 'gco', {}), []);                             // ↻ nouveau code : les anciens n'ont plus accès
+  assert.deepEqual(see('', 'gco', { gco: L.shareHash(c1) }), []);
+  assert.deepEqual(see('', 'gco', { gco: L.shareHash(c2) }), ['gco']);
+  L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, close: true }, 'joepolog40-sys', io);
+  assert.deepEqual(see('', 'gco', { gco: L.shareHash(c2) }), []);       // 🚫 ne plus partager
+  assert.deepEqual(see('joepolog40-sys', '', {}), ['gco']);             // le propriétaire la voit toujours
+  assert.equal(L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, close: true }, 'intrus', io).ok, false);
 });

@@ -19,10 +19,10 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(
 try { localStorage.removeItem('md29:aide'); } catch (e) { /* rien */ }
 Promise.all([loadSets(), loadLibCfg()]).then(() => {
   // pas encore de bibliothèque connectée : on la choisit dans 🌐 Explorer
-  if (!ctx.libCfg.conn || ctx.libCfg.gone) { ctx.lm = 'web'; setTab('lib'); if (ctx.libCfg.gone) toast('🗑 « ' + ctx.libCfg.conn + ' » n\'existe plus · connecte-toi à une autre bibliothèque'); } else setTab(ctx.tab);
-  if (ctx.libCfg.conn) API.syncLib().then(r => { if (r && r.changed) { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); } }).catch(() => {});
+  if (!ctx.libCfg.conn || ctx.libCfg.gone) { ctx.lm = 'web'; setTab('lib'); if (ctx.libCfg.gone) toast('« ' + (ctx.libCfg.connName || ctx.libCfg.conn) + ' » n\'est plus disponible · connecte-toi à une autre bibliothèque (ou ＋ Code)'); } else setTab(ctx.tab);
+  if (ctx.libCfg.conn) API.syncLib().then(async r => { if (r && r.disconnected) { await loadLibCfg(); reloadLib(); ctx.lm = 'web'; setTab('lib'); toast('« ' + (r.name || r.disconnected) + ' » n\'est plus disponible · connecte-toi à une autre bibliothèque (ou ＋ Code)'); return; } if (r && r.changed) { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); } }).catch(() => {});
 });
-API.onLibChanged(r => { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); toast(libMsg(r)); });
+API.onLibChanged(async r => { if (r && r.disconnected) { await loadLibCfg(); reloadLib(); ctx.lm = 'web'; setTab('lib'); toast('« ' + (r.name || r.disconnected) + ' » n\'est plus disponible · connecte-toi à une autre bibliothèque (ou ＋ Code)'); return; } reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); toast(libMsg(r)); });
 
 
 // retour sur la fenêtre : on relit la situation (bibliothèque connectée, droits, nouvelles bibliothèques)

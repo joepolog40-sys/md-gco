@@ -94,3 +94,13 @@ test('1.15 : bibliothèque connectée (premier choix, connexion, attente, public
   assert.ok(lib.songs.find(s => s.id === 'p').isNew); assert.ok(!lib.songs.find(s => s.id === 'a').edited);
   assert.equal(st.getMine().songs.length, 0);
 });
+
+test('accès retiré : la copie locale disparaît, les modifications sont gardées', () => {
+  const dir = tmp(); const st = new Store(dir).init();
+  st.connect('x', { version: 2, songs: [{ id: 'z', title: 'Z', sections: [] }] }, false);
+  const lib = st.getLibrary(); lib.songs.push({ id: 'n', title: 'N', sections: [], edited: true, isNew: true }); st.saveLibrary(lib);
+  const r = st.disconnect();
+  assert.equal(r.disconnected, 'x'); assert.equal(st.getLibrary().songs.length, 0); assert.equal(st.libCfg().conn, '');
+  assert.ok(st.getMine().songs.some(s => s.id === 'n'));
+  assert.ok(fs.readdirSync(path.join(dir, 'sauvegardes')).some(f => f.startsWith('bibliotheque-retiree-x')));
+});

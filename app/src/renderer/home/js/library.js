@@ -49,7 +49,9 @@ $('#libQ').oninput = renderLib;
 $('#bLibSync').onclick = async () => {
   const b = $('#bLibSync'); b.disabled = true; const r = await API.syncLib(); b.disabled = false;
   if (r.error) { toast('Mise à jour impossible : ' + r.error); return; }
-  exploreState.libs = null; exploreState.songs = null; exploreState.lib = null; await loadLibCfg(); reloadLib(); renderLib();
+  exploreState.libs = null; exploreState.songs = null; exploreState.lib = null; await loadLibCfg(); reloadLib();
+  if (r.disconnected) { ctx.lm = 'web'; renderLib(); toast('« ' + (r.name || r.disconnected) + ' » n\'est plus disponible'); return; }
+  renderLib();
   sugAt = 0; refreshStatus();
   if (!r.changed) { toast('✓ À jour'); return; }
   reloadLib(); renderLib(); toast(libMsg(r));

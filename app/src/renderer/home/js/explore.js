@@ -46,10 +46,12 @@ function renderPreview() {
     const isMes = X.lib === '_mes', here = X.lib === mine();
     el.innerHTML = `<div class="xfiche"><h2>${esc(isMes ? libName('_mes') : l.name || X.lib)}</h2>${isMes ? '' : `<p>${esc(fiche(l))}</p>${l.desc ? `<p class="muted">${esc(l.desc)}</p>` : ''}<p class="muted">${l.count || 0} chants · ${(l.owners || []).map(o => '@' + esc(o)).join(' ')}</p>`}
       ${isMes ? '' : here ? '<p class="conn">● Connectée</p>' : '<div class="actions" style="justify-content:center"><button class="primary" id="xConn">🔌 Me connecter</button></div>'}
-      ${here && canEdit() ? `<div class="actions" style="justify-content:center"><button id="xShare">🔗 ${l.code ? esc(l.code) : 'Partager'}</button>${l.code ? '<button class="ghost" id="xRenew" title="Nouveau code">↻</button>' : ''}</div>` : ''}</div>`;
-    const share = async renew => { const r = await API.libsShare(renew); if (!r.ok) return; toast(r.pending ? `🔗 ${r.code} copié · GitHub s'ouvre : clique « Create »` : `🔗 ${r.code} copié`); await loadIndex(true); renderPreview(); };
+      ${here && canEdit() ? `<div class="actions" style="justify-content:center"><button id="xShare">🔗 ${l.code ? esc(l.code) : 'Partager'}</button>${l.code ? '<button class="ghost" id="xRenew" title="Nouveau code : l\'ancien ne marche plus">↻</button><button class="ghost" id="xClose" title="Ne plus partager">🚫</button>' : ''}</div>` : ''}</div>`;
+    const share = async mode => { const r = await API.libsShare(mode); if (!r.ok) return; toast(r.closed ? '🚫 GitHub s\'ouvre : clique « Create »' : r.pending ? `🔗 ${r.code} copié · GitHub s'ouvre : clique « Create »` : `🔗 ${r.code} copié`); await loadIndex(true); renderPreview(); };
+    const arm = (b, fn) => { if (!b.classList.contains('arm')) { b.classList.add('arm'); const t = b.textContent; b.textContent = t + ' ?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = t; }, 3000); return; } fn(); };
     if ($('#xShare')) $('#xShare').onclick = () => share(false);
-    if ($('#xRenew')) $('#xRenew').onclick = () => share(true);
+    if ($('#xRenew')) $('#xRenew').onclick = () => arm($('#xRenew'), () => share('renew'));
+    if ($('#xClose')) $('#xClose').onclick = () => arm($('#xClose'), () => share('close'));
     if ($('#xConn')) $('#xConn').onclick = async () => {
       const b = $('#xConn'); if (!b.classList.contains('arm') && ctx.lib.songs.some(s => s.edited)) { b.classList.add('arm'); b.textContent = '🔌 Confirmer ? (' + ctx.lib.songs.filter(s => s.edited).length + ' ✎ → 📦)'; return; }
       b.disabled = true; const r = await API.libsConnect(X.lib, false); if (!r.ok) { toast(r.error || '?'); b.disabled = false; return; }
