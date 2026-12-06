@@ -17,7 +17,9 @@ export async function renderExplore() {
   if (!X.libs) { list.innerHTML = '<p class="empty">…</p>'; await loadIndex(true); }
   if (!X.lib) {
     const L = X.libs.filter(l => !q || norm(l.name + ' ' + fiche(l) + ' ' + (l.owners || []).join(' ')).includes(q));
-    cnt.textContent = `${L.length} bibliothèque${L.length > 1 ? 's' : ''}`;
+    cnt.innerHTML = `${L.length} bibliothèque${L.length > 1 ? 's' : ''} <button class="ghost xback" id="xCode">＋ Code</button>`;
+    $('#xCode').onclick = () => { const c = $('#xCode'); c.outerHTML = '<input id="xCodeIn" class="xcode" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" spellcheck="false">'; const i = $('#xCodeIn'); i.focus();
+      i.onkeydown = async ev => { if (ev.key === 'Escape') { renderExplore(); return; } if (ev.key !== 'Enter') return; const r = await API.libsAddCode(i.value); if (!r.ok) { i.classList.add('bad'); toast('Code inconnu'); return; } await loadIndex(true); toast('🔗 ' + r.name); openLib(r.id); }; };
     list.innerHTML = L.map(l => `<button class="libcard xlib${l.id === mine() ? ' mine' : ''}" data-xlib="${esc(l.id)}"><b>${esc(l.name)}${l.id === mine() ? ' <span class="conn">●</span>' : ''}</b><span>${esc(fiche(l))}</span><span>${l.count || 0} chants · ${(l.owners || []).map(o => '@' + esc(o)).join(' ')}</span></button>`).join('')
       + (X.mes ? `<button class="libcard xlib" data-xlib="_mes"><b>📦 Mes anciens chants</b><span>${X.mes} chants</span></button>` : '') || '<p class="empty">—</p>';
     list.querySelectorAll('[data-xlib]').forEach(b => b.onclick = () => openLib(b.dataset.xlib));
@@ -43,7 +45,11 @@ function renderPreview() {
   if (!s) {
     const isMes = X.lib === '_mes', here = X.lib === mine();
     el.innerHTML = `<div class="xfiche"><h2>${esc(isMes ? libName('_mes') : l.name || X.lib)}</h2>${isMes ? '' : `<p>${esc(fiche(l))}</p>${l.desc ? `<p class="muted">${esc(l.desc)}</p>` : ''}<p class="muted">${l.count || 0} chants · ${(l.owners || []).map(o => '@' + esc(o)).join(' ')}</p>`}
-      ${isMes ? '' : here ? '<p class="conn">● Connectée</p>' : '<div class="actions" style="justify-content:center"><button class="primary" id="xConn">🔌 Me connecter</button></div>'}</div>`;
+      ${isMes ? '' : here ? '<p class="conn">● Connectée</p>' : '<div class="actions" style="justify-content:center"><button class="primary" id="xConn">🔌 Me connecter</button></div>'}
+      ${here && canEdit() ? `<div class="actions" style="justify-content:center"><button id="xShare">🔗 ${l.code ? esc(l.code) : 'Partager'}</button>${l.code ? '<button class="ghost" id="xRenew" title="Nouveau code">↻</button>' : ''}</div>` : ''}</div>`;
+    const share = async renew => { const r = await API.libsShare(renew); if (!r.ok) return; toast(r.pending ? `🔗 ${r.code} copié · GitHub s'ouvre : clique « Create »` : `🔗 ${r.code} copié`); await loadIndex(true); renderPreview(); };
+    if ($('#xShare')) $('#xShare').onclick = () => share(false);
+    if ($('#xRenew')) $('#xRenew').onclick = () => share(true);
     if ($('#xConn')) $('#xConn').onclick = async () => {
       const b = $('#xConn'); if (!b.classList.contains('arm') && ctx.lib.songs.some(s => s.edited)) { b.classList.add('arm'); b.textContent = '🔌 Confirmer ? (' + ctx.lib.songs.filter(s => s.edited).length + ' ✎ → 📦)'; return; }
       b.disabled = true; const r = await API.libsConnect(X.lib, false); if (!r.ok) { toast(r.error || '?'); b.disabled = false; return; }

@@ -63,11 +63,32 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.handle('libs:publishAll', () => publish(null));
   ipcMain.handle('libs:cfg', () => status());
   ipcMain.handle('libs:setCfg', async (e, c) => { const n = {}; if (c && 'github' in c) n.github = L.cleanLogin(c.github); if (c && 'mine' in c) n.mine = String(c.mine || ''); if (c && 'conn' in c) n.conn = String(c.conn || ''); store.setLibCfg(n); return status(); });
-  ipcMain.handle('libs:index', async (e, force) => { const idx = await indexCached(force); const m = store.getMine(); return { libs: idx.libs || [], offline: !idxCache, mes: m.songs.length }; });
+  ipcMain.handle('libs:index', async (e, force) => {
+    const idx = await indexCached(force); const m = store.getMine(); const cfg = store.libCfg(); const codes = cfg.codes || {};
+    const libs = L.visibleLibs(idx, cfg.github, cfg.conn, cfg.known).map(l => Object.assign({}, l, { code: l.shareHash && codes[l.shareHash] ? codes[l.shareHash] : ((cfg.pendShare || {})[l.id] || '') }));
+    return { libs, offline: !idxCache, mes: m.songs.length };
+  });
+  // 🔗 partage par code : seule l'empreinte du code est en ligne
+  ipcMain.handle('libs:addCode', async (e, code) => {
+    const h = L.shareHash(code); const idx = await indexCached(true); const l = (idx.libs || []).find(x => x.shareHash === h);
+    if (!L.normCode(code) || !l) return { ok: false };
+    const cfg = store.libCfg(); store.setLibCfg({ known: [...new Set([...(cfg.known || []), l.id])], codes: Object.assign({}, cfg.codes, { [h]: L.normCode(code).replace(/^(.{4})/, '$1-') }) });
+    return { ok: true, id: l.id, name: l.name };
+  });
+  ipcMain.handle('libs:share', async (e, renew) => {
+    const st = await status(); if (!st.canEdit) return { ok: false };
+    const ent = L.findLib(await indexCached(true), st.conn); const cfg = store.libCfg(); const codes = cfg.codes || {};
+    const pend = (cfg.pendShare || {})[st.conn];
+    if (!renew && ((ent.shareHash && codes[ent.shareHash]) || pend)) { const c = (ent.shareHash && codes[ent.shareHash]) || pend; clipboard.writeText(c); return { ok: true, code: c }; }
+    const code = L.shareCode(); const h = L.shareHash(code);
+    store.setLibCfg({ codes: Object.assign({}, codes, { [h]: code }), pendShare: Object.assign({}, cfg.pendShare, { [st.conn]: code }) }); clipboard.writeText(code);
+    shell.openExternal(L.reqLink(C.LIB_REPO, 'Code de partage : ' + st.connName, { t: 'edit', lib: st.conn, fiche: {}, shareHash: h }));
+    return { ok: true, code, pending: true };
+  });
   ipcMain.handle('libs:open', async (e, id) => { const lib = await libCached(id); return lib ? { songs: lib.songs, version: lib.version } : { error: 'bibliothèque indisponible (connexion ?)' }; });
   ipcMain.handle('libs:connect', async (e, id, carry) => {
     const lib = await libCached(id, true); if (!lib) return { ok: false, error: 'bibliothèque indisponible (connexion ?)' };
-    const r = store.connect(id, lib, !!carry); return Object.assign(r, await status());
+    const r = store.connect(id, lib, !!carry); const cfg = store.libCfg(); store.setLibCfg({ known: [...new Set([...(cfg.known || []), id])] }); return Object.assign(r, await status());
   });
   ipcMain.handle('libs:import', async (e, id, songId, verId) => {
     const st = await status(); if (!st.canEdit) return { ok: false, error: 'connecte-toi à une bibliothèque que tu peux modifier' };
@@ -76,7 +97,10 @@ function registerIpc({ store, windows, updater, remote }) {
     const r = store.importPending(id, ent.name, s, verId || null);
     return { ok: true, mode: r.mode, id: r.song.id };
   });
-  ipcMain.handle('libs:new', (e, fiche) => { shell.openExternal(L.reqLink(C.LIB_REPO, 'Nouvelle bibliothèque : ' + String((fiche && fiche.name) || ''), { t: 'new', fiche: L.cleanFiche(fiche) })); return { ok: true }; });
+  ipcMain.handle('libs:new', (e, fiche) => {
+    const code = L.shareCode(), h = L.shareHash(code); const cfg = store.libCfg(); store.setLibCfg({ codes: Object.assign({}, cfg.codes, { [h]: code }) });
+    shell.openExternal(L.reqLink(C.LIB_REPO, 'Nouvelle bibliothèque : ' + String((fiche && fiche.name) || ''), { t: 'new', fiche: L.cleanFiche(fiche), shareHash: h })); return { ok: true };
+  });
   ipcMain.handle('libs:edit', async (e, fiche, owners) => {
     const st = await status(); if (!st.canEdit) return { ok: false };
     shell.openExternal(L.reqLink(C.LIB_REPO, 'Fiche de bibliothèque : ' + st.connName, { t: 'edit', lib: st.conn, fiche: L.cleanFiche(fiche), owners: (owners || []).map(L.cleanLogin).filter(Boolean) })); return { ok: true };

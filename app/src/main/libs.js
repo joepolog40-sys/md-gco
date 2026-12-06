@@ -13,6 +13,17 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const slugify = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'biblio';
 const cleanLogin = l => String(l || '').trim().replace(/^@/, '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 39);
 const FICHE = ['name', 'church', 'lang', 'style', 'desc'];
+const crypto = require('crypto');
+/** Code de partage (ex. 7K2Q-M9XD) : seule son empreinte est en ligne. */
+const shareCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const b = crypto.randomBytes(8); let s = ''; for (let i = 0; i < 8; i++) s += A[b[i] % A.length]; return s.slice(0, 4) + '-' + s.slice(4); };
+const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const shareHash = c => crypto.createHash('sha256').update('md-lib:' + normCode(c)).digest('hex');
+const okHash = h => /^[0-9a-f]{64}$/.test(String(h || ''));
+/** Bibliothèques que je vois : les miennes, celle où je suis connecté, celles dont j'ai le code. */
+function visibleLibs(index, login, conn, known) {
+  const me = cleanLogin(login), K = new Set(known || []);
+  return ((index && index.libs) || []).filter(l => l.id === conn || K.has(l.id) || (me && (l.owners || []).map(cleanLogin).includes(me)));
+}
 const cleanFiche = f => { const o = {}; for (const k of FICHE) if (f && f[k] != null) o[k] = String(f[k]).replace(/\s+/g, ' ').trim().slice(0, k === 'desc' ? 300 : 60); return o; };
 
 // ---------- demandes (issues GitHub préremplies) ----------
@@ -60,7 +71,7 @@ function applyRequest(req, login, io, now = Date.now()) {
     let id = slugify(f.name), n = 2; while (findLib(index, id) || id === GCO.id) id = slugify(f.name) + '-' + n++;
     const path = 'bibliotheques/' + id + '.json';
     io.write(path, { version: 1, songs: [] });
-    index.libs.push(Object.assign({ id, path, owners: [who], count: 0, updated: now }, f)); touch();
+    index.libs.push(Object.assign({ id, path, owners: [who], count: 0, updated: now }, f, okHash(req.shareHash) ? { shareHash: req.shareHash } : {})); touch();
     return { ok: true, msg: `Bibliothèque « ${f.name} » créée (${id}). Propriétaire : @${who}.`, close: true, lib: id };
   }
   const e = findLib(index, req.lib);
@@ -78,7 +89,7 @@ function applyRequest(req, login, io, now = Date.now()) {
     return { ok: true, msg: `Bibliothèque « ${e.name} » supprimée.`, close: true };
   }
   if (req.t === 'edit') {
-    Object.assign(e, cleanFiche(req.fiche));
+    Object.assign(e, cleanFiche(req.fiche)); if (okHash(req.shareHash)) e.shareHash = req.shareHash;
     if (Array.isArray(req.owners)) { const o = [...new Set(req.owners.map(cleanLogin).filter(Boolean))]; if (!o.includes(who)) o.unshift(who); e.owners = o.slice(0, 10); }
     e.updated = now; touch();
     return { ok: true, msg: `Fiche de « ${e.name} » mise à jour. Propriétaires : ${e.owners.map(x => '@' + x).join(', ')}.`, close: true };
@@ -285,4 +296,4 @@ function importPending(local, fromId, fromName, song, verId, now = Date.now()) {
   return { lib: cur, song: c, mode: 'new' };
 }
 
-module.exports = { syncConnected, pendingOf, packBatches, importPending, GCO, INDEX_PATH, slugify, cleanLogin, cleanFiche, reqBody, reqLink, readReq, applyRequest, findLib, isOwner, srcOf, mergeSource, importSong, migrateLegacy, seedIndex, cleanSong };
+module.exports = { shareCode, normCode, shareHash, visibleLibs, syncConnected, pendingOf, packBatches, importPending, GCO, INDEX_PATH, slugify, cleanLogin, cleanFiche, reqBody, reqLink, readReq, applyRequest, findLib, isOwner, srcOf, mergeSource, importSong, migrateLegacy, seedIndex, cleanSong };

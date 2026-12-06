@@ -37,6 +37,8 @@ if (sid) {
     libsConnect: (id, carry) => ipcRenderer.invoke('libs:connect', id, !!carry),
     libsPublishAll: () => ipcRenderer.invoke('libs:publishAll'),
     libsDrop: () => ipcRenderer.invoke('libs:drop'),
+    libsAddCode: code => ipcRenderer.invoke('libs:addCode', code),
+    libsShare: renew => ipcRenderer.invoke('libs:share', !!renew),
     libsNew: fiche => ipcRenderer.invoke('libs:new', fiche),
     libsEdit: (fiche, owners) => ipcRenderer.invoke('libs:edit', fiche, owners),
     libsSuggest: (song, note) => ipcRenderer.invoke('libs:suggest', song, note),

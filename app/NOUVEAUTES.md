@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.16.0
+- ✨ **Bibliothèques partagées par code** : dans 🌐 Explorer tu ne vois plus que tes bibliothèques, celle où tu es connecté et celles qu'on t'a partagées (＋ Code). Le propriétaire obtient le code avec 🔗 Partager (copié tout seul, à envoyer par WhatsApp).
+
 ## 1.15.1
 - 🐞 Plus besoin de redémarrer pour voir une nouvelle bibliothèque : 🌐 Explorer relit la liste à chaque ouverture, avec ⟳ et quand tu reviens sur l'app. Après « ＋ Créer » ou « ✎ Fiche », l'app guette la nouvelle bibliothèque et la montre dès qu'elle est prête.
 - ✨ **🗑 Supprimer une bibliothèque** : Réglages → 🌐 → ✎ Fiche (seulement celui qui l'a créée ; Gospel Center Oron est protégée).

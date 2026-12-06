@@ -205,3 +205,5 @@ body.libro #gArc{pointer-events:none}
 .libcard .conn{color:#4cc38a}
 body.libro #songDetail ::placeholder{color:transparent}
 body.libro #songDetail select:disabled{appearance:none;-webkit-appearance:none;padding-right:4px}
+.xcode{width:110px;padding:2px 8px;font:600 13px ui-monospace,Consolas,monospace;text-transform:uppercase}.xcode.bad{border-color:var(--red,#e5484d)}
+.conn{color:#4cc38a}

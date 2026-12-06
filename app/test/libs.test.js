@@ -158,3 +158,19 @@ test('supprimer une bibliothèque : seulement celui qui l\'a créée, jamais GCO
   assert.equal(L.findLib(io.files[L.INDEX_PATH], id), null); assert.equal(io.files['bibliotheques/test.json'], undefined);
   assert.equal(L.applyRequest({ t: 'drop', lib: 'gco' }, 'joepolog40-sys', io).ok, false);
 });
+
+test('partage : on ne voit que ses bibliothèques, la connectée et celles dont on a le code', () => {
+  const io = memIO({ [L.INDEX_PATH]: L.seedIndex({ songs: [] }) });
+  const code = L.shareCode(); assert.match(code, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  const id = L.applyRequest({ t: 'new', fiche: { name: 'Privée' }, shareHash: L.shareHash(code) }, 'paul', io).lib;
+  const idx = io.files[L.INDEX_PATH];
+  assert.ok(!JSON.stringify(idx).includes(L.normCode(code))); // le code n'est jamais en ligne
+  assert.deepEqual(L.visibleLibs(idx, 'marc', 'gco', []).map(l => l.id), ['gco']);
+  assert.deepEqual(L.visibleLibs(idx, 'paul', '', []).map(l => l.id), [id]);
+  const found = idx.libs.find(l => l.shareHash === L.shareHash(code.toLowerCase().replace('-', ' ')));
+  assert.equal(found.id, id);
+  assert.deepEqual(L.visibleLibs(idx, 'marc', 'gco', [id]).map(l => l.id).sort(), ['gco', id].sort());
+  // nouveau code par la fiche
+  const c2 = L.shareCode(); L.applyRequest({ t: 'edit', lib: id, fiche: {}, shareHash: L.shareHash(c2) }, 'paul', io);
+  assert.equal(L.findLib(io.files[L.INDEX_PATH], id).shareHash, L.shareHash(c2));
+});
