@@ -7,7 +7,7 @@ const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const clone = o => JSON.parse(JSON.stringify(o));
 
 // champs du chant jamais envoyés (identité, setlist, état de synchro)
-const SKIP = new Set(['versions', 'ver', 'id', 'libId', 'n', 'slot', 'edited', 'refUpdate', 'rev', 'mt', 'barsSrc', 'sections', 'cin', 'suggest', 'pcStructure', 'fromFiche', 'refSrc']);
+const SKIP = new Set(['versions', 'ver', 'id', 'libId', 'n', 'slot', 'edited', 'refUpdate', 'rev', 'mt', 'barsSrc', 'sections', 'cin', 'suggest', 'pcStructure', 'fromFiche', 'refSrc', 'src', 'from']);
 // propres à un dimanche : proposés mais décochés
 const SUNDAY = new Set(['key', 'bpm', 'lead', 'next']);
 const SONG_LABEL = {

@@ -14,3 +14,9 @@ test('statut face à la référence', () => {
   const r = refStatus(ref, set, true);
   assert.strictEqual(r.st, 'mod'); assert.ok(r.items.some(x => /grille/.test(x)));
 });
+
+test('le lien vers l\'original (src, from) ne compte pas comme une modification', () => {
+  const { refStatus } = require('../src/main/reference');
+  const s = { id: 'a', title: 'A', key: 'G', sections: [{ name: 'Intro', kind: 'intro', bars: 4 }] };
+  assert.equal(refStatus(s, Object.assign({}, s, { src: { lib: 'gco', id: 'a' }, from: { lib: 'x' } }), false).st, 'ref');
+});

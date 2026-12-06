@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.14.2
+- 🐞 Les chants identiques à l'original sont de nouveau ✓ (vert). Depuis la 1.14, le lien vers l'original (🔗) était pris pour une modification et tout passait en ✎.
+
 ## 1.14.1
 - 🔧 Plus de bouton ❓ ni de carte « Aide », et plus aucune explication dans les Réglages : tout est dans le 📖 Tutoriel.
 
