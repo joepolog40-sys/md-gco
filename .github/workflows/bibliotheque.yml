@@ -34,7 +34,7 @@ jobs:
           if [ -n "$(git status --porcelain bibliotheque bibliotheques)" ]; then
             git config user.name "joepolog40-sys"
             git config user.email "joepolog40-sys@users.noreply.github.com"
-            git add bibliotheque bibliotheques
+            git add -A bibliotheque bibliotheques
             node -e 'console.log("Bibliothèques : " + require("/tmp/libs-result.json").msg + " (#" + process.env.NUM + ")")' > /tmp/msg.txt
             git commit -q -F /tmp/msg.txt
             for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

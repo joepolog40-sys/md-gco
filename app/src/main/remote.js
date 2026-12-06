@@ -30,7 +30,7 @@ class RemoteLibrary {
   /** Un fichier JSON du dépôt (sans jeton). */
   async getPath(p) {
     try {
-      const r = await this.fetch(`${C.LIB_API}/repos/${C.LIB_REPO}/contents/${p}?ref=${C.LIB_BRANCH}`, { headers: Object.assign({ Accept: 'application/vnd.github.raw+json' }, HDR) });
+      const r = await this.fetch(`${C.LIB_API}/repos/${C.LIB_REPO}/contents/${p}?ref=${C.LIB_BRANCH}`, { cache: 'no-store', headers: Object.assign({ Accept: 'application/vnd.github.raw+json', 'Cache-Control': 'no-cache' }, HDR) });
       if (r.status === 404) return { missing: true, error: 'introuvable' };
       if (!r.ok) return { error: 'GitHub a répondu ' + r.status };
       return { data: JSON.parse(await r.text()) };

@@ -36,6 +36,7 @@ if (sid) {
     libsImport: (id, songId, verId) => ipcRenderer.invoke('libs:import', id, songId, verId || null),
     libsConnect: (id, carry) => ipcRenderer.invoke('libs:connect', id, !!carry),
     libsPublishAll: () => ipcRenderer.invoke('libs:publishAll'),
+    libsDrop: () => ipcRenderer.invoke('libs:drop'),
     libsNew: fiche => ipcRenderer.invoke('libs:new', fiche),
     libsEdit: (fiche, owners) => ipcRenderer.invoke('libs:edit', fiche, owners),
     libsSuggest: (song, note) => ipcRenderer.invoke('libs:suggest', song, note),

@@ -148,3 +148,13 @@ test('import vers ma bibliothèque : en attente de publication, version ajoutée
   const r3 = L.importPending(one.lib, 'x', 'Église X', s, 'pc'); assert.equal(r3.mode, 'version'); assert.equal(r3.song.versions.length, 2);
   assert.deepEqual(L.pendingOf(r3.lib).songs.map(x => x.id), ['a']);
 });
+
+test('supprimer une bibliothèque : seulement celui qui l\'a créée, jamais GCO', () => {
+  const io = memIO({ [L.INDEX_PATH]: L.seedIndex({ songs: [] }) }); io.remove = p => { delete io.files[p]; };
+  const id = L.applyRequest({ t: 'new', fiche: { name: 'Test' } }, 'paul', io).lib;
+  L.applyRequest({ t: 'edit', lib: id, owners: ['paul', 'marc'] }, 'paul', io);
+  assert.equal(L.applyRequest({ t: 'drop', lib: id }, 'marc', io).ok, false);
+  assert.ok(L.applyRequest({ t: 'drop', lib: id }, 'paul', io).ok);
+  assert.equal(L.findLib(io.files[L.INDEX_PATH], id), null); assert.equal(io.files['bibliotheques/test.json'], undefined);
+  assert.equal(L.applyRequest({ t: 'drop', lib: 'gco' }, 'joepolog40-sys', io).ok, false);
+});

@@ -11,7 +11,8 @@ const ROOT = process.env.ROOT || path.join(__dirname, '..', '..');
 const safe = p => { const f = path.normalize(path.join(ROOT, p)); if (!f.startsWith(path.join(ROOT, 'bibliotheque')) ) throw new Error('chemin refusé : ' + p); return f; };
 const io = {
   read: p => { try { return JSON.parse(fs.readFileSync(safe(p), 'utf8')); } catch (e) { return null; } },
-  write: (p, o) => { const f = safe(p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 1)); }
+  write: (p, o) => { const f = safe(p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 1)); },
+  remove: p => { try { fs.unlinkSync(safe(p)); } catch (e) { /* déjà absent */ } }
 };
 let res;
 try { res = applyRequest(readReq(process.env.BODY), process.env.LOGIN, io); }

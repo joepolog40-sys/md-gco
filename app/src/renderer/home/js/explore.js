@@ -14,7 +14,7 @@ const imported = (libId, id) => libId === mine() ? ctx.lib.songs.find(s => s.id 
 
 export async function renderExplore() {
   const q = norm($('#libQ').value).trim(), list = $('#libList'), cnt = $('#libCount');
-  if (!X.libs) { list.innerHTML = '<p class="empty">…</p>'; await loadIndex(); }
+  if (!X.libs) { list.innerHTML = '<p class="empty">…</p>'; await loadIndex(true); }
   if (!X.lib) {
     const L = X.libs.filter(l => !q || norm(l.name + ' ' + fiche(l) + ' ' + (l.owners || []).join(' ')).includes(q));
     cnt.textContent = `${L.length} bibliothèque${L.length > 1 ? 's' : ''}`;

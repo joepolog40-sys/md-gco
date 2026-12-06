@@ -1,5 +1,5 @@
 // Onglet Bibliothèque : liste des chants et fiche d'un chant (réglages, sections).
-import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, pubDone, pendingCount, reloadLib, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, defVer, switchVer, addVer, delVer } from './core.js';
+import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, pubDone, pendingCount, reloadLib, loadLibCfg, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, defVer, switchVer, addVer, delVer } from './core.js';
 import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
 import { openMeasure, initMeasure } from './measure.js';
@@ -7,7 +7,7 @@ import { renderExplore, loadIndex, srcName, loadSugs, renderSugs, exploreState }
 
 // ================= BIBLIOTHÈQUE =================
 ctx.lm = 'mine';
-document.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { ctx.lm = b.dataset.lm; $('#libQ').value = ''; renderLib(); });
+document.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { ctx.lm = b.dataset.lm; $('#libQ').value = ''; if (ctx.lm === 'web') { exploreState.libs = null; exploreState.songs = null; if (exploreState.lib) exploreState.lib = null; } renderLib(); });
 document.addEventListener('md:openSong', e => { ctx.lm = 'mine'; ctx.song = ctx.lib.songs.find(x => x.id === e.detail) || null; renderLib(); });
 document.addEventListener('md:sugs', () => paintSugBtn());
 document.addEventListener('md:connected', () => { ctx.lm = 'mine'; ctx.song = null; exploreState.lib = null; exploreState.sugs = null; sugAt = 0; renderLib(); });
@@ -49,7 +49,7 @@ $('#libQ').oninput = renderLib;
 $('#bLibSync').onclick = async () => {
   const b = $('#bLibSync'); b.disabled = true; const r = await API.syncLib(); b.disabled = false;
   if (r.error) { toast('Mise à jour impossible : ' + r.error); return; }
-  exploreState.libs = null; exploreState.songs = null; if (exploreState.lib && ctx.lm === 'web') { renderLib(); }
+  exploreState.libs = null; exploreState.songs = null; exploreState.lib = null; await loadLibCfg(); reloadLib(); renderLib();
   sugAt = 0; refreshStatus();
   if (!r.changed) { toast('✓ À jour'); return; }
   reloadLib(); renderLib(); toast(libMsg(r));

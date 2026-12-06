@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.15.1
+- 🐞 Plus besoin de redémarrer pour voir une nouvelle bibliothèque : 🌐 Explorer relit la liste à chaque ouverture, avec ⟳ et quand tu reviens sur l'app. Après « ＋ Créer » ou « ✎ Fiche », l'app guette la nouvelle bibliothèque et la montre dès qu'elle est prête.
+- ✨ **🗑 Supprimer une bibliothèque** : Réglages → 🌐 → ✎ Fiche (seulement celui qui l'a créée ; Gospel Center Oron est protégée).
+
 ## 1.15.0
 - ✨ **Toujours connecté à une bibliothèque** (la tienne ou celle d'une autre église), nom en haut de 📚 Bibliothèque. Tes setlists piochent seulement dedans. 🌐 Explorer → 🔌 Me connecter pour en changer.
 - ✨ **Lecture seule sans autorisation** : seuls les propriétaires et co-propriétaires modifient une bibliothèque. Les autres ajustent leur dimanche dans la setlist, et peuvent ↗ Proposer une correction depuis la feuille MD.

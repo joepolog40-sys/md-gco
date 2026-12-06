@@ -76,7 +76,7 @@ export function renderSettings() {
         <label class="srow2"><span>Style</span><input id="fStyle"></label>
         <label class="srow2"><span>Description</span><input id="fDesc"></label>
         <label class="srow2" id="fOwnRow"><span>Co-propriétaires</span><input id="fOwners" placeholder="pseudo1, pseudo2"></label>
-        <div class="actions"><button class="primary" id="fGo">Envoyer</button><button class="ghost" id="fCancel">Annuler</button></div>
+        <div class="actions"><button class="primary" id="fGo">Envoyer</button><button class="ghost" id="fCancel">Annuler</button><button class="danger" id="fDrop" hidden>🗑 Supprimer</button></div>
       </div>
       <details class="small"><summary class="muted">Jeton GitHub</summary>
         <p class="muted small" id="sTokState">…</p>
@@ -159,6 +159,8 @@ async function initOnline() {
   let mode = 'new';
   const open = m => {
     mode = m; form.hidden = false; $('#fOwnRow').hidden = m === 'new';
+    const me = (gh.value || '').trim().toLowerCase(), cur = idx.find(x => x.id === ctx.libCfg.conn) || {};
+    $('#fDrop').hidden = !(m === 'edit' && ctx.libCfg.conn !== 'gco' && ((cur.owners || [])[0] || '').toLowerCase() === me);
     const l = m === 'edit' ? idx.find(x => x.id === ctx.libCfg.conn) || {} : {};
     $('#fName').value = l.name || ''; $('#fChurch').value = l.church || ''; $('#fLang').value = l.lang || 'FR'; $('#fStyle').value = l.style || ''; $('#fDesc').value = l.desc || '';
     $('#fOwners').value = (l.owners || []).join(', '); $('#fName').focus();
@@ -166,10 +168,24 @@ async function initOnline() {
   $('#sLibNew').onclick = () => { if (!gh.value.trim()) { toast('Compte GitHub d\'abord'); gh.focus(); return; } open('new'); };
   $('#sLibEdit').onclick = () => open('edit');
   $('#fCancel').onclick = () => { form.hidden = true; };
+  $('#fDrop').onclick = async () => {
+    const b = $('#fDrop'); if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '🗑 Confirmer ?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '🗑 Supprimer'; }, 3000); return; }
+    await API.libsDrop(); form.hidden = true; toast('🌐 GitHub s\'ouvre : clique « Create »');
+    const gone = ctx.libCfg.conn; let n = 0; clearInterval(window.__libPoll);
+    window.__libPoll = setInterval(async () => { if (++n > 15) { clearInterval(window.__libPoll); return; } let L; try { L = (await API.libsIndex(true)).libs || []; } catch (e) { return; } if (!L.some(l => l.id === gone)) { clearInterval(window.__libPoll); idx = L; await loadLibCfg(); fill(); toast('🗑 Supprimée · connecte-toi à une autre bibliothèque'); } }, 20000);
+  };
   $('#fGo').onclick = async () => {
     const f = { name: $('#fName').value, church: $('#fChurch').value, lang: $('#fLang').value, style: $('#fStyle').value, desc: $('#fDesc').value };
     if (!f.name.trim()) { $('#fName').focus(); return; }
     if (mode === 'new') await API.libsNew(f); else await API.libsEdit(f, $('#fOwners').value.split(/[,\s]+/).filter(Boolean));
-    form.hidden = true; toast('🌐 GitHub s\'ouvre : clique « Create » (prêt dans 1 à 2 min)');
+    form.hidden = true; toast('🌐 GitHub s\'ouvre : clique « Create »');
+    // on guette l'arrivée (création ou fiche) pendant 5 min
+    const known = new Set(idx.map(l => l.id + '|' + l.name + '|' + (l.owners || []).join(','))); let n = 0;
+    clearInterval(window.__libPoll); window.__libPoll = setInterval(async () => {
+      if (++n > 15) { clearInterval(window.__libPoll); return; }
+      let L; try { L = (await API.libsIndex(true)).libs || []; } catch (e) { return; }
+      const fresh = L.find(l => !known.has(l.id + '|' + l.name + '|' + (l.owners || []).join(',')));
+      if (fresh) { clearInterval(window.__libPoll); idx = L; fill(); toast('✓ ' + fresh.name); }
+    }, 20000);
   };
 }

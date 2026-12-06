@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.15.0';
+export const TUTO_VERSION = '1.15.1';
 
 const T = {
   live: {
@@ -133,7 +133,7 @@ const T = {
       ['Créer sa bibliothèque, proposer une correction', `
         <ul>
           <li><b>⚙️ Réglages → 🌐 Bibliothèque en ligne</b> : tape ton <b>Compte GitHub</b> (gratuit). <b>＋ Créer</b> : nom, église, langue, style → <b>Envoyer</b> → GitHub s'ouvre : <b>Create</b>. Une à deux minutes plus tard, connecte-toi à elle (★ = les tiennes).</li>
-          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description, et ajouter des <b>co-propriétaires</b> (leurs comptes GitHub).</li>
+          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description, et ajouter des <b>co-propriétaires</b> (leurs comptes GitHub). <b>🗑 Supprimer</b> (dans ✎ Fiche, 2 clics) : seulement pour celui qui l'a créée ; ceux qui y étaient connectés gardent leurs setlists et choisissent une autre bibliothèque.</li>
           <li>Pas propriétaire mais tu as trouvé une erreur ? Corrige le chant dans ta setlist, puis dans la feuille MD <b>↥ Biblio → ↗ Proposer au propriétaire</b> : il la reçoit dans son 📬.</li>
         </ul>`],
       ['Les réglages', `

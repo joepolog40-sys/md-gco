@@ -1,5 +1,6 @@
 // Accueil de l'app MD : onglets et démarrage.
 import { ctx, reloadLib, toast, loadLibCfg } from './core.js';
+import { exploreState } from './explore.js';
 import { loadSets, renderSets } from './setlists.js';
 import { renderLib, libMsg, refreshStatus } from './library.js';
 import { renderSettings } from './settings.js';
@@ -18,8 +19,16 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(
 try { localStorage.removeItem('md29:aide'); } catch (e) { /* rien */ }
 Promise.all([loadSets(), loadLibCfg()]).then(() => {
   // pas encore de bibliothèque connectée : on la choisit dans 🌐 Explorer
-  if (!ctx.libCfg.conn) { ctx.lm = 'web'; setTab('lib'); } else setTab(ctx.tab);
+  if (!ctx.libCfg.conn || ctx.libCfg.gone) { ctx.lm = 'web'; setTab('lib'); if (ctx.libCfg.gone) toast('🗑 « ' + ctx.libCfg.conn + ' » n\'existe plus · connecte-toi à une autre bibliothèque'); } else setTab(ctx.tab);
   if (ctx.libCfg.conn) API.syncLib().then(r => { if (r && r.changed) { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); } }).catch(() => {});
 });
 API.onLibChanged(r => { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); toast(libMsg(r)); });
 
+
+// retour sur la fenêtre : on relit la situation (bibliothèque connectée, droits, nouvelles bibliothèques)
+let focusAt = 0;
+window.addEventListener('focus', async () => {
+  if (Date.now() - focusAt < 20000) return; focusAt = Date.now();
+  const before = JSON.stringify(ctx.libCfg); await loadLibCfg();
+  if (ctx.tab === 'lib') { if (ctx.lm === 'web' && !exploreState.lib) exploreState.libs = null; if (before !== JSON.stringify(ctx.libCfg)) reloadLib(); renderLib(); }
+});

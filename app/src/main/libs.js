@@ -70,6 +70,13 @@ function applyRequest(req, login, io, now = Date.now()) {
     return { ok: true, msg: `Suggestion pour « ${e.name} » : « ${req.song.title} ». Le propriétaire la voit dans son app (📬).`, close: false, label: 'suggestion' };
   }
   if (!isOwner(e, who)) return { ok: false, msg: `@${who} n'est pas propriétaire de « ${e.name} » : rien n'a été changé.`, close: true };
+  if (req.t === 'drop') {
+    if (e.id === GCO.id) return { ok: false, msg: 'la bibliothèque Gospel Center Oron ne peut pas être supprimée.', close: true };
+    if (cleanLogin((e.owners || [])[0]) !== who) return { ok: false, msg: `seul @${cleanLogin((e.owners || [])[0])} (qui l'a créée) peut supprimer « ${e.name} ».`, close: true };
+    index.libs = index.libs.filter(l => l.id !== e.id); touch();
+    if (io.remove) io.remove(e.path);
+    return { ok: true, msg: `Bibliothèque « ${e.name} » supprimée.`, close: true };
+  }
   if (req.t === 'edit') {
     Object.assign(e, cleanFiche(req.fiche));
     if (Array.isArray(req.owners)) { const o = [...new Set(req.owners.map(cleanLogin).filter(Boolean))]; if (!o.includes(who)) o.unshift(who); e.owners = o.slice(0, 10); }

@@ -19,13 +19,13 @@ function registerIpc({ store, windows, updater, remote }) {
   // 🌐 bibliothèques en ligne (1.15 : on est toujours connecté à UNE bibliothèque)
   let idxCache = null, idxAt = 0; const libCache = new Map();
   const indexCached = async (force) => {
-    if (!force && idxCache && Date.now() - idxAt < 120000) return idxCache;
+    if (!force && idxCache && Date.now() - idxAt < 15000) return idxCache;
     const g = await remote.getIndex(); if (g.index) { idxCache = g.index; idxAt = Date.now(); store.setRef('_index', Object.assign({ songs: [] }, g.index)); }
     return idxCache || store.getRef('_index') || L.seedIndex({ songs: [] });
   };
   const libCached = async (id, force) => {
     if (id === '_mes') return store.getMine();
-    const c = libCache.get(id); if (!force && c && Date.now() - c.at < 300000) return c.lib;
+    const c = libCache.get(id); if (!force && c && Date.now() - c.at < 60000) return c.lib;
     const e = L.findLib(await indexCached(), id); if (!e) return null;
     const g = await remote.getLib(e); if (g.lib) { libCache.set(id, { at: Date.now(), lib: g.lib }); return g.lib; }
     return store.getRef(id);
@@ -40,7 +40,7 @@ function registerIpc({ store, windows, updater, remote }) {
       cfg = store.ensureConn();
     }
     const idx = await indexCached(); const e = cfg.conn ? L.findLib(idx, cfg.conn) : null;
-    return { github: cfg.github || '', conn: cfg.conn || '', connName: e ? e.name : cfg.conn || '', canEdit: !!(e && cfg.github && L.isOwner(e, cfg.github)), owners: e ? e.owners : [] };
+    return { github: cfg.github || '', conn: cfg.conn || '', connName: e ? e.name : cfg.conn || '', canEdit: !!(e && cfg.github && L.isOwner(e, cfg.github)), owners: e ? e.owners : [], gone: !!(cfg.conn && !e && idxCache) };
   };
   const pubLinks = (e, batches) => { batches.forEach((b, i) => shell.openExternal(L.reqLink(C.LIB_REPO, `${e.name} : publier ${b.songs.length} chant(s)${batches.length > 1 ? ` (${i + 1}/${batches.length})` : ''}`, b))); };
   /** ☁️ Publier (tout, ou une liste de chants) dans la bibliothèque connectée. */
@@ -80,6 +80,10 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.handle('libs:edit', async (e, fiche, owners) => {
     const st = await status(); if (!st.canEdit) return { ok: false };
     shell.openExternal(L.reqLink(C.LIB_REPO, 'Fiche de bibliothèque : ' + st.connName, { t: 'edit', lib: st.conn, fiche: L.cleanFiche(fiche), owners: (owners || []).map(L.cleanLogin).filter(Boolean) })); return { ok: true };
+  });
+  ipcMain.handle('libs:drop', async () => {
+    const st = await status(); if (!st.canEdit || st.conn === L.GCO.id) return { ok: false };
+    shell.openExternal(L.reqLink(C.LIB_REPO, 'Supprimer la bibliothèque : ' + st.connName, { t: 'drop', lib: st.conn })); return { ok: true };
   });
   const suggest = async (song, note, libId) => {
     const ent = L.findLib(await indexCached(), libId) || { name: libId };
