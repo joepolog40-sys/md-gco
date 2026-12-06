@@ -27,15 +27,14 @@ const get = k => (typeof DEF[k] === 'object' ? Object.assign({}, DEF[k], read(k,
 
 const pct = v => Math.round(v * 100) + ' %';
 const slider = (k, f, v, label, max = 1) => `<label class="srow2"><span>${label}</span><input type="range" min="0" max="${max}" step="0.05" value="${v}" data-s="${k}.${f}"><b>${pct(v)}</b></label>`;
-const toggle = (k, f, v, label, hint) => `<label class="srow2 tg"><span>${label}${hint ? `<small class="aide">${hint}</small>` : ''}</span><input type="checkbox" data-s="${k}.${f}" ${v ? 'checked' : ''}></label>`;
+const toggle = (k, f, v, label, hint) => `<label class="srow2 tg"><span>${label}</span><input type="checkbox" data-s="${k}.${f}" ${v ? 'checked' : ''}></label>`;
 const select = (k, f, v, label, opts) => `<label class="srow2"><span>${label}</span><select data-s="${k}.${f}">${Object.entries(opts).map(([o, l]) => `<option value="${o}" ${String(o) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
 
 const keys = () => Object.assign({}, KEYDEF, read('keys', {}) || {});
 export function renderSettings() {
   const c = get('clk'), g = get('guide'), p = get('perc2'), d = get('pad'), s = get('sep'), cin = get('countin2'), ch = get('chords');
   $('#settings').innerHTML = `
-  <div class="sethead"><h2 class="stitle">⚙️ Réglages généraux</h2>
-    <p class="muted aide">Valables pour toutes tes setlists. Tu peux toujours les changer pendant le live : la feuille MD garde le dernier réglage.</p></div>
+  <div class="sethead"><h2 class="stitle">⚙️ Réglages généraux</h2></div>
   <div class="sgrid">
     <div class="scard"><h3>🔊 Clic</h3>
       ${slider('clk', 'vol', c.vol, 'Volume')}
@@ -66,9 +65,6 @@ export function renderSettings() {
       ${select('countin2', '', cin, 'Décompte au début du chant', { 2: '2 mesures', 1: '1 mesure', 0: 'aucun' })}
       ${select('chords', '', ch ? 1 : 0, 'Affichage des grilles', { 0: 'Degrés Nashville (1 4 5)', 1: 'Accords (G C D)' })}
     </div>
-    <div class="scard"><h3>❓ Aide</h3>
-      <label class="srow2 tg"><span>Afficher les petites explications<small class="aide">sous les boutons, dans le live et les écrans (bouton ❓ en haut pour l'allumer / l'éteindre)</small></span><input type="checkbox" id="sAide"></label>
-    </div>
     <div class="scard" id="sOnline"><h3>🌐 Bibliothèque en ligne</h3>
       <label class="srow2"><span>Compte GitHub</span><input id="sGh" placeholder="pseudo" autocomplete="off" spellcheck="false"></label>
       <label class="srow2"><span>Ma bibliothèque</span><select id="sMine"><option value="">—</option></select></label>
@@ -90,7 +86,6 @@ export function renderSettings() {
     </div>
   </div>
   <div class="sgrid" style="margin-top:14px"><div class="scard keys"><h3>⌨️ Raccourcis du live</h3>
-    <p class="muted small aide">Clique une touche puis appuie sur la nouvelle (Échap = annuler). Les pédales (Page ↑ / Page ↓) restent toujours actives.</p>
     <div class="kgrid">${Object.keys(KEYDEF).map(a => { const k = keys()[a]; return `<div class="keyrow"><span>${KEYLBL[a]}</span><button class="kbtn${k !== KEYDEF[a] ? ' chg' : ''}" data-key="${a}">${esc(kName(k))}</button></div>`; }).join('')}</div>
     <div class="actions"><button id="sKeysReset" class="ghost">↺ Touches d'origine</button></div></div></div>
   <div class="actions" style="margin-top:16px"><button id="sReset" class="danger">↺ Revenir aux réglages d'origine</button></div>`;
@@ -106,8 +101,6 @@ export function renderSettings() {
       if (el.type === 'range') el.nextElementSibling.textContent = pct(v);
     };
   });
-  // ❓ aide
-  { const a = $('#sAide'); a.checked = !!read('aide', false); a.onchange = () => { write('aide', a.checked); document.body.classList.toggle('aide', a.checked); const b = document.getElementById('bAide'); if (b) b.classList.toggle('on', a.checked); }; }
   // ⌨️ raccourcis : clic sur une touche, puis appui sur la nouvelle
   let waitK = null;
   document.querySelectorAll('[data-key]').forEach(b => b.onclick = () => {

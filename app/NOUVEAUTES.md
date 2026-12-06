@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.14.1
+- 🔧 Plus de bouton ❓ ni de carte « Aide », et plus aucune explication dans les Réglages : tout est dans le 📖 Tutoriel.
+
 ## 1.14.0
 - ✨ **Chaque MD a sa bibliothèque.** 📚 Bibliothèque → **🌐 Explorer** : toutes les bibliothèques en ligne (église, langue, style). Ouvre un chant et **⬇ Importe**-le, entier ou une seule version, dans ta bibliothèque.
 - ✨ Un chant importé reste relié à l'original (🔗) : il se met à jour tout seul, ou « L'original a changé » si tu l'as modifié.

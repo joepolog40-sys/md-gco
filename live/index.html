@@ -790,7 +790,7 @@ body.viewer #bAide{display:none}
    <button id="bLock" class="lockb" title="Verrouiller la feuille : plus aucune modification possible">🔓 Verrouiller</button>
    <button id="bTheme" title="Mode scène sombre / clair">Mode scène</button>
    <span class="clkbox"></span>
-   <button id="bAide" title="Aide : afficher les petites explications">❓</button>    <button id="bPrint">Imprimer</button>
+   <button id="bPrint">Imprimer</button>
    <button id="bFile" title="Enregistrer une copie .html avec tes modifications">💾 Fichier</button>
   </div>
  </div>
@@ -1127,7 +1127,7 @@ $('#bUndo').onclick=()=>{const p=undo.pop();if(!p)return;state=JSON.parse(p);com
 $('#bChords2').onclick=()=>{chords=!chords;LS.set('chords',chords);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
 $('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('theme',theme);renderHead()};
 
-{const ba=$('#bAide');if(ba)ba.onclick=aideToggle}$('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
+$('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
 $('#bFile').onclick=async()=>{const html=cleanSrc();
  try{if(window.showSaveFilePicker){const h=await window.showSaveFilePicker({suggestedName:'MD - '+((state.meta&&state.meta.date)||'setlist')+'.html'});const w=await h.createWritable();await w.write(html);await w.close();status('ok','Copie .html enregistrée');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='MD - '+((state.meta&&state.meta.date)||'setlist')+'.html';document.body.appendChild(a);a.click();a.remove();
@@ -1581,7 +1581,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=148;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=149;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
