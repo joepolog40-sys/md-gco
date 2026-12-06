@@ -1,6 +1,8 @@
-name: Bibliothèque partagée (publication depuis l'app MD)
-# Le bouton « ☁️ Publier comme référence » de l'app ouvre une issue préremplie (chant compressé après « md-song: »).
-# Seules les issues du propriétaire du dépôt sont appliquées ; les autres sont ignorées.
+name: Bibliothèques (demandes depuis l'app MD)
+# L'app MD ouvre une issue préremplie (« md-req: » + demande compressée) : créer une bibliothèque, modifier sa fiche
+# et ses co-propriétaires, publier / retirer un chant, proposer une correction.
+# Seuls les propriétaires d'une bibliothèque (comptes GitHub listés dans bibliotheques/index.json) peuvent la modifier ;
+# tout le monde peut en créer une et proposer une correction. Ancien format « md-song: » = publier dans GCO.
 on:
   issues:
     types: [opened]
@@ -11,43 +13,53 @@ concurrency:
   group: bibliotheque
   cancel-in-progress: false
 jobs:
-  publier:
-    if: github.event.issue.author_association == 'OWNER' && contains(github.event.issue.body, 'md-song:')
+  demande:
+    if: contains(github.event.issue.body, 'md-req:') || contains(github.event.issue.body, 'md-song:')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Appliquer le chant à la bibliothèque
+      - name: Appliquer la demande
         env:
           BODY: ${{ github.event.issue.body }}
-        run: |
-          node -e '
-            const fs = require("fs");
-            const { publishSong, readPublishBody } = require("./app/src/main/library.js");
-            const song = readPublishBody(process.env.BODY);
-            if (!song || !song.id || !Array.isArray(song.sections)) { console.error("chant illisible"); process.exit(1); }
-            const f = "bibliotheque/bibliotheque.json";
-            const { lib, song: clean } = publishSong(JSON.parse(fs.readFileSync(f, "utf8")), song, song.rev || Date.now());
-            fs.writeFileSync(f, JSON.stringify(lib, null, 1));
-            fs.writeFileSync("/tmp/titre.txt", clean.title + " (bibliothèque v" + lib.version + ")");
-          '
+          LOGIN: ${{ github.event.issue.user.login }}
+          ROOT: ${{ github.workspace }}
+        run: node app/scripts/libs-action.js
       - name: Enregistrer
+        env:
+          NUM: ${{ github.event.issue.number }}
         run: |
-          git config user.name "joepolog40-sys"
-          git config user.email "joepolog40-sys@users.noreply.github.com"
-          git add bibliotheque/bibliotheque.json
-          git commit -m "Bibliothèque : « $(cat /tmp/titre.txt) » publié depuis l'app MD (#${{ github.event.issue.number }})"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-      - name: Fermer la demande
+          if [ -n "$(git status --porcelain bibliotheque bibliotheques)" ]; then
+            git config user.name "joepolog40-sys"
+            git config user.email "joepolog40-sys@users.noreply.github.com"
+            git add bibliotheque bibliotheques
+            node -e 'console.log("Bibliothèques : " + require("/tmp/libs-result.json").msg + " (#" + process.env.NUM + ")")' > /tmp/msg.txt
+            git commit -q -F /tmp/msg.txt
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
+      - name: Répondre
         env:
           GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
         run: |
-          gh issue close ${{ github.event.issue.number }} --comment "✓ Publié : « $(cat /tmp/titre.txt) ». Les apps MD le reçoivent au prochain démarrage (ou bouton ⟳ dans la Bibliothèque)."
+          node -e '
+            const r = require("/tmp/libs-result.json");
+            require("fs").writeFileSync("/tmp/reply.txt", (r.ok ? "✓ " : "✗ ") + r.msg + (r.ok && r.close ? "\n\nLes apps MD le reçoivent au prochain démarrage (ou bouton ⟳ dans la Bibliothèque)." : ""));
+            require("fs").writeFileSync("/tmp/close.txt", r.close ? "1" : "");
+            require("fs").writeFileSync("/tmp/label.txt", r.label || "");
+            require("fs").writeFileSync("/tmp/closes.txt", r.closes ? String(r.closes).replace(/[^0-9]/g, "") : "");
+          '
+          if [ -s /tmp/label.txt ]; then
+            gh label create "$(cat /tmp/label.txt)" --color FBCA04 -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+            gh issue edit "$NUM" --add-label "$(cat /tmp/label.txt)" -R "$GITHUB_REPOSITORY"
+          fi
+          if [ -s /tmp/close.txt ]; then gh issue close "$NUM" --comment "$(cat /tmp/reply.txt)" -R "$GITHUB_REPOSITORY"; else gh issue comment "$NUM" --body-file /tmp/reply.txt -R "$GITHUB_REPOSITORY"; fi
+          if [ -s /tmp/closes.txt ]; then gh issue close "$(cat /tmp/closes.txt)" --comment "✓ Suggestion acceptée et publiée (#$NUM)." -R "$GITHUB_REPOSITORY" || true; fi
       - name: En cas d'échec
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --body "✗ La publication a échoué : voir l'onglet Actions."
+          gh issue comment ${{ github.event.issue.number }} --body "✗ La demande a échoué : voir l'onglet Actions." -R "$GITHUB_REPOSITORY"

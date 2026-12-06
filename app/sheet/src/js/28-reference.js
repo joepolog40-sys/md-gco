@@ -2,7 +2,7 @@
 // Bouton dans l'en-tête du chant en édition. Montre les différences avec la référence : ce qui décrit le chant est coché,
 // ce qui est propre au dimanche (tona, BPM, lead, enchaînement) est décoché. Admin : enregistre et publie pour tout le monde.
 const REF_OK=!!(HOST&&HOST.refDiff);
-const refAdmin=()=>LS.get('admin',false)===true;
+const refAdmin=()=>LS.get('online',false)===true;/* a une bibliothèque en ligne (Réglages → 🌐) */
 function refBtn(si){if(!REF_OK||viewer)return '';const a=refAdmin();
  return `<button class="edref" data-toref="${si}" title="${a?'Mettre à jour la bibliothèque et publier ce chant comme référence pour tout le monde':'Mettre à jour ce chant dans ta bibliothèque'}">${a?'☁️ Référence':'↥ Bibliothèque'}</button>`}
 async function refOpen(si){const s=state.songs[si];if(!s)return;const a=refAdmin();let d;
@@ -16,7 +16,7 @@ async function refOpen(si){const s=state.songs[si];if(!s)return;const a=refAdmin
   ${empty?'<div class="setsec"><p>Aucune différence avec la bibliothèque.</p></div>':''}
   ${ref.length?`<div class="setsec"><h4>Part dans la référence</h4>${ref.map(row).join('')}</div>`:''}
   ${sun.length?`<div class="setsec"><h4>Propre à ce dimanche <small class="seth2">(coche si ça doit devenir la référence)</small></h4>${sun.map(row).join('')}</div>`:''}
-  <div class="setsec refbtns"><button data-refgo="0" ${empty?'disabled':''}>↥ Enregistrer dans ma bibliothèque</button>${a?`<button class="pub" data-refgo="1" ${empty&&!d.edited?'disabled':''}>☁️ Enregistrer et publier pour tout le monde</button>`:''}</div></div>`;
+  <div class="setsec refbtns"><button data-refgo="0" ${empty?'disabled':''}>↥ Enregistrer dans ma bibliothèque</button>${a?`<button class="pub" data-refgo="1" ${empty&&!d.edited?'disabled':''}>☁️ Enregistrer et publier</button>`:''}</div></div>`;
  m.hidden=false;m.dataset.si=si}
 async function refGo(pub){const m=document.getElementById('refm');const si=+m.dataset.si,s=state.songs[si];if(!s)return;
  const ids=[...m.querySelectorAll('[data-refid]')].filter(x=>x.checked).map(x=>x.dataset.refid);

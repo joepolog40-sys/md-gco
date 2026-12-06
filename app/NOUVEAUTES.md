@@ -3,6 +3,13 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.14.0
+- ✨ **Chaque MD a sa bibliothèque.** 📚 Bibliothèque → **🌐 Explorer** : toutes les bibliothèques en ligne (église, langue, style). Ouvre un chant et **⬇ Importe**-le, entier ou une seule version, dans ta bibliothèque.
+- ✨ Un chant importé reste relié à l'original (🔗) : il se met à jour tout seul, ou « L'original a changé » si tu l'as modifié.
+- ✨ **Ta bibliothèque en ligne** (Réglages → 🌐, avec un compte GitHub) : ＋ Créer, ✎ Fiche, co-propriétaires, ☁️ Publier. Seuls ses propriétaires la modifient.
+- ✨ **↗ Proposer** une correction au propriétaire d'un chant importé ; il la reçoit dans **📬** et l'accepte en un clic.
+- 🔧 Une nouvelle installation commence avec une bibliothèque vide. Tes chants actuels restent, reliés à Gospel Center Oron.
+
 ## 1.13.0
 - ✨ **⌨️ Raccourcis personnalisables** : Réglages → Raccourcis du live. Clique une action, appuie sur la nouvelle touche ; « ↺ Touches d'origine » pour revenir en arrière.
 - ✨ **❓ Aide** (bouton en haut de l'accueil et de la feuille MD, ou dans Réglages) : affiche les petites explications. Elles sont cachées par défaut.

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "libs": [
+  {
+   "id": "gco",
+   "path": "bibliotheque/bibliotheque.json",
+   "name": "Gospel Center Oron",
+   "church": "Gospel Center Oron",
+   "lang": "FR",
+   "style": "Louange",
+   "desc": "",
+   "owners": [
+    "joepolog40-sys"
+   ],
+   "count": 116,
+   "updated": 1796551030812
+  }
+ ]
+}

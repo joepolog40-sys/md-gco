@@ -29,23 +29,22 @@ export const ctx = {
 };
 if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = [];
 export const saveLib = () => API.saveLib(ctx.lib);
-/** Rôle admin (Réglages → Administration) : publier un chant comme référence de la bibliothèque partagée. */
-export const isAdmin = () => { try { return JSON.parse(localStorage.getItem('md29:admin') || 'false') === true; } catch (e) { return false; } };
+/** 🌐 bibliothèques en ligne : mon compte GitHub et MA bibliothèque en ligne (Réglages). */
+ctx.libCfg = { github: '', mine: '' };
+export async function loadLibCfg() {
+  try { ctx.libCfg = await API.libsCfg(); } catch (e) { /* hors app */ }
+  // 1.14 : l'ancien « mode admin » (publier dans la bibliothèque partagée) = Jo, propriétaire de GCO
+  try { if (!ctx.libCfg.github && JSON.parse(localStorage.getItem('md29:admin') || 'false') === true) { ctx.libCfg = await API.libsSetCfg({ github: 'joepolog40-sys', mine: 'gco' }); localStorage.removeItem('md29:admin'); } } catch (e) { /* rien */ } try { localStorage.setItem('md29:online', JSON.stringify(!!ctx.libCfg.mine)); } catch (e) { /* rien */ } return ctx.libCfg; }
+/** J'ai une bibliothèque en ligne : je peux y publier mes chants. */
+export const isAdmin = () => !!(ctx.libCfg && ctx.libCfg.mine);
 /** Recharge la bibliothèque depuis le disque (après une mise à jour venue de GitHub). */
 export const reloadLib = () => { const id = ctx.song && ctx.song.id; ctx.lib = API.lib(); if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = []; ctx.song = id ? ctx.lib.songs.find(s => s.id === id) || null : null; };
-/** Publie un chant comme nouvelle référence (admin). */
+/** ☁️ Publie un chant de ma bibliothèque dans MA bibliothèque en ligne. */
 export async function publishRef(song) {
-  const web = async () => {
-    const r = await API.publishWeb(JSON.parse(JSON.stringify(song)));
-    const s = ctx.lib.songs.find(x => x.id === song.id); if (s) { s.rev = r.rev; delete s.edited; delete s.refUpdate; await API.saveLib(ctx.lib); }
-    return true;
-  };
-  if (!(await API.hasToken())) { await web(); toast('🌐 GitHub s\'ouvre dans ton navigateur : clique « Create » et c\'est publié pour tout le monde (1 à 2 min)'); return true; }
-  toast('☁️ Publication de « ' + song.title + ' »…');
-  const r = await API.publishSong(JSON.parse(JSON.stringify(song)));
-  if (r.error && r.auth) { await web(); toast('🌐 GitHub s\'ouvre : clique « Create » et c\'est publié.' + (r.cleared ? ' (Ancien jeton GitHub refusé : il a été retiré, ce message ne reviendra plus.)' : '')); return true; }
-  if (r.error) { toast('Publication impossible : ' + r.error); return false; }
-  reloadLib(); toast('✓ « ' + song.title + ' » est la nouvelle référence pour tout le monde'); return true;
+  await API.saveLib(ctx.lib);
+  const r = await API.publishWeb(JSON.parse(JSON.stringify(song)));
+  if (!r || !r.ok) { toast('Publication impossible : ' + ((r && r.error) || '?')); return false; }
+  reloadLib(); toast(r.mode === 'token' ? '✓ Publié' : '🌐 GitHub s\'ouvre : clique « Create »'); return true;
 }
 export function libFilter(q) { const n = norm(q).trim(); const L = ctx.lib.songs.slice().sort((a, b) => norm(a.title).localeCompare(norm(b.title))); if (!n) return L; return L.filter(s => norm(s.title + ' ' + (s.orig || '') + ' ' + (s.key || '') + ' ' + (s.tags || []).join(' ')).includes(n)); }
 

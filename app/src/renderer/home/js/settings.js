@@ -1,7 +1,7 @@
 // Onglet Réglages : réglages généraux du live (clic, guide, percus, pad, décompte…).
 // Ce sont les mêmes réglages que ceux de la feuille MD (même stockage) : ce qui est réglé ici
 // s'applique à toutes les setlists, et un changement fait pendant le live se retrouve ici.
-import { $, esc, toast } from './core.js';
+import { $, esc, toast, ctx, loadLibCfg } from './core.js';
 
 const KEY = k => 'md29:' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(KEY(k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -69,16 +69,24 @@ export function renderSettings() {
     <div class="scard"><h3>❓ Aide</h3>
       <label class="srow2 tg"><span>Afficher les petites explications<small class="aide">sous les boutons, dans le live et les écrans (bouton ❓ en haut pour l'allumer / l'éteindre)</small></span><input type="checkbox" id="sAide"></label>
     </div>
-    <div class="scard"><h3>🔑 Administration</h3>
-      <label class="srow2 tg"><span>Mode admin<small class="aide">publier un chant comme référence de la bibliothèque partagée</small></span><input type="checkbox" id="sAdmin" ${read('admin', false) ? 'checked' : ''}></label>
-      <div id="sAdminBox" ${read('admin', false) ? '' : 'hidden'}>
-        <p class="muted small aide">« ☁️ Publier comme référence » ouvre GitHub dans ton navigateur avec le chant déjà rempli : tu cliques sur <b>Create</b> et la bibliothèque est mise à jour pour tout le monde (1 à 2 min). Il faut juste être connecté à GitHub dans ton navigateur.</p>
-        <details class="small"><summary class="muted">Avancé : publier directement depuis l'app (jeton GitHub)</summary>
-          <p class="muted small" id="sTokState">…</p>
-          <label class="srow2"><span>Jeton GitHub</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
-          <div class="actions"><button id="sTokSave">Enregistrer le jeton</button><button id="sTokDel" class="ghost">Effacer</button><button id="sTokHelp" class="ghost">Créer un jeton…</button></div>
-        </details>
+    <div class="scard" id="sOnline"><h3>🌐 Bibliothèque en ligne</h3>
+      <label class="srow2"><span>Compte GitHub</span><input id="sGh" placeholder="pseudo" autocomplete="off" spellcheck="false"></label>
+      <label class="srow2"><span>Ma bibliothèque</span><select id="sMine"><option value="">—</option></select></label>
+      <div class="actions"><button id="sLibNew">＋ Créer</button><button id="sLibEdit" hidden>✎ Fiche</button></div>
+      <div id="sLibForm" hidden>
+        <label class="srow2"><span>Nom</span><input id="fName"></label>
+        <label class="srow2"><span>Église</span><input id="fChurch"></label>
+        <label class="srow2"><span>Langue</span><input id="fLang" placeholder="FR"></label>
+        <label class="srow2"><span>Style</span><input id="fStyle"></label>
+        <label class="srow2"><span>Description</span><input id="fDesc"></label>
+        <label class="srow2" id="fOwnRow"><span>Co-propriétaires</span><input id="fOwners" placeholder="pseudo1, pseudo2"></label>
+        <div class="actions"><button class="primary" id="fGo">Envoyer</button><button class="ghost" id="fCancel">Annuler</button></div>
       </div>
+      <details class="small"><summary class="muted">Jeton GitHub</summary>
+        <p class="muted small" id="sTokState">…</p>
+        <label class="srow2"><span>Jeton</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
+        <div class="actions"><button id="sTokSave">Enregistrer</button><button id="sTokDel" class="ghost">Effacer</button><button id="sTokHelp" class="ghost">Créer…</button></div>
+      </details>
     </div>
   </div>
   <div class="sgrid" style="margin-top:14px"><div class="scard keys"><h3>⌨️ Raccourcis du live</h3>
@@ -120,16 +128,49 @@ export function renderSettings() {
   };
   window.addEventListener('keydown', window.__keyCap, true);
   $('#sKeysReset').onclick = () => { write('keys', {}); renderSettings(); toast("Touches d'origine rétablies"); };
-  // administration
-  const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.innerHTML = h ? '✓ Jeton enregistré : publication directe, sans passer par le navigateur.' : 'Pas de jeton : la publication passe par le navigateur (c\'est très bien comme ça).'; };
-  $('#sAdmin').onchange = e => { write('admin', e.target.checked); $('#sAdminBox').hidden = !e.target.checked; toast(e.target.checked ? 'Mode admin activé' : 'Mode admin désactivé'); };
-  $('#sTokSave').onclick = async () => { const r = await API.setToken($('#sTok').value); $('#sTok').value = ''; if (r.error) toast('Jeton non enregistré : ' + r.error); else toast('Jeton enregistré'); tokState(); };
+  // 🌐 bibliothèque en ligne
+  const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.textContent = h ? '✓' : '—'; };
+  $('#sTokSave').onclick = async () => { const r = await API.setToken($('#sTok').value); $('#sTok').value = ''; toast(r.error ? 'Jeton non enregistré : ' + r.error : 'Jeton enregistré'); tokState(); };
   $('#sTokDel').onclick = async () => { await API.clearToken(); tokState(); toast('Jeton effacé'); };
   $('#sTokHelp').onclick = () => API.openUrl('https://github.com/settings/personal-access-tokens/new');
-  tokState();
+  tokState(); initOnline();
   const r = $('#sReset');
   r.onclick = () => {
     if (!r.classList.contains('arm')) { r.classList.add('arm'); r.textContent = '↺ Confirmer ?'; setTimeout(() => { r.classList.remove('arm'); r.textContent = "↺ Revenir aux réglages d'origine"; }, 3000); return; }
     Object.keys(DEF).forEach(k => write(k, DEF[k])); renderSettings(); toast("Réglages d'origine rétablis");
+  };
+}
+
+// ---------- 🌐 bibliothèque en ligne : compte, ma bibliothèque, créer, fiche + co-propriétaires ----------
+async function initOnline() {
+  const cfg = await loadLibCfg(); let idx = [];
+  const gh = $('#sGh'), sel = $('#sMine'), form = $('#sLibForm');
+  gh.value = cfg.github || '';
+  const fill = () => {
+    const me = (gh.value || '').trim().toLowerCase();
+    const mineL = idx.filter(l => me && (l.owners || []).map(o => o.toLowerCase()).includes(me));
+    sel.innerHTML = '<option value="">—</option>' + mineL.map(l => `<option value="${esc(l.id)}"${l.id === ctx.libCfg.mine ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
+    $('#sLibEdit').hidden = !ctx.libCfg.mine;
+  };
+  const save = async () => { await API.libsSetCfg({ github: gh.value, mine: sel.value }); await loadLibCfg(); fill(); };
+  try { idx = (await API.libsIndex(true)).libs || []; } catch (e) { idx = []; }
+  fill();
+  gh.onchange = async () => { await API.libsSetCfg({ github: gh.value, mine: '' }); await loadLibCfg(); fill(); if (sel.options.length === 2) { sel.selectedIndex = 1; await save(); } };
+  sel.onchange = async () => { await save(); toast(sel.value ? '🌐 ' + sel.options[sel.selectedIndex].text : '—'); };
+  let mode = 'new';
+  const open = m => {
+    mode = m; form.hidden = false; $('#fOwnRow').hidden = m === 'new';
+    const l = m === 'edit' ? idx.find(x => x.id === ctx.libCfg.mine) || {} : {};
+    $('#fName').value = l.name || ''; $('#fChurch').value = l.church || ''; $('#fLang').value = l.lang || 'FR'; $('#fStyle').value = l.style || ''; $('#fDesc').value = l.desc || '';
+    $('#fOwners').value = (l.owners || []).join(', '); $('#fName').focus();
+  };
+  $('#sLibNew').onclick = () => { if (!gh.value.trim()) { toast('Compte GitHub d\'abord'); gh.focus(); return; } open('new'); };
+  $('#sLibEdit').onclick = () => open('edit');
+  $('#fCancel').onclick = () => { form.hidden = true; };
+  $('#fGo').onclick = async () => {
+    const f = { name: $('#fName').value, church: $('#fChurch').value, lang: $('#fLang').value, style: $('#fStyle').value, desc: $('#fDesc').value };
+    if (!f.name.trim()) { $('#fName').focus(); return; }
+    if (mode === 'new') await API.libsNew(f); else await API.libsEdit(f, $('#fOwners').value.split(/[,\s]+/).filter(Boolean));
+    form.hidden = true; toast('🌐 GitHub s\'ouvre : clique « Create » (prêt dans 1 à 2 min)');
   };
 }

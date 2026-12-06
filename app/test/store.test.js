@@ -8,9 +8,9 @@ const { Store } = require('../src/main/store');
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'md-store-'));
 
-test('premier lancement : bibliothèque par défaut + setlist d\'exemple', () => {
+test('premier lancement : bibliothèque vide (on importe depuis 🌐 Explorer) + setlist d\'exemple', () => {
   const st = new Store(tmp()).init();
-  assert.ok(st.getLibrary().songs.length > 50);
+  assert.equal(st.getLibrary().songs.length, 0);
   const sets = st.listSetlists();
   assert.equal(sets.length, 1);
   assert.match(st.getSetlist(sets[0].id).topic, /^md-app\/[0-9a-f]+\//);
@@ -45,4 +45,24 @@ test('sauvegarde du jour créée une seule fois', () => {
   const dir = tmp(); const st = new Store(dir).init();
   st.dailyBackup(); st.dailyBackup();
   assert.equal(fs.readdirSync(path.join(dir, 'sauvegardes')).filter(f => /^\d{4}/.test(f)).length, 1);
+});
+
+test('1.14 : les chants de l\'ancienne bibliothèque partagée suivent GCO ; fusion par source', () => {
+  const dir = tmp();
+  fs.writeFileSync(path.join(dir, 'bibliotheque.json'), JSON.stringify({ version: 4, songs: [{ id: 'a', title: 'A', sections: [] }, { id: 'p', title: 'Perso', sections: [] }] }));
+  fs.writeFileSync(path.join(dir, 'reference.json'), JSON.stringify({ version: 4, songs: [{ id: 'a', title: 'A', sections: [] }] }));
+  const st = new Store(dir).init();
+  const lib = st.getLibrary();
+  assert.deepEqual(lib.songs[0].src, { lib: 'gco', id: 'a' }); assert.equal(lib.songs[1].src, undefined);
+  assert.ok(fs.existsSync(path.join(dir, 'references', 'gco.json')));
+  assert.equal(st.refSongOf(lib.songs[0]).title, 'A'); assert.equal(st.refSongOf(lib.songs[1]), null);
+  const r = st.applySource('gco', { version: 5, songs: [{ id: 'a', title: 'A2', sections: [], rev: 9 }, { id: 'b', title: 'B', sections: [] }] }, false);
+  assert.equal(r.updated, 1); assert.equal(r.added, 0); assert.equal(st.getLibrary().songs[0].title, 'A2');
+  const r2 = st.applySource('gco', { version: 6, songs: [{ id: 'b', title: 'B', sections: [] }] }, true);
+  assert.equal(r2.added, 1);
+  const im = st.importSong('x', 'Église X', { id: 'z', title: 'Z', sections: [] });
+  assert.equal(im.mode, 'new'); assert.equal(st.getLibrary().songs.find(s => s.id === 'z').src.lib, 'x');
+  st.setLibCfg({ github: 'paul', mine: 'x' }); assert.equal(st.libCfg().mine, 'x');
+  st.adoptPublished('p', 'x', 'p', 77); const p = st.getLibrary().songs.find(s => s.id === 'p');
+  assert.deepEqual(p.src, { lib: 'x', id: 'p' }); assert.equal(p.rev, 77);
 });

@@ -4,7 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { rid, readJSON, writeJSON } = require('./fsx');
-const { mergeLibrary, summarize, bySetlistDate } = require('./library');
+const { summarize, bySetlistDate } = require('./library');
+const { mergeSource, importSong, migrateLegacy, srcOf, GCO } = require('./libs');
 const C = require('./config');
 
 class Store {
@@ -26,15 +27,20 @@ class Store {
     const cfgFile = path.join(this.dir, 'config.json');
     this.cfg = readJSON(cfgFile, null);
     if (!this.cfg) { this.cfg = { installId: rid(6), ownerKey: rid(12), created: Date.now() }; writeJSON(cfgFile, this.cfg); }
-    const def = readJSON(path.join(this.defaultsDir, 'bibliotheque.json'), { songs: [] });
+    this.refDir = path.join(this.dir, 'references');
+    fs.mkdirSync(this.refDir, { recursive: true });
+    // ancienne référence unique (bibliothèque partagée) = celle de GCO
+    const old = path.join(this.dir, 'reference.json');
+    if (fs.existsSync(old) && !fs.existsSync(this.refFile(GCO.id))) { try { fs.renameSync(old, this.refFile(GCO.id)); } catch (e) { /* pas bloquant */ } }
     if (fs.existsSync(this.libFile)) {
-      const { lib, changed } = mergeLibrary(readJSON(this.libFile, { songs: [] }), def);
-      if (changed) {
-        try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-v' + def.version + '.json')); } catch (e) { /* pas bloquant */ }
-        writeJSON(this.libFile, lib);
-      }
+      // 1.14 : chaque chant venant de l'ancienne bibliothèque partagée suit désormais GCO (rien n'est ajouté ni supprimé)
+      const cur = readJSON(this.libFile, { songs: [] });
+      const gco = this.getRef(GCO.id) || readJSON(path.join(this.defaultsDir, 'bibliotheque.json'), { songs: [] });
+      const { lib, changed } = migrateLegacy(cur, gco);
+      if (changed) { try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-1.14.json')); } catch (e) { /* pas bloquant */ } writeJSON(this.libFile, lib); }
     } else {
-      writeJSON(this.libFile, def);
+      // nouvelle installation : bibliothèque vide (Jo, 06.12.2026) ; on importe depuis 🌐 Explorer
+      writeJSON(this.libFile, { version: 1, songs: [], libsMigrated: true });
       const ex = readJSON(path.join(this.defaultsDir, 'setlist-exemple.json'), null);
       if (ex) { ex.id = ex.id || rid(5); ex.topic = this.topicFor(ex.id); writeJSON(this.slFile(ex.id), ex); }
     }
@@ -47,36 +53,36 @@ class Store {
   viewerUrl(id) { return C.VIEWER_BASE + '#t=' + encodeURIComponent(this.topicFor(id)); }
   sheetConfig(id) { return { mqtt: C.MQTT, topic: this.topicFor(id), ownerHash: this.ownerHash() }; }
 
-  // ---- bibliothèque ----
+  // ---- bibliothèque (la mienne) ----
   getLibrary() { return readJSON(this.libFile, { songs: [] }); }
-  /** Dernière bibliothèque de référence connue (partagée GitHub, sinon celle livrée avec l'app). */
-  getReference() {
-    if (this._ref) return this._ref;
-    const def = readJSON(path.join(this.defaultsDir, 'bibliotheque.json'), { songs: [] });
-    const c = readJSON(path.join(this.dir, 'reference.json'), null);
-    this._ref = c && (c.version || 0) >= (def.version || 0) ? c : def; return this._ref;
-  }
-  setReference(lib) {
-    if (!lib || !Array.isArray(lib.songs)) return; const cur = this.getReference();
-    if ((lib.version || 0) < (cur.version || 0)) return;
-    this._ref = lib; writeJSON(path.join(this.dir, 'reference.json'), lib);
-  }
   saveLibrary(lib) { writeJSON(this.libFile, lib); return true; }
-  /** Applique la bibliothèque partagée (GitHub). Sauvegarde l'ancienne avant tout changement. */
-  applyRemoteLibrary(remote) {
-    this.setReference(remote);
-    const r = mergeLibrary(this.getLibrary(), remote);
+
+  // ---- bibliothèques en ligne : réglages, copies locales (références), fusion ----
+  libCfg() { return Object.assign({ github: '', mine: '' }, readJSON(path.join(this.dir, 'bibliotheques.json'), {})); }
+  setLibCfg(c) { const n = Object.assign(this.libCfg(), c || {}); writeJSON(path.join(this.dir, 'bibliotheques.json'), n); return n; }
+  refFile(id) { return path.join(this.refDir || path.join(this.dir, 'references'), String(id).replace(/[^a-z0-9_-]/gi, '') + '.json'); }
+  getRef(id) { this._refs = this._refs || {}; if (!(id in this._refs)) this._refs[id] = readJSON(this.refFile(id), null); return this._refs[id]; }
+  setRef(id, lib) {
+    if (!lib || !Array.isArray(lib.songs)) return; const cur = this.getRef(id);
+    if (cur && (lib.version || 0) < (cur.version || 0)) return;
+    this._refs[id] = lib; writeJSON(this.refFile(id), lib);
+  }
+  /** Version de référence d'un chant de ma bibliothèque (celle de sa source), ou null (chant perso). */
+  refSongOf(song) { const r = srcOf(song); if (!r) return null; const L = this.getRef(r.lib); return (L && L.songs.find(x => x.id === r.id)) || null; }
+  /** Applique une bibliothèque en ligne à la mienne. Sauvegarde l'ancienne avant tout changement. */
+  applySource(id, lib, own) {
+    this.setRef(id, lib);
+    const r = mergeSource(this.getLibrary(), id, lib, own);
     if (!r.changed) return r;
-    try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-v' + remote.version + '.json')); } catch (e) { /* pas bloquant */ }
+    try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-' + id + '-v' + lib.version + '.json')); } catch (e) { /* pas bloquant */ }
     writeJSON(this.libFile, r.lib); return r;
   }
-  /** Après une publication admin : le chant publié devient la référence locale (plus « modifié »). */
-  adoptPublished(remote, song) {
-    this.setReference(remote);
-    const lib = this.getLibrary(); const i = lib.songs.findIndex(s => s.id === song.id);
-    if (i >= 0) lib.songs[i] = song; else lib.songs.push(song);
-    lib.deleted = (lib.deleted || []).filter(id => id !== song.id);
-    if ((lib.version || 1) === remote.version - 1) lib.version = remote.version; // rien d'autre n'a bougé entre-temps
+  importSong(id, name, song, verId) { const r = importSong(this.getLibrary(), id, name, song, verId); if (r.mode !== 'already') writeJSON(this.libFile, r.lib); return r; }
+  /** Après une publication : le chant suit MA bibliothèque en ligne et n'est plus « modifié ». */
+  adoptPublished(localId, libId, pubId, rev, song) {
+    const lib = this.getLibrary(); const i = lib.songs.findIndex(s => s.id === localId); if (i < 0) return lib;
+    const s = Object.assign({}, song || lib.songs[i], { id: localId, src: { lib: libId, id: pubId }, rev });
+    delete s.edited; delete s.refUpdate; lib.songs[i] = s;
     writeJSON(this.libFile, lib); return lib;
   }
 

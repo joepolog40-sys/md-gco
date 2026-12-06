@@ -1,5 +1,5 @@
 // Accueil de l'app MD : onglets et démarrage.
-import { ctx, reloadLib, toast } from './core.js';
+import { ctx, reloadLib, toast, loadLibCfg } from './core.js';
 import { loadSets, renderSets } from './setlists.js';
 import { renderLib, libMsg, refreshStatus } from './library.js';
 import { renderSettings } from './settings.js';
@@ -20,6 +20,6 @@ export function aideApply() { document.body.classList.toggle('aide', aideOn()); 
 document.getElementById('bAide').onclick = () => { localStorage.setItem('md29:aide', JSON.stringify(!aideOn())); aideApply(); toast(aideOn() ? '❓ Aide affichée' : 'Aide masquée'); };
 window.addEventListener('storage', e => { if (e.key === 'md29:aide') aideApply(); });
 aideApply();
-loadSets().then(() => setTab(ctx.tab));
+Promise.all([loadSets(), loadLibCfg()]).then(() => setTab(ctx.tab));
 API.onLibChanged(r => { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); toast(libMsg(r)); });
 

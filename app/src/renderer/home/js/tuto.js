@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.13.0';
+export const TUTO_VERSION = '1.14.0';
 
 const T = {
   live: {
@@ -85,6 +85,7 @@ const T = {
         </ul>`],
       ['Ajouter des chants', `
         <ul>
+          <li>Les chants viennent de <b>ta</b> bibliothèque : si elle est vide, importe d'abord des chants depuis <b>📚 Bibliothèque → 🌐 Explorer</b>.</li>
           <li><b>＋ Ajouter des chants</b> : cherche par titre ou tonalité, clique un chant pour l'ajouter (re-clic = le retirer), puis <b>Terminé</b>.</li>
           <li>Ordre : attrape la poignée <b>⋮⋮</b> et glisse le chant à sa place.</li>
           <li>Sur chaque ligne : <b>Tona</b> et <b>BPM</b> pour ce dimanche, et le menu de <b>structure</b> si le chant en a plusieurs versions.</li>
@@ -111,23 +112,33 @@ const T = {
           <li><b>⟲</b> sur un chant : le reprendre tel qu'il est dans la bibliothèque (tona, BPM et lead de ce dimanche gardés).</li>
           <li><b>↥ Biblio</b> sur un chant : enregistrer ta version dans la bibliothèque, pour les prochaines fois.</li>
         </ul>`],
-      ['La bibliothèque', `
+      ['Ma bibliothèque', `
         <ul>
-          <li>Onglet <b>📚 Bibliothèque</b> : tous les chants. Cherche, clique un chant pour l'ouvrir. <b>＋</b> = nouveau chant.</li>
+          <li>Onglet <b>📚 Bibliothèque</b> → <b>Ma bibliothèque</b> : tes chants. Cherche, clique un chant pour l'ouvrir. <b>＋</b> = nouveau chant.</li>
           <li>En haut du chant : titre, titre original, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b> (4/4, 6/8…).</li>
           <li>Chaque section : type (couleur), nom, <b>Mes.</b> (nombre de mesures), <b>Intensité</b> début → fin (0 à 10), et les <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit).</li>
           <li><b>＋ Section</b> pour ajouter, <b>⋮⋮</b> pour déplacer. Le graphique « Structure &amp; intensité » se règle aussi en glissant ses points.</li>
           <li><b>＋ Version</b> : une autre structure du même chant (ex. version courte). <b>★ Mettre par défaut</b> : celle que reçoivent les nouvelles setlists.</li>
           <li><b>🎯 Relever les mesures</b> : lance la vidéo de référence, appuie sur <kbd>Espace</kbd> au début de chaque section, puis <b>Appliquer</b>. L'app calcule les mesures.</li>
           <li><b>＋ Ajouter à « … »</b> : met le chant dans la setlist ouverte.</li>
+          <li>Pastilles : <b>✓ Original</b> (identique au chant importé), <b>✎ Modifié</b> (tu l'as changé), <b>★ Perso</b> (créé par toi). <b>🔗 nom</b> = la bibliothèque d'où vient le chant.</li>
         </ul>`],
-      ['La bibliothèque partagée', `
+      ['🌐 Explorer les bibliothèques des autres', `
         <ul>
-          <li>Tout le monde a la même bibliothèque de référence. L'app la met à jour toute seule (au démarrage, toutes les 6 h, ou avec <b>⟳</b>).</li>
-          <li>À côté de chaque chant : <b>✓ Référence</b> (identique), <b>✎ Modifié</b> (tu l'as changé), <b>★ Perso</b> (à toi seul).</li>
-          <li>Tes modifications ne sont <b>jamais écrasées</b> : si une nouvelle référence arrive, l'app te propose <b>Prendre la référence</b> ou <b>Garder la mienne</b>.</li>
-          <li>Les setlists ne changent jamais toutes seules.</li>
-          <li>Admin seulement (⚙️ Réglages → Administration) : <b>☁️ Publier comme référence</b> envoie ta version à tout le monde.</li>
+          <li>Chaque MD a <b>sa</b> bibliothèque. Une nouvelle installation commence vide.</li>
+          <li><b>📚 Bibliothèque → 🌐 Explorer</b> : la liste des bibliothèques en ligne (église, langue, style, nombre de chants, propriétaires). Clique une bibliothèque, puis un chant pour voir sa structure et ses grilles.</li>
+          <li><b>⬇ Importer</b> : le chant entier (toutes ses versions) arrive dans ta bibliothèque. <b>⬇ Seulement cette version</b> : une seule structure. Si tu as déjà le chant, <b>⬇ Ajouter cette version</b> l'ajoute à côté des tiennes.</li>
+          <li>Un chant importé reste <b>relié à l'original</b> : avec <b>⟳</b> (ou tout seul toutes les 6 h), s'il n'a pas été modifié chez toi il se met à jour ; si tu l'as modifié, l'app affiche « L'original a changé » avec <b>Prendre l'original</b> ou <b>Garder la mienne</b>. Tes setlists ne changent jamais.</li>
+          <li><b>↗ Proposer</b> (sur un chant importé) : envoie ta version au propriétaire de l'original, comme suggestion de correction.</li>
+        </ul>`],
+      ['☁️ Ma bibliothèque en ligne', `
+        <ul>
+          <li>Pour partager ta bibliothèque, il faut un compte <b>GitHub</b> (gratuit). <b>⚙️ Réglages → 🌐 Bibliothèque en ligne</b> : tape ton <b>Compte GitHub</b>.</li>
+          <li><b>＋ Créer</b> : nom, église, langue, style, puis <b>Envoyer</b> → GitHub s'ouvre : clique <b>Create</b>. Une à deux minutes plus tard, choisis-la dans <b>Ma bibliothèque</b>.</li>
+          <li><b>☁️ Publier</b> (sur un chant) : il est publié dans ta bibliothèque en ligne (GitHub s'ouvre : <b>Create</b>). Seuls ses propriétaires peuvent la modifier ; tout le monde peut la voir et en importer.</li>
+          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description, et ajouter des <b>co-propriétaires</b> (leurs comptes GitHub) qui pourront aussi publier.</li>
+          <li><b>📬</b> (à côté de la recherche) : les suggestions reçues des autres MD. <b>✓ Accepter</b> remplace ton chant et le publie ; <b>↗</b> ouvre la suggestion sur GitHub pour répondre ou la fermer.</li>
+          <li>Dans la feuille MD, <b>↥ Biblio</b> propose aussi « ☁️ Enregistrer et publier ».</li>
         </ul>`],
       ['Les réglages', `
         <ul>
