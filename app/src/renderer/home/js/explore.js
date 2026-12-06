@@ -46,12 +46,8 @@ function renderPreview() {
     const isMes = X.lib === '_mes', here = X.lib === mine();
     el.innerHTML = `<div class="xfiche"><h2>${esc(isMes ? libName('_mes') : l.name || X.lib)}</h2>${isMes ? '' : `<p>${esc(fiche(l))}</p>${l.desc ? `<p class="muted">${esc(l.desc)}</p>` : ''}<p class="muted">${l.count || 0} chants · ${(l.owners || []).map(o => '@' + esc(o)).join(' ')}</p>`}
       ${isMes ? '' : here ? '<p class="conn">● Connectée</p>' : '<div class="actions" style="justify-content:center"><button class="primary" id="xConn">🔌 Me connecter</button></div>'}
-      ${here && canEdit() ? `<div class="actions" style="justify-content:center"><button id="xShare">🔗 ${l.code ? esc(l.code) : 'Partager'}</button>${l.code ? '<button class="ghost" id="xRenew" title="Nouveau code : l\'ancien ne marche plus">↻</button><button class="ghost" id="xClose" title="Ne plus partager">🚫</button>' : ''}</div>` : ''}</div>`;
-    const share = async mode => { const r = await API.libsShare(mode); if (!r.ok) return; toast(r.closed ? '🚫 GitHub s\'ouvre : clique « Create »' : r.pending ? `🔗 ${r.code} copié · GitHub s'ouvre : clique « Create »` : `🔗 ${r.code} copié`); await loadIndex(true); renderPreview(); };
-    const arm = (b, fn) => { if (!b.classList.contains('arm')) { b.classList.add('arm'); const t = b.textContent; b.textContent = t + ' ?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = t; }, 3000); return; } fn(); };
-    if ($('#xShare')) $('#xShare').onclick = () => share(false);
-    if ($('#xRenew')) $('#xRenew').onclick = () => arm($('#xRenew'), () => share('renew'));
-    if ($('#xClose')) $('#xClose').onclick = () => arm($('#xClose'), () => share('close'));
+      ${here && canEdit() ? accessBox(l) : ''}</div>`;
+    bindAccess(l);
     if ($('#xConn')) $('#xConn').onclick = async () => {
       const b = $('#xConn'); if (!b.classList.contains('arm') && ctx.lib.songs.some(s => s.edited)) { b.classList.add('arm'); b.textContent = '🔌 Confirmer ? (' + ctx.lib.songs.filter(s => s.edited).length + ' ✎ → 📦)'; return; }
       b.disabled = true; const r = await API.libsConnect(X.lib, false); if (!r.ok) { toast(r.error || '?'); b.disabled = false; return; }
@@ -72,6 +68,24 @@ function renderPreview() {
   if ($('#xImp')) $('#xImp').onclick = async () => done(await API.libsImport(X.lib, s.id), '⬇ Importé : ' + s.title);
   if ($('#xOpen')) $('#xOpen').onclick = () => { document.dispatchEvent(new CustomEvent('md:openSong', { detail: have.id })); };
   el.querySelectorAll('[data-xv]').forEach(b => b.onclick = async () => done(await API.libsImport(X.lib, s.id, b.dataset.xv), have ? '⬇ Version ajoutée' : '⬇ Importé (une version)'));
+}
+
+// ---------- 🔗 accès par personne (propriétaire de la bibliothèque connectée) ----------
+function accessBox(l) {
+  const A = l.access || [];
+  return `<div class="xacc">${A.map(a => `<div class="xa"><span>👤 ${esc(a.n)}</span><code>${a.code ? esc(a.code) : '••••-••••'}</code>${a.wait ? '<span class="muted">⏳</span>' : ''}
+      ${a.code ? `<button class="ghost" data-acopy="${esc(a.code)}" title="Copier">📋</button>` : ''}<button class="ghost" data-adel="${esc(a.h)}" title="Retirer l'accès">🗑</button></div>`).join('')}
+    ${l.legacy ? `<div class="xa"><span>👥 Connectés avant</span><code></code><button class="ghost" data-alegacy="1" title="Retirer l'accès">🗑</button></div>` : ''}
+    <div class="xa add"><input id="xAccName" placeholder="Nom" maxlength="40"><button id="xAccAdd">＋</button></div></div>`;
+}
+function bindAccess(l) {
+  const arm = (b, fn) => { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '?'; setTimeout(() => { if (b.isConnected) { b.classList.remove('arm'); b.textContent = '🗑'; } }, 3000); return; } fn(); };
+  const after = async (r, msg) => { if (!r || !r.ok) return; toast(msg); await loadIndex(true); renderPreview(); };
+  const add = async () => { const i = $('#xAccName'); if (!i || !i.value.trim()) { i && i.focus(); return; } const r = await API.libsAccess('add', i.value); after(r, `🔗 ${r.code} copié · GitHub s'ouvre : clique « Create »`); };
+  if ($('#xAccAdd')) { $('#xAccAdd').onclick = add; $('#xAccName').onkeydown = e => { if (e.key === 'Enter') add(); }; }
+  document.querySelectorAll('[data-acopy]').forEach(b => b.onclick = async () => { await API.libsCopy(b.dataset.acopy); toast('📋 ' + b.dataset.acopy); });
+  document.querySelectorAll('[data-adel]').forEach(b => b.onclick = () => arm(b, async () => after(await API.libsAccess('del', b.dataset.adel), '🗑 GitHub s\'ouvre : clique « Create »')));
+  document.querySelectorAll('[data-alegacy]').forEach(b => b.onclick = () => arm(b, async () => after(await API.libsAccess('legacy'), '🗑 GitHub s\'ouvre : clique « Create »')));
 }
 
 // ---------- 📬 suggestions reçues (propriétaire) ----------

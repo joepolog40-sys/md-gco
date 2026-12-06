@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.16.1';
+export const TUTO_VERSION = '1.17.0';
 
 const T = {
   live: {
@@ -129,7 +129,7 @@ const T = {
           <li>Tes changements restent <b>en attente</b> (pastille <b>✎ À publier</b>, <b>＋ À publier</b> pour un nouveau chant) jusqu'à ce que tu publies : <b>☁️ n</b> à côté de la recherche publie tout d'un coup (GitHub s'ouvre : clique <b>Create</b>, une fois par lot), ou <b>☁️ Publier</b> sur un seul chant. Avec un jeton GitHub (Réglages), c'est direct.</li>
           <li>Depuis une setlist : <b>↥ Biblio</b> (accueil) ou <b>↥ Enregistrer</b> / <b>☁️ Enregistrer et publier</b> (feuille MD).</li>
           <li><b>⬇ Importer</b> d'une autre bibliothèque (🌐 Explorer → un chant) : le chant entier, <b>⬇ Seulement cette version</b>, ou <b>⬇ Ajouter cette version</b> si tu l'as déjà. Il arrive « à publier ». Pareil depuis <b>📦 Mes anciens chants</b>.</li>
-          <li><b>🔗 Partager</b> (🌐 Explorer → ta bibliothèque connectée) : donne un code, copié tout seul, à envoyer par WhatsApp à ceux qui doivent la voir (la première fois, GitHub s'ouvre : <b>Create</b>). <b>↻</b> (2 clics) = nouveau code : <b>l'ancien ne marche plus</b>, ceux qui l'avaient (et ceux qui étaient connectés avant le premier partage) perdent l'accès jusqu'à ce que tu leur donnes le nouveau. <b>🚫</b> (2 clics) = <b>ne plus partager</b> : seuls les propriétaires la voient encore. Chez ceux qui perdent l'accès, la bibliothèque disparaît (leurs setlists restent) et l'app leur demande d'en choisir une autre.</li>
+          <li><b>Partager, par personne</b> (🌐 Explorer → ta bibliothèque connectée) : tape un <b>Nom</b> puis <b>＋</b> → un code pour cette personne, copié tout seul, à lui envoyer par WhatsApp (GitHub s'ouvre : <b>Create</b>). <b>📋</b> recopie un code. <b>🗑</b> (2 clics) retire l'accès à <b>cette personne seulement</b>. <b>👥 Connectés avant</b> = ceux qui étaient déjà connectés avant que tu partages : 🗑 leur retire l'accès (donne-leur ensuite un code à chacun). Chez ceux qui perdent l'accès, la bibliothèque disparaît (leurs setlists restent) et l'app leur demande d'en choisir une autre.</li>
           <li><b>📬 n</b> : les suggestions reçues. <b>✓ Accepter</b> remplace le chant et le publie ; <b>↗</b> ouvre la suggestion sur GitHub pour répondre ou la fermer.</li>
         </ul>`],
       ['Créer sa bibliothèque, proposer une correction', `

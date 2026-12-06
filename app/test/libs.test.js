@@ -192,3 +192,19 @@ test('dé-partager : nouveau code (les anciens perdent l\'accès) ou ne plus par
   assert.deepEqual(see('joepolog40-sys', '', {}), ['gco']);             // le propriétaire la voit toujours
   assert.equal(L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, close: true }, 'intrus', io).ok, false);
 });
+
+test('accès par personne : chacun son code, on retire l\'accès à une seule personne', () => {
+  const io = memIO({ [L.INDEX_PATH]: L.seedIndex({ songs: [] }) });
+  const see = (conn, known) => L.visibleLibs(io.files[L.INDEX_PATH], '', conn, known).map(l => l.id);
+  const cm = L.shareCode(), cp = L.shareCode(), hm = L.shareHash(cm), hp = L.shareHash(cp);
+  L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, addShare: { h: hm, n: 'Marc' } }, 'joepolog40-sys', io);
+  L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, addShare: { h: hp, n: 'Paul' } }, 'joepolog40-sys', io);
+  assert.deepEqual(L.sharesOf(L.findLib(io.files[L.INDEX_PATH], 'gco')).map(x => x.n), ['Marc', 'Paul']);
+  assert.deepEqual(see('', { gco: hm }), ['gco']); assert.deepEqual(see('', { gco: hp }), ['gco']);
+  assert.deepEqual(see('gco', {}), ['gco']); // équipe connectée avant tout partage : garde l'accès
+  L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, delShare: hm }, 'joepolog40-sys', io);
+  assert.deepEqual(see('', { gco: hm }), []); assert.deepEqual(see('', { gco: hp }), ['gco']); // seul Marc perd l'accès
+  L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, cutLegacy: true }, 'joepolog40-sys', io);
+  assert.deepEqual(see('gco', {}), []); assert.deepEqual(see('gco', { gco: hp }), ['gco']);
+  assert.equal(L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, delShare: hp }, 'paul', io).ok, false);
+});

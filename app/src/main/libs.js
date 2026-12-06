@@ -31,10 +31,12 @@ function canSee(l, login, conn, known) {
   if (me && (l.owners || []).map(cleanLogin).includes(me)) return true;
   if (l.closed) return false;
   const K = known && !Array.isArray(known) ? known : {}; const k = K[l.id];
-  if (l.shareHash && k === l.shareHash) return true;
-  if ((l.id === conn || k !== undefined) && !l.renewed && (!l.shareHash || k === undefined || k === '')) return true;
+  if (k && sharesOf(l).some(x => x.h === k)) return true;
+  if ((l.id === conn || k !== undefined) && !l.renewed && (k === undefined || k === '')) return true;
   return false;
 }
+/** Accès donnés : un code par personne [{ h: empreinte, n: nom }] (l'ancien code unique = « Code général »). */
+const sharesOf = l => (Array.isArray(l.shares) ? l.shares : []).concat(l.shareHash && !(l.shares || []).some(x => x.h === l.shareHash) ? [{ h: l.shareHash, n: 'Code général' }] : []);
 function visibleLibs(index, login, conn, known) { return ((index && index.libs) || []).filter(l => canSee(l, login, conn, known)); }
 const cleanFiche = f => { const o = {}; for (const k of FICHE) if (f && f[k] != null) o[k] = String(f[k]).replace(/\s+/g, ' ').trim().slice(0, k === 'desc' ? 300 : 60); return o; };
 
@@ -102,8 +104,11 @@ function applyRequest(req, login, io, now = Date.now()) {
   }
   if (req.t === 'edit') {
     Object.assign(e, cleanFiche(req.fiche));
-    if (req.close) { delete e.shareHash; e.closed = true; e.renewed = true; }
+    if (req.close) { delete e.shareHash; e.shares = []; e.closed = true; e.renewed = true; }
     else if (okHash(req.shareHash)) { if (e.shareHash || e.closed) e.renewed = true; e.shareHash = req.shareHash; e.closed = false; }
+    if (req.addShare && okHash(req.addShare.h)) { e.shares = sharesOf(e).filter(x => x.h !== req.addShare.h).concat([{ h: req.addShare.h, n: String(req.addShare.n || '?').replace(/\s+/g, ' ').trim().slice(0, 40) }]); delete e.shareHash; e.closed = false; }
+    if (req.delShare) { e.shares = sharesOf(e).filter(x => x.h !== req.delShare); delete e.shareHash; }
+    if (req.cutLegacy) e.renewed = true;
     if (Array.isArray(req.owners)) { const o = [...new Set(req.owners.map(cleanLogin).filter(Boolean))]; if (!o.includes(who)) o.unshift(who); e.owners = o.slice(0, 10); }
     e.updated = now; touch();
     return { ok: true, msg: `Fiche de « ${e.name} » mise à jour. Propriétaires : ${e.owners.map(x => '@' + x).join(', ')}.`, close: true };
@@ -310,4 +315,4 @@ function importPending(local, fromId, fromName, song, verId, now = Date.now()) {
   return { lib: cur, song: c, mode: 'new' };
 }
 
-module.exports = { canSee, shareCode, normCode, shareHash, visibleLibs, syncConnected, pendingOf, packBatches, importPending, GCO, INDEX_PATH, slugify, cleanLogin, cleanFiche, reqBody, reqLink, readReq, applyRequest, findLib, isOwner, srcOf, mergeSource, importSong, migrateLegacy, seedIndex, cleanSong };
+module.exports = { sharesOf, canSee, shareCode, normCode, shareHash, visibleLibs, syncConnected, pendingOf, packBatches, importPending, GCO, INDEX_PATH, slugify, cleanLogin, cleanFiche, reqBody, reqLink, readReq, applyRequest, findLib, isOwner, srcOf, mergeSource, importSong, migrateLegacy, seedIndex, cleanSong };

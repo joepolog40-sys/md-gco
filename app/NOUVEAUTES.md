@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.17.0
+- ✨ **Accès par personne** : dans 🌐 Explorer → ta bibliothèque, ajoute un nom → un code pour cette personne (copié). 🗑 retire l'accès à une seule personne, sans toucher aux autres. « 👥 Connectés avant » : ceux qui étaient connectés avant le partage.
+
 ## 1.16.1
 - ✨ **Dé-partager une bibliothèque** (🌐 Explorer → ta bibliothèque) : **↻** nouveau code (l'ancien ne marche plus) ou **🚫** ne plus partager du tout. Chez ceux qui perdent l'accès, la bibliothèque disparaît (leurs setlists restent) et l'app leur propose d'en choisir une autre.
 
