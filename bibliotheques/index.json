@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "libs": [
   {
    "id": "gco",
@@ -14,20 +14,6 @@
    ],
    "count": 116,
    "updated": 1796551030812
-  },
-  {
-   "id": "new1",
-   "path": "bibliotheques/new1.json",
-   "owners": [
-    "joepolog40-sys"
-   ],
-   "count": 0,
-   "updated": 1796553941346,
-   "name": "new1",
-   "church": "",
-   "lang": "FR",
-   "style": "",
-   "desc": ""
   }
  ]
 }
