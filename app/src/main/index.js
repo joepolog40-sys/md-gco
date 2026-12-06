@@ -9,6 +9,7 @@ const { Windows } = require('./windows');
 const { Updater } = require('./updater');
 const { registerIpc, syncLibrary } = require('./ipc');
 const { RemoteLibrary } = require('./remote');
+const { LibServer } = require('./server');
 
 // une seule instance : un deuxième lancement ramène la fenêtre existante
 if (!app.requestSingleInstanceLock()) { app.quit(); }
@@ -29,11 +30,12 @@ app.whenReady().then(() => {
   store.dailyBackup();
   const updater = new Updater({ beforeInstall: () => store.flush() });
   const remote = new RemoteLibrary({ dir: store.dir, fetch: (u, o) => net.fetch(u, o), safeStorage });
-  registerIpc({ store, windows, updater, remote });
+  const srv = new LibServer({ fetch: (u, o) => net.fetch(u, o) });
+  registerIpc({ store, windows, updater, remote, srv });
   appMenu();
   windows.create();
   // bibliothèque partagée : mise à jour en arrière-plan au démarrage, puis toutes les 6 h
-  const sync = async () => { const r = await syncLibrary({ store, remote }); if (r.changed && windows.main) windows.main.webContents.send('lib:changed', r); };
+  const sync = async () => { const r = await syncLibrary({ store, srv }); if (r.changed && windows.main) windows.main.webContents.send('lib:changed', r); };
   setTimeout(sync, 2500); setInterval(sync, 6 * 3600e3);
   autoUpdates(updater);
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) windows.create(); });

@@ -21,6 +21,8 @@ module.exports = {
   LIB_PATH: 'bibliotheque/bibliotheque.json',
   LIB_BRANCH: 'main',
   LIB_API: process.env.MD_LIB_URL || 'https://api.github.com',
+  /** serveur des bibliothèques (Cloudflare Worker) ; MD_SRV = serveur local pour les tests */
+  SRV: process.env.MD_SRV || 'https://md-bibliotheques.jonathanmartin-prof.workers.dev',
   /** dossier des données ; MD_DATA_DIR = dossier jetable pour les tests */
   DATA_DIR_OVERRIDE: process.env.MD_DATA_DIR || null,
   BACKUPS_KEPT: 30,

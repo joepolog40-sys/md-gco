@@ -88,6 +88,15 @@ function applyRequest(req, login, io, now = Date.now()) {
     index.libs.push(Object.assign({ id, path, owners: [who], count: 0, updated: now }, f, okHash(req.shareHash) ? { shareHash: req.shareHash } : {})); touch();
     return { ok: true, msg: `Bibliothèque « ${f.name} » créée (${id}). Propriétaire : @${who}.`, close: true, lib: id };
   }
+  if (req.t === 'claim') {
+    // passage au serveur MD : le propriétaire GitHub dépose l'empreinte de sa clé pour chacune de ses bibliothèques
+    const h = String(req.h || ''); if (!/^[0-9a-f]{64}$/.test(h)) return { ok: false, msg: 'clé illisible', close: true };
+    const mine = (index.libs || []).filter(l => isOwner(l, who)); if (!mine.length) return { ok: false, msg: `@${who} n'est propriétaire d'aucune bibliothèque.`, close: true };
+    const C = io.read('bibliotheques/claims.json') || {};
+    for (const l of mine) C[l.id] = [...new Set([...(C[l.id] || []), h])].slice(-5);
+    io.write('bibliotheques/claims.json', C);
+    return { ok: true, msg: `Clé déposée pour : ${mine.map(l => l.name).join(', ')}. L'app les récupère toute seule.`, close: true };
+  }
   const e = findLib(index, req.lib);
   if (!e) return { ok: false, msg: 'bibliothèque inconnue : ' + req.lib, close: true };
   if (req.t === 'suggest') {

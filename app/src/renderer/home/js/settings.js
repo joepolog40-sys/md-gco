@@ -65,24 +65,18 @@ export function renderSettings() {
       ${select('countin2', '', cin, 'Décompte au début du chant', { 2: '2 mesures', 1: '1 mesure', 0: 'aucun' })}
       ${select('chords', '', ch ? 1 : 0, 'Affichage des grilles', { 0: 'Degrés Nashville (1 4 5)', 1: 'Accords (G C D)' })}
     </div>
-    <div class="scard" id="sOnline"><h3>🌐 Bibliothèque en ligne</h3>
-      <label class="srow2"><span>Compte GitHub</span><input id="sGh" placeholder="pseudo" autocomplete="off" spellcheck="false"></label>
+    <div class="scard" id="sOnline"><h3>🌐 Bibliothèque</h3>
+      <label class="srow2"><span>Ton nom</span><input id="sName" maxlength="40" autocomplete="off"></label>
       <label class="srow2"><span>Connectée à</span><select id="sMine"><option value="">—</option></select></label>
-      <div class="actions"><button id="sLibNew">＋ Créer</button><button id="sLibEdit" hidden>✎ Fiche</button></div>
+      <div class="actions"><button id="sLibNew">＋ Créer</button><button id="sLibEdit" hidden>✎ Fiche</button><button id="sKey" hidden title="Copier ma clé de propriétaire (à garder en lieu sûr)">🔑</button><button id="sClaim" hidden>↩︎ GitHub</button></div>
       <div id="sLibForm" hidden>
         <label class="srow2"><span>Nom</span><input id="fName"></label>
         <label class="srow2"><span>Église</span><input id="fChurch"></label>
         <label class="srow2"><span>Langue</span><input id="fLang" placeholder="FR"></label>
         <label class="srow2"><span>Style</span><input id="fStyle"></label>
         <label class="srow2"><span>Description</span><input id="fDesc"></label>
-        <label class="srow2" id="fOwnRow"><span>Co-propriétaires</span><input id="fOwners" placeholder="pseudo1, pseudo2"></label>
-        <div class="actions"><button class="primary" id="fGo">Envoyer</button><button class="ghost" id="fCancel">Annuler</button><button class="danger" id="fDrop" hidden>🗑 Supprimer</button></div>
+        <div class="actions"><button class="primary" id="fGo">OK</button><button class="ghost" id="fCancel">Annuler</button><button class="danger" id="fDrop" hidden>🗑 Supprimer</button></div>
       </div>
-      <details class="small"><summary class="muted">Jeton GitHub</summary>
-        <p class="muted small" id="sTokState">…</p>
-        <label class="srow2"><span>Jeton</span><input type="password" id="sTok" placeholder="github_pat_…" autocomplete="off"></label>
-        <div class="actions"><button id="sTokSave">Enregistrer</button><button id="sTokDel" class="ghost">Effacer</button><button id="sTokHelp" class="ghost">Créer…</button></div>
-      </details>
     </div>
   </div>
   <div class="sgrid" style="margin-top:14px"><div class="scard keys"><h3>⌨️ Raccourcis du live</h3>
@@ -121,12 +115,7 @@ export function renderSettings() {
   };
   window.addEventListener('keydown', window.__keyCap, true);
   $('#sKeysReset').onclick = () => { write('keys', {}); renderSettings(); toast("Touches d'origine rétablies"); };
-  // 🌐 bibliothèque en ligne
-  const tokState = async () => { const h = await API.hasToken(); const el = $('#sTokState'); if (el) el.textContent = h ? '✓' : '—'; };
-  $('#sTokSave').onclick = async () => { const r = await API.setToken($('#sTok').value); $('#sTok').value = ''; toast(r.error ? 'Jeton non enregistré : ' + r.error : 'Jeton enregistré'); tokState(); };
-  $('#sTokDel').onclick = async () => { await API.clearToken(); tokState(); toast('Jeton effacé'); };
-  $('#sTokHelp').onclick = () => API.openUrl('https://github.com/settings/personal-access-tokens/new');
-  tokState(); initOnline();
+  initOnline();
   const r = $('#sReset');
   r.onclick = () => {
     if (!r.classList.contains('arm')) { r.classList.add('arm'); r.textContent = '↺ Confirmer ?'; setTimeout(() => { r.classList.remove('arm'); r.textContent = "↺ Revenir aux réglages d'origine"; }, 3000); return; }
@@ -136,56 +125,56 @@ export function renderSettings() {
 
 // ---------- 🌐 bibliothèque en ligne : compte, ma bibliothèque, créer, fiche + co-propriétaires ----------
 async function initOnline() {
-  const cfg = await loadLibCfg(); let idx = [];
-  const gh = $('#sGh'), sel = $('#sMine'), form = $('#sLibForm');
-  gh.value = cfg.github || '';
+  await loadLibCfg(); let idx = [];
+  const nm = $('#sName'), sel = $('#sMine'), form = $('#sLibForm');
+  nm.value = ctx.libCfg.name || '';
   const fill = () => {
-    const me = (gh.value || '').trim().toLowerCase();
-    sel.innerHTML = (ctx.libCfg.conn ? '' : '<option value="">—</option>') + idx.map(l => `<option value="${esc(l.id)}"${l.id === ctx.libCfg.conn ? ' selected' : ''}>${esc(l.name)}${me && (l.owners || []).map(o => o.toLowerCase()).includes(me) ? ' ★' : ''}</option>`).join('');
-    $('#sLibEdit').hidden = !ctx.libCfg.canEdit;
+    sel.innerHTML = (ctx.libCfg.conn ? '' : '<option value="">—</option>') + idx.map(l => `<option value="${esc(l.id)}"${l.id === ctx.libCfg.conn ? ' selected' : ''}>${esc(l.name)}${l.role === 'creator' || l.role === 'owner' ? ' ★' : ''}</option>`).join('');
+    $('#sLibEdit').hidden = !ctx.libCfg.canEdit; $('#sKey').hidden = !ctx.libCfg.canEdit;
+    $('#sClaim').hidden = !(ctx.libCfg.github && !ctx.libCfg.claimed);
   };
-  try { idx = (await API.libsIndex(true)).libs || []; } catch (e) { idx = []; }
-  fill();
-  gh.onchange = async () => { await API.libsSetCfg({ github: gh.value }); await loadLibCfg(); fill(); };
+  const reload = async () => { try { idx = (await API.libsIndex(true)).libs || []; } catch (e) { idx = []; } await loadLibCfg(); fill(); };
+  await reload();
+  nm.onchange = async () => { await API.libsSetCfg({ name: nm.value }); };
   sel.onchange = async () => {
     const id = sel.value; if (!id || id === ctx.libCfg.conn) return;
     const n = ctx.lib.songs.filter(s => s.edited).length;
-    if (n && !sel.dataset.arm) { sel.dataset.arm = id; toast(`${n} ✎ non publié(s) → 📦 · choisis encore pour confirmer`); sel.value = ctx.libCfg.conn; return; }
+    if (n && sel.dataset.arm !== id) { sel.dataset.arm = id; toast(`${n} ✎ → 📦 · choisis encore pour confirmer`); sel.value = ctx.libCfg.conn; return; }
     delete sel.dataset.arm; sel.disabled = true;
     const r = await API.libsConnect(id, false); sel.disabled = false;
     if (!r.ok) { toast(r.error || '?'); fill(); return; }
-    await loadLibCfg(); reloadLib(); fill(); toast('🔌 ' + (r.connName || id));
+    reloadLib(); await reload(); toast('🔌 ' + (r.connName || id));
+  };
+  $('#sKey').onclick = async () => { const r = await API.libsMyKey(); if (r.ok) toast('🔑 Clé copiée : garde-la en lieu sûr'); };
+  $('#sClaim').onclick = async () => {
+    const r = await API.libsClaim(); if (!r.ok) { toast(r.error || '?'); return; }
+    toast('🌐 GitHub s\'ouvre : clique « Create » (une seule fois)');
+    let n = 0; clearInterval(window.__claim); window.__claim = setInterval(async () => {
+      if (++n > 30) { clearInterval(window.__claim); return; }
+      const c = await API.libsClaimCheck(); if (c.ok) { clearInterval(window.__claim); await reload(); toast('✓ Bibliothèques récupérées sur le serveur'); }
+    }, 20000);
   };
   let mode = 'new';
   const open = m => {
-    mode = m; form.hidden = false; $('#fOwnRow').hidden = m === 'new';
-    const me = (gh.value || '').trim().toLowerCase(), cur = idx.find(x => x.id === ctx.libCfg.conn) || {};
-    $('#fDrop').hidden = !(m === 'edit' && ctx.libCfg.conn !== 'gco' && ((cur.owners || [])[0] || '').toLowerCase() === me);
+    mode = m; form.hidden = false;
     const l = m === 'edit' ? idx.find(x => x.id === ctx.libCfg.conn) || {} : {};
     $('#fName').value = l.name || ''; $('#fChurch').value = l.church || ''; $('#fLang').value = l.lang || 'FR'; $('#fStyle').value = l.style || ''; $('#fDesc').value = l.desc || '';
-    $('#fOwners').value = (l.owners || []).join(', '); $('#fName').focus();
+    $('#fDrop').hidden = !(m === 'edit' && ctx.libCfg.creator && ctx.libCfg.conn !== 'gco'); $('#fName').focus();
   };
-  $('#sLibNew').onclick = () => { if (!gh.value.trim()) { toast('Compte GitHub d\'abord'); gh.focus(); return; } open('new'); };
+  $('#sLibNew').onclick = () => open('new');
   $('#sLibEdit').onclick = () => open('edit');
   $('#fCancel').onclick = () => { form.hidden = true; };
   $('#fDrop').onclick = async () => {
     const b = $('#fDrop'); if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '🗑 Confirmer ?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '🗑 Supprimer'; }, 3000); return; }
-    await API.libsDrop(); form.hidden = true; toast('🌐 GitHub s\'ouvre : clique « Create »');
-    const gone = ctx.libCfg.conn; let n = 0; clearInterval(window.__libPoll);
-    window.__libPoll = setInterval(async () => { if (++n > 15) { clearInterval(window.__libPoll); return; } let L; try { L = (await API.libsIndex(true)).libs || []; } catch (e) { return; } if (!L.some(l => l.id === gone)) { clearInterval(window.__libPoll); idx = L; await loadLibCfg(); fill(); toast('🗑 Supprimée · connecte-toi à une autre bibliothèque'); } }, 20000);
+    const r = await API.libsDrop(); if (!r.ok) { toast(r.error || '?'); return; }
+    form.hidden = true; reloadLib(); await reload(); toast('🗑 Supprimée');
   };
   $('#fGo').onclick = async () => {
     const f = { name: $('#fName').value, church: $('#fChurch').value, lang: $('#fLang').value, style: $('#fStyle').value, desc: $('#fDesc').value };
     if (!f.name.trim()) { $('#fName').focus(); return; }
-    if (mode === 'new') await API.libsNew(f); else await API.libsEdit(f, $('#fOwners').value.split(/[,\s]+/).filter(Boolean));
-    form.hidden = true; toast('🌐 GitHub s\'ouvre : clique « Create »');
-    // on guette l'arrivée (création ou fiche) pendant 5 min
-    const known = new Set(idx.map(l => l.id + '|' + l.name + '|' + (l.owners || []).join(','))); let n = 0;
-    clearInterval(window.__libPoll); window.__libPoll = setInterval(async () => {
-      if (++n > 15) { clearInterval(window.__libPoll); return; }
-      let L; try { L = (await API.libsIndex(true)).libs || []; } catch (e) { return; }
-      const fresh = L.find(l => !known.has(l.id + '|' + l.name + '|' + (l.owners || []).join(',')));
-      if (fresh) { clearInterval(window.__libPoll); idx = L; fill(); toast('✓ ' + fresh.name); }
-    }, 20000);
+    if (mode === 'new') {
+      const r = await API.libsNew(f); if (!r.ok) { toast(r.error || '?'); return; }
+      const c = await API.libsConnect(r.id, false); reloadLib(); form.hidden = true; await reload(); toast(c.ok ? '✓ ' + r.name + ' · connectée' : '✓ ' + r.name);
+    } else { const r = await API.libsEdit(f); if (!r.ok) { toast(r.error || '?'); return; } form.hidden = true; await reload(); toast('✓'); }
   };
 }

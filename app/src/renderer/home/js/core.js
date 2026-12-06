@@ -50,7 +50,7 @@ export async function publishRef(song) {
 }
 export function pubDone(r) {
   if (!r || !r.ok) { toast('Publication impossible : ' + ((r && r.error) || '?')); return false; }
-  reloadLib(); toast(r.mode === 'token' ? '✓ Publié' : r.mode === 'none' ? '✓ Rien à publier' : r.tabs > 1 ? `🌐 GitHub s'ouvre ${r.tabs} fois : clique « Create » à chaque fois` : '🌐 GitHub s\'ouvre : clique « Create »'); return true;
+  reloadLib(); toast(r.mode === 'none' ? '✓ Rien à publier' : '✓ Publié'); return true;
 }
 export function libFilter(q) { const n = norm(q).trim(); const L = ctx.lib.songs.slice().sort((a, b) => norm(a.title).localeCompare(norm(b.title))); if (!n) return L; return L.filter(s => norm(s.title + ' ' + (s.orig || '') + ' ' + (s.key || '') + ' ' + (s.tags || []).join(' ')).includes(n)); }
 

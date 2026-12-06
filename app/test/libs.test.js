@@ -208,3 +208,11 @@ test('accès par personne : chacun son code, on retire l\'accès à une seule pe
   assert.deepEqual(see('gco', {}), []); assert.deepEqual(see('gco', { gco: hp }), ['gco']);
   assert.equal(L.applyRequest({ t: 'edit', lib: 'gco', fiche: {}, delShare: hp }, 'paul', io).ok, false);
 });
+
+test('passage au serveur : le propriétaire GitHub dépose l\'empreinte de sa clé (claim)', () => {
+  const io = memIO({ [L.INDEX_PATH]: L.seedIndex({ songs: [] }) });
+  const h = 'a'.repeat(64);
+  assert.equal(L.applyRequest({ t: 'claim', h }, 'intrus', io).ok, false);
+  assert.ok(L.applyRequest({ t: 'claim', h }, 'joepolog40-sys', io).ok);
+  assert.deepEqual(io.files['bibliotheques/claims.json'], { gco: [h] });
+});

@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.17.0';
+export const TUTO_VERSION = '1.18.0';
 
 const T = {
   live: {
@@ -123,20 +123,20 @@ const T = {
         </ul>`],
       ['Modifier une bibliothèque (propriétaires)', `
         <ul>
-          <li>Seuls les <b>propriétaires</b> et <b>co-propriétaires</b> d'une bibliothèque peuvent la modifier (compte GitHub, voir plus bas).</li>
+          <li>Seuls les <b>propriétaires</b> (celui qui a créé la bibliothèque) et les <b>co-propriétaires</b> (👑) peuvent la modifier.</li>
           <li>Ouvre un chant et change ce que tu veux : titre, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b>, et pour chaque section type, nom, <b>Mes.</b>, <b>Intensité</b> (0 à 10) et <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit).</li>
           <li><b>＋ Section</b>, <b>⋮⋮</b> pour déplacer, le graphique « Structure &amp; intensité » se règle en glissant ses points. <b>＋ Version</b> = une autre structure du même chant ; <b>★ Mettre par défaut</b> = celle des nouvelles setlists. <b>🎯 Relever les mesures</b> : <kbd>Espace</kbd> au début de chaque section pendant la vidéo, puis <b>Appliquer</b>.</li>
-          <li>Tes changements restent <b>en attente</b> (pastille <b>✎ À publier</b>, <b>＋ À publier</b> pour un nouveau chant) jusqu'à ce que tu publies : <b>☁️ n</b> à côté de la recherche publie tout d'un coup (GitHub s'ouvre : clique <b>Create</b>, une fois par lot), ou <b>☁️ Publier</b> sur un seul chant. Avec un jeton GitHub (Réglages), c'est direct.</li>
+          <li>Tes changements restent <b>en attente</b> (pastille <b>✎ À publier</b>, <b>＋ À publier</b> pour un nouveau chant) jusqu'à ce que tu publies : <b>☁️ n</b> à côté de la recherche publie tout d'un coup, ou <b>☁️ Publier</b> sur un seul chant. C'est immédiat : les autres le reçoivent à leur prochain ⟳ (ou tout seuls dans les 6 h).</li>
           <li>Depuis une setlist : <b>↥ Biblio</b> (accueil) ou <b>↥ Enregistrer</b> / <b>☁️ Enregistrer et publier</b> (feuille MD).</li>
           <li><b>⬇ Importer</b> d'une autre bibliothèque (🌐 Explorer → un chant) : le chant entier, <b>⬇ Seulement cette version</b>, ou <b>⬇ Ajouter cette version</b> si tu l'as déjà. Il arrive « à publier ». Pareil depuis <b>📦 Mes anciens chants</b>.</li>
-          <li><b>Partager, par personne</b> (🌐 Explorer → ta bibliothèque connectée) : tape un <b>Nom</b> puis <b>＋</b> → un code pour cette personne, copié tout seul, à lui envoyer par WhatsApp (GitHub s'ouvre : <b>Create</b>). <b>📋</b> recopie un code. <b>🗑</b> (2 clics) retire l'accès à <b>cette personne seulement</b>. <b>👥 Connectés avant</b> = ceux qui étaient déjà connectés avant que tu partages : 🗑 leur retire l'accès (donne-leur ensuite un code à chacun). Chez ceux qui perdent l'accès, la bibliothèque disparaît (leurs setlists restent) et l'app leur demande d'en choisir une autre.</li>
-          <li><b>📬 n</b> : les suggestions reçues. <b>✓ Accepter</b> remplace le chant et le publie ; <b>↗</b> ouvre la suggestion sur GitHub pour répondre ou la fermer.</li>
+          <li><b>Partager, par personne</b> (🌐 Explorer → ta bibliothèque connectée) : tape un <b>Nom</b> puis <b>＋ 👤</b> (lecteur) ou <b>＋ 👑</b> (co-propriétaire, peut aussi modifier et publier) → un code pour cette personne, copié tout seul, à lui envoyer par WhatsApp. Elle le tape dans 🌐 Explorer → <b>＋ Code</b>. <b>📋</b> recopie un code. <b>🗑</b> (2 clics) retire l'accès à <b>cette personne seulement</b>, tout de suite. <b>👥 Connectés avant</b> = ceux qui étaient connectés avant le partage par code : 🗑 leur retire l'accès (donne-leur ensuite un code à chacun). Chez ceux qui perdent l'accès, la bibliothèque disparaît (leurs setlists restent) et l'app leur demande d'en choisir une autre.</li>
+          <li><b>📬 n</b> : les suggestions reçues. <b>✓ Accepter</b> remplace le chant et le publie ; <b>✕</b> la refuse.</li>
         </ul>`],
       ['Créer sa bibliothèque, proposer une correction', `
         <ul>
-          <li><b>⚙️ Réglages → 🌐 Bibliothèque en ligne</b> : tape ton <b>Compte GitHub</b> (gratuit). <b>＋ Créer</b> : nom, église, langue, style → <b>Envoyer</b> → GitHub s'ouvre : <b>Create</b>. Une à deux minutes plus tard, connecte-toi à elle (★ = les tiennes).</li>
-          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description, et ajouter des <b>co-propriétaires</b> (leurs comptes GitHub). <b>🗑 Supprimer</b> (dans ✎ Fiche, 2 clics) : seulement pour celui qui l'a créée ; ceux qui y étaient connectés gardent leurs setlists et choisissent une autre bibliothèque.</li>
-          <li>Pas propriétaire mais tu as trouvé une erreur ? Corrige le chant dans ta setlist, puis dans la feuille MD <b>↥ Biblio → ↗ Proposer au propriétaire</b> : il la reçoit dans son 📬.</li>
+          <li><b>⚙️ Réglages → 🌐 Bibliothèque</b> : écris <b>Ton nom</b> (il accompagne tes suggestions). <b>＋ Créer</b> : nom, église, langue, style → <b>OK</b> : elle est créée et tu y es connecté tout de suite. Aucun compte à créer.</li>
+          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description. <b>🗑 Supprimer</b> (dans ✎ Fiche, 2 clics) : seulement pour celui qui l'a créée. <b>🔑</b> copie ta <b>clé de propriétaire</b> : garde-la en lieu sûr (sur un autre ordinateur, tape-la dans 🌐 Explorer → ＋ Code pour retrouver tes droits).</li>
+          <li>Pas propriétaire mais tu as trouvé une erreur ? Corrige le chant dans ta setlist, puis dans la feuille MD <b>↥ Biblio → ↗ Proposer au propriétaire</b> : il la reçoit tout de suite dans son 📬.</li>
         </ul>`],
       ['Les réglages', `
         <ul>

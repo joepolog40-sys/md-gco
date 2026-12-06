@@ -1,0 +1,56 @@
+name: Serveur des bibliothèques (Cloudflare)
+# Met en ligne server/worker.js sur Cloudflare Workers, avec la base D1 « md-bibliotheques ».
+# Secrets du dépôt nécessaires (Settings → Secrets and variables → Actions) : CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Le jeton n'apparaît jamais dans le dépôt ni dans les journaux.
+# Lancement manuel seulement : le serveur est mis en ligne depuis le tableau de bord Cloudflare (pas de secrets dans le dépôt).
+on:
+  workflow_dispatch:
+concurrency:
+  group: serveur
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Secrets présents ?
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID manquants"; exit 1; fi
+      - name: Tests du serveur
+        working-directory: server
+        run: node --test --no-warnings worker.test.mjs
+      - name: Base D1 (créée si besoin) et configuration
+        working-directory: server
+        run: |
+          npm i -g wrangler@4 >/dev/null 2>&1
+          ID=$(wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const L=JSON.parse(s);const d=L.find(x=>x.name==="md-bibliotheques");console.log(d?d.uuid:"")})')
+          if [ -z "$ID" ]; then wrangler d1 create md-bibliotheques >/dev/null; ID=$(wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{console.log(JSON.parse(s).find(x=>x.name==="md-bibliotheques").uuid)})'); fi
+          cat > wrangler.toml <<EOF
+          name = "md-bibliotheques"
+          main = "worker.js"
+          compatibility_date = "2026-11-01"
+          workers_dev = true
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "md-bibliotheques"
+          database_id = "$ID"
+          EOF
+          wrangler d1 execute md-bibliotheques --remote --file schema.sql --yes
+      - name: Mise en ligne
+        working-directory: server
+        run: |
+          wrangler deploy 2>&1 | tee /tmp/deploy.txt
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/deploy.txt | head -1)
+          echo "Adresse : $URL"
+          curl -s "$URL/api" ; echo
+          echo "$URL" > /tmp/url.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adresse-serveur
+          path: /tmp/url.txt

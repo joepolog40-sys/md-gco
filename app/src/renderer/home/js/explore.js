@@ -19,7 +19,7 @@ export async function renderExplore() {
     const L = X.libs.filter(l => !q || norm(l.name + ' ' + fiche(l) + ' ' + (l.owners || []).join(' ')).includes(q));
     cnt.innerHTML = `${L.length} bibliothèque${L.length > 1 ? 's' : ''} <button class="ghost xback" id="xCode">＋ Code</button>`;
     $('#xCode').onclick = () => { const c = $('#xCode'); c.outerHTML = '<input id="xCodeIn" class="xcode" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" spellcheck="false">'; const i = $('#xCodeIn'); i.focus();
-      i.onkeydown = async ev => { if (ev.key === 'Escape') { renderExplore(); return; } if (ev.key !== 'Enter') return; const r = await API.libsAddCode(i.value); if (!r.ok) { i.classList.add('bad'); toast('Code inconnu'); return; } await loadIndex(true); toast('🔗 ' + r.name); openLib(r.id); }; };
+      i.onkeydown = async ev => { if (ev.key === 'Escape') { renderExplore(); return; } if (ev.key !== 'Enter') return; const r = await API.libsAddCode(i.value); if (!r.ok) { i.classList.add('bad'); toast(r.error || 'Code inconnu'); return; } await loadIndex(true); toast('🔗 ' + r.name); openLib(r.id); }; };
     list.innerHTML = L.map(l => `<button class="libcard xlib${l.id === mine() ? ' mine' : ''}" data-xlib="${esc(l.id)}"><b>${esc(l.name)}${l.id === mine() ? ' <span class="conn">●</span>' : ''}</b><span>${esc(fiche(l))}</span><span>${l.count || 0} chants · ${(l.owners || []).map(o => '@' + esc(o)).join(' ')}</span></button>`).join('')
       + (X.mes ? `<button class="libcard xlib" data-xlib="_mes"><b>📦 Mes anciens chants</b><span>${X.mes} chants</span></button>` : '') || '<p class="empty">—</p>';
     list.querySelectorAll('[data-xlib]').forEach(b => b.onclick = () => openLib(b.dataset.xlib));
@@ -73,19 +73,19 @@ function renderPreview() {
 // ---------- 🔗 accès par personne (propriétaire de la bibliothèque connectée) ----------
 function accessBox(l) {
   const A = l.access || [];
-  return `<div class="xacc">${A.map(a => `<div class="xa"><span>👤 ${esc(a.n)}</span><code>${a.code ? esc(a.code) : '••••-••••'}</code>${a.wait ? '<span class="muted">⏳</span>' : ''}
+  return `<div class="xacc">${A.map(a => `<div class="xa"><span>${a.role === 'owner' ? '👑' : '👤'} ${esc(a.n)}</span><code>${a.code ? esc(a.code) : '••••-••••'}</code>${a.wait ? '<span class="muted">⏳</span>' : ''}
       ${a.code ? `<button class="ghost" data-acopy="${esc(a.code)}" title="Copier">📋</button>` : ''}<button class="ghost" data-adel="${esc(a.h)}" title="Retirer l'accès">🗑</button></div>`).join('')}
     ${l.legacy ? `<div class="xa"><span>👥 Connectés avant</span><code></code><button class="ghost" data-alegacy="1" title="Retirer l'accès">🗑</button></div>` : ''}
-    <div class="xa add"><input id="xAccName" placeholder="Nom" maxlength="40"><button id="xAccAdd">＋</button></div></div>`;
+    <div class="xa add"><input id="xAccName" placeholder="Nom" maxlength="40"><button id="xAccAdd" title="Lecteur">＋ 👤</button><button id="xAccOwn" title="Co-propriétaire : peut aussi modifier et publier">＋ 👑</button></div></div>`;
 }
 function bindAccess(l) {
   const arm = (b, fn) => { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '?'; setTimeout(() => { if (b.isConnected) { b.classList.remove('arm'); b.textContent = '🗑'; } }, 3000); return; } fn(); };
   const after = async (r, msg) => { if (!r || !r.ok) return; toast(msg); await loadIndex(true); renderPreview(); };
-  const add = async () => { const i = $('#xAccName'); if (!i || !i.value.trim()) { i && i.focus(); return; } const r = await API.libsAccess('add', i.value); after(r, `🔗 ${r.code} copié · GitHub s'ouvre : clique « Create »`); };
-  if ($('#xAccAdd')) { $('#xAccAdd').onclick = add; $('#xAccName').onkeydown = e => { if (e.key === 'Enter') add(); }; }
+  const add = async role => { const i = $('#xAccName'); if (!i || !i.value.trim()) { i && i.focus(); return; } const r = await API.libsAccess('add', i.value, role); if (!r.ok) { toast(r.error || '?'); return; } after(r, `🔗 ${r.code} copié`); };
+  if ($('#xAccAdd')) { $('#xAccAdd').onclick = () => add('reader'); $('#xAccOwn').onclick = () => add('owner'); $('#xAccName').onkeydown = e => { if (e.key === 'Enter') add('reader'); }; }
   document.querySelectorAll('[data-acopy]').forEach(b => b.onclick = async () => { await API.libsCopy(b.dataset.acopy); toast('📋 ' + b.dataset.acopy); });
-  document.querySelectorAll('[data-adel]').forEach(b => b.onclick = () => arm(b, async () => after(await API.libsAccess('del', b.dataset.adel), '🗑 GitHub s\'ouvre : clique « Create »')));
-  document.querySelectorAll('[data-alegacy]').forEach(b => b.onclick = () => arm(b, async () => after(await API.libsAccess('legacy'), '🗑 GitHub s\'ouvre : clique « Create »')));
+  document.querySelectorAll('[data-adel]').forEach(b => b.onclick = () => arm(b, async () => after(await API.libsAccess('del', b.dataset.adel), '🗑 Accès retiré')));
+  document.querySelectorAll('[data-alegacy]').forEach(b => b.onclick = () => arm(b, async () => after(await API.libsAccess('legacy'), '🗑 Accès retiré')));
 }
 
 // ---------- 📬 suggestions reçues (propriétaire) ----------
@@ -95,13 +95,13 @@ export function renderSugs() {
   el.innerHTML = `<div class="sethead"><h2>📬 ${L.length}</h2></div>` + (L.map((g, i) => {
     const cur = ctx.lib.songs.find(s => s.id === g.song.id);
     return `<div class="xsug"><div class="xvh"><b>${esc(g.song.title)}</b><span class="muted">@${esc(g.login || '?')} · ${esc(String(g.at || '').slice(0, 10))}</span>
-      <button class="primary" data-sacc="${i}">✓ Accepter</button><button data-sopen="${g.n}">↗</button></div>
+      <button class="primary" data-sacc="${i}">✓ Accepter</button><button data-sref="${i}" title="Refuser">✕</button></div>
       ${g.note ? `<p>${esc(g.note)}</p>` : ''}${cur ? `<div class="muted small">avant</div>${strip(cur.sections)}<div class="muted small">après</div>` : ''}${strip(g.song.sections)}</div>`;
   }).join('') || '<p class="empty">—</p>');
   el.querySelectorAll('[data-sacc]').forEach(b => b.onclick = async () => {
     b.disabled = true; const g = L[+b.dataset.sacc]; const r = await API.libsAccept(JSON.parse(JSON.stringify(g)));
     if (!r.ok) { toast(r.error || '?'); b.disabled = false; return; }
-    reloadLib(); X.sugs = L.filter(x => x !== g); toast(r.mode === 'token' ? '✓ Publié' : '🌐 GitHub s\'ouvre : clique « Create »'); renderSugs(); document.dispatchEvent(new Event('md:sugs'));
+    reloadLib(); X.sugs = L.filter(x => x !== g); toast('✓ Publié'); renderSugs(); document.dispatchEvent(new Event('md:sugs'));
   });
-  el.querySelectorAll('[data-sopen]').forEach(b => b.onclick = () => API.libsOpenIssue(+b.dataset.sopen));
+  el.querySelectorAll('[data-sref]').forEach(b => b.onclick = async () => { const g = L[+b.dataset.sref]; const r = await API.libsRefuse(g.n); if (!r.ok) { toast(r.error || '?'); return; } X.sugs = L.filter(x => x !== g); toast('✕ Refusée'); renderSugs(); document.dispatchEvent(new Event('md:sugs')); });
 }

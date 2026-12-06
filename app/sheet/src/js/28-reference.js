@@ -25,7 +25,7 @@ async function refGo(pub){const m=document.getElementById('refm');const si=+m.da
  if(r&&r.libId&&s.libId!==r.libId){s.libId=r.libId;commit()}
  m.hidden=true;
  if(!r||!r.ok){toast('⚠ '+((r&&r.error)||'Échec')+(r&&r.libId?' (bibliothèque quand même mise à jour)':''));return}
- toast(r.tokenBad?'🌐 GitHub s\'ouvre : clique « Create » et c\'est publié.'+(r.cleared?' (Ancien jeton GitHub refusé : il a été retiré, ce message ne reviendra plus.)':''):r.mode==='suggest'?'🌐 GitHub s\'ouvre : clique « Create »':r.mode==='web'?'🌐 GitHub s\'ouvre : clique « Create » et c\'est publié pour tout le monde (1 à 2 min)':r.mode==='token'?'✓ « '+s.title+' » est la nouvelle référence pour tout le monde':'✓ Bibliothèque mise à jour')}
+ toast(r.tokenBad?'🌐 GitHub s\'ouvre : clique « Create » et c\'est publié.'+(r.cleared?' (Ancien jeton GitHub refusé : il a été retiré, ce message ne reviendra plus.)':''):r.mode==='sent'?'↗ Envoyé au propriétaire':r.mode==='token'?'✓ Publié':r.mode==='web'?'🌐 GitHub s\'ouvre : clique « Create » et c\'est publié pour tout le monde (1 à 2 min)':r.mode==='token'?'✓ « '+s.title+' » est la nouvelle référence pour tout le monde':'✓ Bibliothèque mise à jour')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toref]');if(b){refOpen(+b.dataset.toref);return}
  const g=e.target.closest('[data-refgo]');if(g){refGo(g.dataset.refgo==='1');return}
  if(e.target.closest('[data-refx]')||e.target.id==='refm'){document.getElementById('refm').hidden=true}});

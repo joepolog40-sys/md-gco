@@ -3,6 +3,12 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.18.0
+- ✨ **Plus de GitHub pour les bibliothèques** : elles sont sur le serveur MD. Créer, publier, partager, retirer un accès, proposer et accepter une correction : tout se fait dans l'app, tout de suite, sans compte ni page qui s'ouvre.
+- ✨ **Vraiment privé** : seuls ceux qui ont un code (ou une clé de propriétaire) peuvent lire une bibliothèque.
+- ✨ **Co-propriétaires** par code (＋ 👑), **🔑 clé de propriétaire** à garder (Réglages → 🌐), et **Ton nom** pour signer tes suggestions.
+- 🔧 Jo : bouton « ↩︎ GitHub » (une seule fois) pour récupérer tes bibliothèques sur le serveur.
+
 ## 1.17.0
 - ✨ **Accès par personne** : dans 🌐 Explorer → ta bibliothèque, ajoute un nom → un code pour cette personne (copié). 🗑 retire l'accès à une seule personne, sans toucher aux autres. « 👥 Connectés avant » : ceux qui étaient connectés avant le partage.
 
