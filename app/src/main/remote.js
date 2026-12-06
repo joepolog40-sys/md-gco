@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const C = require('./config');
 const { publishSong } = require('./library');
-const { INDEX_PATH, GCO, seedIndex, readReq } = require('./libs');
+const { INDEX_PATH, GCO, seedIndex, readReq, cleanSong } = require('./libs');
 
 const HDR = { 'User-Agent': 'MD-app', 'X-GitHub-Api-Version': '2022-11-28' };
 
@@ -70,6 +70,32 @@ class RemoteLibrary {
       if (!lib || !Array.isArray(lib.songs)) return { error: 'bibliothèque illisible' };
       return { lib };
     } catch (e) { return { error: 'pas de connexion (' + e.message + ')' }; }
+  }
+
+  /** Publie un lot (chants + retraits) directement avec le jeton. Réessaie une fois en cas de conflit. */
+  async publishBatch(batch, libPath) {
+    const tok = this.token(); if (!tok) return { error: 'aucun jeton', auth: true };
+    const url = `${C.LIB_API}/repos/${C.LIB_REPO}/contents/${libPath}`;
+    const auth = Object.assign({ Authorization: 'Bearer ' + tok }, HDR);
+    for (let essai = 0; essai < 2; essai++) {
+      try {
+        const g = await this.fetch(`${url}?ref=${C.LIB_BRANCH}`, { headers: Object.assign({ Accept: 'application/vnd.github+json' }, auth) });
+        if (g.status === 401 || g.status === 403) { this.clearToken(); return { error: 'jeton refusé (' + g.status + ')', auth: true, cleared: true }; }
+        if (!g.ok) return { error: 'GitHub a répondu ' + g.status };
+        const meta = await g.json(); const lib = JSON.parse(Buffer.from(meta.content || '', 'base64').toString('utf8') || '{"songs":[]}');
+        const rev = Date.now();
+        for (const s of batch.songs || []) { const c = cleanSong(s, rev); const at = lib.songs.findIndex(x => x.id === c.id); if (at < 0) lib.songs.push(c); else lib.songs[at] = c; }
+        const D = batch.del || []; if (D.length) { lib.songs = lib.songs.filter(x => !D.includes(x.id)); lib.removed = [...new Set([...(lib.removed || []), ...D])]; }
+        lib.version = (lib.version || 1) + 1;
+        const body = { message: `Bibliothèque : ${(batch.songs || []).length} chant(s) publié(s) depuis l'app MD`, content: Buffer.from(JSON.stringify(lib, null, 1)).toString('base64'), sha: meta.sha, branch: C.LIB_BRANCH };
+        const p = await this.fetch(url, { method: 'PUT', headers: Object.assign({ Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, auth), body: JSON.stringify(body) });
+        if (p.status === 409 && essai === 0) continue;
+        if (p.status === 401 || p.status === 403 || p.status === 404) { this.clearToken(); return { error: 'publication refusée par GitHub (' + p.status + ')', auth: true, cleared: true }; }
+        if (!p.ok) return { error: 'GitHub a répondu ' + p.status };
+        return { ok: true, rev, version: lib.version };
+      } catch (e) { return { error: 'pas de connexion (' + e.message + ')' }; }
+    }
+    return { error: 'conflit de publication, réessaie' };
   }
 
   /** Publie un chant comme nouvelle référence. Réessaie une fois si quelqu'un a publié en même temps. */

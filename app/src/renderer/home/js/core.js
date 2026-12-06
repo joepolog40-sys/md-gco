@@ -30,21 +30,27 @@ export const ctx = {
 if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = [];
 export const saveLib = () => API.saveLib(ctx.lib);
 /** 🌐 bibliothèques en ligne : mon compte GitHub et MA bibliothèque en ligne (Réglages). */
-ctx.libCfg = { github: '', mine: '' };
+ctx.libCfg = { github: '', conn: '', connName: '', canEdit: false };
 export async function loadLibCfg() {
-  try { ctx.libCfg = await API.libsCfg(); } catch (e) { /* hors app */ }
   // 1.14 : l'ancien « mode admin » (publier dans la bibliothèque partagée) = Jo, propriétaire de GCO
-  try { if (!ctx.libCfg.github && JSON.parse(localStorage.getItem('md29:admin') || 'false') === true) { ctx.libCfg = await API.libsSetCfg({ github: 'joepolog40-sys', mine: 'gco' }); localStorage.removeItem('md29:admin'); } } catch (e) { /* rien */ } try { localStorage.setItem('md29:online', JSON.stringify(!!ctx.libCfg.mine)); } catch (e) { /* rien */ } return ctx.libCfg; }
-/** J'ai une bibliothèque en ligne : je peux y publier mes chants. */
-export const isAdmin = () => !!(ctx.libCfg && ctx.libCfg.mine);
+  try { if (JSON.parse(localStorage.getItem('md29:admin') || 'false') === true) { await API.libsSetCfg({ github: 'joepolog40-sys', mine: 'gco' }); localStorage.removeItem('md29:admin'); } } catch (e) { /* rien */ }
+  try { ctx.libCfg = await API.libsCfg(); } catch (e) { /* hors app */ } try { localStorage.setItem('md29:online', JSON.stringify(!!ctx.libCfg.canEdit)); } catch (e) { /* rien */ } return ctx.libCfg; }
+/** J'ai le droit de modifier la bibliothèque connectée (propriétaire ou co-propriétaire). */
+export const isAdmin = () => !!(ctx.libCfg && ctx.libCfg.canEdit);
+export const canEdit = isAdmin;
+/** Nombre de modifications en attente de publication. */
+export const pendingCount = () => ctx.lib.songs.filter(s => s.edited).length + (ctx.lib.pendingDel || []).length;
 /** Recharge la bibliothèque depuis le disque (après une mise à jour venue de GitHub). */
 export const reloadLib = () => { const id = ctx.song && ctx.song.id; ctx.lib = API.lib(); if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = []; ctx.song = id ? ctx.lib.songs.find(s => s.id === id) || null : null; };
 /** ☁️ Publie un chant de ma bibliothèque dans MA bibliothèque en ligne. */
 export async function publishRef(song) {
   await API.saveLib(ctx.lib);
   const r = await API.publishWeb(JSON.parse(JSON.stringify(song)));
+  return pubDone(r);
+}
+export function pubDone(r) {
   if (!r || !r.ok) { toast('Publication impossible : ' + ((r && r.error) || '?')); return false; }
-  reloadLib(); toast(r.mode === 'token' ? '✓ Publié' : '🌐 GitHub s\'ouvre : clique « Create »'); return true;
+  reloadLib(); toast(r.mode === 'token' ? '✓ Publié' : r.mode === 'none' ? '✓ Rien à publier' : r.tabs > 1 ? `🌐 GitHub s'ouvre ${r.tabs} fois : clique « Create » à chaque fois` : '🌐 GitHub s\'ouvre : clique « Create »'); return true;
 }
 export function libFilter(q) { const n = norm(q).trim(); const L = ctx.lib.songs.slice().sort((a, b) => norm(a.title).localeCompare(norm(b.title))); if (!n) return L; return L.filter(s => norm(s.title + ' ' + (s.orig || '') + ' ' + (s.key || '') + ' ' + (s.tags || []).join(' ')).includes(n)); }
 

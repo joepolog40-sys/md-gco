@@ -198,3 +198,10 @@ body:not(.aide) .aide{display:none!important}
 .xsec code{font-size:14px;color:var(--ink)}.xsec span{color:var(--mute);font-size:12px}
 .xfiche{max-width:560px;margin:50px auto;text-align:center}
 .refst{margin:8px 0 6px;line-height:1.9}
+
+/* bibliothèque connectée en lecture seule (1.15) */
+body.libro #songDetail input:disabled,body.libro #songDetail select:disabled,body.libro #songDetail textarea:disabled{opacity:1;color:var(--ink);background:transparent;border-color:transparent;cursor:default}
+body.libro #gArc{pointer-events:none}
+.libcard .conn{color:#4cc38a}
+body.libro #songDetail ::placeholder{color:transparent}
+body.libro #songDetail select:disabled{appearance:none;-webkit-appearance:none;padding-right:4px}

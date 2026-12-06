@@ -5,7 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { rid, readJSON, writeJSON } = require('./fsx');
 const { summarize, bySetlistDate } = require('./library');
-const { mergeSource, importSong, migrateLegacy, srcOf, GCO } = require('./libs');
+const { mergeSource, importSong, migrateLegacy, srcOf, GCO, syncConnected, importPending } = require('./libs');
 const C = require('./config');
 
 class Store {
@@ -59,6 +59,62 @@ class Store {
 
   // ---- bibliothèques en ligne : réglages, copies locales (références), fusion ----
   libCfg() { return Object.assign({ github: '', mine: '' }, readJSON(path.join(this.dir, 'bibliotheques.json'), {})); }
+  /**
+   * 1.15 : choisir la bibliothèque connectée la première fois (conn absent) :
+   * ma bibliothèque en ligne si j'en ai une, sinon GCO si mes chants en viennent, sinon aucune (on choisira).
+   * Lecteur : mes chants perso / modifiés sont mis de côté dans « mes-chants.json » (rien n'est perdu).
+   * Propriétaire : ils deviennent des modifications en attente de publication.
+   */
+  ensureConn() {
+    const cfg = this.libCfg(); if (cfg.conn !== undefined) return cfg;
+    const lib = this.getLibrary();
+    const fromGco = lib.songs.filter(s => srcOf(s) && srcOf(s).lib === GCO.id).length;
+    const conn = cfg.mine || (fromGco ? GCO.id : '');
+    const own = !!cfg.mine && cfg.mine === conn;
+    const ref = conn ? this.getRef(conn) : null; const refIds = new Set(((ref && ref.songs) || []).map(s => s.id));
+    const mine = lib.songs.filter(s => s.edited || !refIds.has(s.id));
+    if (own) { lib.songs.forEach(s => { if (!refIds.has(s.id)) { s.edited = true; s.isNew = true; } else if (s.edited && s.baseRev === undefined) s.baseRev = (this.getRef(conn).songs.find(x => x.id === s.id) || {}).rev || 0; }); }
+    else if (mine.length) this.keepMine(mine);
+    lib.conn = own ? conn : undefined; lib.connVer = own ? lib.connVer : 0;
+    this.saveLibrary(lib);
+    return this.setLibCfg({ conn });
+  }
+  /** « 📦 Mes anciens chants » : chants mis de côté en changeant de bibliothèque. */
+  getMine() { return readJSON(path.join(this.dir, 'mes-chants.json'), { version: 1, songs: [] }); }
+  keepMine(songs) {
+    const m = this.getMine(); const at = new Map(m.songs.map((s, i) => [s.id, i]));
+    for (const s of songs) { const c = JSON.parse(JSON.stringify(s)); for (const k of ['edited', 'isNew', 'baseRev', 'refUpdate']) delete c[k]; if (at.has(c.id)) m.songs[at.get(c.id)] = c; else m.songs.push(c); }
+    m.version = (m.version || 1) + 1; writeJSON(path.join(this.dir, 'mes-chants.json'), m); return m;
+  }
+  /** Se connecter à une bibliothèque : ma copie locale devient cette bibliothèque (sauvegarde avant). */
+  connect(id, remote, carry) {
+    const lib = this.getLibrary(); const cfg = this.libCfg();
+    try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-connexion-' + id + '-' + Date.now() + '.json')); } catch (e) { /* pas bloquant */ }
+    const old = cfg.conn ? this.getRef(cfg.conn) : null; const oldIds = new Set(((old && old.songs) || []).map(s => s.id));
+    const mine = lib.songs.filter(s => s.edited || !oldIds.has(s.id) || s.isNew);
+    if (mine.length) this.keepMine(mine);
+    const tIds = new Set(remote.songs.map(s => s.id));
+    const base = { songs: carry ? mine.filter(s => !tIds.has(s.id)).map(s => Object.assign({}, s, { edited: true, isNew: true })) : [] };
+    this.setRef(id, remote);
+    const r = syncConnected(base, remote, id);
+    writeJSON(this.libFile, r.lib); this.setLibCfg({ conn: id });
+    return { ok: true, kept: mine.length, carried: base.songs.length };
+  }
+  applyConnected(id, remote) {
+    this.setRef(id, remote);
+    const r = syncConnected(this.getLibrary(), remote, id);
+    if (!r.changed) return r;
+    try { fs.copyFileSync(this.libFile, path.join(this.backupDir, 'bibliotheque-avant-' + id + '-v' + remote.version + '.json')); } catch (e) { /* pas bloquant */ }
+    writeJSON(this.libFile, r.lib); return r;
+  }
+  importPending(fromId, fromName, song, verId) { const r = importPending(this.getLibrary(), fromId, fromName, song, verId); if (r.mode !== 'already') writeJSON(this.libFile, r.lib); return r; }
+  /** Après publication : plus en attente. */
+  markPublished(ids, del, rev) {
+    const lib = this.getLibrary(); const S = new Set(ids);
+    lib.songs.forEach(s => { if (S.has(s.id)) { delete s.edited; delete s.isNew; delete s.baseRev; delete s.refUpdate; s.rev = rev; } });
+    lib.pendingDel = (lib.pendingDel || []).filter(id => !(del || []).includes(id));
+    writeJSON(this.libFile, lib); return lib;
+  }
   setLibCfg(c) { const n = Object.assign(this.libCfg(), c || {}); writeJSON(path.join(this.dir, 'bibliotheques.json'), n); return n; }
   refFile(id) { return path.join(this.refDir || path.join(this.dir, 'references'), String(id).replace(/[^a-z0-9_-]/gi, '') + '.json'); }
   getRef(id) { this._refs = this._refs || {}; if (!(id in this._refs)) this._refs[id] = readJSON(this.refFile(id), null); return this._refs[id]; }

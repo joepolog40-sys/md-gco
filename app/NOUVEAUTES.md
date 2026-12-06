@@ -3,6 +3,12 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.15.0
+- ✨ **Toujours connecté à une bibliothèque** (la tienne ou celle d'une autre église), nom en haut de 📚 Bibliothèque. Tes setlists piochent seulement dedans. 🌐 Explorer → 🔌 Me connecter pour en changer.
+- ✨ **Lecture seule sans autorisation** : seuls les propriétaires et co-propriétaires modifient une bibliothèque. Les autres ajustent leur dimanche dans la setlist, et peuvent ↗ Proposer une correction depuis la feuille MD.
+- ✨ **Modifications en attente** (✎ / ＋ À publier) et **☁️ Publier tout** d'un coup. L'import depuis une autre bibliothèque arrive aussi « à publier ».
+- 🔧 Tes anciens chants perso ou modifiés sont gardés dans **📦 Mes anciens chants** (🌐 Explorer).
+
 ## 1.14.2
 - 🐞 Les chants identiques à l'original sont de nouveau ✓ (vert). Depuis la 1.14, le lien vers l'original (🔗) était pris pour une modification et tout passait en ✎.
 

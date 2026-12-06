@@ -66,3 +66,31 @@ test('1.14 : les chants de l\'ancienne bibliothèque partagée suivent GCO ; fus
   st.adoptPublished('p', 'x', 'p', 77); const p = st.getLibrary().songs.find(s => s.id === 'p');
   assert.deepEqual(p.src, { lib: 'x', id: 'p' }); assert.equal(p.rev, 77);
 });
+
+test('1.15 : bibliothèque connectée (premier choix, connexion, attente, publication)', () => {
+  const dir = tmp();
+  fs.writeFileSync(path.join(dir, 'bibliotheque.json'), JSON.stringify({ version: 4, songs: [{ id: 'a', title: 'A', sections: [] }, { id: 'p', title: 'Perso', sections: [] }, { id: 'e', title: 'E', sections: [], edited: true }] }));
+  fs.writeFileSync(path.join(dir, 'reference.json'), JSON.stringify({ version: 4, songs: [{ id: 'a', title: 'A', sections: [] }, { id: 'e', title: 'E', sections: [] }] }));
+  // lecteur : connecté à GCO, chants perso / modifiés mis de côté
+  let st = new Store(dir).init(); let c = st.ensureConn();
+  assert.equal(c.conn, 'gco'); assert.deepEqual(st.getMine().songs.map(s => s.id).sort(), ['e', 'p']);
+  const r = st.applyConnected('gco', { version: 5, songs: [{ id: 'a', title: 'A', sections: [] }, { id: 'e', title: 'E', sections: [] }] });
+  assert.deepEqual(st.getLibrary().songs.map(s => s.id).sort(), ['a', 'e']); assert.equal(r.removed, 1);
+  // se connecter à une autre bibliothèque
+  const k = st.connect('x', { version: 2, songs: [{ id: 'z', title: 'Z', sections: [] }] }, false);
+  assert.ok(k.ok); assert.deepEqual(st.getLibrary().songs.map(s => s.id), ['z']); assert.equal(st.libCfg().conn, 'x');
+  // propriétaire : import en attente puis publication
+  const im = st.importPending('_mes', 'Mes anciens chants', st.getMine().songs[0]);
+  assert.equal(im.mode, 'new'); assert.ok(st.getLibrary().songs.find(s => s.id === im.song.id).edited);
+  st.markPublished([im.song.id], [], 99); const p = st.getLibrary().songs.find(s => s.id === im.song.id);
+  assert.equal(p.edited, undefined); assert.equal(p.rev, 99);
+  // propriétaire dès le départ : ses chants perso deviennent « à publier »
+  const dir2 = tmp();
+  fs.writeFileSync(path.join(dir2, 'bibliotheque.json'), JSON.stringify({ songs: [{ id: 'a', title: 'A', sections: [] }, { id: 'p', title: 'P', sections: [] }] }));
+  fs.writeFileSync(path.join(dir2, 'reference.json'), JSON.stringify({ version: 4, songs: [{ id: 'a', title: 'A', sections: [] }] }));
+  fs.writeFileSync(path.join(dir2, 'bibliotheques.json'), JSON.stringify({ github: 'joepolog40-sys', mine: 'gco' }));
+  st = new Store(dir2).init(); c = st.ensureConn();
+  assert.equal(c.conn, 'gco'); const lib = st.getLibrary();
+  assert.ok(lib.songs.find(s => s.id === 'p').isNew); assert.ok(!lib.songs.find(s => s.id === 'a').edited);
+  assert.equal(st.getMine().songs.length, 0);
+});

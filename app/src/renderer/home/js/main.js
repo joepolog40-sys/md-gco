@@ -16,6 +16,10 @@ export function setTab(t) {
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 // explications cachées (Jo, 06.12.2026) : tout est dans le tutoriel
 try { localStorage.removeItem('md29:aide'); } catch (e) { /* rien */ }
-Promise.all([loadSets(), loadLibCfg()]).then(() => setTab(ctx.tab));
+Promise.all([loadSets(), loadLibCfg()]).then(() => {
+  // pas encore de bibliothèque connectée : on la choisit dans 🌐 Explorer
+  if (!ctx.libCfg.conn) { ctx.lm = 'web'; setTab('lib'); } else setTab(ctx.tab);
+  if (ctx.libCfg.conn) API.syncLib().then(r => { if (r && r.changed) { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); } }).catch(() => {});
+});
 API.onLibChanged(r => { reloadLib(); if (ctx.tab === 'lib') renderLib(); refreshStatus(); toast(libMsg(r)); });
 

@@ -16,94 +16,117 @@ function registerIpc({ store, windows, updater, remote }) {
   ipcMain.on('lib:get', e => { e.returnValue = store.getLibrary(); });
   ipcMain.handle('lib:save', (e, lib) => store.saveLibrary(lib));
   ipcMain.handle('lib:sync', () => syncLibrary({ store, remote }));
-  // ☁️ publier un chant de MA bibliothèque dans MA bibliothèque en ligne (demande GitHub préremplie, ou jeton)
-  const publishMine = async (c, closes) => {
-    const cfg = store.libCfg(); if (!cfg.mine) return { ok: false, error: 'pas de bibliothèque en ligne (Réglages → 🌐)' };
-    const idx = await indexCached(); const e = L.findLib(idx, cfg.mine); if (!e) return { ok: false, error: 'bibliothèque en ligne introuvable' };
-    const r0 = L.srcOf(c); const pubId = r0 && r0.lib === cfg.mine ? r0.id : c.id; const rev = Date.now();
-    const pub = Object.assign(L.cleanSong(c, rev), { id: pubId });
-    if (remote.hasToken() && !closes) {
-      const r = await remote.publish(pub, e.path);
-      if (r.ok) { store.adoptPublished(c.id, cfg.mine, pubId, r.song.rev); return { ok: true, mode: 'token' }; }
-      if (!r.auth) return { ok: false, error: r.error };
-    }
-    shell.openExternal(L.reqLink(C.LIB_REPO, `${e.name} : publier « ${pub.title} »`, { t: 'song', lib: cfg.mine, song: pub, closes: closes || undefined }));
-    store.adoptPublished(c.id, cfg.mine, pubId, rev); return { ok: true, mode: 'web' };
-  };
-  ipcMain.handle('lib:publishWeb', (e, song) => publishMine(song));
-
-  // 🌐 bibliothèques en ligne
+  // 🌐 bibliothèques en ligne (1.15 : on est toujours connecté à UNE bibliothèque)
   let idxCache = null, idxAt = 0; const libCache = new Map();
   const indexCached = async (force) => {
     if (!force && idxCache && Date.now() - idxAt < 120000) return idxCache;
     const g = await remote.getIndex(); if (g.index) { idxCache = g.index; idxAt = Date.now(); store.setRef('_index', Object.assign({ songs: [] }, g.index)); }
     return idxCache || store.getRef('_index') || L.seedIndex({ songs: [] });
   };
-  const libCached = async id => {
-    const c = libCache.get(id); if (c && Date.now() - c.at < 300000) return c.lib;
+  const libCached = async (id, force) => {
+    if (id === '_mes') return store.getMine();
+    const c = libCache.get(id); if (!force && c && Date.now() - c.at < 300000) return c.lib;
     const e = L.findLib(await indexCached(), id); if (!e) return null;
     const g = await remote.getLib(e); if (g.lib) { libCache.set(id, { at: Date.now(), lib: g.lib }); return g.lib; }
     return store.getRef(id);
   };
-  ipcMain.handle('libs:cfg', () => store.libCfg());
-  ipcMain.handle('libs:setCfg', (e, c) => store.setLibCfg({ github: L.cleanLogin(c && c.github), mine: String((c && c.mine) || '') }));
-  ipcMain.handle('libs:index', async (e, force) => { const idx = await indexCached(force); return { libs: idx.libs || [], offline: !idxCache }; });
+  /** Ma situation : compte, bibliothèque connectée, droit de la modifier. */
+  const status = async () => {
+    let cfg = store.libCfg();
+    if (cfg.conn === undefined) {
+      // première fois : avoir la copie de la future bibliothèque connectée avant de trier mes chants
+      const lib = store.getLibrary(); const cand = cfg.mine || (lib.songs.some(x => L.srcOf(x) && L.srcOf(x).lib === L.GCO.id) ? L.GCO.id : '');
+      if (cand && !store.getRef(cand)) { const r = await libCached(cand); if (!r) return { github: cfg.github, conn: undefined, canEdit: false, offline: true }; store.setRef(cand, r); }
+      cfg = store.ensureConn();
+    }
+    const idx = await indexCached(); const e = cfg.conn ? L.findLib(idx, cfg.conn) : null;
+    return { github: cfg.github || '', conn: cfg.conn || '', connName: e ? e.name : cfg.conn || '', canEdit: !!(e && cfg.github && L.isOwner(e, cfg.github)), owners: e ? e.owners : [] };
+  };
+  const pubLinks = (e, batches) => { batches.forEach((b, i) => shell.openExternal(L.reqLink(C.LIB_REPO, `${e.name} : publier ${b.songs.length} chant(s)${batches.length > 1 ? ` (${i + 1}/${batches.length})` : ''}`, b))); };
+  /** ☁️ Publier (tout, ou une liste de chants) dans la bibliothèque connectée. */
+  const publish = async (onlyIds, closes) => {
+    const st = await status(); if (!st.canEdit) return { ok: false, error: 'pas autorisé à modifier cette bibliothèque' };
+    const e = L.findLib(await indexCached(), st.conn); const P = L.pendingOf(store.getLibrary());
+    const songs = onlyIds ? P.songs.filter(x => onlyIds.includes(x.id)) : P.songs; const del = onlyIds ? [] : P.del;
+    if (!songs.length && !del.length) return { ok: true, mode: 'none', n: 0 };
+    const rev = Date.now();
+    if (remote.hasToken() && !closes) {
+      const r = await remote.publishBatch({ songs, del }, e.path);
+      if (r.ok) { store.markPublished(songs.map(x => x.id), del, r.rev); return { ok: true, mode: 'token', n: songs.length + del.length }; }
+      if (!r.auth) return { ok: false, error: r.error };
+    }
+    const B = L.packBatches(st.conn, songs, del, 7000, rev); if (closes && B.length) B[B.length - 1].closes = closes;
+    pubLinks(e, B); store.markPublished(songs.map(x => x.id), del, rev);
+    return { ok: true, mode: 'web', n: songs.length + del.length, tabs: B.length };
+  };
+  ipcMain.handle('lib:publishWeb', async (e, song) => { const lib = store.getLibrary(); const i = lib.songs.findIndex(x => x.id === song.id); if (i >= 0 && !lib.songs[i].edited) { lib.songs[i].edited = true; store.saveLibrary(lib); } return publish([song.id]); });
+  ipcMain.handle('libs:publishAll', () => publish(null));
+  ipcMain.handle('libs:cfg', () => status());
+  ipcMain.handle('libs:setCfg', async (e, c) => { const n = {}; if (c && 'github' in c) n.github = L.cleanLogin(c.github); if (c && 'mine' in c) n.mine = String(c.mine || ''); if (c && 'conn' in c) n.conn = String(c.conn || ''); store.setLibCfg(n); return status(); });
+  ipcMain.handle('libs:index', async (e, force) => { const idx = await indexCached(force); const m = store.getMine(); return { libs: idx.libs || [], offline: !idxCache, mes: m.songs.length }; });
   ipcMain.handle('libs:open', async (e, id) => { const lib = await libCached(id); return lib ? { songs: lib.songs, version: lib.version } : { error: 'bibliothèque indisponible (connexion ?)' }; });
+  ipcMain.handle('libs:connect', async (e, id, carry) => {
+    const lib = await libCached(id, true); if (!lib) return { ok: false, error: 'bibliothèque indisponible (connexion ?)' };
+    const r = store.connect(id, lib, !!carry); return Object.assign(r, await status());
+  });
   ipcMain.handle('libs:import', async (e, id, songId, verId) => {
+    const st = await status(); if (!st.canEdit) return { ok: false, error: 'connecte-toi à une bibliothèque que tu peux modifier' };
     const lib = await libCached(id); const s = lib && lib.songs.find(x => x.id === songId); if (!s) return { ok: false, error: 'chant introuvable' };
-    const ent = L.findLib(await indexCached(), id) || { name: id };
-    store.setRef(id, lib); const r = store.importSong(id, ent.name, s, verId || null);
+    const ent = id === '_mes' ? { name: 'Mes anciens chants' } : L.findLib(await indexCached(), id) || { name: id };
+    const r = store.importPending(id, ent.name, s, verId || null);
     return { ok: true, mode: r.mode, id: r.song.id };
   });
   ipcMain.handle('libs:new', (e, fiche) => { shell.openExternal(L.reqLink(C.LIB_REPO, 'Nouvelle bibliothèque : ' + String((fiche && fiche.name) || ''), { t: 'new', fiche: L.cleanFiche(fiche) })); return { ok: true }; });
-  ipcMain.handle('libs:edit', (e, fiche, owners) => {
-    const cfg = store.libCfg(); if (!cfg.mine) return { ok: false };
-    shell.openExternal(L.reqLink(C.LIB_REPO, 'Fiche de bibliothèque : ' + cfg.mine, { t: 'edit', lib: cfg.mine, fiche: L.cleanFiche(fiche), owners: (owners || []).map(L.cleanLogin).filter(Boolean) })); return { ok: true };
+  ipcMain.handle('libs:edit', async (e, fiche, owners) => {
+    const st = await status(); if (!st.canEdit) return { ok: false };
+    shell.openExternal(L.reqLink(C.LIB_REPO, 'Fiche de bibliothèque : ' + st.connName, { t: 'edit', lib: st.conn, fiche: L.cleanFiche(fiche), owners: (owners || []).map(L.cleanLogin).filter(Boolean) })); return { ok: true };
   });
-  ipcMain.handle('libs:suggest', async (e, song, note) => {
-    const r = L.srcOf(song); if (!r) return { ok: false, error: 'chant perso : rien à proposer' };
-    const ent = L.findLib(await indexCached(), r.lib) || { name: r.lib };
-    shell.openExternal(L.reqLink(C.LIB_REPO, `Suggestion pour ${ent.name} : « ${song.title} »`, { t: 'suggest', lib: r.lib, song: Object.assign(L.cleanSong(song, Date.now()), { id: r.id }), note: String(note || '').slice(0, 500) }));
-    return { ok: true };
-  });
+  const suggest = async (song, note, libId) => {
+    const ent = L.findLib(await indexCached(), libId) || { name: libId };
+    shell.openExternal(L.reqLink(C.LIB_REPO, `Suggestion pour ${ent.name} : « ${song.title} »`, { t: 'suggest', lib: libId, song: L.cleanSong(song, Date.now()), note: String(note || '').slice(0, 500) }));
+    return { ok: true, mode: 'suggest' };
+  };
+  ipcMain.handle('libs:suggest', async (e, song, note) => { const st = await status(); return st.conn ? suggest(song, note, st.conn) : { ok: false, error: 'pas de bibliothèque connectée' }; });
   ipcMain.handle('libs:suggestions', async () => {
-    const cfg = store.libCfg(); if (!cfg.mine) return { list: [] };
+    const st = await status(); if (!st.canEdit) return { list: [] };
     const g = await remote.suggestions(); if (g.error) return g;
-    return { list: g.list.filter(x => x.lib === cfg.mine) };
+    return { list: g.list.filter(x => x.lib === st.conn) };
   });
   ipcMain.handle('libs:accept', async (e, sug) => {
-    // la suggestion remplace mon chant (ou s'ajoute) puis est publiée dans ma bibliothèque en ligne ; l'issue est fermée par l'action
-    const cfg = store.libCfg(); const lib = store.getLibrary();
-    let i = lib.songs.findIndex(s => { const r = L.srcOf(s); return r && r.lib === cfg.mine && r.id === sug.song.id; });
-    const c = Object.assign({}, sug.song, { src: { lib: cfg.mine, id: sug.song.id } });
-    if (i < 0) { c.id = lib.songs.some(s => s.id === c.id) ? c.id + '-' + Date.now().toString(36).slice(-4) : c.id; lib.songs.push(c); i = lib.songs.length - 1; }
-    else { c.id = lib.songs[i].id; lib.songs[i] = c; }
+    // la suggestion remplace mon chant (ou s'ajoute) puis est publiée ; l'issue est fermée par l'action
+    const lib = store.getLibrary(); const c = Object.assign({}, sug.song, { edited: true });
+    const i = lib.songs.findIndex(s => s.id === c.id); if (i < 0) { c.isNew = true; lib.songs.push(c); } else { c.baseRev = lib.songs[i].baseRev; lib.songs[i] = c; }
     store.saveLibrary(lib);
-    return publishMine(lib.songs[i], sug.n);
+    return publish([c.id], sug.n);
   });
   ipcMain.handle('libs:openIssue', (e, n) => { shell.openExternal(`https://github.com/${C.LIB_REPO}/issues/${+n}`); return true; });
   // feuille MD -> bibliothèque : différences avec la référence, puis enregistrement (et publication si admin)
   const findRef = (lib, song) => song && song.libId ? lib.songs.findIndex(x => x.id === song.libId) : -1;
   // identique à la référence partagée, modifié, ou chant perso (songs : chants de la bibliothèque, ou d'une setlist si setlist=true)
-  ipcMain.handle('lib:status', (e, songs, setlist) => {
-    const lib = setlist ? store.getLibrary() : null, byId = lib ? new Map(lib.songs.map(x => [x.id, x])) : null;
-    return (songs || []).map(s => { const own = setlist ? byId.get(s.libId) : s; return refStatus(own ? store.refSongOf(own) : null, s, !!setlist); });
+  ipcMain.handle('lib:status', async (e, songs, setlist) => {
+    const lib = store.getLibrary();
+    if (setlist) { const byId = new Map(lib.songs.map(x => [x.id, x])); return (songs || []).map(s => refStatus(byId.get(s.libId) || null, s, true)); }
+    const ref = lib.conn ? store.getRef(lib.conn) : null; const byRef = new Map(((ref && ref.songs) || []).map(x => [x.id, x]));
+    return (songs || []).map(s => (!s.edited ? { st: 'ref', items: [] } : s.isNew ? { st: 'new', items: [] } : refStatus(byRef.get(s.id) || null, s, false)));
   });
   ipcMain.handle('lib:refDiff', (e, song) => {
     const lib = store.getLibrary(); const i = findRef(lib, song);
     return { exists: i >= 0, title: i >= 0 ? lib.songs[i].title : song.title, edited: i >= 0 && !!lib.songs[i].edited, items: refDiff(i >= 0 ? lib.songs[i] : null, song) };
   });
-  ipcMain.handle('lib:toRef', async (e, song, ids, publish) => {
+  ipcMain.handle('lib:toRef', async (e, song, ids, pub) => {
+    const st = await status();
     const lib = store.getLibrary(); if (!Array.isArray(lib.songs)) lib.songs = [];
     const i = findRef(lib, song);
     const slug = String(song.title || 'chant').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34);
     const libId = i >= 0 ? lib.songs[i].id : 'lib-' + slug + '-' + Date.now().toString(36).slice(-4);
     const c = refApply(i >= 0 ? lib.songs[i] : null, song, ids, libId);
-    if (i >= 0) lib.songs[i] = c; else lib.songs.push(c);
-    lib.deleted = (lib.deleted || []).filter(id => id !== c.id);
+    // pas le droit de modifier la bibliothèque connectée : on propose la version au propriétaire
+    if (!st.canEdit) { if (!st.conn) return { ok: false, error: 'pas de bibliothèque connectée' }; const r = await suggest(c, '', st.conn); return Object.assign({ libId: i >= 0 ? c.id : song.libId }, r); }
+    if (i >= 0) { if (!lib.songs[i].edited) c.baseRev = lib.songs[i].rev || 0; else c.baseRev = lib.songs[i].baseRev; lib.songs[i] = c; } else { c.isNew = true; lib.songs.push(c); }
+    c.edited = true; lib.pendingDel = (lib.pendingDel || []).filter(id => id !== c.id);
     store.saveLibrary(lib);
-    if (!publish) return { ok: true, libId: c.id, mode: 'local' };
-    const r = await publishMine(c);
+    if (!pub) return { ok: true, libId: c.id, mode: 'local' };
+    const r = await publish([c.id]);
     return Object.assign({ libId: c.id }, r);
   });
   // feuille MD : remettre un chant depuis la bibliothèque (chant trouvé par libId, sinon par titre)
@@ -161,24 +184,15 @@ function registerIpc({ store, windows, updater, remote }) {
 }
 
 /** Récupère la bibliothèque partagée et l'applique. @returns {{error?:string, changed?:boolean, added?:number, updated?:number, proposed?:number, version?:number}} */
-/**
- * Met à jour ma bibliothèque depuis les bibliothèques en ligne qu'elle suit : celles d'où viennent mes chants
- * importés, et MA bibliothèque en ligne (ses nouveaux chants sont ajoutés).
- */
+/** Met ma copie locale à jour avec la bibliothèque connectée (rien tant qu'aucune n'est choisie). */
 async function syncLibrary({ store, remote }) {
+  const cfg = store.libCfg(); if (!cfg.conn) return { changed: false, none: true };
   const gi = await remote.getIndex(); if (gi.error) return { error: gi.error };
   store.setRef('_index', Object.assign({ songs: [] }, gi.index));
-  const cfg = store.libCfg(), mine = cfg.mine;
-  const ids = new Set(store.getLibrary().songs.map(s => (L.srcOf(s) || {}).lib).filter(Boolean)); if (mine) ids.add(mine);
-  const tot = { changed: false, added: 0, updated: 0, proposed: 0 }; let err = null;
-  for (const id of ids) {
-    const e = L.findLib(gi.index, id); if (!e) continue;
-    const g = await remote.getLib(e); if (g.error) { err = g.error; continue; }
-    const r = store.applySource(id, g.lib, id === mine);
-    if (r.changed) { tot.changed = true; tot.added += r.added; tot.updated += r.updated; tot.proposed += r.proposed; }
-  }
-  if (err && !tot.changed) return { error: err };
-  return tot;
+  const e = L.findLib(gi.index, cfg.conn); if (!e) return { error: 'bibliothèque connectée introuvable' };
+  const g = await remote.getLib(e); if (g.error) return { error: g.error };
+  const r = store.applyConnected(cfg.conn, g.lib);
+  return { changed: r.changed, added: r.added, updated: r.updated, removed: r.removed, proposed: r.proposed };
 }
 
 module.exports = { registerIpc, syncLibrary };

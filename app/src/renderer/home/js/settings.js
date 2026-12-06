@@ -1,7 +1,7 @@
 // Onglet Réglages : réglages généraux du live (clic, guide, percus, pad, décompte…).
 // Ce sont les mêmes réglages que ceux de la feuille MD (même stockage) : ce qui est réglé ici
 // s'applique à toutes les setlists, et un changement fait pendant le live se retrouve ici.
-import { $, esc, toast, ctx, loadLibCfg } from './core.js';
+import { $, esc, toast, ctx, loadLibCfg, reloadLib } from './core.js';
 
 const KEY = k => 'md29:' + k;
 const read = (k, d) => { try { const v = localStorage.getItem(KEY(k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
@@ -67,7 +67,7 @@ export function renderSettings() {
     </div>
     <div class="scard" id="sOnline"><h3>🌐 Bibliothèque en ligne</h3>
       <label class="srow2"><span>Compte GitHub</span><input id="sGh" placeholder="pseudo" autocomplete="off" spellcheck="false"></label>
-      <label class="srow2"><span>Ma bibliothèque</span><select id="sMine"><option value="">—</option></select></label>
+      <label class="srow2"><span>Connectée à</span><select id="sMine"><option value="">—</option></select></label>
       <div class="actions"><button id="sLibNew">＋ Créer</button><button id="sLibEdit" hidden>✎ Fiche</button></div>
       <div id="sLibForm" hidden>
         <label class="srow2"><span>Nom</span><input id="fName"></label>
@@ -141,19 +141,25 @@ async function initOnline() {
   gh.value = cfg.github || '';
   const fill = () => {
     const me = (gh.value || '').trim().toLowerCase();
-    const mineL = idx.filter(l => me && (l.owners || []).map(o => o.toLowerCase()).includes(me));
-    sel.innerHTML = '<option value="">—</option>' + mineL.map(l => `<option value="${esc(l.id)}"${l.id === ctx.libCfg.mine ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
-    $('#sLibEdit').hidden = !ctx.libCfg.mine;
+    sel.innerHTML = (ctx.libCfg.conn ? '' : '<option value="">—</option>') + idx.map(l => `<option value="${esc(l.id)}"${l.id === ctx.libCfg.conn ? ' selected' : ''}>${esc(l.name)}${me && (l.owners || []).map(o => o.toLowerCase()).includes(me) ? ' ★' : ''}</option>`).join('');
+    $('#sLibEdit').hidden = !ctx.libCfg.canEdit;
   };
-  const save = async () => { await API.libsSetCfg({ github: gh.value, mine: sel.value }); await loadLibCfg(); fill(); };
   try { idx = (await API.libsIndex(true)).libs || []; } catch (e) { idx = []; }
   fill();
-  gh.onchange = async () => { await API.libsSetCfg({ github: gh.value, mine: '' }); await loadLibCfg(); fill(); if (sel.options.length === 2) { sel.selectedIndex = 1; await save(); } };
-  sel.onchange = async () => { await save(); toast(sel.value ? '🌐 ' + sel.options[sel.selectedIndex].text : '—'); };
+  gh.onchange = async () => { await API.libsSetCfg({ github: gh.value }); await loadLibCfg(); fill(); };
+  sel.onchange = async () => {
+    const id = sel.value; if (!id || id === ctx.libCfg.conn) return;
+    const n = ctx.lib.songs.filter(s => s.edited).length;
+    if (n && !sel.dataset.arm) { sel.dataset.arm = id; toast(`${n} ✎ non publié(s) → 📦 · choisis encore pour confirmer`); sel.value = ctx.libCfg.conn; return; }
+    delete sel.dataset.arm; sel.disabled = true;
+    const r = await API.libsConnect(id, false); sel.disabled = false;
+    if (!r.ok) { toast(r.error || '?'); fill(); return; }
+    await loadLibCfg(); reloadLib(); fill(); toast('🔌 ' + (r.connName || id));
+  };
   let mode = 'new';
   const open = m => {
     mode = m; form.hidden = false; $('#fOwnRow').hidden = m === 'new';
-    const l = m === 'edit' ? idx.find(x => x.id === ctx.libCfg.mine) || {} : {};
+    const l = m === 'edit' ? idx.find(x => x.id === ctx.libCfg.conn) || {} : {};
     $('#fName').value = l.name || ''; $('#fChurch').value = l.church || ''; $('#fLang').value = l.lang || 'FR'; $('#fStyle').value = l.style || ''; $('#fDesc').value = l.desc || '';
     $('#fOwners').value = (l.owners || []).join(', '); $('#fName').focus();
   };

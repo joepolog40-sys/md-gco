@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.14.2';
+export const TUTO_VERSION = '1.15.0';
 
 const T = {
   live: {
@@ -84,7 +84,7 @@ const T = {
         </ul>`],
       ['Ajouter des chants', `
         <ul>
-          <li>Les chants viennent de <b>ta</b> bibliothèque : si elle est vide, importe d'abord des chants depuis <b>📚 Bibliothèque → 🌐 Explorer</b>.</li>
+          <li>Les chants viennent de la <b>bibliothèque connectée</b> (voir plus bas).</li>
           <li><b>＋ Ajouter des chants</b> : cherche par titre ou tonalité, clique un chant pour l'ajouter (re-clic = le retirer), puis <b>Terminé</b>.</li>
           <li>Ordre : attrape la poignée <b>⋮⋮</b> et glisse le chant à sa place.</li>
           <li>Sur chaque ligne : <b>Tona</b> et <b>BPM</b> pour ce dimanche, et le menu de <b>structure</b> si le chant en a plusieurs versions.</li>
@@ -109,35 +109,32 @@ const T = {
           <li><b>🔒 Verrouiller</b> : plus rien ne bouge (pratique le dimanche matin). Pour déverrouiller : 2 clics.</li>
           <li><b>⧉ Dupliquer</b> : repartir d'une ancienne setlist. <b>⬇︎ Exporter</b> / <b>⬆︎ Importer</b> : passer une setlist à un autre ordi.</li>
           <li><b>⟲</b> sur un chant : le reprendre tel qu'il est dans la bibliothèque (tona, BPM et lead de ce dimanche gardés).</li>
-          <li><b>↥ Biblio</b> sur un chant : enregistrer ta version dans la bibliothèque, pour les prochaines fois.</li>
+          <li><b>↥ Biblio</b> sur un chant (propriétaires) : enregistrer ta version dans la bibliothèque connectée.</li>
         </ul>`],
-      ['Ma bibliothèque', `
+      ['La bibliothèque connectée', `
         <ul>
-          <li>Onglet <b>📚 Bibliothèque</b> → <b>Ma bibliothèque</b> : tes chants. Cherche, clique un chant pour l'ouvrir. <b>＋</b> = nouveau chant.</li>
-          <li>En haut du chant : titre, titre original, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b> (4/4, 6/8…).</li>
-          <li>Chaque section : type (couleur), nom, <b>Mes.</b> (nombre de mesures), <b>Intensité</b> début → fin (0 à 10), et les <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit).</li>
-          <li><b>＋ Section</b> pour ajouter, <b>⋮⋮</b> pour déplacer. Le graphique « Structure &amp; intensité » se règle aussi en glissant ses points.</li>
-          <li><b>＋ Version</b> : une autre structure du même chant (ex. version courte). <b>★ Mettre par défaut</b> : celle que reçoivent les nouvelles setlists.</li>
-          <li><b>🎯 Relever les mesures</b> : lance la vidéo de référence, appuie sur <kbd>Espace</kbd> au début de chaque section, puis <b>Appliquer</b>. L'app calcule les mesures.</li>
-          <li><b>＋ Ajouter à « … »</b> : met le chant dans la setlist ouverte.</li>
-          <li>Pastilles : <b>✓ Original</b> (identique au chant importé), <b>✎ Modifié</b> (tu l'as changé), <b>★ Perso</b> (créé par toi). <b>🔗 nom</b> = la bibliothèque d'où vient le chant.</li>
+          <li>Tu es toujours <b>connecté à une bibliothèque</b> : la tienne, ou celle d'une autre église (ex. Gospel Center Oron). Son nom est en haut de <b>📚 Bibliothèque</b>.</li>
+          <li><b>Tes setlists piochent seulement dans la bibliothèque connectée.</b> Changer de bibliothèque ne touche pas aux setlists déjà faites.</li>
+          <li>Au premier lancement, ou pour en changer : <b>🌐 Explorer</b> → clique une bibliothèque → <b>🔌 Me connecter</b> (ou <b>⚙️ Réglages → 🌐 → Connectée à</b>).</li>
+          <li>Sans autorisation, la bibliothèque est <b>en lecture seule</b> : tu vois tout, tu ajoutes les chants à tes setlists, et tu ajustes le dimanche dans la setlist (tona, BPM, sections).</li>
+          <li>Tes anciens chants perso ou modifiés ne sont jamais perdus : ils sont gardés dans <b>📦 Mes anciens chants</b> (dans 🌐 Explorer).</li>
+          <li>Tout est gardé sur l'ordi : ça marche sans internet le dimanche. <b>⟳</b> (ou tout seul toutes les 6 h) récupère les nouveautés.</li>
         </ul>`],
-      ['🌐 Explorer les bibliothèques des autres', `
+      ['Modifier une bibliothèque (propriétaires)', `
         <ul>
-          <li>Chaque MD a <b>sa</b> bibliothèque. Une nouvelle installation commence vide.</li>
-          <li><b>📚 Bibliothèque → 🌐 Explorer</b> : la liste des bibliothèques en ligne (église, langue, style, nombre de chants, propriétaires). Clique une bibliothèque, puis un chant pour voir sa structure et ses grilles.</li>
-          <li><b>⬇ Importer</b> : le chant entier (toutes ses versions) arrive dans ta bibliothèque. <b>⬇ Seulement cette version</b> : une seule structure. Si tu as déjà le chant, <b>⬇ Ajouter cette version</b> l'ajoute à côté des tiennes.</li>
-          <li>Un chant importé reste <b>relié à l'original</b> : avec <b>⟳</b> (ou tout seul toutes les 6 h), s'il n'a pas été modifié chez toi il se met à jour ; si tu l'as modifié, l'app affiche « L'original a changé » avec <b>Prendre l'original</b> ou <b>Garder la mienne</b>. Tes setlists ne changent jamais.</li>
-          <li><b>↗ Proposer</b> (sur un chant importé) : envoie ta version au propriétaire de l'original, comme suggestion de correction.</li>
+          <li>Seuls les <b>propriétaires</b> et <b>co-propriétaires</b> d'une bibliothèque peuvent la modifier (compte GitHub, voir plus bas).</li>
+          <li>Ouvre un chant et change ce que tu veux : titre, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b>, et pour chaque section type, nom, <b>Mes.</b>, <b>Intensité</b> (0 à 10) et <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit).</li>
+          <li><b>＋ Section</b>, <b>⋮⋮</b> pour déplacer, le graphique « Structure &amp; intensité » se règle en glissant ses points. <b>＋ Version</b> = une autre structure du même chant ; <b>★ Mettre par défaut</b> = celle des nouvelles setlists. <b>🎯 Relever les mesures</b> : <kbd>Espace</kbd> au début de chaque section pendant la vidéo, puis <b>Appliquer</b>.</li>
+          <li>Tes changements restent <b>en attente</b> (pastille <b>✎ À publier</b>, <b>＋ À publier</b> pour un nouveau chant) jusqu'à ce que tu publies : <b>☁️ n</b> à côté de la recherche publie tout d'un coup (GitHub s'ouvre : clique <b>Create</b>, une fois par lot), ou <b>☁️ Publier</b> sur un seul chant. Avec un jeton GitHub (Réglages), c'est direct.</li>
+          <li>Depuis une setlist : <b>↥ Biblio</b> (accueil) ou <b>↥ Enregistrer</b> / <b>☁️ Enregistrer et publier</b> (feuille MD).</li>
+          <li><b>⬇ Importer</b> d'une autre bibliothèque (🌐 Explorer → un chant) : le chant entier, <b>⬇ Seulement cette version</b>, ou <b>⬇ Ajouter cette version</b> si tu l'as déjà. Il arrive « à publier ». Pareil depuis <b>📦 Mes anciens chants</b>.</li>
+          <li><b>📬 n</b> : les suggestions reçues. <b>✓ Accepter</b> remplace le chant et le publie ; <b>↗</b> ouvre la suggestion sur GitHub pour répondre ou la fermer.</li>
         </ul>`],
-      ['☁️ Ma bibliothèque en ligne', `
+      ['Créer sa bibliothèque, proposer une correction', `
         <ul>
-          <li>Pour partager ta bibliothèque, il faut un compte <b>GitHub</b> (gratuit). <b>⚙️ Réglages → 🌐 Bibliothèque en ligne</b> : tape ton <b>Compte GitHub</b>.</li>
-          <li><b>＋ Créer</b> : nom, église, langue, style, puis <b>Envoyer</b> → GitHub s'ouvre : clique <b>Create</b>. Une à deux minutes plus tard, choisis-la dans <b>Ma bibliothèque</b>.</li>
-          <li><b>☁️ Publier</b> (sur un chant) : il est publié dans ta bibliothèque en ligne (GitHub s'ouvre : <b>Create</b>). Seuls ses propriétaires peuvent la modifier ; tout le monde peut la voir et en importer.</li>
-          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description, et ajouter des <b>co-propriétaires</b> (leurs comptes GitHub) qui pourront aussi publier.</li>
-          <li><b>📬</b> (à côté de la recherche) : les suggestions reçues des autres MD. <b>✓ Accepter</b> remplace ton chant et le publie ; <b>↗</b> ouvre la suggestion sur GitHub pour répondre ou la fermer.</li>
-          <li>Dans la feuille MD, <b>↥ Biblio</b> propose aussi « ☁️ Enregistrer et publier ».</li>
+          <li><b>⚙️ Réglages → 🌐 Bibliothèque en ligne</b> : tape ton <b>Compte GitHub</b> (gratuit). <b>＋ Créer</b> : nom, église, langue, style → <b>Envoyer</b> → GitHub s'ouvre : <b>Create</b>. Une à deux minutes plus tard, connecte-toi à elle (★ = les tiennes).</li>
+          <li><b>✎ Fiche</b> : changer nom, église, langue, style, description, et ajouter des <b>co-propriétaires</b> (leurs comptes GitHub).</li>
+          <li>Pas propriétaire mais tu as trouvé une erreur ? Corrige le chant dans ta setlist, puis dans la feuille MD <b>↥ Biblio → ↗ Proposer au propriétaire</b> : il la reçoit dans son 📬.</li>
         </ul>`],
       ['Les réglages', `
         <ul>

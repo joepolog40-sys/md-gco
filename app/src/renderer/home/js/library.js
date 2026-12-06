@@ -1,5 +1,5 @@
 // Onglet Bibliothèque : liste des chants et fiche d'un chant (réglages, sections).
-import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, reloadLib, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, defVer, switchVer, addVer, delVer } from './core.js';
+import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, pubDone, pendingCount, reloadLib, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, defVer, switchVer, addVer, delVer } from './core.js';
 import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
 import { openMeasure, initMeasure } from './measure.js';
@@ -10,12 +10,19 @@ ctx.lm = 'mine';
 document.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { ctx.lm = b.dataset.lm; $('#libQ').value = ''; renderLib(); });
 document.addEventListener('md:openSong', e => { ctx.lm = 'mine'; ctx.song = ctx.lib.songs.find(x => x.id === e.detail) || null; renderLib(); });
 document.addEventListener('md:sugs', () => paintSugBtn());
-const paintSugBtn = () => { const b = $('#bSugs'); const n = (exploreState.sugs || []).length; b.hidden = !(ctx.lm === 'mine' && isAdmin() && n); b.textContent = '📬 ' + n; };
+document.addEventListener('md:connected', () => { ctx.lm = 'mine'; ctx.song = null; exploreState.lib = null; exploreState.sugs = null; sugAt = 0; renderLib(); });
+const paintSugBtn = () => {
+  const b = $('#bSugs'); const n = (exploreState.sugs || []).length; b.hidden = !(ctx.lm === 'mine' && isAdmin() && n); b.textContent = '📬 ' + n;
+  const p = $('#bPubAll'), k = isAdmin() ? pendingCount() : 0; p.hidden = !(ctx.lm === 'mine' && k); p.textContent = '☁️ ' + k;
+  $('#lmMine').textContent = '📚 ' + (ctx.libCfg.connName || '—');
+};
+$('#bPubAll').onclick = async () => { const b = $('#bPubAll'); b.disabled = true; await saveLib(); const r = await API.libsPublishAll(); b.disabled = false; if (pubDone(r)) renderLib(); };
 $('#bSugs').onclick = () => { ctx.song = null; renderLibListOnly(); renderSugs(); };
 let sugAt = 0;
 export function renderLib() {
   document.querySelectorAll('[data-lm]').forEach(b => b.classList.toggle('on', b.dataset.lm === ctx.lm));
-  $('#bNewSong').hidden = ctx.lm !== 'mine';
+  $('#bNewSong').hidden = ctx.lm !== 'mine' || !isAdmin();
+  document.body.classList.toggle('libro', !isAdmin());
   if (!exploreState.libs) loadIndex().then(() => { if (ctx.lm === 'mine' && ctx.song) renderSong(); });
   if (isAdmin() && Date.now() - sugAt > 120000) { sugAt = Date.now(); loadSugs().then(paintSugBtn); }
   paintSugBtn();
@@ -27,16 +34,16 @@ export function renderLib() {
   renderSong(); paintLibStatus();
 }
 // ---------- ✓ identique à la référence / ✎ modifié / perso ----------
-export const RST = { ref: ['✓', 'Original', 'Identique à l\'original'], mod: ['✎', 'Modifié', 'Différent de l\'original'], perso: ['★', 'Perso', 'Chant perso'] };
+export const RST = { ref: ['✓', 'Publié', 'Identique à la version en ligne'], mod: ['✎', 'À publier', 'Modifié ici, pas encore publié'], new: ['＋', 'À publier', 'Nouveau, pas encore publié'], perso: ['★', 'Perso', 'Pas dans la bibliothèque'] };
 export const rstChip = (r, full) => r && RST[r.st] ? `<span class="rst st-${r.st}" title="${esc(RST[r.st][2] + (r.items.length ? ' :\n• ' + r.items.slice(0, 12).join('\n• ') + (r.items.length > 12 ? '\n…' : '') : ''))}">${RST[r.st][0]}${full ? ' ' + RST[r.st][1] : ''}</span>` : '';
 export async function paintLibStatus() {
-  if (!API.libStatus) return;
+  if (!API.libStatus || !isAdmin()) return;
   const cards = [...document.querySelectorAll('.libcard')], songs = cards.map(b => ctx.lib.songs.find(x => x.id === b.dataset.id)).filter(Boolean);
   let R; try { R = await API.libStatus(JSON.parse(JSON.stringify(songs)), false); } catch (e) { return; }
   cards.forEach((b, i) => { const old = b.querySelector('.rst'); if (old) old.remove(); const h = b.querySelector('b'); if (h && R[i]) h.insertAdjacentHTML('beforeend', ' ' + rstChip(R[i])); });
   const s = ctx.song, box = $('#gRefSt'); if (!s || !box) return;
   const [r] = await API.libStatus([JSON.parse(JSON.stringify(s))], false);
-  box.innerHTML = r ? `${rstChip(r, true)}${s.src ? ` <span class="srcchip" title="Suit cette bibliothèque en ligne">🔗 ${esc(srcName(s.src.lib))}</span>` : ''}${r.st === 'mod' ? ` <span class="muted aide">${esc(r.items.slice(0, 4).join(' · ')) + (r.items.length > 4 ? ` · +${r.items.length - 4}` : '')}</span>` : ''}` : '';
+  box.innerHTML = r ? `${rstChip(r, true)}${s.from ? ` <span class="srcchip">⬇ ${esc(s.from.name || srcName(s.from.lib))}</span>` : ''}${r.st === 'mod' ? ` <span class="muted aide">${esc(r.items.slice(0, 4).join(' · ')) + (r.items.length > 4 ? ` · +${r.items.length - 4}` : '')}</span>` : ''}` : '';
 }
 $('#libQ').oninput = renderLib;
 $('#bLibSync').onclick = async () => {
@@ -49,9 +56,9 @@ $('#bLibSync').onclick = async () => {
 };
 /** Recalcule partout les pastilles ✓ Référence / ✎ Modifié / ★ Perso. */
 export function refreshStatus() { paintLibStatus(); document.dispatchEvent(new Event('md:refstatus')); }
-export const libMsg = r => '📚 ' + [r.added ? '+' + r.added + ' chant(s)' : '', r.updated ? r.updated + ' mis à jour' : '', r.proposed ? r.proposed + ' original(aux) modifié(s)' : ''].filter(Boolean).join(' · ');
-$('#bNewSong').onclick = () => { const s = { id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
-let libT = null; export const libSave = () => { if (ctx.song) ctx.song.edited = true; clearTimeout(libT); libT = setTimeout(async () => { await saveLib(); clearTimeout(stT); stT = setTimeout(paintLibStatus, 300); }, 400); };
+export const libMsg = r => '📚 ' + [r.added ? '+' + r.added + ' chant(s)' : '', r.updated ? r.updated + ' mis à jour' : '', r.removed ? r.removed + ' retiré(s)' : '', r.proposed ? r.proposed + ' à revoir' : ''].filter(Boolean).join(' · ');
+$('#bNewSong').onclick = () => { const s = { edited: true, isNew: true, id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
+let libT = null; export const libSave = () => { if (!isAdmin()) return; if (ctx.song) { if (!ctx.song.edited) ctx.song.baseRev = ctx.song.rev || 0; ctx.song.edited = true; } paintSugBtn(); clearTimeout(libT); libT = setTimeout(async () => { await saveLib(); clearTimeout(stT); stT = setTimeout(paintLibStatus, 300); }, 400); };
 let stT = null;
 export function renderSong() {
   const el = $('#songDetail'); const s = ctx.song;
@@ -69,8 +76,7 @@ export function renderSong() {
     <div class="actions">
       ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
       <button id="gMeasure" title="Écouter la version de référence et taper chaque début de section">🎯 Relever les mesures</button>
-      ${isAdmin() ? `<button id="gPub" title="Publier dans ma bibliothèque en ligne">☁️ Publier</button>` : ''}
-      ${s.src && s.src.lib !== (ctx.libCfg || {}).mine ? `<button id="gSug" title="Proposer ma version au propriétaire de « ${esc(srcName(s.src.lib))} »">↗ Proposer</button>` : ''}
+      ${isAdmin() && s.edited ? `<button id="gPub" title="Publier ce chant">☁️ Publier</button>` : ''}
       <button id="gDup">⧉ Dupliquer</button>
       <button id="gDel" class="danger">🗑 Supprimer</button>
     </div>
@@ -100,16 +106,16 @@ export function renderSong() {
   if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
   $('#gMeasure').onclick = () => openMeasure(s, () => { s.edited = true; saveLib(); renderSong(); renderLibListOnly(); });
   if ($('#gPub')) $('#gPub').onclick = async () => { const b = $('#gPub'); b.disabled = true; await saveLib(); if (await publishRef(s)) renderLib(); else b.disabled = false; };
-  if ($('#gSug')) $('#gSug').onclick = async () => { await saveLib(); const r = await API.libsSuggest(JSON.parse(JSON.stringify(s)), ''); toast(r.ok ? '🌐 GitHub s\'ouvre : clique « Create »' : (r.error || '?')); };
   if ($('#gRefTake')) $('#gRefTake').onclick = () => { const i = ctx.lib.songs.indexOf(s); const n = s.refUpdate; ctx.lib.songs[i] = n; ctx.song = n; saveLib(); renderLib(); toast('Original repris'); };
   if ($('#gRefKeep')) $('#gRefKeep').onclick = () => { s.rev = s.refUpdate.rev; delete s.refUpdate; saveLib(); renderSong(); toast('Tu gardes ta version'); };
-  $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
-  const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); ctx.lib.deleted = [...new Set([...(ctx.lib.deleted || []), s.id])]; ctx.song = null; saveLib(); renderLib(); toast('Chant retiré de la bibliothèque (les setlists le gardent)'); };
+  $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; c.edited = true; c.isNew = true; delete c.baseRev; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
+  const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); if (!s.isNew) ctx.lib.pendingDel = [...new Set([...(ctx.lib.pendingDel || []), s.id])]; ctx.song = null; saveLib(); renderLib(); toast('Chant retiré'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };
   document.querySelectorAll('[data-f]').forEach(e => { const ev = e.tagName === 'SELECT' ? 'onchange' : 'oninput'; e[ev] = () => { const q = s.sections[+e.dataset.i], k = e.dataset.f; if (k === 'i0' || k === 'i1') { const v = parseFloat(String(e.value).replace(',', '.')); if (isNaN(v)) return; q[k] = Math.max(0, Math.min(10, v)); } else q[k] = k === 'bars' ? Math.max(1, parseInt(e.value) || 1) : e.value; if (k === 'kind' || k === 'bars' || k === 'i0' || k === 'i1' || k === 'name') drawArc(s); if (k === 'kind') { e.closest('.sec').style.setProperty('--c', KCOL[q.kind]); } if (k === 'nash') e.rows = Math.max(1, e.value.split('\n').length); libSave(); }; });
   bindSectionDrag(s);
   document.querySelectorAll('[data-sdup]').forEach(b => b.onclick = () => { const i = +b.dataset.sdup; s.sections.splice(i + 1, 0, clone(s.sections[i])); libSave(); renderSong(); });
   document.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => { if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '✕'; }, 2500); return; } s.sections.splice(+b.dataset.sdel, 1); libSave(); renderSong(); });
+  if (!isAdmin()) { const el2 = $('#songDetail'); el2.querySelectorAll('input,select,textarea').forEach(x => { x.disabled = true; }); el2.querySelectorAll('#gMeasure,#gDup,#gDel,#gAddSec,#gVerAdd,#gVerDel,#gVerDef,[data-sdup],[data-sdel],[data-grip],#gRefTake,#gRefKeep').forEach(x => x.remove()); }
 }
 // ---------- d'où viennent les mesures ----------
 const BARS_SRC = {

@@ -107,3 +107,44 @@ test('script de l\'action : crée une bibliothèque dans un dépôt de test, ref
   execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'libs-action.js')], { env: { BODY: L.reqBody({ t: 'song', lib: 'evil', song: song('z') }), LOGIN: 'paul', ROOT: root, OUT: out }, stdio: 'pipe' });
   assert.equal(JSON.parse(fs.readFileSync(out, 'utf8')).ok, false);
 });
+
+test('bibliothèque connectée : synchro, attente, retraits', () => {
+  const remote = { version: 3, songs: [song('a', { rev: 1 }), song('b', { rev: 1 }), song('c', { rev: 5 })] };
+  const local = { songs: [song('a', { rev: 0 }), Object.assign(song('b', { rev: 1, bpm: '99' }), { edited: true, baseRev: 1 }), song('old'), Object.assign(song('n'), { edited: true, isNew: true })] };
+  const r = L.syncConnected(local, remote, 'gco');
+  const ids = r.lib.songs.map(s => s.id);
+  assert.deepEqual(ids.sort(), ['a', 'b', 'c', 'n']);
+  assert.equal(r.lib.songs.find(s => s.id === 'b').bpm, '99'); // en attente : gardé
+  assert.equal(r.removed, 1); assert.equal(r.lib.connVer, 3);
+  assert.equal(L.syncConnected(r.lib, remote, 'gco').changed, false);
+  // l'original a changé pendant que j'avais une modification en attente
+  const r2 = L.syncConnected(r.lib, { version: 4, songs: [song('b', { rev: 2 })] }, 'gco');
+  assert.equal(r2.lib.songs.find(s => s.id === 'b').refUpdate.rev, 2);
+  // suppression en attente : reste supprimé
+  const r3 = L.syncConnected({ songs: [], pendingDel: ['a'] }, { version: 2, songs: [song('a')] }, 'x');
+  assert.equal(r3.lib.songs.length, 0); assert.deepEqual(r3.lib.pendingDel, ['a']);
+});
+
+test('publier tout : lots qui tiennent dans une adresse, action « batch » réservée aux propriétaires', () => {
+  const big = Array.from({ length: 30 }, (_, i) => song('s' + i, { sections: Array.from({ length: 20 }, (_, k) => ({ name: 'Refrain ' + k + ' ' + Math.random().toString(36), kind: 'refrain', bars: 8, nash: Math.random().toString(36).repeat(3) })) }));
+  const B = L.packBatches('gco', big, ['z']);
+  assert.ok(B.length > 1); assert.equal(B.reduce((n, b) => n + b.songs.length, 0), 30); assert.deepEqual(B[0].del, ['z']);
+  B.forEach(b => assert.ok(encodeURIComponent(L.reqBody(b)).length <= 7000 || b.songs.length === 1));
+  const io = memIO({ [L.INDEX_PATH]: L.seedIndex({ songs: [] }), 'bibliotheque/bibliotheque.json': { version: 1, songs: [song('z')] } });
+  assert.equal(L.applyRequest(B[0], 'intrus', io).ok, false);
+  for (const b of B) assert.ok(L.applyRequest(b, 'joepolog40-sys', io).ok);
+  const lib = io.files['bibliotheque/bibliotheque.json'];
+  assert.equal(lib.songs.length, 30); assert.deepEqual(lib.removed, ['z']);
+});
+
+test('import vers ma bibliothèque : en attente de publication, version ajoutée', () => {
+  const s = song('a', { ver: 'pc', versions: [{ id: 'pc', label: 'Planning Center', sections: null }, { id: 'mt', label: 'MultiTracks', sections: [{ name: 'Tag', kind: 'tag', bars: 2 }] }] });
+  const r = L.importPending({ songs: [song('a')] }, 'x', 'Église X', s);
+  assert.equal(r.song.id, 'a-x'); assert.ok(r.song.edited && r.song.isNew); assert.equal(r.song.from.lib, 'x');
+  assert.equal(L.importPending(r.lib, 'x', 'Église X', s).mode, 'already');
+  const r2 = L.importPending(r.lib, 'x', 'Église X', s, 'mt'); assert.equal(r2.mode, 'already'); // déjà toutes les versions
+  const one = L.importPending({ songs: [] }, 'x', 'Église X', s, 'mt');
+  assert.equal(one.song.versions.length, 1);
+  const r3 = L.importPending(one.lib, 'x', 'Église X', s, 'pc'); assert.equal(r3.mode, 'version'); assert.equal(r3.song.versions.length, 2);
+  assert.deepEqual(L.pendingOf(r3.lib).songs.map(x => x.id), ['a']);
+});

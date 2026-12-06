@@ -76,6 +76,19 @@ function applyRequest(req, login, io, now = Date.now()) {
     e.updated = now; touch();
     return { ok: true, msg: `Fiche de « ${e.name} » mise à jour. Propriétaires : ${e.owners.map(x => '@' + x).join(', ')}.`, close: true };
   }
+  if (req.t === 'batch') {
+    const lib = io.read(e.path) || { version: 1, songs: [] };
+    const S = (Array.isArray(req.songs) ? req.songs : []).filter(s => s && s.id && Array.isArray(s.sections));
+    const D = (Array.isArray(req.del) ? req.del : []).map(String);
+    if (!S.length && !D.length) return { ok: false, msg: 'rien à publier', close: true };
+    for (const s of S) { const c = cleanSong(s, s.rev || now); const at = lib.songs.findIndex(x => x.id === c.id); if (at < 0) lib.songs.push(c); else lib.songs[at] = c; }
+    const ids = new Set(S.map(s => s.id));
+    lib.removed = (lib.removed || []).filter(id => !ids.has(id));
+    if (D.length) { lib.songs = lib.songs.filter(x => !D.includes(x.id)); lib.removed = [...new Set([...lib.removed, ...D])]; }
+    lib.version = (lib.version || 1) + 1; io.write(e.path, lib);
+    e.count = lib.songs.length; e.updated = now; touch();
+    return { ok: true, msg: `${S.length} chant(s) publié(s)${D.length ? `, ${D.length} retiré(s)` : ''} dans « ${e.name} » (v${lib.version}).`, close: true };
+  }
   if (req.t === 'song' || req.t === 'del') {
     const lib = io.read(e.path) || { version: 1, songs: [] };
     let title;
@@ -184,4 +197,85 @@ function seedIndex(gcoLib, now = Date.now()) {
   return { version: 1, libs: [{ id: GCO.id, path: GCO.path, name: 'Gospel Center Oron', church: 'Gospel Center Oron', lang: 'FR', style: 'Louange', desc: '', owners: ['joepolog40-sys'], count: ((gcoLib && gcoLib.songs) || []).length, updated: now }] };
 }
 
-module.exports = { GCO, INDEX_PATH, slugify, cleanLogin, cleanFiche, reqBody, reqLink, readReq, applyRequest, findLib, isOwner, srcOf, mergeSource, importSong, migrateLegacy, seedIndex, cleanSong };
+// ---------- bibliothèque connectée (Jo, 06.12.2026, app 1.15) ----------
+// On est toujours connecté à UNE bibliothèque (la sienne ou celle d'un autre). Ma copie locale = cette bibliothèque
+// + mes modifications en attente (edited, pendingDel) si j'ai le droit de la modifier. Les setlists n'y piochent que là.
+
+/**
+ * Met ma copie locale à jour avec la bibliothèque connectée `remote`.
+ * Chants en attente (edited) : gardés ; si l'original a aussi changé entre-temps, il est proposé (refUpdate).
+ * Les autres : remplacés / ajoutés / retirés comme en ligne. Les suppressions en attente restent supprimées.
+ */
+function syncConnected(local, remote, connId) {
+  const cur = local && Array.isArray(local.songs) ? local : { songs: [] };
+  const res = { lib: cur, changed: false, added: 0, updated: 0, removed: 0, proposed: 0 };
+  if (!remote || !Array.isArray(remote.songs)) return res;
+  if (cur.conn === connId && (cur.connVer || 0) >= (remote.version || 1)) return res;
+  const byId = new Map(cur.songs.map(s => [s.id, s]));
+  const pendDel = new Set(cur.pendingDel || []);
+  const out = [];
+  for (const r of remote.songs) {
+    if (pendDel.has(r.id)) continue;
+    const l = byId.get(r.id);
+    if (!l) { out.push(clone(r)); res.added++; continue; }
+    byId.delete(r.id);
+    if (l.edited) {
+      const base = l.baseRev; const changed = r.rev && base !== undefined && r.rev !== base;
+      out.push(changed && !(l.refUpdate && l.refUpdate.rev === r.rev) ? (res.proposed++, Object.assign({}, l, { refUpdate: clone(r) })) : l);
+    } else { if (JSON.stringify(l) !== JSON.stringify(r)) res.updated++; out.push(clone(r)); }
+  }
+  for (const l of byId.values()) { if (l.edited && l.isNew) out.push(l); else res.removed++; } // chants retirés en ligne (sauf nouveaux en attente)
+  res.lib = Object.assign({}, cur, { songs: out, conn: connId, connVer: remote.version || 1, pendingDel: [...pendDel].filter(id => remote.songs.some(s => s.id === id)) });
+  res.changed = true; return res;
+}
+
+/** Chants en attente de publication : { songs, del }. */
+function pendingOf(local) {
+  const cur = local && Array.isArray(local.songs) ? local : { songs: [] };
+  return { songs: cur.songs.filter(s => s.edited), del: (cur.pendingDel || []).slice() };
+}
+
+/**
+ * Découpe une publication en lots qui tiennent dans une adresse d'issue GitHub (~7 000 caractères de corps).
+ * @returns {Array<{t:'batch',lib,songs,del}>}
+ */
+function packBatches(libId, songs, del, max = 7000, rev = Date.now()) {
+  const enc = req => encodeURIComponent(reqBody(req)).length;
+  const out = []; let cur = { t: 'batch', lib: libId, songs: [], del: (del || []).slice() };
+  for (const s of songs) {
+    const c = cleanSong(s, rev);
+    const tryReq = Object.assign({}, cur, { songs: cur.songs.concat([c]) });
+    if (cur.songs.length && enc(tryReq) > max) { out.push(cur); cur = { t: 'batch', lib: libId, songs: [c], del: [] }; }
+    else cur = tryReq;
+  }
+  if (cur.songs.length || cur.del.length) out.push(cur);
+  return out;
+}
+
+/** Import (vers une bibliothèque que je peux modifier) : le chant arrive EN ATTENTE de publication. */
+function importPending(local, fromId, fromName, song, verId, now = Date.now()) {
+  const cur = local && Array.isArray(local.songs) ? clone(local) : { songs: [] };
+  const exist = cur.songs.find(s => s.from && s.from.lib === fromId && s.from.id === song.id);
+  const pick = verId && Array.isArray(song.versions) ? song.versions.find(v => v.id === verId) : null;
+  const act = song.ver || ((song.versions || [])[0] || {}).id;
+  const secsOf = v => clone(v.id === act ? song.sections : (v.sections || []));
+  if (exist) {
+    if (!pick) return { lib: cur, song: exist, mode: 'already' };
+    const V = Array.isArray(exist.versions) && exist.versions.length ? exist.versions : [{ id: exist.ver || 'pc', label: 'Ma version', sections: null }];
+    if (!exist.versions || !exist.versions.length) { exist.versions = V; exist.ver = V[0].id; }
+    const label = pick.label + ' · ' + fromName;
+    if (V.some(v => v.label === label || v.label === pick.label)) return { lib: cur, song: exist, mode: 'already' };
+    exist.versions.push({ id: pick.id + '-' + fromId, label, sections: secsOf(pick) });
+    exist.edited = true;
+    return { lib: cur, song: exist, mode: 'version' };
+  }
+  const c = clone(song);
+  for (const k of ['refUpdate', 'src', 'baseRev']) delete c[k];
+  if (pick) { c.sections = secsOf(pick); c.versions = [Object.assign(clone(pick), { sections: null })]; c.ver = pick.id; c.def = pick.id; }
+  if (cur.songs.some(s => s.id === c.id)) c.id = c.id + '-' + slugify(fromId).slice(0, 12);
+  c.from = { lib: fromId, id: song.id, name: fromName, at: now }; c.edited = true; c.isNew = true;
+  cur.songs.push(c); cur.pendingDel = (cur.pendingDel || []).filter(id => id !== c.id);
+  return { lib: cur, song: c, mode: 'new' };
+}
+
+module.exports = { syncConnected, pendingOf, packBatches, importPending, GCO, INDEX_PATH, slugify, cleanLogin, cleanFiche, reqBody, reqLink, readReq, applyRequest, findLib, isOwner, srcOf, mergeSource, importSong, migrateLegacy, seedIndex, cleanSong };
