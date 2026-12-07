@@ -174,6 +174,9 @@ nav.songs .navl{display:flex;gap:6px;overflow-x:auto;flex:1}
 nav.songs .navl a{flex:none}
 .chordsbtn{flex:none;font-family:"Barlow Condensed",Arial;font-weight:800;font-size:17px;background:var(--intro);color:#06262a;border-color:var(--intro)}
 .chordsbtn.on{background:var(--gold);border-color:var(--gold);color:#111}
+/* Normal / Simplifié (Jo, 07.12.2026) : petit, discret */
+.chordsbtn.simpbtn{font-size:12px!important;padding:3px 7px!important;min-height:0!important;background:transparent;color:var(--mute);border-color:var(--mute);font-weight:700;margin-left:4px}
+.chordsbtn.simpbtn.on{background:transparent;color:var(--gold);border-color:var(--gold)}
 .rel{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .rel span{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);line-height:1.05}
 .rel span b{font-family:"Barlow Condensed",Arial;font-size:15px;color:var(--mute)}
@@ -797,7 +800,7 @@ body.viewer #bAide{display:none}
  <div class="anon" id="anon" hidden>Suivi du live en direct indisponible sur cet appareil : la feuille, elle, est à jour.</div>
  <div class="bar" id="sched"></div>
 </header>
-<nav class="songs"><div class="wrap navw"><div id="nav" class="navl"></div><button id="bRep" class="repbtn" title="Jouer toi-même pour t'entraîner (tu ne suis plus le MD)">🎧 Répétition</button><button id="bChords2" class="chordsbtn" title="Basculer degrés Nashville / accords">1 4 5 ⇄ G C D</button></div></nav>
+<nav class="songs"><div class="wrap navw"><div id="nav" class="navl"></div><button id="bRep" class="repbtn" title="Jouer toi-même pour t'entraîner (tu ne suis plus le MD)">🎧 Répétition</button><button id="bChords2" class="chordsbtn" title="Basculer degrés Nashville / accords">1 4 5 ⇄ G C D</button><button id="bSimple" class="chordsbtn simpbtn" title="Accords : Normal (tous) ou Simplifié (sans renversements, sus, 7e)">Normal</button></div></nav>
 <main class="wrap">
  <div class="overview" id="ov"></div>
  
@@ -866,7 +869,7 @@ const CINO=(v,def)=>`<option value="" ${v==null||v===''?'selected':''}>${def}</o
 const EDIT={song:null,sec:null,side:false};
 let state=(()=>{const c=LS.get('state',null);return c&&c.rev>=(ORIG.rev||0)?c:JSON.parse(JSON.stringify(ORIG))})();
 if(splitRepeats(state))setTimeout(()=>{try{if(!viewer)commit();else renderAll()}catch(e){}},0);
-let chords=LS.get('chords',false),theme=LS.get('theme','dark'),sound=LS.get('sound',true),editing=false,readOnly=false;
+let chords=LS.get('chords',false),simple=LS.get('simple',false),theme=LS.get('theme','dark'),sound=LS.get('sound',true),editing=false,readOnly=false;
 let cur=state.songs[0]?state.songs[0].id:null;
 const KC={intro:'--intro',couplet:'--couplet',prerefrain:'--prerefrain',refrain:'--refrain',pont:'--pont',tag:'--tag',fin:'--fin'};
 const KL={intro:'Intro / instru',couplet:'Couplet',prerefrain:'Pré-refrain',refrain:'Refrain',pont:'Pont',tag:'Tag',fin:'Fin'};
@@ -881,19 +884,37 @@ const NS=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],NF=['C
 const ROOT={C:0,'C#':1,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11};const STEP=[0,2,4,5,7,9,11];
 const flatKey=k=>['F','Bb','Eb','Ab','Db','Gb'].includes(k);
 function d2n(key,d,acc){let s=(ROOT[key]??0)+STEP[d-1]+(acc==='b'?-1:acc==='#'?1:0);s=((s%12)+12)%12;return (acc==='b'||flatKey(key)?NF:NS)[s]}
-const TOK=/([♭b#♯]?)([1-7])(maj7|m7|m|°|⁹|9|sus4|sus|7)?(\/([♭b#♯]?)([1-7]))?(?!\s*×)(?![0-9])/g;
+// Qualités (Jo, 07.12.2026 : accords complets de Planning Center) : m, m7, maj7, maj (= majeur sur 2/3/6),
+// ° , ⁷ (ou 7) = septième, ⁹ = add9, sus (= sus4), sus4, sus2, et leurs combinaisons (6m⁹, 1⁹sus4, 2maj⁷…).
+const TOK=/([♭b#♯]?)([1-7])((?:maj7|maj|m7|m|°|⁹|⁷|sus4|sus2|sus|add9|9|7)*)(\/([♭b#♯]?)([1-7]))?(?!\s*×)(?![0-9])/g;
+const accOf=a=>(a==='♭'||a==='b')?'b':(a?'#':'');
+const semi=(d,acc)=>STEP[d-1]+(acc==='b'?-1:acc==='#'?1:0);
+// mineur sous-entendu sur 2, 3, 6 ; sauf si la basse est la tierce majeure (2/♯4 = D/F♯) ou maj, sus, °
+function impMinor(d,acc,q,d2,acc2){if(acc||![2,3,6].includes(d))return false;if(/m|°|sus/.test(q))return false;
+ if(d2&&((semi(d2,acc2)-semi(d,acc))%12+12)%12===4)return false;return true}
 function toChords(str,key){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,off,full)=>{const p=full[off-1];if(p&&/[0-9a-zA-Z.]/.test(p))return m;
- const acc=(a==='♭'||a==='b')?'b':(a?'#':'');d=+d;let r=d2n(key,d,acc),qu=q||'';
- if(!q&&!acc&&(d===2||d===3||d===6))qu='m';if(!q&&!acc&&d===7)qu='°';if(q==='⁹')qu='(9)';
- return r+qu+(sl?'/'+d2n(key,+d2,(a2==='♭'||a2==='b')?'b':(a2?'#':'')):'')})}
-const show=(s,k)=>chords?toChords(s,k):String(s??'');
+ const acc=accOf(a),ac2=accOf(a2);d=+d;q=q||'';const r=d2n(key,d,acc);
+ let qu=q.replace(/maj(?!7)/,'').replace(/add9|⁹/g,'(9)').replace(/⁷/g,'7');
+ if(impMinor(d,acc,q,d2?+d2:0,ac2))qu='m'+qu;
+ else if(!q&&!acc&&d===7)qu='°';
+ qu=qu.replace(/sus4?(?!2)/,'sus4').replace(/^\(9\)sus4$/,'sus4(9)');
+ return r+qu+(sl?'/'+d2n(key,+d2,ac2):'')})}
+// ≈ Simplifié (Jo, 07.12.2026) : accords de base seulement (sans renversement, sus, 7e, 9e) ; Normal = tout
+function simpNash(str){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,off,full)=>{const p=full[off-1];if(p&&/[0-9a-zA-Z.]/.test(p))return m;
+ q=q||'';const acc=accOf(a),dd=+d;const minor=impMinor(dd,acc,q,d2?+d2:0,accOf(a2))||/m(?!aj)/.test(q);let base=a+d;
+ if(/°/.test(q))base+='°';
+ else if([2,3,6].includes(dd)&&!acc){if(!minor&&!/sus/.test(q))base+='maj'}
+ else if(minor)base+='m';
+ return base})}
+const NV=s=>simple?simpNash(s):String(s??'');
+const show=(s,k)=>chords?toChords(NV(s),k):NV(s);
 // accents : « _5 » = 5 souligné (comme sur les fiches). À appliquer sur du texte DÉJÀ échappé.
 // Les accents qui se suivent partagent un même trait : « 4 5 _1 _3 _6 _5 » -> 4 5 <u>1 3 6 5</u>
 // notes de passage : « 2' » (ou 2’) = 2 en plus petit (seulement un degré ou un accord : « d’accords » reste du texte)
 function ACC(h){return String(h).replace(/_([^\s()_<>]+)((?:[ \u00a0]+_[^\s()_<>]+)*)/g,(m,a,b)=>`<u class="acc">${a}${b.replace(/_/g,'')}</u>`).replace(/(^|[\s>(\u00a0])([♭b#♯]?[1-7A-G][^\s()<>'’"]*)['’]/g,'$1<small class="pas">$2</small>')}
 function relTable(song){const base=[1,2,3,4,5,6,7].map(d=>[String(d),toChords(String(d),song.key)]);const extra=new Set();
  const all=[...song.sections.map(x=>x.nash),...song.bass.map(b=>b[1]),...(song.intro?song.intro.chords:[])].join(' ');
- (all.match(TOK)||[]).forEach(t=>{if(/[\/♭b#♯m°⁹9]|maj|sus/.test(t)&&!/^[1-7]$/.test(t))extra.add(t)});
+ (all.match(TOK)||[]).forEach(t=>{if(/[\/♭b#♯m°⁹⁷9]|maj|sus/.test(t)&&!/^[1-7]$/.test(t))extra.add(t)});
  return `<div class="rel" title="Correspondance Nashville → accords en ${esc(song.key)}">${base.map(([a,b])=>`<span><b>${a}</b><i>${esc(b)}</i></span>`).join('')}${[...extra].slice(0,8).map(t=>`<span class="x"><b>${esc(t)}</b><i>${esc(toChords(t,song.key))}</i></span>`).join('')}</div>`}
 // ---------- save / sync ----------
 let ref=null,writing=false,again=false,rtimer=null,undo=[],lastUndoAt=0,pendingRemote=null;
@@ -944,7 +965,7 @@ function renderHead(){fixMeta(state);const M=state.meta,editing=EDIT.side;
  else{$('#sched').innerHTML=M.schedule.map(([d,h,w])=>`<span class="chip"><b>${esc(d)} ${esc(h)}</b> · ${esc(w)}</span>`).join('');
   ($('#team')||{}).innerHTML=M.team.map(([n,r])=>`<span class="chip ${/pas encore|absent|\?/.test(r)?'warn':''}"><b>${esc(n)}</b> · ${esc(r)}</span>`).join('')}
  $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a><a href="#metro" data-id="metro" class="metnav${ownView==='metro'?' cur':''}">🥁 Métronome</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
- ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});
+ ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});{const b=$('#bSimple');if(b){b.classList.toggle('on',simple);b.textContent=simple?'Simplifié':'Normal'}}
  $('#bEdit').classList.toggle('on',editing);$('#bEdit').textContent=editing?'✓ Terminer l\'édition':'✏️ Mode édition';
  $('#bTheme').classList.toggle('on',theme==='dark');document.body.classList.toggle('editing',editing);document.documentElement.dataset.theme=theme}
 // intensité dans le temps : début, 0 à 3 points intermédiaires (répartis), fin
@@ -1012,7 +1033,7 @@ function vCall(q){const c=String(q.call||''),p=c.split('·').map(x=>x.trim()),fi
 function vDupNote(q){const n=norm(q.note),c=norm(q.call);return !!n&&(c.includes(n)||n===c)}
 function blockRO(s,q,i){const si=state.songs.indexOf(s);return `<div class="blk" tabindex="0" data-i="${i}" title="Intensité ${lvlTxt(q)} / 10 · ${WORD(Math.max(q.i0,q.i1))}" style="--g:${Math.max(+q.bars||1,4)};--c:var(${KC[q.kind]||'--intro'})">${wm(q,si,i)}
  <div class="nm"><small class="ty">${esc(SN(q))}</small><span>${esc(q.bars)} mes.</span></div><button class="ico secedit" data-edsec="${si}:${i}" title="Modifier cette section">✏️</button>${q.call?`${noteTxt(q)?`<div class="call ${HOT.test(q.call)||isDrop(q)||isBrk(q)||q.mark==='stop'?'hot':''}">${esc(noteTxt(q))}</div>`:''}`:''}
- ${q.nash?`<div class="nash">${NL(show(q.nash,s.key))}</div>${viewer&&toChords(q.nash,s.key)!==q.nash?`<div class="chd">${NL(chords?q.nash:toChords(q.nash,s.key))}</div>`:''}`:''}${q.cue&&!(viewer&&norm(q.call).includes(norm(q.cue)))?`<div class="cue">« ${esc(q.cue)} »</div>`:''}${q.note&&!viewer&&!vDupNote(q)?`<div class="note" title="Note perso (visible seulement par toi)">📝 ${esc(q.note)}</div>`:''}
+ ${q.nash?`<div class="nash">${NL(show(q.nash,s.key))}</div>${viewer&&toChords(q.nash,s.key)!==q.nash?`<div class="chd">${NL(chords?NV(q.nash):toChords(NV(q.nash),s.key))}</div>`:''}`:''}${q.cue&&!(viewer&&norm(q.call).includes(norm(q.cue)))?`<div class="cue">« ${esc(q.cue)} »</div>`:''}${q.note&&!viewer&&!vDupNote(q)?`<div class="note" title="Note perso (visible seulement par toi)">📝 ${esc(q.note)}</div>`:''}
  ${q.perc&&PK(q.perc)!=='none'&&PATS[PK(q.perc)]?`<span class="pbadge" title="Percus : ${esc(PATS[PK(q.perc)].n)}">🥁 ${esc(PATS[PK(q.perc)].s||PATS[PK(q.perc)].n)}</span>`:''}${isBrk(q)?`<span class="bkbadge" title="Breakdown">↘ Breakdown</span>`:''}${q.loop?`<span class="lbadge ${q.loop==='inf'?'inf':''}" title="Boucle réglée dans la feuille">${q.loop==='inf'?'∞ en boucle':'↻ ×'+q.loop}</span>`:''}${q.toNext?`<span class="nbadge">⤳ puis ${esc(state.songs[si+1]?state.songs[si+1].title+' · '+SN(state.songs[si+1].sections[+q.toNextSec||0]||state.songs[si+1].sections[0]):'chant suivant')}</span>`:''}${isDrop(q)?`<span class="dbadge">⬇ DROP · ${esc(dShort(q,BPB(s.meter)))}${q.subk==='none'?'':' 💥'}</span>`:''}${wword(q)}${q.t!=null?`<span class="tm">${mmss(q.t)}</span>`:''}
  <div class="lp">${(()=>{const L=live.loops[s.id+':'+i];return `<button data-loop="${s.id}:${i}:1" class="${typeof L==='number'?'on':''}" title="Refaire cette section 1× de plus (re-clic = annuler)">↻1</button><button data-loop="${s.id}:${i}:inf" class="${L==='inf'?'on':''}" title="Boucler cette section (re-clic = arrêter)">∞</button>`})()}<span class="pc"></span></div>
  <div class="prog"><i></i></div></div>`}
@@ -1125,6 +1146,7 @@ function setHere(id,i){const h=LS.get('here',{});h[id]=i;LS.set('here',h);cur=id
 $('#bEdit').onclick=()=>{if(readOnly)return;editing=!editing;renderAll();if(editing)status('ok','Mode édition : tout s\'enregistre automatiquement');else publishTeam();idleDraw()};
 $('#bUndo').onclick=()=>{const p=undo.pop();if(!p)return;state=JSON.parse(p);commit();renderAll()};
 $('#bChords2').onclick=()=>{chords=!chords;LS.set('chords',chords);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
+$('#bSimple').onclick=()=>{simple=!simple;LS.set('simple',simple);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
 $('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('theme',theme);renderHead()};
 
 $('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};
@@ -1210,7 +1232,7 @@ function NL(t){return esc(t).split(LBR).map(l=>`<span class="nl">${ACC(l)}</span
 function fitNash(root){(root||document).querySelectorAll('.blk .nash,.blk .chd').forEach(el=>{el.style.fontSize='';const w=el.clientWidth,sw=el.scrollWidth;if(w>0&&sw>w+1){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(11,Math.floor(f*w/sw*10)/10)+'px'}})}
 var fitT=0;function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(()=>fitNash())}window.addEventListener('resize',fitSoon);
 function paintNash(q,s,nx,nk){const el=$('#hNash');if(!el)return;const n=q&&q.nash?q.nash:'',hasN=!!(nx&&nx.nash);el.hidden=!n&&!hasN;if(el.hidden)return;el.innerHTML='';
- if(n){const big=show(n,s.key),small=chords?n:toChords(n,s.key);el.innerHTML=`<b>${esc(big).split(LBR).map(ACC).join('<br>')}</b>${viewer&&small!==big?`<span>${esc(small).split(LBR).map(ACC).join('<br>')}</span>`:''}`;el.style.color=`var(${KC[q.kind]||'--intro'})`}
+ if(n){const big=show(n,s.key),small=chords?NV(n):toChords(NV(n),s.key);el.innerHTML=`<b>${esc(big).split(LBR).map(ACC).join('<br>')}</b>${viewer&&small!==big?`<span>${esc(small).split(LBR).map(ACC).join('<br>')}</span>`:''}`;el.style.color=`var(${KC[q.kind]||'--intro'})`}
  if(hasN){const nb=show(nx.nash,nk||s.key);el.insertAdjacentHTML('beforeend',`<div class="nnext" style="color:var(${KC[nx.kind]||'--intro'})"><small>→ ${esc(SN(nx))}${nk&&nk!==s.key?' · '+esc(nk):''}</small><b>${esc(nb).split(LBR).map(ACC).join('<br>')}</b></div>`)}}
 // où tombe le drop : 0 = sur le 1 de la section, 1 = sur le dernier temps avant, 2 = l'avant-dernier, 0.5 = sur le « et » du dernier temps
 const DROPAT={1:'sur le 4 de la dernière mesure avant (par défaut)',0.5:'sur le « et » du 4',2:'sur le 3 de la dernière mesure avant',3:'sur le 2 de la dernière mesure avant',0:'sur le 1 de la section'};
@@ -1584,7 +1606,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=156;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=157;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1938,7 +1960,7 @@ function freeNext(g,from){return g.idx.find(x=>x>from)??g.idx[0]}
 function paintFree(s,sb){const box=document.getElementById('hFree');document.body.classList.remove('sbfull');if(!box)return;
  // standby (Jo, 04.12.2026) : la structure complète reste affichée ; les sections différentes s'ajoutent dans le panneau live
  const G=freeGroups(s),tg=freeOf(G,sb.target),ctl=!viewer||rep;
- const html=`<div class="ftiles">${G.map((g,k)=>{const q=g.q,on=g===tg,big=show(q.nash||'',s.key),small=chords?q.nash||'':toChords(q.nash||'',s.key);
+ const html=`<div class="ftiles">${G.map((g,k)=>{const q=g.q,on=g===tg,big=show(q.nash||'',s.key),small=chords?NV(q.nash||''):toChords(NV(q.nash||''),s.key);
   return `<button class="ftile${on?' on':''}" data-fg="${k}" style="--c:var(${KC[q.kind]||'--intro'})" ${ctl?'':'tabindex="-1"'}><small class="fl">${esc(g.label)}${g.idx.length>1?` <i>×${g.idx.length}</i>`:''}${on&&g.idx.length>1?` <em>${g.idx.indexOf(sb.target)+1}/${g.idx.length}</em>`:''}</small>${q.nash?`<div class="fn">${NL(big)}</div>${viewer&&small!==big?`<div class="fc">${NL(small)}</div>`:''}`:'<div class="fn fe">—</div>'}</button>`}).join('')}</div>`;
  if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html;fitFree(box)}}
 function fitFree(box){box.querySelectorAll('.fn,.fc').forEach(el=>{el.style.fontSize='';const w=el.clientWidth,sw=el.scrollWidth;if(w>0&&sw>w+1){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(12,Math.floor(f*w/sw*10)/10)+'px'}})}

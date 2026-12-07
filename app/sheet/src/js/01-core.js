@@ -21,7 +21,7 @@ const CINO=(v,def)=>`<option value="" ${v==null||v===''?'selected':''}>${def}</o
 const EDIT={song:null,sec:null,side:false};
 let state=(()=>{const c=LS.get('state',null);return c&&c.rev>=(ORIG.rev||0)?c:JSON.parse(JSON.stringify(ORIG))})();
 if(splitRepeats(state))setTimeout(()=>{try{if(!viewer)commit();else renderAll()}catch(e){}},0);
-let chords=LS.get('chords',false),theme=LS.get('theme','dark'),sound=LS.get('sound',true),editing=false,readOnly=false;
+let chords=LS.get('chords',false),simple=LS.get('simple',false),theme=LS.get('theme','dark'),sound=LS.get('sound',true),editing=false,readOnly=false;
 let cur=state.songs[0]?state.songs[0].id:null;
 const KC={intro:'--intro',couplet:'--couplet',prerefrain:'--prerefrain',refrain:'--refrain',pont:'--pont',tag:'--tag',fin:'--fin'};
 const KL={intro:'Intro / instru',couplet:'Couplet',prerefrain:'Pré-refrain',refrain:'Refrain',pont:'Pont',tag:'Tag',fin:'Fin'};

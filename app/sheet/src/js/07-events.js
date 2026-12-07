@@ -67,6 +67,7 @@ function setHere(id,i){const h=LS.get('here',{});h[id]=i;LS.set('here',h);cur=id
 $('#bEdit').onclick=()=>{if(readOnly)return;editing=!editing;renderAll();if(editing)status('ok','Mode édition : tout s\'enregistre automatiquement');else publishTeam();idleDraw()};
 $('#bUndo').onclick=()=>{const p=undo.pop();if(!p)return;state=JSON.parse(p);commit();renderAll()};
 $('#bChords2').onclick=()=>{chords=!chords;LS.set('chords',chords);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
+$('#bSimple').onclick=()=>{simple=!simple;LS.set('simple',simple);const y=window.scrollY;renderAll();window.scrollTo(0,y)};
 $('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';LS.set('theme',theme);renderHead()};
 
 $('#bPrint').onclick=()=>{try{window.print()}catch(e){}if(inApp)status('warn','Ici l\'impression peut être bloquée : utilise le PDF ou le fichier .html')};

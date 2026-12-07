@@ -14,7 +14,7 @@ function freeNext(g,from){return g.idx.find(x=>x>from)??g.idx[0]}
 function paintFree(s,sb){const box=document.getElementById('hFree');document.body.classList.remove('sbfull');if(!box)return;
  // standby (Jo, 04.12.2026) : la structure complète reste affichée ; les sections différentes s'ajoutent dans le panneau live
  const G=freeGroups(s),tg=freeOf(G,sb.target),ctl=!viewer||rep;
- const html=`<div class="ftiles">${G.map((g,k)=>{const q=g.q,on=g===tg,big=show(q.nash||'',s.key),small=chords?q.nash||'':toChords(q.nash||'',s.key);
+ const html=`<div class="ftiles">${G.map((g,k)=>{const q=g.q,on=g===tg,big=show(q.nash||'',s.key),small=chords?NV(q.nash||''):toChords(NV(q.nash||''),s.key);
   return `<button class="ftile${on?' on':''}" data-fg="${k}" style="--c:var(${KC[q.kind]||'--intro'})" ${ctl?'':'tabindex="-1"'}><small class="fl">${esc(g.label)}${g.idx.length>1?` <i>×${g.idx.length}</i>`:''}${on&&g.idx.length>1?` <em>${g.idx.indexOf(sb.target)+1}/${g.idx.length}</em>`:''}</small>${q.nash?`<div class="fn">${NL(big)}</div>${viewer&&small!==big?`<div class="fc">${NL(small)}</div>`:''}`:'<div class="fn fe">—</div>'}</button>`}).join('')}</div>`;
  if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html;fitFree(box)}}
 function fitFree(box){box.querySelectorAll('.fn,.fc').forEach(el=>{el.style.fontSize='';const w=el.clientWidth,sw=el.scrollWidth;if(w>0&&sw>w+1){const f=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(12,Math.floor(f*w/sw*10)/10)+'px'}})}

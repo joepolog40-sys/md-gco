@@ -3,6 +3,11 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.20.0
+- ✨ **Accords complets** : renversements (1/3), sus, 7e, maj7, add9, 2 majeur… sont reconnus et affichés correctement, en degrés comme en accords.
+- ✨ **Normal / Simplifié** : petit bouton à côté de « 1 4 5 ⇄ G C D ». Simplifié montre seulement les accords de base. Chacun choisit sur son écran, les musiciens aussi.
+- 🐞 2/♯4 s'affiche maintenant D/F♯ (et plus Dm/F♯), et 6m9 ou 1⁹sus4 ne donnent plus d'accord faux.
+
 ## 1.19.2
 - 🔧 **Standby : une seule touche, Entrée.** Entrée met le chant en Standby et le fait repartir (aussi depuis Panic pour remettre le clic). La touche F ne fait plus rien.
 - 🐞 Avec Entrée, le départ « sur l'appui » est maintenant calé sur l'instant exact où tu appuies, comme avec les autres touches.

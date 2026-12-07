@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.19.2';
+export const TUTO_VERSION = '1.20.0';
 
 const T = {
   live: {
@@ -21,7 +21,7 @@ const T = {
         <ul>
           <li>En haut, une rangée d'onglets : <b>☰ Vue d'ensemble</b> (déroulé), <b>🥁 Métronome</b>, puis <b>un onglet par chant</b>. Cliquer un chant l'affiche aussi chez les musiciens.</li>
           <li>Chaque chant = une bande de cases colorées (une case par section) : nom, degrés Nashville en grand, appel du MD, intensité en filigrane.</li>
-          <li>Le bouton <b>1 4 5 ⇄ G C D</b> passe des degrés aux accords.</li>
+          <li>Le bouton <b>1 4 5 ⇄ G C D</b> passe des degrés aux accords. À côté, <b>Normal</b> / <b>Simplifié</b> : Normal montre les accords complets (renversements, sus, 7e…), Simplifié seulement les accords de base. Chacun choisit sur son écran, les musiciens aussi.</li>
           <li>Barre du haut : <b>🔊 Clic</b>, <b>♪♪</b> (clic dédoublé), <b>🗣 Guide</b> (la voix qui annonce les sections), <b>💬 Indic. MD</b> (la voix lit aussi tes indications ; une indication toute neuve est lue par la voix de l'ordi le temps que celle du guide soit prête), <b>🥁 Percus</b>, <b>🎹 Pad</b>, <b>⚙️</b> (tous les réglages).</li>
         </ul>`],
       ['Lancer un chant', `
@@ -124,7 +124,7 @@ const T = {
       ['Modifier une bibliothèque (propriétaires)', `
         <ul>
           <li>Seuls les <b>propriétaires</b> (celui qui a créé la bibliothèque) et les <b>co-propriétaires</b> (👑) peuvent la modifier.</li>
-          <li>Ouvre un chant et change ce que tu veux : titre, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b>, et pour chaque section type, nom, <b>Mes.</b>, <b>Intensité</b> (0 à 10) et <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit).</li>
+          <li>Ouvre un chant et change ce que tu veux : titre, <b>Tona</b>, <b>BPM</b>, <b>Mesure</b>, et pour chaque section type, nom, <b>Mes.</b>, <b>Intensité</b> (0 à 10) et <b>degrés Nashville</b> (<kbd>Entrée</kbd> = nouvelle ligne, <code>_5</code> = accent souligné, <code>2'</code> = note de passage en petit ; accords complets : <code>1/3</code> renversement, <code>5sus</code>, <code>5sus2</code>, <code>6m7</code>, <code>4maj7</code>, <code>5⁷</code> septième, <code>4⁹</code> add9, <code>2maj</code> = 2 majeur).</li>
           <li><b>＋ Section</b>, <b>⋮⋮</b> pour déplacer, le graphique « Structure &amp; intensité » se règle en glissant ses points. <b>＋ Version</b> = une autre structure du même chant. Dès que tu touches à la structure d'une version existante, l'app demande : <b>✎ Modifier cette version</b> ou <b>＋ Nouvelle version</b> (une copie avec tes changements, à nommer ; l'originale ne bouge pas) ; <b>★ Mettre par défaut</b> = celle des nouvelles setlists. <b>🎯 Relever les mesures</b> : <kbd>Espace</kbd> au début de chaque section pendant la vidéo, puis <b>Appliquer</b>.</li>
           <li>Tes changements restent <b>en attente</b> (pastille <b>✎ À publier</b>, <b>＋ À publier</b> pour un nouveau chant) jusqu'à ce que tu publies : <b>☁️ n</b> à côté de la recherche publie tout d'un coup, ou <b>☁️ Publier</b> en haut du chant (<b>✓ Publié</b> quand il n'y a rien à publier). <b>⬇ Exporter</b> enregistre le chant (toutes ses versions) dans un petit fichier <b>.mdsong</b> à envoyer par WhatsApp ou mail ; l'autre l'ouvre avec <b>⬆︎ Importer</b> : s'il a déjà ce chant, il choisit <b>＋ Ajouter comme version</b>, <b>⟲ Remplacer</b> ou <b>⧉ Garder les deux</b> (il faut une bibliothèque que tu peux modifier). <b>↺ Original</b> (2 clics) annule tes changements sur ce chant et reprend la version publiée ; <b>⟳</b> à côté de la recherche met à jour toute la bibliothèque. C'est immédiat : les autres le reçoivent à leur prochain ⟳ (ou tout seuls dans les 6 h).</li>
           <li>Depuis une setlist : <b>↥ Biblio</b> (accueil) ou <b>↥ Enregistrer</b> / <b>☁️ Enregistrer et publier</b> (feuille MD).</li>
