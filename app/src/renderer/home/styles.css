@@ -212,3 +212,9 @@ body.libro #songDetail select:disabled{appearance:none;-webkit-appearance:none;p
 .xa{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 12px}
 .xa span:first-child{flex:1}.xa code{font:600 13px ui-monospace,Consolas,monospace;color:var(--mute)}
 .xa button{padding:3px 8px}.xa.add{padding:4px}.xa.add input{flex:1}
+
+/* modifier / nouvelle version (1.18.1) */
+.verask{max-width:420px}
+.vabody{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px}
+.vabody .varow{display:flex;gap:8px;align-items:center}
+.vabody .varow input{flex:1}

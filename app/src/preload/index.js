@@ -27,6 +27,7 @@ if (sid) {
     lib: () => ipcRenderer.sendSync('lib:get'),
     saveLib: lib => ipcRenderer.invoke('lib:save', lib),
     syncLib: () => ipcRenderer.invoke('lib:sync'),
+    libRefSong: id => ipcRenderer.invoke('lib:refSong', id),
     libStatus: (songs, setlist) => ipcRenderer.invoke('lib:status', songs, !!setlist),
     publishWeb: song => ipcRenderer.invoke('lib:publishWeb', song),
     libsCfg: () => ipcRenderer.invoke('libs:cfg'),

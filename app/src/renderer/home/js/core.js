@@ -78,6 +78,7 @@ export function switchVer(s, id) {
 /** Nouvelle version = copie de la structure active. */
 export function addVer(s, label) {
   const V = versionsOf(s); s.versions = V;
+  if (!s.def) s.def = activeVer(s); // la version d'origine reste celle des setlists tant qu'on ne choisit pas ★
   const id = 'v' + Date.now().toString(36);
   V.push({ id, label: label || 'Version ' + (V.length + 1), sections: clone(s.sections || []) });
   switchVer(s, id); return id;

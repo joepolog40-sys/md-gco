@@ -18,8 +18,8 @@ export async function renderExplore() {
   if (!X.lib) {
     const L = X.libs.filter(l => !q || norm(l.name + ' ' + fiche(l) + ' ' + (l.owners || []).join(' ')).includes(q));
     cnt.innerHTML = `${L.length} bibliothèque${L.length > 1 ? 's' : ''} <button class="ghost xback" id="xCode">＋ Code</button>`;
-    $('#xCode').onclick = () => { const c = $('#xCode'); c.outerHTML = '<input id="xCodeIn" class="xcode" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" spellcheck="false">'; const i = $('#xCodeIn'); i.focus();
-      i.onkeydown = async ev => { if (ev.key === 'Escape') { renderExplore(); return; } if (ev.key !== 'Enter') return; const r = await API.libsAddCode(i.value); if (!r.ok) { i.classList.add('bad'); toast(r.error || 'Code inconnu'); return; } await loadIndex(true); toast('🔗 ' + r.name); openLib(r.id); }; };
+    $('#xCode').onclick = () => { const c = $('#xCode'); c.outerHTML = '<input id="xCodeIn" class="xcode" placeholder="XXXX-XXXX" maxlength="40" autocomplete="off" spellcheck="false">'; const i = $('#xCodeIn'); i.focus();
+      i.onkeydown = async ev => { if (ev.key === 'Escape') { renderExplore(); return; } if (ev.key !== 'Enter') return; const r = await API.libsAddCode(i.value); if (!r.ok) { i.classList.add('bad'); toast(r.error || 'Code inconnu'); return; } await loadLibCfg(); await loadIndex(true); reloadLib(); document.dispatchEvent(new Event('md:refstatus')); toast('🔗 ' + r.name); openLib(r.id); }; };
     list.innerHTML = L.map(l => `<button class="libcard xlib${l.id === mine() ? ' mine' : ''}" data-xlib="${esc(l.id)}"><b>${esc(l.name)}${l.id === mine() ? ' <span class="conn">●</span>' : ''}</b><span>${esc(fiche(l))}</span><span>${l.count || 0} chants · ${(l.owners || []).map(o => '@' + esc(o)).join(' ')}</span></button>`).join('')
       + (X.mes ? `<button class="libcard xlib" data-xlib="_mes"><b>📦 Mes anciens chants</b><span>${X.mes} chants</span></button>` : '') || '<p class="empty">—</p>';
     list.querySelectorAll('[data-xlib]').forEach(b => b.onclick = () => openLib(b.dataset.xlib));

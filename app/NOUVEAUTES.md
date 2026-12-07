@@ -3,6 +3,13 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.18.1
+- ✨ **Modifier ou créer une version** : dès que tu changes la structure d'une version existante, l'app demande si tu la modifies ou si tu en fais une nouvelle version (copie nommée), l'originale restant intacte.
+- 🔧 **☁️ Publier** toujours en haut du chant de la bibliothèque (✓ Publié quand tout est à jour), et il s'allume dès la première modification.
+- ✨ **↺ Original** sur un chant modifié : reprend la version publiée de la bibliothèque (le ⟳ général reste là).
+- 🔧 Une nouvelle version ne devient pas la version par défaut : l'originale reste ★ tant que tu ne choisis pas.
+- 🐞 ＋ Code accepte aussi une clé de propriétaire entière.
+
 ## 1.18.0
 - ✨ **Plus de GitHub pour les bibliothèques** : elles sont sur le serveur MD. Créer, publier, partager, retirer un accès, proposer et accepter une correction : tout se fait dans l'app, tout de suite, sans compte ni page qui s'ouvre.
 - ✨ **Vraiment privé** : seuls ceux qui ont un code (ou une clé de propriétaire) peuvent lire une bibliothèque.

@@ -151,6 +151,8 @@ function registerIpc({ store, windows, updater, remote, srv }) {
     const ref = lib.conn ? store.getRef(lib.conn) : null; const byRef = new Map(((ref && ref.songs) || []).map(x => [x.id, x]));
     return (songs || []).map(s => (!s.edited ? { st: 'ref', items: [] } : s.isNew ? { st: 'new', items: [] } : refStatus(byRef.get(s.id) || null, s, false)));
   });
+  // ↺ Original : le chant tel qu'il est publié dans la bibliothèque connectée (pour annuler mes modifications)
+  ipcMain.handle('lib:refSong', (e, id) => { const lib = store.getLibrary(); const ref = lib.conn ? store.getRef(lib.conn) : null; const x = ((ref && ref.songs) || []).find(q => q.id === id); return x ? JSON.parse(JSON.stringify(x)) : null; });
   ipcMain.handle('lib:refDiff', (e, song) => {
     const lib = store.getLibrary(); const i = findRef(lib, song);
     return { exists: i >= 0, title: i >= 0 ? lib.songs[i].title : song.title, edited: i >= 0 && !!lib.songs[i].edited, items: refDiff(i >= 0 ? lib.songs[i] : null, song) };

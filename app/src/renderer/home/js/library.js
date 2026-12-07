@@ -60,7 +60,23 @@ $('#bLibSync').onclick = async () => {
 export function refreshStatus() { paintLibStatus(); document.dispatchEvent(new Event('md:refstatus')); }
 export const libMsg = r => '📚 ' + [r.added ? '+' + r.added + ' chant(s)' : '', r.updated ? r.updated + ' mis à jour' : '', r.removed ? r.removed + ' retiré(s)' : '', r.proposed ? r.proposed + ' à revoir' : ''].filter(Boolean).join(' · ');
 $('#bNewSong').onclick = () => { const s = { edited: true, isNew: true, id: 'lib-nouveau-' + rid(), title: 'Nouveau chant', orig: '', key: 'G', bpm: '72', meter: '4/4', sections: [{ name: 'Intro', kind: 'intro', bars: 4, nash: '1', i0: 2, i1: 3, call: '', cue: '', note: '', mark: 'none', t: null }], bass: [], drums: [], tips: [], next: '' }; ctx.lib.songs.push(s); ctx.song = s; saveLib(); $('#libQ').value = ''; renderLib(); setTimeout(() => $('#gTitle') && $('#gTitle').select(), 30); };
-let libT = null; export const libSave = () => { if (!isAdmin()) return; if (ctx.song) { if (!ctx.song.edited) ctx.song.baseRev = ctx.song.rev || 0; ctx.song.edited = true; } paintSugBtn(); clearTimeout(libT); libT = setTimeout(async () => { await saveLib(); clearTimeout(stT); stT = setTimeout(paintLibStatus, 300); }, 400); };
+// ✎ Avant de modifier la structure d'une version existante : la modifier, ou en faire une nouvelle version (Jo, 07.12.2026)
+let snap = null; const fresh = new Set();
+const structOf = s => JSON.stringify([s.sections || [], s.dur ?? null]);
+function takeSnap(s) { snap = s ? { song: s, ver: activeVer(s), st: structOf(s), sections: clone(s.sections || []), dur: s.dur, ok: !!s.isNew || fresh.has(s.id + '|' + activeVer(s)) } : null; }
+function askVersion(s) {
+  const m = $('#verAsk'); if (!m) return; const V = versionsOf(s), cur = V.find(v => v.id === activeVer(s)) || V[0];
+  $('#verAskT').textContent = 'Modifier « ' + cur.label + ' » ?'; $('#verAskName').value = cur.label + ' (2)'; m.hidden = false; $('#verAskEdit').focus();
+  const done = () => { m.hidden = true; };
+  $('#verAskEdit').onclick = () => { done(); snap.ok = true; libSave(); paintPub(); };
+  $('#verAskNew').onclick = () => { done(); const mod = s.sections, dur = s.dur; s.sections = snap.sections; s.dur = snap.dur; addVer(s, $('#verAskName').value.trim() || undefined); s.sections = mod; if (dur !== undefined) s.dur = dur; fresh.add(s.id + '|' + activeVer(s)); takeSnap(s); libSave(); renderSong(); renderLibListOnly(); toast('＋ ' + versionsOf(s).find(v => v.id === activeVer(s)).label); };
+  $('#verAskX').onclick = () => { done(); s.sections = snap.sections; s.dur = snap.dur; takeSnap(s); renderSong(); };
+  $('#verAskName').onkeydown = e => { if (e.key === 'Enter') $('#verAskNew').click(); if (e.key === 'Escape') $('#verAskX').click(); };
+}
+const paintPub = () => { const b = $('#gPub'), s = ctx.song; const o = $('#gOrigTake'); if (o && s) o.hidden = !s.edited; if (b && s) { b.disabled = !s.edited; b.textContent = s.edited ? '☁️ Publier' : '✓ Publié'; } };
+let libT = null; export const libSave = () => { if (!isAdmin()) return;
+  const s0 = ctx.song; if (s0) { if (!snap || snap.song !== s0 || snap.ver !== activeVer(s0)) takeSnap(s0); else if (!snap.ok && structOf(s0) !== snap.st) { if ($('#verAsk') && !$('#verAsk').hidden) return; askVersion(s0); return; } }
+  if (ctx.song) { if (!ctx.song.edited) ctx.song.baseRev = ctx.song.rev || 0; ctx.song.edited = true; } paintSugBtn(); paintPub(); clearTimeout(libT); libT = setTimeout(async () => { await saveLib(); clearTimeout(stT); stT = setTimeout(paintLibStatus, 300); }, 400); };
 let stT = null;
 export function renderSong() {
   const el = $('#songDetail'); const s = ctx.song;
@@ -78,7 +94,8 @@ export function renderSong() {
     <div class="actions">
       ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
       <button id="gMeasure" title="Écouter la version de référence et taper chaque début de section">🎯 Relever les mesures</button>
-      ${isAdmin() && s.edited ? `<button id="gPub" title="Publier ce chant">☁️ Publier</button>` : ''}
+      ${isAdmin() ? `<button id="gPub"${s.edited ? '' : ' disabled'}>${s.edited ? '☁️ Publier' : '✓ Publié'}</button>` : ''}
+      ${!s.isNew ? `<button id="gOrigTake"${s.edited ? '' : ' hidden'}>↺ Original</button>` : ''}
       <button id="gDup">⧉ Dupliquer</button>
       <button id="gDel" class="danger">🗑 Supprimer</button>
     </div>
@@ -100,16 +117,22 @@ export function renderSong() {
       <input data-f="call" data-i="${i}" value="${esc(q.call || '')}" placeholder="Remarque MD (ex. COUPLET · doux)">
       <div class="secr"><button data-sdup="${i}" title="Dupliquer">⧉</button><button data-sdel="${i}" class="danger" title="Supprimer">✕</button></div>
     </div>`).join('')}</div>`;
+  if (!snap || snap.song !== s || snap.ver !== activeVer(s)) takeSnap(s);
   drawArc(s);
   const f = (id, k) => $(id).oninput = e => { s[k] = e.target.value; libSave(); if (k === 'title') renderLibListOnly(); };
   bindVer(s);
   f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter');
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
   if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
-  $('#gMeasure').onclick = () => openMeasure(s, () => { s.edited = true; saveLib(); renderSong(); renderLibListOnly(); });
+  $('#gMeasure').onclick = () => openMeasure(s, () => { libSave(); renderSong(); renderLibListOnly(); });
   if ($('#gPub')) $('#gPub').onclick = async () => { const b = $('#gPub'); b.disabled = true; await saveLib(); if (await publishRef(s)) renderLib(); else b.disabled = false; };
   if ($('#gRefTake')) $('#gRefTake').onclick = () => { const i = ctx.lib.songs.indexOf(s); const n = s.refUpdate; ctx.lib.songs[i] = n; ctx.song = n; saveLib(); renderLib(); toast('Original repris'); };
   if ($('#gRefKeep')) $('#gRefKeep').onclick = () => { s.rev = s.refUpdate.rev; delete s.refUpdate; saveLib(); renderSong(); toast('Tu gardes ta version'); };
+  const ot = $('#gOrigTake'); if (ot) ot.onclick = async () => {
+    if (!ot.classList.contains('arm')) { ot.classList.add('arm'); ot.textContent = '↺ Confirmer ?'; setTimeout(() => { ot.classList.remove('arm'); ot.textContent = '↺ Original'; }, 3000); return; }
+    const o = API.libRefSong ? await API.libRefSong(s.id) : null; if (!o) { toast('Original introuvable'); return; }
+    const i = ctx.lib.songs.indexOf(s); ctx.lib.songs[i] = o; ctx.song = o; takeSnap(o); await saveLib(); renderLib(); toast('↺ Original repris');
+  };
   $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; c.edited = true; c.isNew = true; delete c.baseRev; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
   const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); if (!s.isNew) ctx.lib.pendingDel = [...new Set([...(ctx.lib.pendingDel || []), s.id])]; ctx.song = null; saveLib(); renderLib(); toast('Chant retiré'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };
@@ -187,7 +210,7 @@ function verBar(s) {
 function bindVer(s) {
   document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { if (switchVer(s, b.dataset.ver)) { libSave(); renderSong(); toast('Structure : ' + b.textContent.replace(/\d+ sect\./, '').trim()); } });
   if ($('#gVerDef')) $('#gVerDef').onclick = () => { s.def = activeVer(s); libSave(); renderSong(); toast('★ « ' + ((versionsOf(s).find(v => v.id === s.def) || {}).label || '') + ' » = version par défaut' + (isAdmin() ? ' · publie le chant comme référence pour la donner à tout le monde' : '')); };
-  if ($('#gVerAdd')) $('#gVerAdd').onclick = () => { addVer(s); libSave(); renderSong(); toast('Nouvelle version créée (copie) : modifie-la librement'); };
+  if ($('#gVerAdd')) $('#gVerAdd').onclick = () => { addVer(s); fresh.add(s.id + '|' + activeVer(s)); libSave(); renderSong(); toast('Nouvelle version créée (copie) : modifie-la librement'); };
   if ($('#gVerName')) $('#gVerName').oninput = e => { const v = versionsOf(s).find(x => x.id === activeVer(s)); if (v) { v.label = e.target.value; libSave(); } };
   if ($('#gVerDel')) $('#gVerDel').onclick = () => { if (delVer(s, activeVer(s))) { libSave(); renderSong(); toast('Version supprimée'); } };
 }
