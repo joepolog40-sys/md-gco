@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>🛡 Admin MD</title>
+<style>
+:root{--bg:#14161b;--p:#1d2027;--p2:#262a33;--b:#343945;--t:#e8eaf0;--m:#9aa1b2;--a:#4da3ff;--ok:#3ecf8e;--warn:#f5a524;--bad:#ff5d5d}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,select,input{font:inherit;color:inherit;background:var(--p2);border:1px solid var(--b);border-radius:7px;padding:5px 10px}
+button{cursor:pointer}button:hover{border-color:var(--a)}button.pri{background:var(--a);border-color:var(--a);color:#fff}
+button.bad{color:var(--bad)}button.on{background:var(--a);border-color:var(--a);color:#fff}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--p);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0 12px 0 0}header .sp{flex:1}
+#login{max-width:360px;margin:18vh auto;display:flex;flex-direction:column;gap:10px;text-align:center}
+#login input[type=password]{padding:10px;text-align:center;letter-spacing:1px}
+#err{color:var(--bad);min-height:1.4em}
+main{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 52px)}
+#libs{border-right:1px solid var(--b);overflow:auto;max-height:calc(100vh - 52px);position:sticky;top:52px}
+#libs input{width:calc(100% - 20px);margin:10px}
+.li{padding:9px 14px;border-bottom:1px solid var(--b);cursor:pointer}.li:hover{background:var(--p)}.li.sel{background:var(--p2);box-shadow:inset 3px 0 var(--a)}
+.li b{display:block}.li small{color:var(--m)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--p2);color:var(--m);margin-left:4px;vertical-align:1px}
+.tag.ro{background:#4a3a10;color:var(--warn)}.tag.closed{background:#4a1818;color:var(--bad)}.tag.sug{background:#163a2a;color:var(--ok)}
+#view{padding:18px 22px;overflow:auto}
+h2{margin:0 0 4px;font-size:20px}h3{margin:22px 0 8px;font-size:15px;color:var(--m);text-transform:uppercase;letter-spacing:.5px}
+.meta{color:var(--m)}.seg{display:inline-flex;border:1px solid var(--b);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}th{color:var(--m);font-weight:500}
+tr.blk td{opacity:.5}tr.blk td:last-child{opacity:1}code{font-family:ui-monospace,Consolas,monospace;background:var(--p2);padding:1px 6px;border-radius:5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.log{border-left:2px solid var(--b);padding:2px 0 8px 12px;margin-left:4px}.log .e{padding:5px 0}.log .w{color:var(--m);font-size:12px}
+.s{color:var(--a);cursor:pointer}.s:hover{text-decoration:underline}.s.del{color:var(--bad)}
+#songs{columns:3 220px;column-gap:18px}#songs div{break-inside:avoid;padding:2px 0}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--b);border-radius:12px;width:min(1100px,95vw);max-height:90vh;padding:0}
+dialog::backdrop{background:#000a}dialog .hd{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--b);position:sticky;top:0;background:var(--p)}
+dialog .bd{display:grid;grid-template-columns:230px 1fr;max-height:calc(90vh - 56px)}dialog .vl{border-right:1px solid var(--b);overflow:auto}dialog .df{overflow:auto;padding:12px 16px}
+.v{padding:8px 12px;border-bottom:1px solid var(--b);cursor:pointer}.v.sel{background:var(--p2);box-shadow:inset 3px 0 var(--a)}.v small{color:var(--m);display:block}
+td.chg{background:#3a2f10}td.add{background:#123224}td.rm{background:#3a1616;text-decoration:line-through}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--p2);border:1px solid var(--b);padding:9px 16px;border-radius:9px;display:none}
+.empty{color:var(--m);padding:20px 0}
+@media(max-width:800px){main{grid-template-columns:1fr}#libs{position:static;max-height:40vh}}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>🛡 Admin MD</h1>
+  <input id="mk" type="password" placeholder="Clé master" autocomplete="off">
+  <label class="meta"><input id="rem" type="checkbox"> Se souvenir sur cet appareil</label>
+  <button class="pri" id="go">Entrer</button>
+  <div id="err"></div>
+</div>
+<div id="app" hidden>
+  <header><h1>🛡 Admin MD</h1>
+    <div class="seg"><button id="tLibs" class="on">📚 Bibliothèques</button><button id="tLog">📜 Journal</button></div>
+    <span class="sp"></span><button id="reload" title="Recharger">⟳</button><button id="out">Quitter</button></header>
+  <main id="mLibs"><aside id="libs"><input id="q" placeholder="Chercher…"><div id="list"></div></aside><section id="view"></section></main>
+  <section id="mLog" hidden style="padding:18px 22px"><div class="row"><select id="logLib"><option value="">Toutes les bibliothèques</option></select></div><div id="glog" class="log" style="margin-top:12px"></div><button id="more" hidden>Plus ancien…</button></section>
+</div>
+<dialog id="dlg"><div class="hd"><b id="dT"></b><span class="sp" style="flex:1"></span><button id="dRestore" class="pri" hidden>↩ Restaurer cette version</button><button id="dX">✕</button></div><div class="bd"><div class="vl" id="dV"></div><div class="df" id="dD"></div></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const SRV = 'https://md-bibliotheques.jonathanmartin-prof.workers.dev';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ROLE = { creator: 'Créateur', owner: 'Co-propriétaire', reader: 'Lecteur' };
+const STATE = { '': 'Ouverte', ro: 'Lecture seule', closed: 'Fermée' };
+let MK = localStorage.getItem('mdAdm') || sessionStorage.getItem('mdAdm') || '', LIBS = [], cur = null, logBefore = 0;
+const toast = t => { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2600); };
+async function api(op, b = {}) {
+  const r = await fetch(SRV + '/api/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ master: MK, op }, b)) });
+  const j = await r.json().catch(() => ({ error: 'réponse illisible' }));
+  if (j.error) { if (r.status === 403 && /master/.test(j.error)) logout(j.error); else toast('⚠️ ' + j.error); throw new Error(j.error); }
+  return j;
+}
+const when = t => { if (!t) return '—'; const d = new Date(t), s = (Date.now() - t) / 1000;
+  if (s < 60) return 'à l\'instant'; if (s < 3600) return `il y a ${Math.round(s / 60)} min`; if (s < 86400) return `il y a ${Math.round(s / 3600)} h`;
+  return d.toLocaleDateString('fr-CH', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) + ' ' + d.toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' }); };
+const libName = id => (LIBS.find(l => l.id === id) || {}).name || id;
+
+// ---------- connexion ----------
+async function login() {
+  MK = $('#mk').value.trim() || MK; $('#err').textContent = '';
+  try { await loadLibs(); } catch (e) { $('#err').textContent = e.message; return; }
+  ($('#rem').checked ? localStorage : sessionStorage).setItem('mdAdm', MK);
+  $('#login').hidden = true; $('#app').hidden = false; $('#mk').value = '';
+}
+function logout(msg) { MK = ''; localStorage.removeItem('mdAdm'); sessionStorage.removeItem('mdAdm'); $('#app').hidden = true; $('#login').hidden = false; $('#err').textContent = msg || ''; }
+$('#go').onclick = login; $('#mk').onkeydown = e => { if (e.key === 'Enter') login(); };
+$('#out').onclick = () => logout();
+if (MK) login();
+
+// ---------- bibliothèques ----------
+async function loadLibs() {
+  LIBS = (await api('libs')).libs.sort((a, b) => b.last - a.last);
+  $('#logLib').innerHTML = '<option value="">Toutes les bibliothèques</option>' + LIBS.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
+  paintList(); if (cur) showLib(cur);
+}
+function paintList() {
+  const q = $('#q').value.trim().toLowerCase();
+  $('#list').innerHTML = LIBS.filter(l => !q || (l.name + ' ' + l.church + ' ' + l.id + ' ' + l.keys.map(k => k.name).join(' ')).toLowerCase().includes(q)).map(l => `
+    <div class="li ${l.id === cur ? 'sel' : ''}" data-id="${esc(l.id)}"><b>${esc(l.name)}${l.state ? `<span class="tag ${l.state}">${STATE[l.state]}</span>` : ''}${l.sugs ? `<span class="tag sug">💡 ${l.sugs}</span>` : ''}</b>
+    <small>${esc(l.church || l.id)} · ${l.count} chants · ${l.keys.length} accès · ${when(l.last)}</small></div>`).join('') || '<div class="empty" style="padding:14px">Aucune</div>';
+  document.querySelectorAll('.li').forEach(e => e.onclick = () => showLib(e.dataset.id));
+}
+$('#q').oninput = paintList;
+$('#reload').onclick = () => loadLibs().then(() => toast('À jour'));
+
+async function showLib(id) {
+  cur = id; paintList(); const l = LIBS.find(x => x.id === id); if (!l) return;
+  $('#view').innerHTML = `
+    <h2>${esc(l.name)}</h2>
+    <div class="meta">${esc([l.church, l.lang, l.style].filter(Boolean).join(' · '))} · <code>${esc(l.id)}</code> · v${l.version} · ${l.count} chants${l.legacy ? ' · anciens connectés acceptés' : ''}</div>
+    ${l.desc ? `<p class="meta">${esc(l.desc)}</p>` : ''}
+    <h3>État</h3>
+    <div class="seg" id="st">${Object.entries(STATE).map(([k, v]) => `<button data-s="${k}" class="${l.state === k ? 'on' : ''}">${k === 'ro' ? '🧊 ' : k === 'closed' ? '⛔ ' : '✓ '}${v}</button>`).join('')}</div>
+    <h3>Accès</h3>
+    <table><tr><th>Nom</th><th>Rôle</th><th>Code</th><th>Créé</th><th></th></tr>
+    ${l.keys.map(k => `<tr class="${k.blocked ? 'blk' : ''}" data-h="${esc(k.h)}"><td>${esc(k.name)}${k.blocked ? ' <span class="tag closed">bloqué</span>' : ''}</td>
+      <td>${k.role === 'creator' ? ROLE.creator : `<select class="role"><option value="reader" ${k.role === 'reader' ? 'selected' : ''}>${ROLE.reader}</option><option value="owner" ${k.role === 'owner' ? 'selected' : ''}>${ROLE.owner}</option></select>`}</td>
+      <td>${k.code ? `<code>${esc(k.code)}</code>` : '<span class="meta">clé privée</span>'}</td><td class="meta">${when(k.created)}</td>
+      <td class="row"><button class="ren" title="Renommer">✎</button><button class="blk">${k.blocked ? '✓ Débloquer' : '🚫 Bloquer'}</button>${k.role === 'creator' ? '' : '<button class="del bad" title="Supprimer">🗑</button>'}</td></tr>`).join('')}
+    </table>
+    <div class="row" style="margin-top:10px"><input id="nName" placeholder="Nom"><select id="nRole"><option value="reader">${ROLE.reader}</option><option value="owner">${ROLE.owner}</option></select><button id="nAdd">＋ Code</button><span id="nOut"></span></div>
+    <h3>Chants</h3><div id="songs" class="meta">…</div>
+    <h3>Activité</h3><div id="llog" class="log">…</div>`;
+  document.querySelectorAll('#st button').forEach(b => b.onclick = async () => {
+    const s = b.dataset.s; if (s === 'closed' && !confirm(`Fermer « ${l.name} » ? Plus personne ne la voit.`)) return;
+    await api('state', { lib: id, state: s }); toast('État : ' + STATE[s]); loadLibs();
+  });
+  document.querySelectorAll('#view tr[data-h]').forEach(tr => {
+    const h = tr.dataset.h, k = l.keys.find(x => x.h === h);
+    const sel = tr.querySelector('.role'); if (sel) sel.onchange = async () => { await api('key', { h, role: sel.value }); toast(`${k.name} : ${ROLE[sel.value]}`); loadLibs(); };
+    tr.querySelector('.blk').onclick = async () => { await api('key', { h, blocked: !k.blocked }); toast(`${k.name} ${k.blocked ? 'débloqué' : 'bloqué'}`); loadLibs(); };
+    tr.querySelector('.ren').onclick = async () => { const n = prompt('Nom', k.name); if (n && n.trim() && n !== k.name) { await api('key', { h, name: n }); loadLibs(); } };
+    const d = tr.querySelector('.del'); if (d) d.onclick = async () => { if (!confirm(`Supprimer l'accès de ${k.name} ?`)) return; await api('keydel', { h }); toast('Accès supprimé'); loadLibs(); };
+  });
+  $('#nAdd').onclick = async () => { const name = $('#nName').value.trim(); if (!name) return $('#nName').focus();
+    const r = await api('keyadd', { lib: id, name, role: $('#nRole').value }); await loadLibs(); $('#nOut').innerHTML = `${esc(name)} : <code>${esc(r.code)}</code>`; };
+  api('songs', { lib: id }).then(r => { if (cur !== id) return;
+    $('#songs').innerHTML = r.songs.map(s => `<div><span class="s" data-id="${esc(s.id)}">${esc(s.t || s.id)}</span>${s.hist ? ` <small>· ${s.hist} version${s.hist > 1 ? 's' : ''}</small>` : ''}</div>`).join('')
+      + r.removed.map(s => `<div><span class="s del" data-id="${esc(s.id)}">✖ ${esc(s.t || s.id)}</span></div>`).join('') || '<div class="empty">Aucun chant</div>';
+    $('#songs').querySelectorAll('.s').forEach(e => e.onclick = () => openHist(id, e.dataset.id)); }).catch(() => {});
+  api('log', { lib: id }).then(r => { if (cur === id) { $('#llog').innerHTML = r.log.map(e => logRow(e)).join('') || '<div class="empty">Rien pour l\'instant</div>'; bindSongs($('#llog')); } }).catch(() => {});
+}
+
+// ---------- journal ----------
+const OP = { new: '＋', pub: '✎', del: '✖', restore: '↩' };
+function logRow(e, all) {
+  const d = e.detail, lib = all ? `<b>${esc(libName(e.lib))}</b> · ` : '';
+  const songs = A => (A || []).map(s => `<span class="s ${s.op === 'del' ? 'del' : ''}" data-lib="${esc(e.lib)}" data-id="${esc(s.id)}">${OP[s.op] || ''} ${esc(s.t || s.id)}</span>`).join(', ');
+  const T = {
+    publish: () => `☁️ a publié ${d.length} chant${d.length > 1 ? 's' : ''} : ${songs(d)}`,
+    restore: () => `↩ version restaurée : ${songs(d)}`,
+    new: () => `📚 bibliothèque créée`,
+    edit: () => `✎ fiche modifiée${d && d.name ? ` (${esc(d.name)})` : ''}`,
+    'access+': () => `🔑 code donné à <b>${esc(d.name)}</b> (${ROLE[d.role] || d.role})`,
+    'access-': () => `✖ accès retiré à <b>${esc(d.name)}</b>`,
+    suggest: () => `💡 suggestion : ${esc(d.t)}`,
+    'sug-ok': () => `✓ suggestion acceptée`, 'sug-no': () => `✖ suggestion refusée`,
+    drop: () => `🗑 bibliothèque supprimée`,
+    state: () => `État → ${STATE[d.state]}`,
+    admin: () => `${esc(d.name)} : ${[d.blocked === true ? 'bloqué' : d.blocked === false ? 'débloqué' : '', d.role ? ROLE[d.role] : '', d.rename ? 'renommé ' + esc(d.rename) : ''].filter(Boolean).join(', ')}`
+  };
+  return `<div class="e">${lib}${(T[e.action] || (() => esc(e.action)))()}<div class="w">${esc(e.who)} · ${when(e.at)}</div></div>`;
+}
+function bindSongs(root) { root.querySelectorAll('.s[data-id]').forEach(s => s.onclick = () => openHist(s.dataset.lib || cur, s.dataset.id)); }
+async function loadLog(more) {
+  if (!more) { logBefore = 0; $('#glog').innerHTML = '…'; }
+  const r = await api('log', { lib: $('#logLib').value, before: logBefore || undefined });
+  const h = r.log.map(e => logRow(e, true)).join('');
+  if (more) $('#glog').insertAdjacentHTML('beforeend', h); else $('#glog').innerHTML = h || '<div class="empty">Rien pour l\'instant</div>';
+  bindSongs($('#glog')); logBefore = r.log.length ? r.log[r.log.length - 1].n : 0; $('#more').hidden = r.log.length < 150;
+}
+$('#logLib').onchange = () => loadLog(); $('#more').onclick = () => loadLog(true);
+$('#tLibs').onclick = () => { $('#tLibs').classList.add('on'); $('#tLog').classList.remove('on'); $('#mLibs').hidden = false; $('#mLog').hidden = true; };
+$('#tLog').onclick = () => { $('#tLog').classList.add('on'); $('#tLibs').classList.remove('on'); $('#mLibs').hidden = true; $('#mLog').hidden = false; loadLog(); };
+
+// ---------- historique d'un chant ----------
+const FIELDS = [['title', 'Titre'], ['key', 'Tona'], ['bpm', 'BPM'], ['meter', 'Mesure'], ['dur', 'Durée'], ['ref', 'Version'], ['lead', 'Lead']];
+function diff(a, b) { // a = version choisie, b = actuelle
+  if (!a) return '<div class="empty">—</div>';
+  const cell = (x, y) => `<td class="${y === undefined ? '' : x === y ? '' : !y ? 'add' : !x ? 'rm' : 'chg'}">${esc(x ?? '')}</td>`;
+  let h = `<table><tr><th></th><th>Cette version</th>${b ? '<th>Actuelle</th>' : ''}</tr>`;
+  for (const [k, n] of FIELDS) if (a[k] != null || (b && b[k] != null)) h += `<tr><th>${n}</th>${cell(String(a[k] ?? ''), b ? String(b[k] ?? '') : undefined)}${b ? `<td>${esc(b[k] ?? '')}</td>` : ''}</tr>`;
+  h += '</table>';
+  const S = s => (s && s.sections || []).map(x => `${x.name || x.kind || ''} · ${x.bars ?? '?'} mes.${x.nash ? ' · ' + x.nash : ''}`);
+  const sa = S(a), sb = b ? S(b) : [], n = Math.max(sa.length, sb.length);
+  h += `<h3>Structure</h3><table><tr><th>#</th><th>Cette version</th>${b ? '<th>Actuelle</th>' : ''}</tr>`;
+  for (let i = 0; i < n; i++) h += `<tr><td class="meta">${i + 1}</td>${cell(sa[i], b ? sb[i] ?? '' : undefined)}${b ? `<td>${esc(sb[i] ?? '')}</td>` : ''}</tr>`;
+  h += '</table>';
+  const B = s => (s && s.bass || []).map(x => Array.isArray(x) ? x.join(' : ') : String(x)).join('\n');
+  if (B(a) || B(b)) h += `<h3>Grilles</h3><table><tr><td style="white-space:pre-wrap" class="${b && B(a) !== B(b) ? 'chg' : ''}">${esc(B(a))}</td>${b ? `<td style="white-space:pre-wrap">${esc(B(b))}</td>` : ''}</tr></table>`;
+  return h;
+}
+async function openHist(lib, id) {
+  const r = await api('hist', { lib, id }), dlg = $('#dlg');
+  const V = [...(r.cur ? [{ cur: true, song: r.cur, at: r.cur.rev }] : []), ...r.hist];
+  $('#dT').textContent = `${(r.cur || (r.hist[0] || {}).song || {}).title || id} · ${libName(lib)}`;
+  $('#dV').innerHTML = V.map((v, i) => `<div class="v" data-i="${i}"><b>${v.cur ? 'Actuelle' : when(v.at)}</b><small>${v.cur ? when(v.at) : 'remplacée par ' + esc(v.who)}</small></div>`).join('') || '<div class="empty" style="padding:12px">Aucune version</div>';
+  const pick = i => { dlg.querySelectorAll('.v').forEach(e => e.classList.toggle('sel', +e.dataset.i === i)); const v = V[i];
+    $('#dD').innerHTML = diff(v.song, v.cur ? null : r.cur); const rb = $('#dRestore'); rb.hidden = !!v.cur;
+    rb.onclick = async () => { if (!confirm('Remettre cette version comme version publiée ?')) return; await api('restore', { lib, id, at: v.at }); toast('Version restaurée'); dlg.close(); loadLibs(); }; };
+  dlg.querySelectorAll('.v').forEach(e => e.onclick = () => pick(+e.dataset.i));
+  if (V.length) pick(V.length > 1 && V[0].cur ? 1 : 0); else $('#dD').innerHTML = '';
+  dlg.showModal();
+}
+$('#dX').onclick = () => $('#dlg').close();
+</script>
+</body>
+</html>

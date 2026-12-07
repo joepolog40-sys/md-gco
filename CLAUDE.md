@@ -12,6 +12,7 @@
   - `NOUVEAUTES.md` : notes de version affichées dans l'app
 - `live/index.html` : page musiciens (GitHub Pages) https://joepolog40-sys.github.io/md-gco/live/ — mode répétition, repasse en live quand le MD lance la louange.
 - `server/worker.js` : serveur des bibliothèques (Cloudflare Worker `md-bibliotheques` + base D1, binding `DB`), URL `https://md-bibliotheques.jonathanmartin-prof.workers.dev` (`SRV` dans `app/src/main/config.js`). Tests : `server/worker.test.mjs`, `app/test/serveur-app.test.mjs`. Le Worker crée ses tables tout seul. Mise en ligne : tableau de bord Cloudflare (éditeur du Worker → Deploy) ; `serveur.yml` = lancement manuel seulement, aucun secret dans le dépôt.
+- `admin/index.html` : 🛡 page admin master de Jo (https://joepolog40-sys.github.io/md-gco/admin/), route serveur `admin` protégée par la clé master (seule son empreinte `MASTER_H` est dans worker.js ; la clé est chez Jo, hors du dépôt). Bloquer/débloquer un code, changer son rôle, donner un code, geler une bibliothèque (lecture seule / fermée), journal (`log`) et anciennes versions des chants (`hist`) avec ↩ Restaurer.
 - `bibliotheques/` (index.json, claims.json) et `bibliotheque/bibliotheque.json` : anciennes bibliothèques GitHub, reprises par le serveur à la première lecture.
 
 ## Livrer une version (à chaque fois)
