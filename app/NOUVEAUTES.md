@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.21.1
+- 🔧 6/8 : 6 pastilles (3 + 3) qui s'allument avec chaque croche du clic, en live et dans le métronome.
+- 🐞 6/8 : en fin de section, la voix compte « 1 2 3 4 5 6 » (elle disait « 1, 2 »).
+
 ## 1.21.0
 - 🐞 6/8 comme MultiTracks : le BPM est celui de la noire (avant, les 6/8 partaient 1,5× trop vite).
 - ✨ 6/8 : le clic joue les 6 croches (le 1 fort, le 4 moyen) et la voix compte « 1 2 3 4 5 6 ».

@@ -50,6 +50,12 @@ function liveJump(i){live.jumpTo=null;const s=state.songs[live.si];if(!s)return;
 function liveResync(e){if(!live.on||!ac||!SCH.fn)return;const age=e&&e.timeStamp?Math.max(0,Math.min(.1,(performance.now()-e.timeStamp)/1000)):0;const v=live.view||live;live.sec=v.sec;live.bar=v.count>0?0:v.bar;live.count=0;live.beat=0;live.ended=false;
  const t1=ac.currentTime-outLat()-age;schedRestart(Math.max(t1,ac.currentTime-.08));window.__mdLat=Object.assign(window.__mdLat||{},{sync:+(SCH.beats[0]-ac.currentTime).toFixed(4)});flash()}
 function liveSecStart(){if(!live.on)return;live.sec=curSec();live.bar=0;live.beat=0;live.count=0;live.ended=false;schedRestart(ac.currentTime+.005);flash()}
+// pastilles des temps (Jo, 07.12.2026) : en 6/8, les 6 croches groupées 3 + 3, allumées une à une comme le clic
+function paintBeats(V,cnt){const el=$('#hBeats');if(!el)return;const n=live.bpb||4,T3=!!live.tern,on=V?V.beat:-1;
+ if(!T3){el.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k===on?'on'+(cnt?' c':''):''}${k===0?' one':''}"></i>`).join('');return}
+ el.innerHTML=Array.from({length:n*3},(_,k)=>`<i class="${on>=0&&k===on*3?'on'+(cnt?' c':''):''}${k===0?' one':''}${k&&k%3===0?' g3':''}${k%3?' e8':''}"></i>`).join('');
+ const tok=paintBeats.tok=(paintBeats.tok||0)+1;if(on<0)return;
+ for(let k=1;k<3;k++)setTimeout(()=>{if(paintBeats.tok!==tok)return;[...el.children].forEach((x,j)=>{x.classList.toggle('on',j===on*3+k);x.classList.toggle('c',!!cnt&&j===on*3+k)})},live.per*k/3*1000)}
 function liveTempo(d){if(!live.on){const S=state.songs.find(x=>x.id===myView());if(!S)return;const b0=(live.bpmOver&&live.bpmOver[S.id])||bpmOf(S);live.bpmOver=live.bpmOver||{};live.bpmOver[S.id]=clamp(r5(b0+d),30,220);idleDraw();return}const b=clamp(r5(p2b(live.per,live.qf))+d,30,220);live.per=b2p(b)*(live.qf||1);live.base=live.per;live.bpmOver=live.bpmOver||{};live.bpmOver[live.id]=b;liveDraw(true);{const h=$('#hBpm');if(h)h.textContent=String(b).replace('.',',')}if(live.sb)toast('♩ '+String(b).replace('.',',')+' BPM')}
 // tap tempo : tape les noires (T ou bouton Tap) → tempo + calage
 const TAP=[];function liveTap(){if(!live.on)return;const t=ac.currentTime;if(TAP.length&&t-TAP[TAP.length-1]>2)TAP.length=0;TAP.push(t);if(TAP.length>8)TAP.shift();
@@ -85,7 +91,7 @@ function liveDraw(force){if(!live.on)return;if(live.sb||(live.follow&&fol.sb)){s
  const NSG=live.follow?fol.ns:live.glideEnd,NSS=state.songs[live.si+1],nsOn=!!NSS&&JT==null&&(NSG||(q.toNext&&!L)),nx=JT!=null&&S[JT]?S[JT]:nsOn?NSS.sections[clamp(NSG?0:(+q.toNextSec||0),0,NSS.sections.length-1)]:S[V.sec+1];paintLoopBadge(s,V.sec,L);
  $('#hSong').textContent=live.follow?'👁 En direct avec le MD':`${s.n}. ${s.title} · ${s.key}`;$('#hKey').textContent=s.key||'';$('#hSec').textContent=SN(q);$('#hSec').style.color=`var(${KC[q.kind]||'--intro'})`;
  $('#hBar').textContent=V.count>0?`${V.glide?'⤳ Enchaînement · '+fBpm(p2b(live.per,live.qf))+' BPM':'Décompte'}${((live.countN||0)-(live.slideN||0))>live.bpb&&!V.glide?` · mes. ${(V.cbar||0)+1}/${Math.round((live.countN-(live.slideN||0))/live.bpb)}`:''} · ${V.beat+1}`:`mes. ${V.bar+1} / ${bars}`;
- $('#hBeats').innerHTML=Array.from({length:bpb},(_,k)=>`<i class="${V.count>0?(k===V.beat?'on c':''):(k===V.beat?'on':'')}${k===0?' one':''}"></i>`).join('');
+ paintBeats(V,V.count>0);
  $('#hCall').textContent=q.call||'';paintNash(q,s,V.count===0&&left<=1&&!L&&nx?nx:null,nsOn&&JT==null?NSS.key:null);
  $('#hNext').innerHTML=JT!=null&&S[JT]&&V.count===0?`<b class="jumpi">⤳ SAUT → ${esc(SN(S[JT]))}</b> · dans ${left} mes.`:L==='inf'?(live.follow?'<b class="loopi">∞ en boucle</b> · on sort sur signe du MD':'<b class="loopi">∞ en boucle</b>'):typeof L==='number'?`<b class="loopi">↻ encore ${L}×</b>  puis → ${esc(nx?SN(nx):'fin')}`:nx?`→ <b>${esc(SN(nx))}</b> dans ${left} mes.${nx.call?` · ${esc(nx.call)}`:''}`:`→ <b>fin</b> dans ${left} mes.`;
  $('#hNext').classList.toggle('soon',(JT!=null||!L)&&left<=2&&V.count===0);paintDrop(q,nx,left,V,L);{const MAN=live.follow?fol.ns:live.glideEnd,NS=MAN||(q.toNext&&!L&&JT==null&&!!state.songs[live.si+1]),ns=NS&&V.count===0?state.songs[live.si+1]:null,st=ns?clamp(MAN?0:(+q.toNextSec||0),0,ns.sections.length-1):0;paintJumpHud(ns?{name:`${ns.title} · ${SN(ns.sections[st])}`,kind:'intro',ns:1}:JT!=null&&V.count===0?S[JT]:null,(bars-V.bar)*bpb-V.beat-1,bpb)}

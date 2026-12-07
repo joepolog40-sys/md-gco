@@ -33,7 +33,7 @@ function guideBeat(t,s,si,sec,bar,beat){if(!GUIDE.on||!gReady)return;const q=s.s
  const N=gNext(s,si,sec),key=[si,sec,N.rep?'r':N.q?N.q.name:'fin',N.song?1:0].join('|');
  if(beat===0&&!(early&&live.gSaid===key&&(N.q||N.song))){live.gSaid=key;gAnnounce(t,N);return}
  if(live.gSaid!==key&&bpb-beat>1){live.gSaid=key;gAnnounce(t,N);return}// changement en cours de mesure : on annonce tout de suite la nouvelle destination
- if(GUIDE.vcAll&&N.q&&beat<6&&t>=(live.gEnd||0)-.03)say('n'+(beat+1),t)}
+ if(GUIDE.vcAll&&N.q&&beat<6&&t>=(live.gEnd||0)-.03)sayCnt(beat,t)}
 // en 6/8 : on compte les croches « 1 2 3 4 5 6 », comme MultiTracks (Jo, 07.12.2026)
 function sayCnt(b,t){if(!live.tern){say('n'+(b+1),t);return}for(let k=0;k<3;k++){const n=b*3+k+1;if(n<=6)say('n'+n,t+k*live.per/3)}}
 function guideCount(t,e){if(e===0)live.cAnn=0;if(!GUIDE.on||!gReady)return;const bpb=live.bpb,cb=Math.floor(e/bpb),b=e%bpb,cN=Math.round((live.countN-(live.slideN||0))/bpb),s=state.songs[live.si],q0=s&&s.sections[live.sec];

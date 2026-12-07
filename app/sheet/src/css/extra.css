@@ -71,7 +71,7 @@ body.living main{padding-bottom:190px}
 .hsec{font-family:'Barlow Condensed',Arial;font-weight:800;font-size:38px;line-height:1}
 .hsub{display:flex;gap:12px;align-items:center;font-weight:800;font-size:18px;margin-top:2px}
 .hbeats{display:flex;gap:6px}.hbeats i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mute)}.hbeats i.one{border-color:var(--ink)}
-.hbeats i.on{background:var(--ink);border-color:var(--ink)}.hbeats i.on.one{background:var(--red);border-color:var(--red)}.hbeats i.c{background:var(--mute)}
+.hbeats i.on{background:var(--ink);border-color:var(--ink)}.hbeats i.on.one{background:var(--red);border-color:var(--red)}.hbeats i.c{background:var(--mute)}.hbeats i.e8{width:11px;height:11px;align-self:center}.hbeats i.g3{margin-left:8px}
 .hcall{font-weight:700;font-size:15px;margin-top:3px}
 .hnext{font-size:15px;color:var(--mute);margin-top:2px}.hnext.soon{color:var(--ink);animation:blink .5s step-end infinite alternate}.hnext b{color:var(--ink)}.loopi{color:var(--red)!important}
 @keyframes blink{50%{opacity:.45}}
@@ -594,7 +594,7 @@ body.viewer #nav a[data-id="metro"]{display:none}
 .metrov input[type=range]#metRange{width:100%;margin:14px 0 6px}
 .metrov .mdots{display:flex;justify-content:center;gap:14px;margin:16px 0}
 .metrov .mdot{width:34px;height:34px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);transition:background .08s}
-.metrov .mdot.one{border-color:var(--red)}.metrov .mdot.hit{background:var(--gold)}.metrov .mdot.one.hit{background:var(--red)}
+.metrov .mdot.one{border-color:var(--red)}.metrov .mdot.hit{background:var(--gold)}.metrov .mdot.one.hit{background:var(--red)}.metrov .mdot.e8{width:22px;height:22px;align-self:center}.metrov .mdot.g3{margin-left:14px}
 .metrov .mrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
 .metrov .mgo{font-size:26px;font-weight:800;padding:14px 34px;background:var(--couplet);color:#fff;border:0}.metrov .mgo.on{background:var(--red);color:#fff}
 .metrov .mtap{font-size:22px;padding:14px 26px}

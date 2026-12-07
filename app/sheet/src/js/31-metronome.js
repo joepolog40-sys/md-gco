@@ -11,7 +11,7 @@ async function metStart(ev){if(live.on)liveStop(true);if(mid)toggleMetro(mid);en
  metFn=t=>{const per=b2p(MET.bpm,MET.meter),bpb=metBpb(),b=metBeat%bpb,was=sound;sound=true;clickAt(t,b===0);
   if(CLK.sub||TERN(MET.meter)){const n=TERN(MET.meter)?3:2;for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}sound=was;
   if(MET.perc&&MET.perc!=='none'){const po=PERC.on;PERC.on=true;sound=true;try{percBeat(t,{perc:MET.perc},b,per,bpb)}catch(e){}PERC.on=po;sound=was}
-  SCH.q.push({t,run:()=>metDot(b)});metBeat++;return per};
+  {const T3=TERN(MET.meter);SCH.q.push({t,run:()=>metDot(T3?b*3:b)});if(T3)for(let k=1;k<3;k++)SCH.q.push({t:t+per*k/3,run:()=>metDot(b*3+k,1)})}metBeat++;return per};
  MET.on=schedStart(metFn,true,ev?pressAt(ev):null)!==false;metPad();metPaint()}
 function metStop(){if(MET.on&&SCH.fn===metFn)schedStop();MET.on=false;metFn=null;metPad();metPaint()}
 function metToggle(ev){if(metRunning())metStop();else metStart(ev)}
@@ -20,7 +20,7 @@ const metRunning=()=>MET.on&&!!metFn&&SCH.fn===metFn;
 function metSetBpm(v){MET.bpm=clamp(Math.round(+v||MET.bpm),30,260);metSave();metPaint()}
 function metTap(){const now=performance.now();metTaps=metTaps.filter(x=>now-x<2500);metTaps.push(now);if(metTaps.length<2)return metPaint(true);
  const d=[];for(let i=1;i<metTaps.length;i++)d.push(metTaps[i]-metTaps[i-1]);const av=d.slice(-4).reduce((a,x)=>a+x,0)/Math.min(4,d.length);metSetBpm(60000/av)}
-function metDot(b){document.querySelectorAll('#metro .mdot').forEach((x,i)=>{x.classList.toggle('hit',i===b)});const d=document.querySelector('#metro .mdots');if(d){d.classList.remove('beat');void d.offsetWidth;d.classList.add('beat')}}
+function metDot(b,sub){document.querySelectorAll('#metro .mdot').forEach((x,i)=>{x.classList.toggle('hit',i===b)});const d=document.querySelector('#metro .mdots');if(d&&!sub){d.classList.remove('beat');void d.offsetWidth;d.classList.add('beat')}}
 function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&ownView!=='metro')return;
  const on=metRunning();if(!on)MET.on=false;
  if(!el.dataset.built){el.dataset.built='1';el.innerHTML=`
@@ -52,7 +52,7 @@ function metPaint(tapOnly){const el=$('#metro');if(!el||el.hidden&&!tapOnly&&own
  const ac_=$('#metAcc');ac_.classList.toggle('on',!!CLK.accent);ac_.textContent=CLK.accent?'Accent sur le 1 : oui':'Accent sur le 1 : non';
  const sb=$('#metSub');sb.classList.toggle('on',!!CLK.sub);sb.textContent=CLK.sub?'♪♪ Dédoublé : oui':'♪♪ Dédoublé : non';
  const g=$('#metGo');g.textContent=on?'■ Arrêter':'▶ Démarrer';g.classList.toggle('on',on);
- const n=metBpb(),D=$('#metDots');if(D.children.length!==n)D.innerHTML=Array.from({length:n},(_,i)=>`<i class="mdot${i===0?' one':''}"></i>`).join('');
+ const T3=TERN(MET.meter),n=metBpb()*(T3?3:1),D=$('#metDots');if(D.children.length!==n)D.innerHTML=Array.from({length:n},(_,i)=>`<i class="mdot${i===0?' one':''}${T3&&i%3?' e8':''}${T3&&i&&i%3===0?' g3':''}"></i>`).join('');
  if(!on)D.querySelectorAll('.mdot').forEach(x=>x.classList.remove('hit'));
  $('#metSongs').innerHTML=state.songs.length?``+state.songs.map(s=>`<button data-msong="${esc(s.id)}">${esc(s.title)} · ${fBpm(bpmOf(s))}${s.key?' · '+esc(s.key):''}${s.meter&&s.meter!=='4/4'?' · '+esc(s.meter):''}</button>`).join(''):'';
  const a=document.querySelector('#nav a[data-id="metro"]');if(a)a.classList.toggle('run',on)}

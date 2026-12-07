@@ -34,3 +34,12 @@ test('accueil : durée et relevé en noires (6/8 = 3 noires par mesure)', () => 
   assert.equal(QPB('6/8'), 3); assert.equal(QPB('12/8'), 6); assert.equal(QPB('4/4'), 4);
   assert.ok(!fs.readFileSync(path.join(__dirname, '../src/renderer/home/js/measure.js'), 'utf8').includes('BPB('));
 });
+
+test('6/8 : la voix compte 1 à 6 aussi en fin de section, pastilles des 6 croches', () => {
+  const pad = js('13-pad.js');
+  assert.ok(!/say\('n'\+\(beat\+1\),t\)/.test(pad), 'fin de section : utiliser sayCnt (sinon « 1, 2 » en 6/8)');
+  assert.match(js('14-live.js'), /function paintBeats\(V,cnt\)/);
+  assert.match(js('31-metronome.js'), /metBpb\(\)\*\(T3\?3:1\)/);
+  // la classe « sub » est déjà cachée par la feuille : ne pas la réutiliser pour les pastilles
+  assert.ok(!/' sub'/.test(js('14-live.js') + js('31-metronome.js')));
+});
