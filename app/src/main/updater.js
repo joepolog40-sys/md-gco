@@ -7,7 +7,7 @@ const C = require('./config');
 const { describeLatest } = require('./versions');
 
 class Updater {
-  constructor({ beforeInstall } = {}) { this.info = null; this.beforeInstall = beforeInstall || (() => {}); }
+  constructor({ beforeInstall } = {}) { this.info = null; this.busy = null; this.beforeInstall = beforeInstall || (() => {}); }
 
   async check() {
     try {
@@ -22,8 +22,15 @@ class Updater {
     try { const d = app.getPath('downloads'); fs.mkdirSync(d, { recursive: true }); return d; } catch (e) { return app.getPath('temp'); }
   }
 
-  /** @param {(p:number)=>void} onProgress fraction 0…1 */
-  async download(onProgress) {
+  /** Un seul téléchargement à la fois : un 2e appel (bande + popup) reçoit le même résultat.
+   *  @param {(p:number)=>void} onProgress fraction 0…1 */
+  download(onProgress) {
+    if (this.busy) return this.busy;
+    this.busy = this._download(onProgress).then(r => { if (r.error) this.busy = null; return r; });
+    return this.busy;
+  }
+
+  async _download(onProgress) {
     const u = this.info;
     if (!u || !u.url) return { error: 'rien à télécharger' };
     const dest = path.join(this.downloadDir(), u.name), tmp = dest + '.part';

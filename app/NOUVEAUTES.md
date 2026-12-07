@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.19.1
+- 🐞 **Mise à jour : un seul téléchargement à la fois.** Cliquer sur « Installer » dans la bande puis dans le popup (ou l'inverse) lançait deux téléchargements en même temps, et l'installeur pouvait s'ouvrir deux fois. Maintenant le 2e clic attend simplement le premier, et le popup ne revient plus pendant le téléchargement.
+
 ## 1.19.0
 - ✨ **⬇ Exporter un chant** : depuis la bibliothèque, un petit fichier .mdsong (toutes ses versions) à envoyer par WhatsApp ou mail.
 - ✨ **⬆︎ Importer un chant** (.mdsong) : il rejoint ta bibliothèque, prêt à publier ; s'il existe déjà, tu choisis : ajouter comme version, remplacer, ou garder les deux.

@@ -54,7 +54,7 @@ function autoUpdates(updater) {
   const onHome = () => { const w = windows.main; return !!w && !w.isDestroyed() && /[\\/]home[\\/]index\.html/i.test(decodeURIComponent(w.webContents.getURL())); };
   const ask = async () => {
     const u = pending; const w = windows.main;
-    if (!u || open || asked.has(u.latest) || !onHome()) return;
+    if (!u || open || updater.busy || asked.has(u.latest) || !onHome()) return;
     open = true; asked.add(u.latest);
     const mac = process.platform === 'darwin';
     const r = await dialog.showMessageBox(w, {
@@ -64,7 +64,7 @@ function autoUpdates(updater) {
       buttons: ['⬇︎ Installer maintenant', 'Plus tard', 'Voir les détails'], defaultId: 0, cancelId: 1, noLink: true
     }).catch(() => ({ response: 1 }));
     open = false;
-    if (r.response === 0 && !w.isDestroyed()) w.webContents.send('upd:install');
+    if (r.response === 0 && !w.isDestroyed() && !updater.busy) w.webContents.send('upd:install');
     else if (r.response === 2 && !w.isDestroyed()) w.webContents.send('upd:notes');
   };
   const check = async () => { const u = await updater.check(); if (u && !u.error && u.newer) { pending = u; ask(); } };
