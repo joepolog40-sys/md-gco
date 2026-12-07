@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.20.1
+- ✨ **3 affichages des accords** avec un seul petit bouton : **Normal** (accords complets), **Simplifié** (accords de base, renversements gardés : C/E reste C/E) et **🎸 Basse** (seulement la note que joue la basse : 1/3 → 3, ou E en accords).
+
 ## 1.20.0
 - ✨ **Accords complets** : renversements (1/3), sus, 7e, maj7, add9, 2 majeur… sont reconnus et affichés correctement, en degrés comme en accords.
 - ✨ **Normal / Simplifié** : petit bouton à côté de « 1 4 5 ⇄ G C D ». Simplifié montre seulement les accords de base. Chacun choisit sur son écran, les musiciens aussi.

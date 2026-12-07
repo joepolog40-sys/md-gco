@@ -9,7 +9,7 @@ function renderHead(){fixMeta(state);const M=state.meta,editing=EDIT.side;
  else{$('#sched').innerHTML=M.schedule.map(([d,h,w])=>`<span class="chip"><b>${esc(d)} ${esc(h)}</b> · ${esc(w)}</span>`).join('');
   ($('#team')||{}).innerHTML=M.team.map(([n,r])=>`<span class="chip ${/pas encore|absent|\?/.test(r)?'warn':''}"><b>${esc(n)}</b> · ${esc(r)}</span>`).join('')}
  $('#nav').innerHTML=`<a href="#home" data-id="home" class="${ownView==='home'?'cur':''}">☰ Vue d'ensemble</a><a href="#metro" data-id="metro" class="metnav${ownView==='metro'?' cur':''}">🥁 Métronome</a>`+state.songs.map(s=>`<a href="#${s.id}" data-id="${s.id}" class="${s.id===ownView?'cur':''}">${s.n}. ${esc(s.title)}<span class="k">${esc(s.key)}</span></a>`).join('');
- ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});{const b=$('#bSimple');if(b){b.classList.toggle('on',simple);b.textContent=simple?'Simplifié':'Normal'}}
+ ['#bChords2'].forEach(id=>{const b=$(id);b.classList.toggle('on',chords);b.textContent=chords?'G C D ⇄ 1 4 5':'1 4 5 ⇄ G C D'});{const b=$('#bSimple');if(b){b.classList.toggle('on',cmode!=='normal');b.textContent={normal:'Normal',simple:'Simplifié',bass:'Basse'}[cmode]}}
  $('#bEdit').classList.toggle('on',editing);$('#bEdit').textContent=editing?'✓ Terminer l\'édition':'✏️ Mode édition';
  $('#bTheme').classList.toggle('on',theme==='dark');document.body.classList.toggle('editing',editing);document.documentElement.dataset.theme=theme}
 // intensité dans le temps : début, 0 à 3 points intermédiaires (répartis), fin

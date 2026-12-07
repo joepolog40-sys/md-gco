@@ -18,15 +18,19 @@ function toChords(str,key){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,
  else if(!q&&!acc&&d===7)qu='°';
  qu=qu.replace(/sus4?(?!2)/,'sus4').replace(/^\(9\)sus4$/,'sus4(9)');
  return r+qu+(sl?'/'+d2n(key,+d2,ac2):'')})}
-// ≈ Simplifié (Jo, 07.12.2026) : accords de base seulement (sans renversement, sus, 7e, 9e) ; Normal = tout
+// ≈ Simplifié (Jo, 07.12.2026) : accords de base (sans sus, 7e, 9e) mais AVEC le renversement ; Normal = tout
 function simpNash(str){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,off,full)=>{const p=full[off-1];if(p&&/[0-9a-zA-Z.]/.test(p))return m;
  q=q||'';const acc=accOf(a),dd=+d;const minor=impMinor(dd,acc,q,d2?+d2:0,accOf(a2))||/m(?!aj)/.test(q);let base=a+d;
  if(/°/.test(q))base+='°';
- else if([2,3,6].includes(dd)&&!acc){if(!minor&&!/sus/.test(q))base+='maj'}
+ else if([2,3,6].includes(dd)&&!acc){const tierce=d2&&((semi(+d2,accOf(a2))-semi(dd,acc))%12+12)%12===4;if(!minor&&!/sus/.test(q)&&!tierce)base+='maj'}
  else if(minor)base+='m';
- return base})}
-const NV=s=>simple?simpNash(s):String(s??'');
-const show=(s,k)=>chords?toChords(NV(s),k):NV(s);
+ return base+(sl||'')})} // la basse joue toujours la note de basse : le renversement reste (Jo, 07.12.2026)
+// 🎸 Basse (Jo, 07.12.2026) : seulement la note que joue la basse (1/3 → 3, 5sus → 5) ; en accords = le nom de la note (E, G…)
+function bassNash(str){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,off,full)=>{const p=full[off-1];if(p&&/[0-9a-zA-Z.]/.test(p))return m;return sl?a2+d2:a+d})}
+function toNotes(str,key){return String(str??'').replace(TOK,(m,a,d,q,sl,a2,d2,off,full)=>{const p=full[off-1];if(p&&/[0-9a-zA-Z.]/.test(p))return m;return sl?d2n(key,+d2,accOf(a2)):d2n(key,+d,accOf(a))})}
+const NV=s=>cmode==='simple'?simpNash(s):cmode==='bass'?bassNash(s):String(s??'');
+const CH=(s,k)=>cmode==='bass'?toNotes(bassNash(s),k):toChords(NV(s),k);
+const show=(s,k)=>chords?CH(s,k):NV(s);
 // accents : « _5 » = 5 souligné (comme sur les fiches). À appliquer sur du texte DÉJÀ échappé.
 // Les accents qui se suivent partagent un même trait : « 4 5 _1 _3 _6 _5 » -> 4 5 <u>1 3 6 5</u>
 // notes de passage : « 2' » (ou 2’) = 2 en plus petit (seulement un degré ou un accord : « d’accords » reste du texte)
