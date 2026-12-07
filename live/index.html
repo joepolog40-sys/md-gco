@@ -1440,13 +1440,12 @@ function toggleMetro(id){const stop=mid===id;if(mid&&!live.on)schedStop();mid=nu
  schedStart(t=>{const down=beatN%4===0;clickAt(t,down);SCH.q.push({t,run:()=>{const dot=document.getElementById('dot-'+id);if(dot){dot.className='dot '+(down?'down':'beat');setTimeout(()=>dot&&(dot.className='dot'),90)}}});beatN++;return 60/bpm})}
 window.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#shm,.setm')&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(viewer&&!rep)return;if(viewer&&!live.on&&!/^( |l|enter)$/i.test(e.key))return;if(typing())return;const S=state.songs,si=S.findIndex(x=>x.id===cur);
  if(live.follow){if(e.key==='Escape'){fol.optOut=true;paintFollow();followStop()}return}
- if(live.on){const raw=e.key.toLowerCase();if(live.sb&&live.sb.starter&&(isPlayKey(raw)||liveKey(raw)==='enter')){e.preventDefault();e.stopImmediatePropagation();playSel(e);flash();return}if(raw===' '&&e.shiftKey){e.preventDefault();return}/* boucle = L seulement (Jo, 05.12.2026) */
+ if(live.on){const raw=e.key.toLowerCase();if(live.sb&&live.sb.starter&&liveKey(raw)==='enter'){e.preventDefault();e.stopImmediatePropagation();playSel(e);flash();return}if(raw===' '&&e.shiftKey){e.preventDefault();return}/* boucle = L seulement (Jo, 05.12.2026) */
  if(impIsOpen()){const k=raw,ik=k==='b'?'♭':k==='backspace'?'bs':k==='delete'?'clr':/^[1-7]$/.test(k)||k==='/'||k==='m'?k:null;
   if(ik){e.preventDefault();e.stopImmediatePropagation();impKey(ik);flash();return}
   if(k==='escape'||liveKey(k)==='i'){e.preventDefault();e.stopImmediatePropagation();impOpen(false);return}}
  const k=liveKey(raw);/* touches personnalisées (Réglages → Raccourcis) */
  const H={m:()=>shoutOpen(),' ':()=>{setLoop(live.id,curSec(),'1');flash()},pagedown:()=>{setLoop(live.id,curSec(),'1');flash()},pageup:()=>{setLoop(live.id,curSec(),'inf');flash()},escape:liveStop,s:liveStop,arrowright:()=>{},arrowleft:()=>{},/* les flèches ne changent plus de section (Jo, 05.12.2026) : cliquer une case */x:()=>standby('panic',e),p:()=>stdJump('pont'),b:()=>percFade(),n:()=>startNext(),i:()=>impToggle(),l:()=>setLoop(live.id,curSec(),'inf'),r:()=>stdJump('refrain'),enter:()=>standby('click',e),c:()=>stdJump('couplet'),'1':()=>liveResync(e),'+':()=>liveTempo(1),arrowup:liveSecStart,home:liveSecStart,d:liveSecStart,arrowdown:()=>{},t:liveTap,'-':()=>liveTempo(-1)};e.stopImmediatePropagation();if(H[k]||/^(arrow|page|home|end| )/.test(k)){e.preventDefault()}if(H[k])H[k]();return}
- if(isPlayKey(e.key.toLowerCase())&&!editing&&myView()&&myView()!=='home'){e.preventDefault();playSel();return}
 
 
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&editing){e.preventDefault();$('#bUndo').click()}},true);
@@ -1603,7 +1602,7 @@ const cin=()=>{const n=CIN();$('#bCount').textContent=n?`Décompte : ${n} mes.`:
 $('#bCount').onclick=()=>{LS.set('countin2',(CIN()+2)%3);cin()};cin();
 
 // ---------- MD → musiciens : ils suivent ton live en direct (capacité room) ----------
-const VER=160;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
+const VER=161;// à augmenter à chaque livraison : les musiciens restés sur une ancienne page se rechargent tout seuls
 let room=null,remoteRev=0,rep=false,mdSel=null;const fol={optOut:false,last:0,raf:null,a:null};
 const unwrap=(a)=>a&&typeof a==='object'&&'data'in a&&('from'in a||'peer'in a||'topic'in a||'sender'in a)?a.data:a;
 (async()=>{if(HOSTED){room=await mqttBus();if(!room){status('err','Relais injoignable : feuille seule, pas de suivi en direct');const n=$('#anon');if(n)n.hidden=false;return}
@@ -1833,7 +1832,7 @@ function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll
  $('#hSong').textContent=`${S.n}. ${S.title} · ${S.key}`;$('#hKey').textContent=S.key||'';$('#hSec').textContent=SN(q);$('#hSec').style.color=`var(${KC[q.kind]||'--intro'})`;
  $('#hBar').textContent=selSec?`départ à la section ${selSec+1}`:'départ au début';$('#hBeats').innerHTML='';$('#hImpro').hidden=true;
  $('#hCall').textContent=q.call||'';paintNash(q,S);
- const n=cinOf(S,selSec);$('#hNext').innerHTML=`<span class="aide"><b>▶ Play</b> (${keyName('play')})${n?` · ${n} mes. de décompte`:''} · <b>🔊 Clic seul</b> = le clic d'abord, Play ensuite · clique une case pour choisir où partir</span>`;$('#hNext').classList.remove('soon');
+ const n=cinOf(S,selSec);$('#hNext').innerHTML=`<span class="aide"><b>▶ Play</b>${n?` · ${n} mes. de décompte`:''} · <b>🔊 Clic seul</b> = le clic d'abord, Play ensuite · clique une case pour choisir où partir</span>`;$('#hNext').classList.remove('soon');
  $('#hProg').style.width='0%';{const hc=$('#hClick');if(hc)hc.textContent='🔊 Clic seul'}$('#hBpm').textContent=fBpm((live.bpmOver&&live.bpmOver[S.id])||bpmOf(S));$('#hTime').textContent='';}
 $('#hPlay').onclick=playSel;
 // 🔊 Clic seul (Jo, 05.12.2026) : le clic démarre au tempo du chant ; ▶ Play = fin de la mesure, puis décompte et chant
@@ -2038,7 +2037,7 @@ setInterval(()=>{if(MET.on&&!metRunning()){MET.on=false;if(metPadOn){metPadOn=fa
 // ---------- ⌨️ Raccourcis personnalisables + ❓ aide optionnelle (Jo, 06.12.2026) ----------
 // Les touches se changent dans l'accueil : Réglages → ⌨️ Raccourcis (clé 'keys', même stockage que la feuille).
 // En interne, le clavier du live garde ses touches d'origine : on traduit la touche appuyée vers celle d'origine.
-const KEYDEF={play:'l',loop:'l',rep1:' ',restart:'enter',panic:'x',stop:'escape',next:'n',impro:'i',msg:'m',fade:'b',refrain:'r',couplet:'c',pont:'p',debut:'d',resync:'1',tap:'t',tplus:'+',tminus:'-'};
+const KEYDEF={loop:'l',rep1:' ',restart:'enter',panic:'x',stop:'escape',next:'n',impro:'i',msg:'m',fade:'b',refrain:'r',couplet:'c',pont:'p',debut:'d',resync:'1',tap:'t',tplus:'+',tminus:'-'};
 const KEYLIVE=Object.keys(KEYDEF).filter(a=>a!=='play');
 let HKEYS={},KMAP={},KDEAD=new Set();
 function keysLoad(){HKEYS=Object.assign({},KEYDEF,LS.get('keys',{})||{});KMAP={};KDEAD=new Set();
@@ -2046,7 +2045,6 @@ function keysLoad(){HKEYS=Object.assign({},KEYDEF,LS.get('keys',{})||{});KMAP={}
  for(const a of KEYLIVE){const d=KEYDEF[a];if(!(d in KMAP)&&String(HKEYS[a]).toLowerCase()!==d)KDEAD.add(d)}}
 // touche appuyée (minuscule) → touche d'origine de l'action ; '' = touche libérée (son action a été déplacée)
 function liveKey(k){if(k in KMAP)return KMAP[k];if(KDEAD.has(k))return '';return k}
-const isPlayKey=k=>k===String(HKEYS.play||'l').toLowerCase();
 function keyName(a){const k=String((HKEYS[a]??KEYDEF[a])||'');return k===' '?'Espace':k==='enter'?'Entrée':k==='escape'?'Échap':k.length===1?k.toUpperCase():k.replace(/^arrow/,'Flèche ')}
 // ❓ aide : les petites explications ne s'affichent que si l'aide est activée (désactivée par défaut)
 function aideApply(){document.body.classList.toggle('aide',!!LS.get('aide',false));const b=$('#bAide');if(b)b.classList.toggle('on',!!LS.get('aide',false))}

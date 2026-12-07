@@ -11,7 +11,7 @@ function idleDraw(){const hud=$('#hud');if(!hud)return;document.querySelectorAll
  $('#hSong').textContent=`${S.n}. ${S.title} · ${S.key}`;$('#hKey').textContent=S.key||'';$('#hSec').textContent=SN(q);$('#hSec').style.color=`var(${KC[q.kind]||'--intro'})`;
  $('#hBar').textContent=selSec?`départ à la section ${selSec+1}`:'départ au début';$('#hBeats').innerHTML='';$('#hImpro').hidden=true;
  $('#hCall').textContent=q.call||'';paintNash(q,S);
- const n=cinOf(S,selSec);$('#hNext').innerHTML=`<span class="aide"><b>▶ Play</b> (${keyName('play')})${n?` · ${n} mes. de décompte`:''} · <b>🔊 Clic seul</b> = le clic d'abord, Play ensuite · clique une case pour choisir où partir</span>`;$('#hNext').classList.remove('soon');
+ const n=cinOf(S,selSec);$('#hNext').innerHTML=`<span class="aide"><b>▶ Play</b>${n?` · ${n} mes. de décompte`:''} · <b>🔊 Clic seul</b> = le clic d'abord, Play ensuite · clique une case pour choisir où partir</span>`;$('#hNext').classList.remove('soon');
  $('#hProg').style.width='0%';{const hc=$('#hClick');if(hc)hc.textContent='🔊 Clic seul'}$('#hBpm').textContent=fBpm((live.bpmOver&&live.bpmOver[S.id])||bpmOf(S));$('#hTime').textContent='';}
 $('#hPlay').onclick=playSel;
 // 🔊 Clic seul (Jo, 05.12.2026) : le clic démarre au tempo du chant ; ▶ Play = fin de la mesure, puis décompte et chant

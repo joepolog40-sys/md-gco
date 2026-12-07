@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.20.3';
+export const TUTO_VERSION = '1.20.4';
 
 const T = {
   live: {
@@ -27,8 +27,8 @@ const T = {
       ['Lancer un chant', `
         <ul>
           <li>Clique l'onglet du chant, puis (si tu veux partir ailleurs qu'au début) clique la case de départ.</li>
-          <li><b>▶ Play</b> (ou <kbd>L</kbd>) : décompte (2 mesures par défaut), puis le chant démarre.</li>
-          <li>Ou <b>🔊 Clic seul</b> : le clic tourne tout seul au tempo du chant, le temps que le groupe se prépare. Puis <b>▶ Play</b>, <kbd>L</kbd> ou <kbd>Entrée</kbd> : on finit la mesure, décompte, et c'est parti. <b>■ Arrêter le clic</b> pour annuler.</li>
+          <li><b>▶ Play</b> : décompte (2 mesures par défaut), puis le chant démarre.</li>
+          <li>Ou <b>🔊 Clic seul</b> : le clic tourne tout seul au tempo du chant, le temps que le groupe se prépare. Puis <b>▶ Play</b> ou <kbd>Entrée</kbd> : on finit la mesure, décompte, et c'est parti. <b>■ Arrêter le clic</b> pour annuler.</li>
           <li>En bas, le panneau live affiche la section en cours, la mesure, les temps, ton appel et la section suivante. La voix guide annonce la section suivante une mesure avant.</li>
         </ul>`],
       ['Pendant le chant', `
@@ -54,7 +54,7 @@ const T = {
       ['Fin du chant et chant suivant', `
         <ul>
           <li>À la fin d'un chant, l'app passe en « ■ FIN DU CHANT » : <b>le clic continue</b>. <kbd>Entrée</kbd> = reprendre ce chant au début.</li>
-          <li><b>⏭ Chant suivant</b> (ou <kbd>N</kbd>, à tout moment) : la page passe au chant suivant, le clic part seul à son tempo et le pad dans sa tonalité. Puis <kbd>Entrée</kbd>, <kbd>L</kbd> ou <b>▶ Play</b> = départ avec le décompte. Les musiciens basculent tout seuls.</li>
+          <li><b>⏭ Chant suivant</b> (ou <kbd>N</kbd>, à tout moment) : la page passe au chant suivant, le clic part seul à son tempo et le pad dans sa tonalité. Puis <kbd>Entrée</kbd> ou <b>▶ Play</b> = départ avec le décompte. Les musiciens basculent tout seuls.</li>
         </ul>`],
       ['🥁 Le métronome seul', `
         <ul>

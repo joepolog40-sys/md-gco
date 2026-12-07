@@ -18,8 +18,8 @@ const DEF = {
   chords: false
 };
 // ⌨️ raccourcis du live (Jo, 06.12.2026) : mêmes actions et touches d'origine que la feuille MD (sheet/src/js/32-keys.js)
-export const KEYDEF = { play: 'l', loop: 'l', rep1: ' ', restart: 'enter', panic: 'x', stop: 'escape', next: 'n', impro: 'i', msg: 'm', fade: 'b', refrain: 'r', couplet: 'c', pont: 'p', debut: 'd', resync: '1', tap: 't', tplus: '+', tminus: '-' };
-const KEYLBL = { play: '▶ Lancer le chant (hors live) / départ après Clic seul', loop: '∞ Boucler la section', rep1: '↻ Refaire la section 1×', restart: '⏸ Standby / repartir', panic: '⛔ Panic', stop: '■ Tout arrêter', next: '⏭ Chant suivant', impro: '🎹 Impro', msg: '📣 Message aux musiciens', fade: '🥁 Fondu des percus', refrain: 'Aller au refrain', couplet: 'Aller au couplet', pont: 'Aller au pont', debut: '⤒ Début de la section', resync: '⤓ Caler le clic sur le 1', tap: 'Tap tempo', tplus: 'Tempo +1', tminus: 'Tempo −1' };
+export const KEYDEF = { loop: 'l', rep1: ' ', restart: 'enter', panic: 'x', stop: 'escape', next: 'n', impro: 'i', msg: 'm', fade: 'b', refrain: 'r', couplet: 'c', pont: 'p', debut: 'd', resync: '1', tap: 't', tplus: '+', tminus: '-' };
+const KEYLBL = { loop: '∞ Boucler la section', rep1: '↻ Refaire la section 1×', restart: '⏸ Standby / repartir', panic: '⛔ Panic', stop: '■ Tout arrêter', next: '⏭ Chant suivant', impro: '🎹 Impro', msg: '📣 Message aux musiciens', fade: '🥁 Fondu des percus', refrain: 'Aller au refrain', couplet: 'Aller au couplet', pont: 'Aller au pont', debut: '⤒ Début de la section', resync: '⤓ Caler le clic sur le 1', tap: 'Tap tempo', tplus: 'Tempo +1', tminus: 'Tempo −1' };
 const kName = k => k === ' ' ? 'Espace' : k === 'enter' ? 'Entrée' : k === 'escape' ? 'Échap' : k === '' ? '—' : k.length === 1 ? k.toUpperCase() : k.replace(/^arrow/, 'Flèche ');
 const RESERVED = ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'pageup', 'pagedown', 'home', 'tab', 'shift', 'control', 'alt', 'meta', 'capslock', 's'];
 const CLKS = { bip: 'Bip', bois: 'Bois', clave: 'Clave', rim: 'Baguettes', hat: 'Charley', cloche: 'Cloche' };

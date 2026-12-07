@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.20.4
+- 🔧 La touche L sert uniquement à boucler la section : plus de raccourci « Lancer le chant » (▶ Play ou Entrée pour partir).
+
 ## 1.20.3
 - 🔧 Bibliothèque : le bouton « ＋ Ajouter à la setlist » est retiré. On ajoute les chants depuis la setlist (＋ Ajouter des chants).
 
