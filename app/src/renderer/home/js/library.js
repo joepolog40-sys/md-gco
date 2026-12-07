@@ -1,6 +1,5 @@
 // Onglet Bibliothèque : liste des chants et fiche d'un chant (réglages, sections).
 import { $, KCOL, KEYS, KINDS, clone, ctx, durOf, esc, isAdmin, libFilter, publishRef, pubDone, pendingCount, reloadLib, loadLibCfg, rid, saveLib, slug, toast, totalBars, versionsOf, activeVer, defVer, switchVer, addVer, delVer } from './core.js';
-import { fromLib, saveCur } from './setlists.js';
 import { drawArc } from './arc.js';
 import { openMeasure, initMeasure } from './measure.js';
 import { renderExplore, loadIndex, srcName, loadSugs, renderSugs, exploreState } from './explore.js';
@@ -92,7 +91,6 @@ export function renderSong() {
     </div>
     ${verBar(s)}
     <div class="actions">
-      ${ctx.cur ? `<button class="primary" id="gToSet">＋ Ajouter à « ${esc(ctx.cur.name)} »</button>` : ''}
       <button id="gMeasure" title="Écouter la version de référence et taper chaque début de section">🎯 Relever les mesures</button>
       ${isAdmin() ? `<button id="gPub"${s.edited ? '' : ' disabled'}>${s.edited ? '☁️ Publier' : '✓ Publié'}</button>` : ''}
       ${!s.isNew ? `<button id="gOrigTake"${s.edited ? '' : ' hidden'}>↺ Original</button>` : ''}
@@ -124,7 +122,6 @@ export function renderSong() {
   bindVer(s);
   f('#gTitle', 'title'); f('#gOrig', 'orig'); f('#gBpm', 'bpm'); f('#gMeter', 'meter');
   $('#gKey').onchange = e => { s.key = e.target.value; libSave(); renderLibListOnly(); };
-  if ($('#gToSet')) $('#gToSet').onclick = () => { ctx.cur.state.songs.push(fromLib(s)); saveCur(); toast('Ajouté à « ' + ctx.cur.name + ' »'); };
   $('#gMeasure').onclick = () => openMeasure(s, () => { libSave(); renderSong(); renderLibListOnly(); });
   if ($('#gPub')) $('#gPub').onclick = async () => { const b = $('#gPub'); b.disabled = true; await saveLib(); if (await publishRef(s)) renderLib(); else b.disabled = false; };
   if ($('#gRefTake')) $('#gRefTake').onclick = () => { const i = ctx.lib.songs.indexOf(s); const n = s.refUpdate; ctx.lib.songs[i] = n; ctx.song = n; saveLib(); renderLib(); toast('Original repris'); };
