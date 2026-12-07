@@ -1,6 +1,6 @@
 // ---------- Standby = structure libre (04.12.2026) ----------
 // En standby, la structure complète reste affichée et le panneau live montre une case par grille différente (Couplet, Refrain, Pont…),
-// accords en grand, sans doublons. Clic sur une case = on joue ça (montré à tous) ; la reprise (F / Entrée)
+// accords en grand, sans doublons. Clic sur une case = on joue ça (montré à tous) ; la reprise (Entrée)
 // part de la prochaine fois que cette section revient après l'endroit quitté ; ← → = autre passage (Refrain · 2/3).
 // Clic dans la structure = viser un endroit précis.
 // Option du chant (s.free) : le live démarre directement ici (clic + percus seuls, pas de décompte).
@@ -24,4 +24,4 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('[data-fg]');if(f){if(!live.on||live.follow||!live.sb||(viewer&&!rep))return;e.preventDefault();e.stopPropagation();const s=state.songs[live.si],G=freeGroups(s),g=G[+f.dataset.fg];if(!g)return;
   const cg=freeOf(G,live.sb.target);let i;if(cg===g&&g.idx.length>1){const k=g.idx.indexOf(live.sb.target);i=g.idx[(k+1)%g.idx.length]}else i=freeNext(g,live.sb.from??live.sec);
   live.sb.picked=true;if(live.sb.t0==null)live.sb.t0=live.sb.target;live.sb.target=i;live.sb.free=i;if(live.sbPending!=null)live.sbPending=i;liveDraw(true);leadEmitSb();flash();return}
- const b=e.target.closest('[data-freesong]');if(b&&!viewer){const si=+b.dataset.freesong,s=state.songs[si];if(!s)return;pushUndo();if(s.free)delete s.free;else s.free=true;commit();renderSong(si);toast(s.free?'🆓 Structure libre : le live de ce chant démarre en standby (clic seul) · F = reprendre la structure':'Structure normale : le live avance section par section')}});
+ const b=e.target.closest('[data-freesong]');if(b&&!viewer){const si=+b.dataset.freesong,s=state.songs[si];if(!s)return;pushUndo();if(s.free)delete s.free;else s.free=true;commit();renderSong(si);toast(s.free?'🆓 Structure libre : le live de ce chant démarre en standby (clic seul) · Entrée = reprendre la structure':'Structure normale : le live avance section par section')}});

@@ -1,7 +1,7 @@
 // ---------- ⌨️ Raccourcis personnalisables + ❓ aide optionnelle (Jo, 06.12.2026) ----------
 // Les touches se changent dans l'accueil : Réglages → ⌨️ Raccourcis (clé 'keys', même stockage que la feuille).
 // En interne, le clavier du live garde ses touches d'origine : on traduit la touche appuyée vers celle d'origine.
-const KEYDEF={play:'l',loop:'l',rep1:' ',standby:'f',restart:'enter',panic:'x',stop:'escape',next:'n',impro:'i',msg:'m',fade:'b',refrain:'r',couplet:'c',pont:'p',debut:'d',resync:'1',tap:'t',tplus:'+',tminus:'-'};
+const KEYDEF={play:'l',loop:'l',rep1:' ',restart:'enter',panic:'x',stop:'escape',next:'n',impro:'i',msg:'m',fade:'b',refrain:'r',couplet:'c',pont:'p',debut:'d',resync:'1',tap:'t',tplus:'+',tminus:'-'};
 const KEYLIVE=Object.keys(KEYDEF).filter(a=>a!=='play');
 let HKEYS={},KMAP={},KDEAD=new Set();
 function keysLoad(){HKEYS=Object.assign({},KEYDEF,LS.get('keys',{})||{});KMAP={};KDEAD=new Set();

@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.19.2
+- 🔧 **Standby : une seule touche, Entrée.** Entrée met le chant en Standby et le fait repartir (aussi depuis Panic pour remettre le clic). La touche F ne fait plus rien.
+- 🐞 Avec Entrée, le départ « sur l'appui » est maintenant calé sur l'instant exact où tu appuies, comme avec les autres touches.
+
 ## 1.19.1
 - 🐞 **Mise à jour : un seul téléchargement à la fois.** Cliquer sur « Installer » dans la bande puis dans le popup (ou l'inverse) lançait deux téléchargements en même temps, et l'installeur pouvait s'ouvrir deux fois. Maintenant le 2e clic attend simplement le premier, et le popup ne revient plus pendant le téléchargement.
 

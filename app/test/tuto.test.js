@@ -21,5 +21,9 @@ test('le tutoriel contient les deux parcours (live, setlists et chants)', () => 
 
 test('les touches du live citées dans le tutoriel existent dans la feuille', () => {
   const pad = fs.readFileSync(path.join(root, 'sheet/src/js/13-pad.js'), 'utf8');
-  for (const k of ['f:', 'x:', 'b:', 'n:', 'i:', 'r:', 'c:', 'p:', 't:', 'm:']) assert.ok(pad.includes(k + '()=>'), 'touche ' + k + ' absente du clavier live');
+  for (const k of ['enter:', 'x:', 'b:', 'n:', 'i:', 'r:', 'c:', 'p:', 't:', 'm:']) assert.ok(pad.includes(k + '()=>'), 'touche ' + k + ' absente du clavier live');
+  // Standby = Entrée seulement (Jo, 07.12.2026) : F ne fait plus rien
+  assert.ok(pad.includes("enter:()=>standby('click',e)"), 'Entrée doit faire le Standby');
+  assert.ok(!pad.includes('f:()=>'), 'F ne doit plus faire le Standby');
+  assert.ok(!/<kbd>F<\/kbd>/.test(fs.readFileSync(path.join(root, 'src/renderer/home/js/tuto.js'), 'utf8')), 'le tutoriel cite encore F');
 });
