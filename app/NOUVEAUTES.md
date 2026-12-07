@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.20.6
+- 🐞 Réglages → 🌐 Bibliothèque : « Ton nom » est vraiment enregistré (le champ n'était relié à rien).
+
 ## 1.20.5
 - 🔧 Au démarrage, l'app s'ouvre toujours sur 🗂 Setlists, sur la prochaine setlist (la plus proche à venir).
 - 🐞 Réglages → 🌐 Bibliothèque : « Ton nom » est enregistré dès qu'on l'écrit (il se vidait).

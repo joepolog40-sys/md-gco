@@ -66,7 +66,7 @@ export function renderSettings() {
       ${select('chords', '', ch ? 1 : 0, 'Affichage des grilles', { 0: 'Degrés Nashville (1 4 5)', 1: 'Accords (G C D)' })}
     </div>
     <div class="scard" id="sOnline"><h3>🌐 Bibliothèque</h3>
-      <label class="srow2"><span>Ton nom</span><input id="sName" maxlength="40" autocomplete="off"></label>
+      <label class="srow2"><span>Ton nom</span><input id="sMyName" maxlength="40" autocomplete="off"></label>
       <label class="srow2"><span>Connectée à</span><select id="sMine"><option value="">—</option></select></label>
       <div class="actions"><button id="sLibNew">＋ Créer</button><button id="sLibEdit" hidden>✎ Fiche</button><button id="sKey" hidden title="Copier ma clé de propriétaire (à garder en lieu sûr)">🔑</button><button id="sClaim" hidden>↩︎ GitHub</button></div>
       <div id="sLibForm" hidden>
@@ -126,7 +126,7 @@ export function renderSettings() {
 // ---------- 🌐 bibliothèque en ligne : compte, ma bibliothèque, créer, fiche + co-propriétaires ----------
 async function initOnline() {
   await loadLibCfg(); let idx = [];
-  const nm = $('#sName'), sel = $('#sMine'), form = $('#sLibForm');
+  const nm = $('#sMyName'), sel = $('#sMine'), form = $('#sLibForm');
   nm.value = ctx.libCfg.name || '';
   let nmT; const saveName = () => { clearTimeout(nmT); return API.libsSetCfg({ name: nm.value }).then(c => { ctx.libCfg.name = c.name; }); };
   nm.oninput = () => { clearTimeout(nmT); nmT = setTimeout(saveName, 400); }; nm.onchange = saveName;
