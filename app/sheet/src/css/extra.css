@@ -41,7 +41,7 @@ nav.songs .navl{display:flex;gap:6px;overflow-x:auto;flex:1}
 nav.songs .navl a{flex:none}
 .chordsbtn{flex:none;font-family:"Barlow Condensed",Arial;font-weight:800;font-size:17px;background:var(--intro);color:#06262a;border-color:var(--intro)}
 .chordsbtn.on{background:var(--gold);border-color:var(--gold);color:#111}
-/* Normal / Simplifié (Jo, 07.12.2026) : petit, discret */
+/* Normal / Basse (Jo, 07.12.2026) : petit, discret */
 .chordsbtn.simpbtn{font-size:12px!important;padding:3px 7px!important;min-height:0!important;background:transparent;color:var(--mute);border-color:var(--mute);font-weight:700;margin-left:4px}
 .chordsbtn.simpbtn.on{background:transparent;color:var(--gold);border-color:var(--gold)}
 .rel{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}

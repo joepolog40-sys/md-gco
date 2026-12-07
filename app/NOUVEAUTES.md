@@ -3,6 +3,9 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.20.2
+- 🔧 **Accords : Normal ou Basse** seulement. L'affichage Simplifié est retiré ; le petit bouton passe de l'un à l'autre.
+
 ## 1.20.1
 - ✨ **3 affichages des accords** avec un seul petit bouton : **Normal** (accords complets), **Simplifié** (accords de base, renversements gardés : C/E reste C/E) et **🎸 Basse** (seulement la note que joue la basse : 1/3 → 3, ou E en accords).
 
