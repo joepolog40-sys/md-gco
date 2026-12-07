@@ -27,6 +27,7 @@
 - **Aucun texte d'explication dans les écrans** (ni sous les boutons, ni dans les Réglages, ni liste de raccourcis) : la personne lit le 📖 Tutoriel. Libellés courts, icônes. Toute nouveauté s'explique dans `tuto.js`.
 - Ne jamais écrire la clé MD (`site-config.json`), une clé de bibliothèque (`O-…`) ni un jeton en clair dans un fichier poussé sur GitHub. Le serveur ne stocke que des empreintes SHA-256.
 - Ne pas accepter de licence ou de conditions à la place de Jo.
+- **6/8 comme MultiTracks** : le BPM est celui de la noire (noire pointée = BPM × 2/3) ; une mesure de 6/8 = 3 noires (`b2p`/`QF` dans la feuille, `QPB` dans l'accueil et les outils de relevé). Clic sur les 6 croches (1 fort, 4 moyen), décompte vocal 1 à 6.
 - Mesures des sections : la song map MultiTracks d'abord, sinon un calcul à partir de la durée. Intensités : suggestions d'arc (Jo : « laisse comme ça »).
 - Bug ou remarque de Jo : corriger, livrer, puis mettre à jour ce fichier si une règle ou un fonctionnement change.
 
