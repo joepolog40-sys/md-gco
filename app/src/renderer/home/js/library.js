@@ -97,6 +97,7 @@ export function renderSong() {
       ${isAdmin() ? `<button id="gPub"${s.edited ? '' : ' disabled'}>${s.edited ? '☁️ Publier' : '✓ Publié'}</button>` : ''}
       ${!s.isNew ? `<button id="gOrigTake"${s.edited ? '' : ' hidden'}>↺ Original</button>` : ''}
       <button id="gDup">⧉ Dupliquer</button>
+      <button id="gExp">⬇ Exporter</button>
       <button id="gDel" class="danger">🗑 Supprimer</button>
     </div>
   </div>
@@ -133,6 +134,7 @@ export function renderSong() {
     const o = API.libRefSong ? await API.libRefSong(s.id) : null; if (!o) { toast('Original introuvable'); return; }
     const i = ctx.lib.songs.indexOf(s); ctx.lib.songs[i] = o; ctx.song = o; takeSnap(o); await saveLib(); renderLib(); toast('↺ Original repris');
   };
+  $('#gExp').onclick = async () => { if (await API.exportSong(JSON.parse(JSON.stringify(s)))) toast('⬇ « ' + s.title + ' » exporté'); };
   $('#gDup').onclick = () => { const c = clone(s); c.id = 'lib-' + slug(s.title) + '-' + rid(); c.title = s.title + ' (copie)'; c.edited = true; c.isNew = true; delete c.baseRev; ctx.lib.songs.push(c); ctx.song = c; saveLib(); renderLib(); };
   const del = $('#gDel'); del.onclick = () => { if (!del.classList.contains('arm')) { del.classList.add('arm'); del.textContent = '🗑 Confirmer ?'; setTimeout(() => { del.classList.remove('arm'); del.textContent = '🗑 Supprimer'; }, 3000); return; } ctx.lib.songs = ctx.lib.songs.filter(x => x !== s); if (!s.isNew) ctx.lib.pendingDel = [...new Set([...(ctx.lib.pendingDel || []), s.id])]; ctx.song = null; saveLib(); renderLib(); toast('Chant retiré'); };
   $('#gAddSec').onclick = () => { s.sections.push({ name: 'Refrain', kind: 'refrain', bars: 8, nash: '', i0: 5, i1: 5, call: '', cue: '', note: '', mark: 'none', t: null }); libSave(); renderSong(); };

@@ -1,4 +1,4 @@
-// Import / export de fichiers (setlist .mdset, bibliothèque .json, feuille MD .html).
+// Import / export de fichiers (setlist .mdset, chant .mdsong, bibliothèque .json, feuille MD .html).
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -7,7 +7,7 @@ const { writeJSON, safeName } = require('./fsx');
 const { parseImport } = require('./import-format');
 
 async function importFiles(win) {
-  const r = await dialog.showOpenDialog(win, { properties: ['openFile', 'multiSelections'], filters: [{ name: 'Setlist, feuille MD ou bibliothèque', extensions: ['mdset', 'json', 'html', 'htm'] }] });
+  const r = await dialog.showOpenDialog(win, { properties: ['openFile', 'multiSelections'], filters: [{ name: 'Setlist, chant, feuille MD ou bibliothèque', extensions: ['mdset', 'mdsong', 'json', 'html', 'htm'] }] });
   if (r.canceled) return [];
   return r.filePaths.map(f => { try { return parseImport(f, fs.readFileSync(f, 'utf8')); } catch (e) { return { file: f, error: String(e.message || e) }; } });
 }
@@ -23,4 +23,13 @@ async function exportLibrary(win, lib) {
   if (r.canceled) return false; writeJSON(r.filePath, lib); return true;
 }
 
-module.exports = { importFiles, exportSetlist, exportLibrary };
+/** ⬇ Exporter un chant : un petit fichier .mdsong (toutes ses versions), à envoyer par WhatsApp ou mail. */
+async function exportSong(win, song) {
+  if (!song) return false;
+  const c = JSON.parse(JSON.stringify(song)); for (const k of ['edited', 'refUpdate', 'libId', 'n', 'slot', 'src', 'from', 'isNew', 'baseRev']) delete c[k];
+  (c.sections || []).forEach(q => { q.t = null; });
+  const r = await dialog.showSaveDialog(win, { defaultPath: safeName(c.title || 'chant') + '.mdsong', filters: [{ name: 'Chant MD', extensions: ['mdsong'] }] });
+  if (r.canceled) return false; writeJSON(r.filePath, { mdsong: 1, song: c }); return true;
+}
+
+module.exports = { importFiles, exportSetlist, exportLibrary, exportSong };

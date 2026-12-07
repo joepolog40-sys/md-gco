@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.19.0
+- ✨ **⬇ Exporter un chant** : depuis la bibliothèque, un petit fichier .mdsong (toutes ses versions) à envoyer par WhatsApp ou mail.
+- ✨ **⬆︎ Importer un chant** (.mdsong) : il rejoint ta bibliothèque, prêt à publier ; s'il existe déjà, tu choisis : ajouter comme version, remplacer, ou garder les deux.
+
 ## 1.18.2
 - 🐞 **Guide vocal : les indications MD sont toujours dites.** Avant, une indication nouvelle ou modifiée restait muette pendant le live tant que sa voix n'était pas prête : maintenant la voix de l'ordi la lit en attendant (pareil pour le titre du chant suivant).
 - 🐞 Allumer 💬 Indic. MD prépare tout de suite les voix des indications.

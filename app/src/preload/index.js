@@ -61,6 +61,7 @@ if (sid) {
     viewerUrl: id => ipcRenderer.sendSync('viewerUrl', id),
     copy: t => ipcRenderer.send('copy', t),
     exportSetlist: id => ipcRenderer.invoke('export:setlist', id),
+    exportSong: song => ipcRenderer.invoke('export:song', song),
     exportLibrary: () => ipcRenderer.invoke('export:library'),
     importFile: () => ipcRenderer.invoke('import:file'),
     openFolder: () => ipcRenderer.invoke('open:folder'),

@@ -1,7 +1,7 @@
 // Canaux entre les pages (preload) et le processus principal. Un canal = une action.
 'use strict';
 const { ipcMain, clipboard, shell, app } = require('electron');
-const { importFiles, exportSetlist, exportLibrary } = require('./transfer');
+const { importFiles, exportSetlist, exportLibrary, exportSong } = require('./transfer');
 const L = require('./libs');
 const { refDiff, refApply, refStatus } = require('./reference');
 const { resetFromLib } = require('./reset');
@@ -215,6 +215,7 @@ function registerIpc({ store, windows, updater, remote, srv }) {
 
   // fichiers
   ipcMain.handle('export:setlist', (e, id) => exportSetlist(win(), store.getSetlist(id)));
+  ipcMain.handle('export:song', (e, song) => exportSong(win(), song));
   ipcMain.handle('export:library', () => exportLibrary(win(), store.getLibrary()));
   ipcMain.handle('import:file', () => importFiles(win()));
 

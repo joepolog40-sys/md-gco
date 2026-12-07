@@ -11,6 +11,7 @@ function parseImport(file, text) {
     return { file, kind: 'sheet', state: st, name: (st.meta && st.meta.date) || path.basename(file, path.extname(file)) };
   }
   const j = JSON.parse(text);
+  if (j.mdsong && j.song && Array.isArray(j.song.sections)) return { file, kind: 'song', song: j.song };
   if (j.state && j.state.songs) return { file, kind: 'setlist', setlist: j };
   if (Array.isArray(j.songs) && !j.meta) return { file, kind: 'library', songs: j.songs };
   if (j.songs) return { file, kind: 'sheet', state: j, name: (j.meta && j.meta.date) || path.basename(file) };
