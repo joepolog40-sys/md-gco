@@ -16,9 +16,10 @@ function gNext(s,si,sec){const q=s.sections[sec],L=live.loops[s.id+':'+sec],n=st
  if(live.glideEnd&&n)return{q:n.sections[0],song:n};if(live.jumpTo!=null)return{q:s.sections[live.jumpTo]};if(L)return{q,rep:1};
  if(q.toNext&&n)return{q:n.sections[clamp(+q.toNextSec||0,0,n.sections.length-1)],song:n};return{q:s.sections[sec+1]||null}}
 // tout se passe dans la dernière mesure : sur le 1 on annonce vite ce qui vient (+ indication MD), puis le décompte continue sur les temps libres
-function gAnnounce(t,N){const T=N.q;let x=t;if(N.song){x=sayList(['next'],x,GRATE);x=sayText(N.song.title,x)}x=sayList(N.rep&&GUIDE.chg?['encore']:[...gKeys(T),...(T&&isDrop(T)?['drop']:T&&T.mark==='stop'?['stop']:[])],x,GRATE);if(!N.rep)x=sayNote(T,x);live.gEnd=x;return x}
+function gAnnounce(t,N){const T=N.q;let x=t;if(N.song){x=sayList(['next'],x,GRATE);x=sayText(N.song.title,x)}x=sayList(N.rep&&GUIDE.chg?['encore']:[...gKeys(T),...(T&&isDrop(T)?['drop']:T&&T.mark==='stop'?['stop']:[])],x,GRATE);if(!N.rep||!GUIDE.chg)x=sayNote(T,x);live.gEnd=x;return x}
 function gDry(f){const g=live.gEnd;GDRY=true;let d=0;try{d=f()}catch(e){}finally{GDRY=false;live.gEnd=g}return d}
 // texte libre (titre du chant…) : voix enregistrée ou générée, même voix que le guide
-function sayText(t,x){if(SCH.mute&&!GDRY)return x;t=String(t||'').trim();if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];if(GDRY)return B?x+(B.buf.duration-B.off)/GRATE+.04:x;if(window.__gdLog)__gdLog.push(['text:'+t,B?'clip':nSrc(v,k)?'decode':'gen']);
+function sayText(t,x){if(SCH.mute&&!GDRY)return x;t=String(t||'').trim();if(!t)return x;const k=nKey(t),v=GUIDE.voice,B=NBUF[v+':'+k];const est=(t.length*.06+.25)/GRATE;if(GDRY)return B?x+(B.buf.duration-B.off)/GRATE+.04:(window.speechSynthesis?x+est:x);if(window.__gdLog)__gdLog.push(['text:'+t,B?'clip':nSrc(v,k)?'decode':'gen']);
  if(B){const RR=GRATE*(GURG?1.27:1),src=ac.createBufferSource();src.buffer=B.buf;src.playbackRate.value=RR;src.connect(GURG?ugain():bus('gd'));gTrack(src);const st=Math.max(x+GOFF,ac.currentTime+.01);src.start(st,B.off);return st+(B.buf.duration-B.off)/RR+.04-GOFF}
- if(nSrc(v,k))noteBuf(v,k);else{const id=v+':'+k;if(!genQ.some(j=>j.id===id)){genQ.push({id,v,k,t});genRun()}}return x}
+ if(nSrc(v,k))noteBuf(v,k);else{const id=v+':'+k;if(!genQ.some(j=>j.id===id)){genQ.push({id,v,k,t});genRun()}}
+ if(!window.speechSynthesis)return x;const tv=ttsVoice(),dl=Math.max(0,(x+GOFF-ac.currentTime)*1000);STT.push(setTimeout(()=>speakTxt(speechTxt(t),tv),dl));return x+est}

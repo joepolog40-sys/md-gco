@@ -3,6 +3,11 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.18.2
+- 🐞 **Guide vocal : les indications MD sont toujours dites.** Avant, une indication nouvelle ou modifiée restait muette pendant le live tant que sa voix n'était pas prête : maintenant la voix de l'ordi la lit en attendant (pareil pour le titre du chant suivant).
+- 🐞 Allumer 💬 Indic. MD prépare tout de suite les voix des indications.
+- 🔧 Quand une section est refaite (↻1 / boucle) sans les annonces de changement, l'indication est redite.
+
 ## 1.18.1
 - ✨ **Modifier ou créer une version** : dès que tu changes la structure d'une version existante, l'app demande si tu la modifies ou si tu en fais une nouvelle version (copie nommée), l'originale restant intacte.
 - 🔧 **☁️ Publier** toujours en haut du chant de la bibliothèque (✓ Publié quand tout est à jour), et il s'allume dès la première modification.
