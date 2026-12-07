@@ -3,9 +3,12 @@ import { $, KCOL, KEYS, clone, ctx, durOf, esc, longDate, rid, saveLib, slug, to
 import { openPick } from './picker.js';
 import { rstChip } from './library.js';
 
-export async function loadSets(selectId) {
+/** Au démarrage (Jo, 07.12.2026) : la prochaine setlist (date d'aujourd'hui ou plus tard, la plus proche), sinon la dernière ouverte. */
+const nextSet = sets => { const t = new Date(); const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const up = sets.filter(s => /^d{4}-d{2}-d{2}$/.test(s.date || '') && s.date >= today).sort((a, b) => a.date.localeCompare(b.date)); return up[0] && up[0].id; };
+export async function loadSets(selectId, start) {
   ctx.sets = await API.list();
-  const want = selectId || localStorage.getItem('home:set');
+  const want = selectId || (start && nextSet(ctx.sets)) || localStorage.getItem('home:set');
   ctx.cur = want && ctx.sets.find(s => s.id === want) ? API.get(want) : ctx.sets[0] ? API.get(ctx.sets[0].id) : null;
   renderSets();
 }

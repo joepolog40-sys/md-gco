@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.20.4';
+export const TUTO_VERSION = '1.20.5';
 
 const T = {
   live: {
@@ -78,6 +78,7 @@ const T = {
     steps: [
       ['Créer une setlist', `
         <ul>
+          <li>À l'ouverture, l'app arrive toujours sur <b>🗂 Setlists</b>, sur la <b>prochaine setlist</b> (la plus proche à venir).</li>
           <li>Onglet <b>🗂 Setlists</b> → <b>＋ Nouvelle setlist</b>.</li>
           <li>Choisis la <b>date</b> : le nom se remplit tout seul (tu peux le changer). Ajoute un thème ou une remarque si tu veux.</li>
           <li>Tout s'enregistre tout seul, il n'y a jamais de bouton « Enregistrer ».</li>

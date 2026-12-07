@@ -128,6 +128,8 @@ async function initOnline() {
   await loadLibCfg(); let idx = [];
   const nm = $('#sName'), sel = $('#sMine'), form = $('#sLibForm');
   nm.value = ctx.libCfg.name || '';
+  let nmT; const saveName = () => { clearTimeout(nmT); return API.libsSetCfg({ name: nm.value }).then(c => { ctx.libCfg.name = c.name; }); };
+  nm.oninput = () => { clearTimeout(nmT); nmT = setTimeout(saveName, 400); }; nm.onchange = saveName;
   const fill = () => {
     sel.innerHTML = (ctx.libCfg.conn ? '' : '<option value="">—</option>') + idx.map(l => `<option value="${esc(l.id)}"${l.id === ctx.libCfg.conn ? ' selected' : ''}>${esc(l.name)}${l.role === 'creator' || l.role === 'owner' ? ' ★' : ''}</option>`).join('');
     $('#sLibEdit').hidden = !ctx.libCfg.canEdit; $('#sKey').hidden = !ctx.libCfg.canEdit;
@@ -135,7 +137,6 @@ async function initOnline() {
   };
   const reload = async () => { try { idx = (await API.libsIndex(true)).libs || []; } catch (e) { idx = []; } await loadLibCfg(); fill(); };
   await reload();
-  nm.onchange = async () => { await API.libsSetCfg({ name: nm.value }); };
   sel.onchange = async () => {
     const id = sel.value; if (!id || id === ctx.libCfg.conn) return;
     const n = ctx.lib.songs.filter(s => s.edited).length;

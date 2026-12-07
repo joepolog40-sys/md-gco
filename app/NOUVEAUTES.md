@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.20.5
+- 🔧 Au démarrage, l'app s'ouvre toujours sur 🗂 Setlists, sur la prochaine setlist (la plus proche à venir).
+- 🐞 Réglages → 🌐 Bibliothèque : « Ton nom » est enregistré dès qu'on l'écrit (il se vidait).
+
 ## 1.20.4
 - 🔧 La touche L sert uniquement à boucler la section : plus de raccourci « Lancer le chant » (▶ Play ou Entrée pour partir).
 

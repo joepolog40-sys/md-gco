@@ -25,7 +25,7 @@ export const ctx = {
   sets: [],
   cur: null,   // setlist ouverte
   song: null,  // chant ouvert dans la bibliothèque
-  tab: localStorage.getItem('home:tab') || 'sets'
+  tab: 'sets' // au démarrage : toujours 🗂 Setlists (Jo, 07.12.2026)
 };
 if (!Array.isArray(ctx.lib.songs)) ctx.lib.songs = [];
 export const saveLib = () => API.saveLib(ctx.lib);
