@@ -3,6 +3,11 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.21.0
+- 🐞 6/8 comme MultiTracks : le BPM est celui de la noire (avant, les 6/8 partaient 1,5× trop vite).
+- ✨ 6/8 : le clic joue les 6 croches (le 1 fort, le 4 moyen) et la voix compte « 1 2 3 4 5 6 ».
+- 🔧 Les mesures des chants en 6/8 de la bibliothèque sont recalculées (même durée, vraies mesures de 6/8).
+
 ## 1.20.6
 - 🐞 Réglages → 🌐 Bibliothèque : « Ton nom » est vraiment enregistré (le champ n'était relié à rien).
 

@@ -29,7 +29,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-live],[dat
  if(!a){if(t.classList.contains('blk')){if(editing)selectBlk(+t.dataset.si,+t.dataset.i);else if(!live.on)selectSec(+t.dataset.i)}return}
  const si=+t.dataset.s,i=+t.dataset.i,S=si>=0?state.songs[si]:null;pushUndo();lastUndoAt=0;
  if(a==='lv'){const v=clamp(num(get(t.dataset.p))+num(t.dataset.d),0,10);setP(t.dataset.p,v);commit();renderSong(+t.dataset.p.split('.')[1]);return}
- if(a==='bpm'){S.bpm=String(S.bpm).replace(/\d+(?:[.,]\d+)?/,n=>fBpm(clamp(r5(num(n)+num(t.dataset.d)),30,220)));if(live.on&&live.id===S.id){live.per=60/bpmOf(S);live.base=live.per;if(live.bpmOver)delete live.bpmOver[S.id]}commit();renderSong(si);renderOverview();return}
+ if(a==='bpm'){S.bpm=String(S.bpm).replace(/\d+(?:[.,]\d+)?/,n=>fBpm(clamp(r5(num(n)+num(t.dataset.d)),30,220)));if(live.on&&live.id===S.id){live.per=b2p(bpmOf(S),S.meter);live.base=live.per;if(live.bpmOver)delete live.bpmOver[S.id]}commit();renderSong(si);renderOverview();return}
  if(a==='bars'){const q=S.sections[i];q.bars=clamp((+q.bars||1)+num(t.dataset.d),1,64);commit();renderSong(si);renderOverview();return}
  if(a==='pts'){const q=S.sections[i];const n=Math.max(0,Math.min(3,(q.pts||[]).length+num(t.dataset.d)));const ev=f=>{const P=IX(q);for(let k=1;k<P.length;k++){if(f<=P[k][0]){const[a0,v0]=P[k-1],[a1,v1]=P[k];return v0+(v1-v0)*(f-a0)/((a1-a0)||1)}}return q.i1};
   if(n)q.pts=Array.from({length:n},(_,k)=>Math.round(ev((k+1)/(n+1))*2)/2);else delete q.pts;commit();renderSong(si);renderOverview();return}

@@ -3,7 +3,7 @@
 // corriger le texte ci-dessous, puis mettre TUTO_VERSION = la version de package.json (test/tuto.test.js le vérifie).
 import { $ } from './core.js';
 
-export const TUTO_VERSION = '1.20.6';
+export const TUTO_VERSION = '1.21.0';
 
 const T = {
   live: {
@@ -28,6 +28,7 @@ const T = {
         <ul>
           <li>Clique l'onglet du chant, puis (si tu veux partir ailleurs qu'au début) clique la case de départ.</li>
           <li><b>▶ Play</b> : décompte (2 mesures par défaut), puis le chant démarre.</li>
+          <li><b>6/8</b> : comme MultiTracks, le BPM est celui de la <b>noire</b> ; le clic joue les <b>6 croches</b> (le 1 fort, le 4 moyen) et la voix compte <b>1 2 3 4 5 6</b>.</li>
           <li>Ou <b>🔊 Clic seul</b> : le clic tourne tout seul au tempo du chant, le temps que le groupe se prépare. Puis <b>▶ Play</b> ou <kbd>Entrée</kbd> : on finit la mesure, décompte, et c'est parti. <b>■ Arrêter le clic</b> pour annuler.</li>
           <li>En bas, le panneau live affiche la section en cours, la mesure, les temps, ton appel et la section suivante. La voix guide annonce la section suivante une mesure avant.</li>
         </ul>`],

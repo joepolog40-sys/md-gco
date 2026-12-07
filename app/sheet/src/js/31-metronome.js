@@ -8,8 +8,8 @@ async function metPad(){if(!ac)return;if(MET.pad&&metRunning()){try{await buildP
 function metBpb(){return BPB(MET.meter)}
 // départ IMMÉDIAT (Jo, 05.12.2026) : le 1er clic tombe sur l'appui (pointerdown / keydown, pas au relâchement), contexte audio préparé dès l'ouverture de l'onglet
 async function metStart(ev){if(live.on)liveStop(true);if(mid)toggleMetro(mid);ensureAC();if(ac&&ac.state!=='running'){try{await ac.resume()}catch(e){}}metBeat=0;if(MET.perc!=='none')buildSamples();pLvl=1;if(BUS.perc)setPercGain(.02);
- metFn=t=>{const per=60/MET.bpm,bpb=metBpb(),b=metBeat%bpb,was=sound;sound=true;clickAt(t,b===0);
-  if(CLK.sub){const n=TERN(MET.meter)?3:2;for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}sound=was;
+ metFn=t=>{const per=b2p(MET.bpm,MET.meter),bpb=metBpb(),b=metBeat%bpb,was=sound;sound=true;clickAt(t,b===0);
+  if(CLK.sub||TERN(MET.meter)){const n=TERN(MET.meter)?3:2;for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}sound=was;
   if(MET.perc&&MET.perc!=='none'){const po=PERC.on;PERC.on=true;sound=true;try{percBeat(t,{perc:MET.perc},b,per,bpb)}catch(e){}PERC.on=po;sound=was}
   SCH.q.push({t,run:()=>metDot(b)});metBeat++;return per};
  MET.on=schedStart(metFn,true,ev?pressAt(ev):null)!==false;metPad();metPaint()}

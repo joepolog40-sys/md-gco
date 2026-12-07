@@ -36,7 +36,7 @@ function percBeat(t,q,beat,per,bpb){const k=q&&PK(q.perc);if(!(PERC.on||PERC._fa
  const st=P.st,n=st.length;for(let j=0;j<n;j++){const tt=t+j*per/n;if(P.hit24&&j===0&&beat%2===1){percHit(tt,P,1,true);continue}percHit(tt,P,st[j],false)}}
 // aperçu d'une percu quand on la choisit (2 mesures au tempo du chant, avec le clic)
 async function previewPerc(k,songIdx){if(live.on)return;const P=PATS[PK(k)];if(!P||!P.st)return;ensureAC();if(!ac)return;if(ac.state!=='running'){try{await ac.resume()}catch(e){}}
- if(!smpReady)await buildSamples();if(!smpReady)return;const S=state.songs[songIdx];const per=60/((live.bpmOver&&S&&live.bpmOver[S.id])||(S?bpmOf(S):80));const bpb=S?(BPB(S.meter)):4;
+ if(!smpReady)await buildSamples();if(!smpReady)return;const S=state.songs[songIdx];const per=b2p((live.bpmOver&&S&&live.bpmOver[S.id])||(S?bpmOf(S):80),S&&S.meter);const bpb=S?(BPB(S.meter)):4;
  const t0=ac.currentTime+.08,was=sound,on=PERC.on;sound=true;PERC.on=true;bus('clk');bus('perc');
  for(let b=0;b<bpb*2;b++){const t=t0+b*per;clickAt(t,b%bpb===0);percBeat(t,{perc:k},b%bpb,per,bpb)}
  sound=was;PERC.on=on;setTimeout(()=>{bus('clk');bus('perc')},(bpb*2*per+.3)*1000)}

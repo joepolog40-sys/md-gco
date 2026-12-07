@@ -2,7 +2,7 @@
 
 MultiTracks publie, pour chaque version d'un chant, le début et la fin de chaque section
 (`/ws/rehearsalmix/songmap.aspx?songID=…`, compte MultiTracks connecté). Avec le tempo, on en tire
-le nombre de mesures exact. Les mesures ne dépendent pas du tempo : elles sont comptées au tempo de la version MultiTracks (sauf comptage en double / moitié, ex. 192 contre 96), au chiffrage de l’app (6/8 = 2 temps).
+le nombre de mesures exact. Les mesures ne dépendent pas du tempo : elles sont comptées au tempo de la version MultiTracks (sauf comptage en double / moitié, ex. 192 contre 96), en noires comme MultiTracks (le BPM d’un 6/8 est celui de la noire : 1 mesure de 6/8 = 3 noires).
 
 1. `python3 liste.py ../../bibliotheque.json` → `liste.json`
 2. Dans le navigateur, sur multitracks.com (connecté) : `window.__L = <liste.json>`, coller `collect.js`,

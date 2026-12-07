@@ -7861,7 +7861,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 3,
      "i1": 3,
@@ -7874,7 +7874,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 1 4 1\n1 1 4 6 5",
      "i0": 3,
      "i1": 3,
@@ -7887,7 +7887,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 _6 5\n_3 4 6 5 1",
      "i0": 5.5,
      "i1": 5.5,
@@ -7900,7 +7900,7 @@
     {
      "name": "Turnaround",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 4,
      "i1": 4,
@@ -7913,7 +7913,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 1 4 1\n1 1 4 6 5",
      "i0": 3.5,
      "i1": 3.5,
@@ -7926,7 +7926,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 _6 5\n_3 4 6 5 1",
      "i0": 6.5,
      "i1": 6.5,
@@ -7939,7 +7939,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "",
      "i0": 5,
      "i1": 5,
@@ -7952,7 +7952,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 _6 5\n_3 4 6 5",
      "i0": 5,
      "i1": 6,
@@ -7965,7 +7965,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 _6 5\n_3 4 6 5",
      "i0": 6,
      "i1": 6.5,
@@ -7978,7 +7978,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 _6 5\n_3 4 6 5",
      "i0": 6.5,
      "i1": 7,
@@ -7991,7 +7991,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 _6 5\n_3 4 6 5",
      "i0": 7,
      "i1": 8,
@@ -8004,7 +8004,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 _6 5\n_3 4 6 5 1",
      "i0": 8,
      "i1": 8,
@@ -8017,7 +8017,7 @@
     {
      "name": "Outro",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 6.5,
      "i1": 6.5,
@@ -8030,7 +8030,7 @@
     {
      "name": "Outro",
      "kind": "intro",
-     "bars": 13,
+     "bars": 9,
      "nash": "",
      "i0": 6.5,
      "i1": 6.5,
@@ -8043,7 +8043,7 @@
     {
      "name": "Fin",
      "kind": "fin",
-     "bars": 30,
+     "bars": 20,
      "nash": "",
      "i0": 3,
      "i1": 2,
@@ -8103,7 +8103,7 @@
       {
        "name": "Intro",
        "kind": "intro",
-       "bars": 12,
+       "bars": 8,
        "nash": "",
        "i0": 3,
        "i1": 3,
@@ -8116,7 +8116,7 @@
       {
        "name": "Couplet 1",
        "kind": "couplet",
-       "bars": 24,
+       "bars": 16,
        "nash": "1 1 4 1\n1 1 4 6 5",
        "i0": 3,
        "i1": 3,
@@ -8129,7 +8129,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 24,
+       "bars": 16,
        "nash": "1 _6 5\n_3 4 6 5 1",
        "i0": 5.5,
        "i1": 5.5,
@@ -8142,7 +8142,7 @@
       {
        "name": "Turnaround",
        "kind": "intro",
-       "bars": 12,
+       "bars": 8,
        "nash": "",
        "i0": 4,
        "i1": 4,
@@ -8155,7 +8155,7 @@
       {
        "name": "Couplet 2",
        "kind": "couplet",
-       "bars": 24,
+       "bars": 16,
        "nash": "1 1 4 1\n1 1 4 6 5",
        "i0": 3.5,
        "i1": 3.5,
@@ -8168,7 +8168,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 24,
+       "bars": 16,
        "nash": "1 _6 5\n_3 4 6 5 1",
        "i0": 6.5,
        "i1": 6.5,
@@ -8181,7 +8181,7 @@
       {
        "name": "Interlude",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "",
        "i0": 5,
        "i1": 5,
@@ -8194,7 +8194,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 _6 5\n_3 4 6 5",
        "i0": 5,
        "i1": 6,
@@ -8207,7 +8207,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 _6 5\n_3 4 6 5",
        "i0": 6,
        "i1": 6.5,
@@ -8220,7 +8220,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 _6 5\n_3 4 6 5",
        "i0": 6.5,
        "i1": 7,
@@ -8233,7 +8233,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 _6 5\n_3 4 6 5",
        "i0": 7,
        "i1": 8,
@@ -8246,7 +8246,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 24,
+       "bars": 16,
        "nash": "1 _6 5\n_3 4 6 5 1",
        "i0": 8,
        "i1": 8,
@@ -8259,7 +8259,7 @@
       {
        "name": "Outro",
        "kind": "intro",
-       "bars": 12,
+       "bars": 8,
        "nash": "",
        "i0": 6.5,
        "i1": 6.5,
@@ -8272,7 +8272,7 @@
       {
        "name": "Outro",
        "kind": "intro",
-       "bars": 16,
+       "bars": 11,
        "nash": "",
        "i0": 6.5,
        "i1": 6.5,
@@ -8285,7 +8285,7 @@
       {
        "name": "Fin",
        "kind": "fin",
-       "bars": 8,
+       "bars": 5,
        "nash": "",
        "i0": 3,
        "i1": 2,
@@ -8772,7 +8772,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5sus 5sus 4 6 5sus",
      "i0": 3,
      "i1": 3,
@@ -8785,7 +8785,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 3,
      "i1": 3,
@@ -8798,7 +8798,7 @@
     {
      "name": "Pré-refrain",
      "kind": "prerefrain",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 6 5",
      "i0": 3.5,
      "i1": 5,
@@ -8811,7 +8811,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 5.5,
      "i1": 5.5,
@@ -8824,7 +8824,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 6 5sus\n1 1 1sus 1sus 4 4 1",
      "i0": 4,
      "i1": 4,
@@ -8837,7 +8837,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 3.5,
      "i1": 3.5,
@@ -8850,7 +8850,7 @@
     {
      "name": "Pré-refrain",
      "kind": "prerefrain",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 6 5",
      "i0": 3.5,
      "i1": 5,
@@ -8863,7 +8863,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 6.5,
      "i1": 6.5,
@@ -8876,7 +8876,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 7,
      "i1": 7,
@@ -8889,7 +8889,7 @@
     {
      "name": "Breakdown",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 7,
      "i1": 7,
@@ -8902,7 +8902,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 4 1",
      "i0": 5,
      "i1": 6,
@@ -8915,7 +8915,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 4 1",
      "i0": 6,
      "i1": 7,
@@ -8928,7 +8928,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 4 1",
      "i0": 7,
      "i1": 8,
@@ -8941,7 +8941,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 8,
      "i1": 8,
@@ -8954,7 +8954,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 6 5",
      "i0": 8,
      "i1": 8,
@@ -8967,7 +8967,7 @@
     {
      "name": "Outro",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "",
      "i0": 8,
      "i1": 8,
@@ -8980,7 +8980,7 @@
     {
      "name": "Outro",
      "kind": "intro",
-     "bars": 3,
+     "bars": 2,
      "nash": "",
      "i0": 8,
      "i1": 8,
@@ -8993,7 +8993,7 @@
     {
      "name": "Fin",
      "kind": "fin",
-     "bars": 4,
+     "bars": 3,
      "nash": "",
      "i0": 8,
      "i1": 8,
@@ -9044,7 +9044,7 @@
       {
        "name": "Intro",
        "kind": "intro",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5sus 5sus 4 6 5sus",
        "i0": 3,
        "i1": 3,
@@ -9057,7 +9057,7 @@
       {
        "name": "Couplet 1",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 3,
        "i1": 3,
@@ -9070,7 +9070,7 @@
       {
        "name": "Pré-refrain",
        "kind": "prerefrain",
-       "bars": 6,
+       "bars": 4,
        "nash": "4 6 5",
        "i0": 3.5,
        "i1": 5,
@@ -9083,7 +9083,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 5.5,
        "i1": 5.5,
@@ -9096,7 +9096,7 @@
       {
        "name": "Interlude",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "4 6 5sus\n1 1 1sus 1sus 4 4 1",
        "i0": 4,
        "i1": 4,
@@ -9109,7 +9109,7 @@
       {
        "name": "Couplet 2",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 3.5,
        "i1": 3.5,
@@ -9122,7 +9122,7 @@
       {
        "name": "Pré-refrain",
        "kind": "prerefrain",
-       "bars": 6,
+       "bars": 4,
        "nash": "4 6 5",
        "i0": 3.5,
        "i1": 5,
@@ -9135,7 +9135,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 6.5,
        "i1": 6.5,
@@ -9148,7 +9148,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 7,
        "i1": 7,
@@ -9161,7 +9161,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 4 1",
        "i0": 5,
        "i1": 6,
@@ -9174,7 +9174,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 4 1",
        "i0": 6,
        "i1": 7,
@@ -9187,7 +9187,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 4 1",
        "i0": 7,
        "i1": 8,
@@ -9200,7 +9200,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 8,
        "i1": 8,
@@ -9213,7 +9213,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 6 5",
        "i0": 8,
        "i1": 8,
@@ -12892,7 +12892,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 3,
      "i1": 3,
@@ -12905,7 +12905,7 @@
     {
      "name": "Refrain 1",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 5.5,
      "i1": 5.5,
@@ -12918,7 +12918,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 6 5 2 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 3.5,
      "i1": 3.5,
@@ -12931,7 +12931,7 @@
     {
      "name": "Refrain 2",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 6.5,
      "i1": 6.5,
@@ -12944,7 +12944,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 4.5,
      "i1": 4.5,
@@ -12957,7 +12957,7 @@
     {
      "name": "Refrain 2",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 7,
      "i1": 7,
@@ -12970,7 +12970,7 @@
     {
      "name": "Instrumental",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 5 1/3 6 5",
      "i0": 5.5,
      "i1": 5.5,
@@ -12983,7 +12983,7 @@
     {
      "name": "Instrumental",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 5 1/3 6 5",
      "i0": 5,
      "i1": 5,
@@ -12996,7 +12996,7 @@
     {
      "name": "Pont 1",
      "kind": "pont",
-     "bars": 4,
+     "bars": 3,
      "nash": "4 5 3 6 5",
      "i0": 5,
      "i1": 5.5,
@@ -13009,7 +13009,7 @@
     {
      "name": "Pont 1",
      "kind": "pont",
-     "bars": 4,
+     "bars": 3,
      "nash": "4 5 3 6 5",
      "i0": 5.5,
      "i1": 6,
@@ -13022,7 +13022,7 @@
     {
      "name": "Pont 1",
      "kind": "pont",
-     "bars": 4,
+     "bars": 3,
      "nash": "4 5 3 6 5",
      "i0": 6,
      "i1": 6.5,
@@ -13035,7 +13035,7 @@
     {
      "name": "Pont 2",
      "kind": "pont",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 5 3 6 5",
      "i0": 6.5,
      "i1": 7,
@@ -13048,7 +13048,7 @@
     {
      "name": "Pont 2",
      "kind": "pont",
-     "bars": 6,
+     "bars": 4,
      "nash": "4 5 3 6 5",
      "i0": 7,
      "i1": 7.5,
@@ -13061,7 +13061,7 @@
     {
      "name": "Pont 3",
      "kind": "pont",
-     "bars": 8,
+     "bars": 5,
      "nash": "4 5 3 6 5",
      "i0": 7.5,
      "i1": 8,
@@ -13074,7 +13074,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 6 5 (2×)\n4 3 6 5 (2×)\nDescente vers _1 : 4 3 2",
      "i0": 4,
      "i1": 4,
@@ -13087,7 +13087,7 @@
     {
      "name": "Refrain 2",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "1 1 _6 _5 _4 _6 _5 _4\n1 1 _6 _5 _4 _6 _5 _1 _3 _4",
      "i0": 8,
      "i1": 8,
@@ -14947,7 +14947,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 3,
      "i1": 3,
@@ -14960,7 +14960,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 6 5 4",
      "i0": 3,
      "i1": 3,
@@ -14973,7 +14973,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "À la fin : 1 5 4 4",
      "i0": 3.5,
      "i1": 3.5,
@@ -14986,7 +14986,7 @@
     {
      "name": "Refrain 1",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
@@ -14999,7 +14999,7 @@
     {
      "name": "Refrain 2",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
@@ -15012,7 +15012,7 @@
     {
      "name": "Vamp",
      "kind": "tag",
-     "bars": 3,
+     "bars": 2,
      "nash": "",
      "i0": 5.5,
      "i1": 5.5,
@@ -15025,7 +15025,7 @@
     {
      "name": "Couplet 3",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "À la fin : 1 5 4 4",
      "i0": 4.5,
      "i1": 4.5,
@@ -15038,7 +15038,7 @@
     {
      "name": "Refrain 1",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 5 _4 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
@@ -15051,7 +15051,7 @@
     {
      "name": "Refrain 2",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
@@ -15064,7 +15064,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 1 1",
      "i0": 5,
      "i1": 5,
@@ -15077,7 +15077,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 4 1 — 1×\n1 5 4 1 5 — 2×\n1 5 4 6 5 — 1×",
      "i0": 5,
      "i1": 6,
@@ -15090,7 +15090,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 4 1 — 1×\n1 5 4 1 5 — 2×\n1 5 4 6 5 — 1×",
      "i0": 6,
      "i1": 7,
@@ -15103,7 +15103,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 1 4 1 — 1×\n1 5 4 1 5 — 2×\n1 5 4 6 5 — 1×",
      "i0": 7,
      "i1": 8,
@@ -15116,7 +15116,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 4 6 5 4 4 4 4",
      "i0": 6.5,
      "i1": 6.5,
@@ -15129,7 +15129,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 6.5,
      "i1": 6.5,
@@ -15142,7 +15142,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 12,
+     "bars": 8,
      "nash": "",
      "i0": 6.5,
      "i1": 6.5,
@@ -15155,7 +15155,7 @@
     {
      "name": "Refrain 1",
      "kind": "refrain",
-     "bars": 13,
+     "bars": 9,
      "nash": "1 5 _4 _6 _5",
      "i0": 5.5,
      "i1": 5.5,
@@ -15168,7 +15168,7 @@
     {
      "name": "Refrain 2",
      "kind": "refrain",
-     "bars": 14,
+     "bars": 9,
      "nash": "1 5 _4 _6 _5",
      "i0": 8,
      "i1": 8,
@@ -15181,7 +15181,7 @@
     {
      "name": "Fin",
      "kind": "fin",
-     "bars": 6,
+     "bars": 4,
      "nash": "",
      "i0": 8,
      "i1": 8,
@@ -15241,7 +15241,7 @@
       {
        "name": "Couplet 1",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 6 5 4",
        "i0": 3,
        "i1": 3,
@@ -15254,7 +15254,7 @@
       {
        "name": "Couplet 2",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "À la fin : 1 5 4 4",
        "i0": 3.5,
        "i1": 3.5,
@@ -15267,7 +15267,7 @@
       {
        "name": "Refrain 1",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 5 _4 _6 _5",
        "i0": 5.5,
        "i1": 5.5,
@@ -15280,7 +15280,7 @@
       {
        "name": "Couplet 3",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "À la fin : 1 5 4 4",
        "i0": 4.5,
        "i1": 4.5,
@@ -15293,7 +15293,7 @@
       {
        "name": "Refrain 1",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 5 _4 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
@@ -15306,7 +15306,7 @@
       {
        "name": "Instrumental 1",
        "kind": "intro",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 1 1",
        "i0": 5,
        "i1": 5,
@@ -15319,7 +15319,7 @@
       {
        "name": "Pont 1",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 4 1 — 1×\n1 5 4 1 5 — 2×\n1 5 4 6 5 — 1×",
        "i0": 5,
        "i1": 6,
@@ -15332,7 +15332,7 @@
       {
        "name": "Pont 2",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 4 1 — 1×\n1 5 4 1 5 — 2×\n1 5 4 6 5 — 1×",
        "i0": 6,
        "i1": 7,
@@ -15345,7 +15345,7 @@
       {
        "name": "Pont 3",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 1 4 1 — 1×\n1 5 4 1 5 — 2×\n1 5 4 6 5 — 1×",
        "i0": 7,
        "i1": 8,
@@ -15358,7 +15358,7 @@
       {
        "name": "Instrumental 2",
        "kind": "intro",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 4 6 5 4 4 4 4",
        "i0": 6.5,
        "i1": 6.5,
@@ -15371,7 +15371,7 @@
       {
        "name": "Refrain 2",
        "kind": "refrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "1 5 _4 _6 _5",
        "i0": 8,
        "i1": 8,
@@ -15411,7 +15411,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "1 1 – 4",
      "i0": 3,
      "i1": 3,
@@ -15424,7 +15424,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 // 2\n6 5 4",
      "i0": 3,
      "i1": 3,
@@ -15437,7 +15437,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 // 2\n6 5 4",
      "i0": 3.5,
      "i1": 3.5,
@@ -15450,7 +15450,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 9,
+     "bars": 6,
      "nash": "1 6 4 1",
      "i0": 5.5,
      "i1": 5.5,
@@ -15463,7 +15463,7 @@
     {
      "name": "Vamp",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "1 1 – 4",
      "i0": 4.5,
      "i1": 4.5,
@@ -15476,7 +15476,7 @@
     {
      "name": "Couplet 3",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 // 2\n6 5 4",
      "i0": 4.5,
      "i1": 4.5,
@@ -15489,7 +15489,7 @@
     {
      "name": "Couplet 4",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 // 2\n6 5 4",
      "i0": 5,
      "i1": 5,
@@ -15502,7 +15502,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 6 4 1",
      "i0": 6.5,
      "i1": 6.5,
@@ -15515,7 +15515,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 9,
+     "bars": 6,
      "nash": "1 6 4 1",
      "i0": 7,
      "i1": 7,
@@ -15528,7 +15528,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "1 1 – 4",
      "i0": 5.5,
      "i1": 5.5,
@@ -15541,7 +15541,7 @@
     {
      "name": "Pont 1",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 4 1\n6 4 1",
      "i0": 5,
      "i1": 6,
@@ -15554,7 +15554,7 @@
     {
      "name": "Pont 1",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 4 1\n6 4 1",
      "i0": 6,
      "i1": 7,
@@ -15567,72 +15567,7 @@
     {
      "name": "Pont 2",
      "kind": "pont",
-     "bars": 12,
-     "nash": "1 4 1 4 1\n6 4 1",
-     "i0": 7,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": null
-    },
-    {
-     "name": "Tag",
-     "kind": "tag",
-     "bars": 4,
-     "nash": "1 6 4 1",
-     "i0": 7,
-     "i1": 7,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": null
-    },
-    {
-     "name": "Refrain",
-     "kind": "refrain",
-     "bars": 12,
-     "nash": "1 6 4 1",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": null
-    },
-    {
-     "name": "Refrain",
-     "kind": "refrain",
-     "bars": 12,
-     "nash": "1 6 4 1",
-     "i0": 8,
-     "i1": 8,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": null
-    },
-    {
-     "name": "Pont 2",
-     "kind": "pont",
-     "bars": 12,
-     "nash": "1 4 1 4 1\n6 4 1",
-     "i0": 6,
-     "i1": 7,
-     "call": "",
-     "cue": "",
-     "note": "",
-     "mark": "none",
-     "t": null
-    },
-    {
-     "name": "Pont 2",
-     "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 4 1\n6 4 1",
      "i0": 7,
      "i1": 8,
@@ -15656,9 +15591,74 @@
      "t": null
     },
     {
+     "name": "Refrain",
+     "kind": "refrain",
+     "bars": 8,
+     "nash": "1 6 4 1",
+     "i0": 8,
+     "i1": 8,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Refrain",
+     "kind": "refrain",
+     "bars": 8,
+     "nash": "1 6 4 1",
+     "i0": 8,
+     "i1": 8,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Pont 2",
+     "kind": "pont",
+     "bars": 8,
+     "nash": "1 4 1 4 1\n6 4 1",
+     "i0": 6,
+     "i1": 7,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Pont 2",
+     "kind": "pont",
+     "bars": 8,
+     "nash": "1 4 1 4 1\n6 4 1",
+     "i0": 7,
+     "i1": 8,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
      "name": "Tag",
      "kind": "tag",
-     "bars": 5,
+     "bars": 2,
+     "nash": "1 6 4 1",
+     "i0": 7,
+     "i1": 7,
+     "call": "",
+     "cue": "",
+     "note": "",
+     "mark": "none",
+     "t": null
+    },
+    {
+     "name": "Tag",
+     "kind": "tag",
+     "bars": 3,
      "nash": "1 6 4 1",
      "i0": 7,
      "i1": 7,
@@ -15671,7 +15671,7 @@
     {
      "name": "Breakdown",
      "kind": "pont",
-     "bars": 10,
+     "bars": 7,
      "nash": "1 6 4 1",
      "i0": 3,
      "i1": 3,
@@ -15684,7 +15684,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 9,
+     "bars": 6,
      "nash": "1 1 – 4",
      "i0": 4,
      "i1": 4,
@@ -15697,7 +15697,7 @@
     {
      "name": "Pont 1",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 4 1\n6 4 1",
      "i0": 6,
      "i1": 6.5,
@@ -15710,7 +15710,7 @@
     {
      "name": "Pont 2",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 4 1\n6 4 1",
      "i0": 6.5,
      "i1": 7.5,
@@ -15723,7 +15723,7 @@
     {
      "name": "Pont 2",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "1 4 1 4 1\n6 4 1",
      "i0": 7.5,
      "i1": 8,
@@ -15736,7 +15736,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 3,
+     "bars": 2,
      "nash": "1 6 4 1",
      "i0": 7,
      "i1": 7,
@@ -15749,7 +15749,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 2,
+     "bars": 1,
      "nash": "1 6 4 1",
      "i0": 4,
      "i1": 3,
@@ -15762,7 +15762,7 @@
     {
      "name": "Fin",
      "kind": "fin",
-     "bars": 10,
+     "bars": 7,
      "nash": "1 4 1 – 1",
      "i0": 3,
      "i1": 2,
@@ -30830,7 +30830,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5",
      "i0": 3,
      "i1": 3,
@@ -30843,7 +30843,7 @@
     {
      "name": "Intro",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5",
      "i0": 3,
      "i1": 3,
@@ -30856,7 +30856,7 @@
     {
      "name": "Couplet 1",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "6 4 1 5",
      "i0": 3,
      "i1": 3,
@@ -30869,7 +30869,7 @@
     {
      "name": "Pré-refrain",
      "kind": "prerefrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "6 4 1 5",
      "i0": 3.5,
      "i1": 5,
@@ -30882,7 +30882,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 5.5,
      "i1": 5.5,
@@ -30895,7 +30895,7 @@
     {
      "name": "Turnaround",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 4,
      "i1": 4,
@@ -30908,7 +30908,7 @@
     {
      "name": "Turnaround",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 4,
      "i1": 4,
@@ -30921,7 +30921,7 @@
     {
      "name": "Couplet 2",
      "kind": "couplet",
-     "bars": 12,
+     "bars": 8,
      "nash": "6 4 1 5",
      "i0": 3.5,
      "i1": 3.5,
@@ -30934,7 +30934,7 @@
     {
      "name": "Pré-refrain",
      "kind": "prerefrain",
-     "bars": 12,
+     "bars": 8,
      "nash": "6 4 1 5",
      "i0": 3.5,
      "i1": 5,
@@ -30947,7 +30947,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 6.5,
      "i1": 6.5,
@@ -30960,7 +30960,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
@@ -30973,7 +30973,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
@@ -30986,7 +30986,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
@@ -30999,7 +30999,7 @@
     {
      "name": "Interlude",
      "kind": "intro",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 5,
      "i1": 5,
@@ -31012,7 +31012,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 5,
      "i1": 6,
@@ -31025,7 +31025,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6,
      "i1": 6.5,
@@ -31038,7 +31038,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6.5,
      "i1": 7,
@@ -31051,7 +31051,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 7,
      "i1": 8,
@@ -31064,7 +31064,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 3,
+     "bars": 2,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31090,7 +31090,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 24,
+     "bars": 16,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
@@ -31103,7 +31103,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6,
      "i1": 6.5,
@@ -31116,7 +31116,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 6.5,
      "i1": 7,
@@ -31129,7 +31129,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 7,
      "i1": 7.5,
@@ -31142,7 +31142,7 @@
     {
      "name": "Pont",
      "kind": "pont",
-     "bars": 12,
+     "bars": 8,
      "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
      "i0": 7.5,
      "i1": 8,
@@ -31155,7 +31155,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 3,
+     "bars": 2,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31181,7 +31181,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 18,
+     "bars": 12,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
@@ -31194,7 +31194,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31207,7 +31207,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31220,7 +31220,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31233,7 +31233,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31246,7 +31246,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31259,7 +31259,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 18,
+     "bars": 12,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
@@ -31272,7 +31272,7 @@
     {
      "name": "Refrain B",
      "kind": "refrain",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
@@ -31285,7 +31285,7 @@
     {
      "name": "Instrumental",
      "kind": "intro",
-     "bars": 24,
+     "bars": 16,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
@@ -31298,7 +31298,7 @@
     {
      "name": "Instrumental",
      "kind": "intro",
-     "bars": 24,
+     "bars": 16,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
@@ -31311,7 +31311,7 @@
     {
      "name": "Instrumental",
      "kind": "intro",
-     "bars": 24,
+     "bars": 16,
      "nash": "6 4 1 5\n4 1 _6 _5",
      "i0": 6.5,
      "i1": 6.5,
@@ -31324,7 +31324,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 18,
+     "bars": 12,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
@@ -31337,7 +31337,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31350,7 +31350,7 @@
     {
      "name": "Tag",
      "kind": "tag",
-     "bars": 6,
+     "bars": 4,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 7,
      "i1": 7,
@@ -31363,7 +31363,7 @@
     {
      "name": "Refrain",
      "kind": "refrain",
-     "bars": 5,
+     "bars": 3,
      "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
      "i0": 8,
      "i1": 8,
@@ -31376,7 +31376,7 @@
     {
      "name": "Fin",
      "kind": "fin",
-     "bars": 4,
+     "bars": 3,
      "nash": "1",
      "i0": 3,
      "i1": 2,
@@ -31452,7 +31452,7 @@
       {
        "name": "Intro",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5",
        "i0": 3,
        "i1": 3,
@@ -31465,7 +31465,7 @@
       {
        "name": "Intro",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5",
        "i0": 3,
        "i1": 3,
@@ -31478,7 +31478,7 @@
       {
        "name": "Couplet 1",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "6 4 1 5",
        "i0": 3,
        "i1": 3,
@@ -31491,7 +31491,7 @@
       {
        "name": "Pré-refrain",
        "kind": "prerefrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "6 4 1 5",
        "i0": 3.5,
        "i1": 5,
@@ -31504,7 +31504,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 24,
+       "bars": 16,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 5.5,
        "i1": 5.5,
@@ -31517,7 +31517,7 @@
       {
        "name": "Turnaround",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 4,
        "i1": 4,
@@ -31530,7 +31530,7 @@
       {
        "name": "Turnaround",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 4,
        "i1": 4,
@@ -31543,7 +31543,7 @@
       {
        "name": "Couplet 2",
        "kind": "couplet",
-       "bars": 12,
+       "bars": 8,
        "nash": "6 4 1 5",
        "i0": 3.5,
        "i1": 3.5,
@@ -31556,7 +31556,7 @@
       {
        "name": "Pré-refrain",
        "kind": "prerefrain",
-       "bars": 12,
+       "bars": 8,
        "nash": "6 4 1 5",
        "i0": 3.5,
        "i1": 5,
@@ -31569,7 +31569,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 24,
+       "bars": 16,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 6.5,
        "i1": 6.5,
@@ -31582,7 +31582,7 @@
       {
        "name": "Interlude",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
@@ -31595,7 +31595,7 @@
       {
        "name": "Interlude",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
@@ -31608,7 +31608,7 @@
       {
        "name": "Interlude",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
@@ -31621,7 +31621,7 @@
       {
        "name": "Interlude",
        "kind": "intro",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 5,
        "i1": 5,
@@ -31634,7 +31634,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 5,
        "i1": 6,
@@ -31647,7 +31647,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6,
        "i1": 6.5,
@@ -31660,7 +31660,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6.5,
        "i1": 7,
@@ -31673,7 +31673,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 7,
        "i1": 8,
@@ -31686,7 +31686,7 @@
       {
        "name": "Tag",
        "kind": "tag",
-       "bars": 3,
+       "bars": 2,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
@@ -31712,7 +31712,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 24,
+       "bars": 16,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
@@ -31725,7 +31725,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6,
        "i1": 6.5,
@@ -31738,7 +31738,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 6.5,
        "i1": 7,
@@ -31751,7 +31751,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 7,
        "i1": 7.5,
@@ -31764,7 +31764,7 @@
       {
        "name": "Pont",
        "kind": "pont",
-       "bars": 12,
+       "bars": 8,
        "nash": "4 1 _6 _5\nou : 3 3 7 1 7 5",
        "i0": 7.5,
        "i1": 8,
@@ -31777,7 +31777,7 @@
       {
        "name": "Tag",
        "kind": "tag",
-       "bars": 3,
+       "bars": 2,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
@@ -31803,23 +31803,10 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 18,
+       "bars": 12,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
-       "call": "",
-       "cue": "",
-       "note": "",
-       "mark": "none",
-       "t": null
-      },
-      {
-       "name": "Tag",
-       "kind": "tag",
-       "bars": 18,
-       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
-       "i0": 7,
-       "i1": 7,
        "call": "",
        "cue": "",
        "note": "",
@@ -31840,9 +31827,22 @@
        "t": null
       },
       {
+       "name": "Tag",
+       "kind": "tag",
+       "bars": 8,
+       "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
+       "i0": 7,
+       "i1": 7,
+       "call": "",
+       "cue": "",
+       "note": "",
+       "mark": "none",
+       "t": null
+      },
+      {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 18,
+       "bars": 12,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
@@ -31855,7 +31855,7 @@
       {
        "name": "Post-refrain",
        "kind": "refrain",
-       "bars": 6,
+       "bars": 4,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
@@ -31868,7 +31868,7 @@
       {
        "name": "Instrumental",
        "kind": "intro",
-       "bars": 24,
+       "bars": 16,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
@@ -31881,7 +31881,7 @@
       {
        "name": "Instrumental",
        "kind": "intro",
-       "bars": 24,
+       "bars": 16,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
@@ -31894,7 +31894,7 @@
       {
        "name": "Instrumental",
        "kind": "intro",
-       "bars": 24,
+       "bars": 16,
        "nash": "6 4 1 5\n4 1 _6 _5",
        "i0": 6.5,
        "i1": 6.5,
@@ -31907,7 +31907,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 18,
+       "bars": 12,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
@@ -31920,7 +31920,7 @@
       {
        "name": "Tag",
        "kind": "tag",
-       "bars": 12,
+       "bars": 8,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 7,
        "i1": 7,
@@ -31933,7 +31933,7 @@
       {
        "name": "Refrain",
        "kind": "refrain",
-       "bars": 5,
+       "bars": 3,
        "nash": "6 3 4 1 (2×)\n_6 _5 _4 _1 (2×)",
        "i0": 8,
        "i1": 8,
@@ -31946,7 +31946,7 @@
       {
        "name": "Fin",
        "kind": "fin",
-       "bars": 5,
+       "bars": 3,
        "nash": "1",
        "i0": 3,
        "i1": 2,

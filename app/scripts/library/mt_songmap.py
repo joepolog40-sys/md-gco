@@ -12,7 +12,7 @@ AB = {'I': 'Intro', 'V': 'Verse', 'C': 'Chorus', 'It': 'Interlude', 'Tg': 'Tag',
 
 def bpb(ts):
     a, b = map(int, ts.split('/'))
-    return a // 3 if b == 8 and a % 3 == 0 and a > 3 else a
+    return a / 2 if b == 8 else a  # noires par mesure : BPM = noire comme MultiTracks (6/8 = 3 noires)
 
 def parse(v):
     head, body = v.split(' | ')

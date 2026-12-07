@@ -1,13 +1,13 @@
 // Mode « Relever » : on écoute la version de référence et on tape à chaque début de section ;
 // l'app en déduit le nombre de mesures (durée × BPM ÷ 60 ÷ temps par mesure, arrondi à la mesure).
-import { $, BPB, esc, toast } from './core.js';
+import { $, QPB, esc, toast } from './core.js';
 
 let M = null; // relevé en cours
 
 const barsOf = (dt, bpm, bpb) => Math.max(1, Math.round(dt * bpm / 60 / bpb));
 
 export function openMeasure(song, onApply) {
-  M = { song, onApply, bpm: parseFloat(song.bpm) || 72, bpb: BPB(song.meter), marks: [], skip: new Set(), t0: null, raf: 0 };
+  M = { song, onApply, bpm: parseFloat(song.bpm) || 72, bpb: QPB(song.meter), marks: [], skip: new Set(), t0: null, raf: 0 };
   window.__ms = M; // pour les tests
   $('#measure').hidden = false;
   render();
@@ -96,8 +96,8 @@ function render() {
   const setBpm = e => { const v = parseFloat(String(e.target.value).replace(',', '.')); if (v > 20 && v < 600) M.bpm = v; };
   $('#msBpm').oninput = setBpm;
   $('#msBpm').onchange = e => { setBpm(e); render(); };
-  $('#msMeter').oninput = e => { M.bpb = BPB(e.target.value); };
-  $('#msMeter').onchange = e => { M.bpb = BPB(e.target.value); render(); };
+  $('#msMeter').oninput = e => { M.bpb = QPB(e.target.value); };
+  $('#msMeter').onchange = e => { M.bpb = QPB(e.target.value); render(); };
   $('#msApply').disabled = !R.some(x => x != null);
 }
 

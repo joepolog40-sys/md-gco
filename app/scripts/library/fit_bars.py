@@ -12,7 +12,7 @@ lib = json.load(open(LIBF))
 
 def bpb(m):
     a, b = (list(map(int, str(m or '4/4').split('/'))) + [4])[:2]
-    return a // 3 if b == 8 and a % 3 == 0 and a > 3 else (a or 4)
+    return a / 2 if b == 8 else (a or 4)  # noires par mesure : BPM = noire comme MultiTracks (6/8 = 3 noires)
 def secs(t):
     m, s = t.split(':'); return int(m) * 60 + int(s)
 # longueurs plausibles par type de section (en mesures)

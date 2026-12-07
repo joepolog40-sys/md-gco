@@ -1,8 +1,8 @@
 // ---------- fin de chant / impro ----------
 // ---------- enchaînement automatique (option « enchaîner » d’une section) : le clic glisse du tempo actuel vers le nouveau ----------
 function doGlide(t){const i=live.si,n=state.songs[i+1];live.glideReq=false;if(!n)return;
- const from=live.per,to=60/((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n)),bpb=BPB(n.meter),st=clamp(+live.glideSec||0,0,n.sections.length-1),pre=!!live.rampDone;live.glideSec=0;live.rampDone=false;
- const prev=i;live.sb=null;live.sbPending=null;live.jumpTo=null;live.glideEnd=false;live.id=n.id;live.si=i+1;live.sec=st;live.bar=0;live.beat=0;live.ended=false;live.bpb=bpb;live.countN=live.count=0;live.slideN=0;live.glide=null;live.down=null;live.prevDown=null;live.glFlag=true;const man=!!live.glideManual;live.glideManual=false;
+ const from=live.per,to=b2p((live.bpmOver&&live.bpmOver[n.id])||bpmOf(n),n.meter),bpb=BPB(n.meter),st=clamp(+live.glideSec||0,0,n.sections.length-1),pre=!!live.rampDone;live.glideSec=0;live.rampDone=false;
+ const prev=i;live.sb=null;live.sbPending=null;live.jumpTo=null;live.glideEnd=false;live.id=n.id;live.si=i+1;live.sec=st;live.bar=0;live.beat=0;live.ended=false;live.bpb=bpb;live.qf=QF(n.meter);live.tern=TERN(n.meter);live.countN=live.count=0;live.slideN=0;live.glide=null;live.down=null;live.prevDown=null;live.glFlag=true;const man=!!live.glideManual;live.glideManual=false;
  if(man){const dB=Math.abs(60/to-60/from),sl=dB>.5?(dB<=2?1:2)*bpb:0;live.ramp=null;live.slideN=sl;live.countN=live.count=sl+Math.max(1,cinOf(n,st))*bpb;if(sl){live.glide={from,to,n:sl,i:0};live.per=live.base=from}else live.per=live.base=to}
  else if(!pre&&Math.abs(60/to-60/from)>.5){const K=Math.abs(60/to-60/from)<=2?1:2;live.ramp={from,to,n:K*bpb,i:0}}else{live.ramp=null;live.per=live.base=to}
  const fl=`${n.title} · ${SN(n.sections[st])}`;applyPresetLoops(n);if(PAD.on)padSwitch(n.key,t);

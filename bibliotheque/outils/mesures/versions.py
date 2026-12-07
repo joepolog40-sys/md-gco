@@ -23,7 +23,7 @@ def nom(title):
 
 def BPB(m):
     a, b = (list(map(int, str(m or '4/4').split('/'))) + [4])[:2]
-    return a // 3 if b == 8 and a % 3 == 0 and a > 3 else (a or 4)
+    return a / 2 if b == 8 else (a or 4)  # noires par mesure : BPM = noire comme MultiTracks (6/8 = 3 noires)
 
 COPY_FULL = ('nash', 'i0', 'i1', 'call', 'cue', 'note', 'mark', 'dropAt', 'perc')
 n_add = 0

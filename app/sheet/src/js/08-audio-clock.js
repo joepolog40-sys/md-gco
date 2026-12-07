@@ -16,5 +16,6 @@ function clickAt(t,acc,soft){if(!sound||!ac||SCH.mute)return;t=Math.max(t,ac.cur
  else if(CLK.type==='rim'){nz(t,'bandpass',acc?4200:3200,2.5,.9*v,.03);tone(t,'triangle',acc?1900:1500,.35*v,.02)}
  else if(CLK.type==='hat')nz(t,'highpass',acc?6000:8000,.7,(acc?.9:.6)*v,acc?.09:.045);
  else if(CLK.type==='cloche'){const f=acc?1:.82;tone(t,'square',560*f,.16*v,.16);tone(t,'square',845*f,.16*v,.16)}}catch(e){}OUT=null}
-// clic dédoublé (option) : croches en 4/4, 3 croches par temps en 6/8 (= 6 clics par mesure), plus doux que les temps
-function clickSub(t,per){if(!CLK.sub||!per||!sound)return;const n=live.tern?3:2;for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}
+// clic dédoublé (option) : croches en 4/4 ; en 6/8 les 6 croches sont TOUJOURS jouées (MultiTracks), plus douces que les temps
+function clickSub(t,per){if(!per||!sound||!(live.tern||CLK.sub))return;const n=live.tern?3:2; // 6/8 : toujours les croches (MultiTracks)
+for(let k=1;k<n;k++)clickAt(t+per*k/n,false,.5)}
