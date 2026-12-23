@@ -3,6 +3,10 @@
 Une section par version, la plus récente en haut. Le texte de la version publiée s'affiche dans l'app (« Voir les détails » de la mise à jour).
 Lignes : « ✨ » = nouveauté, « 🐞 » = correction, « 🔧 » = amélioration.
 
+## 1.21.2
+- 🔧 Moteur de l'app remis à jour (Electron 45) : les failles connues de l'ancien sont corrigées.
+- 🔧 Sur Mac, il faut maintenant macOS 13 ou plus récent. Avec un Mac plus ancien, garde la version 1.21.1.
+
 ## 1.21.1
 - 🔧 6/8 : 6 pastilles (3 + 3) qui s'allument avec chaque croche du clic, en live et dans le métronome.
 - 🐞 6/8 : en fin de section, la voix compte « 1 2 3 4 5 6 » (elle disait « 1, 2 »).

@@ -1,6 +1,10 @@
 name: Installeurs app MD
 on:
+  # Un envoi sur main publie une version. Une pull request teste et construit, sans rien publier.
   push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/app.yml']
+  pull_request:
     paths: ['app/**', '.github/workflows/app.yml']
   workflow_dispatch:
     inputs:
@@ -69,7 +73,7 @@ jobs:
   release:
     needs: [test, build]
     # publie ce qui a été construit, même si une plateforme manque (ex. pas de machine Mac chez GitHub)
-    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

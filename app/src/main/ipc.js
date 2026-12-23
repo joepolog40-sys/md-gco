@@ -3,6 +3,9 @@
 const { ipcMain, clipboard, shell, app } = require('electron');
 const { importFiles, exportSetlist, exportLibrary, exportSong } = require('./transfer');
 const L = require('./libs');
+
+// Depuis Electron 44, l'écriture est asynchrone : un presse-papiers occupé ne doit pas faire tomber l'app.
+const copier = async t => { try { await clipboard.writeText(String(t || '')); return true; } catch (e) { return false; } };
 const { refDiff, refApply, refStatus } = require('./reference');
 const { resetFromLib } = require('./reset');
 const C = require('./config');
@@ -74,10 +77,10 @@ function registerIpc({ store, windows, updater, remote, srv }) {
     if (act === 'add') b.add = { name: String(arg || '').trim() || '?', role: role === 'owner' ? 'owner' : 'reader' };
     else if (act === 'del') b.del = String(arg || ''); else if (act === 'legacy') b.legacy = false; else return { ok: false };
     const r = await srv.call('access', b); visCache = null; if (r.error) return { ok: false, error: r.error };
-    if (r.code) clipboard.writeText(r.code); return { ok: true, code: r.code || '' };
+    if (r.code) await copier(r.code); return { ok: true, code: r.code || '' };
   });
-  ipcMain.handle('libs:copy', (e, c) => { clipboard.writeText(String(c || '')); return true; });
-  ipcMain.handle('libs:myKey', async () => { const st = await status(); const k = keysOf()[st.conn]; if (k && st.canEdit) { clipboard.writeText(k); return { ok: true, key: k }; } return { ok: false }; });
+  ipcMain.handle('libs:copy', (e, c) => copier(c));
+  ipcMain.handle('libs:myKey', async () => { const st = await status(); const k = keysOf()[st.conn]; if (k && st.canEdit) { await copier(k); return { ok: true, key: k }; } return { ok: false }; });
   ipcMain.handle('libs:open', async (e, id) => { const lib = await libGet(id); return lib ? { songs: lib.songs, version: lib.version } : { error: 'bibliothèque indisponible (connexion ?)' }; });
   ipcMain.handle('libs:connect', async (e, id, carry) => {
     const lib = await libGet(id, true); if (!lib) return { ok: false, error: 'bibliothèque indisponible (connexion ?)' };
@@ -208,7 +211,7 @@ function registerIpc({ store, windows, updater, remote, srv }) {
   ipcMain.on('go:sheet', (e, id) => windows.sheet(id));
 
   // système
-  ipcMain.on('copy', (e, t) => clipboard.writeText(String(t || '')));
+  ipcMain.on('copy', (e, t) => { copier(t); });
   ipcMain.handle('open:folder', () => shell.openPath(store.dir));
   ipcMain.handle('open:url', (e, u) => { if (isWeb(u)) shell.openExternal(u); });
   ipcMain.handle('info', () => ({ dir: store.dir, version: app.getVersion() }));
