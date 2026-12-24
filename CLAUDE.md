@@ -2,6 +2,8 @@
 
 **Toujours répondre à Jo en français.** Jo est bassiste et batteur worship au Gospel Center Oron (et à l'AIMG), et MD (directeur musical). Il développe avec Claude l'app ordi **MD** (Electron, Mac + Windows). Tout ce qui concerne la direction musicale se fait dans cette app. L'ancienne feuille HTML du 29 novembre 2026 (`index.html` à la racine) est une archive : ne pas la modifier.
 
+**Deux dépôts** : le code est dans `md-gco-code` (privé) ; `md-gco` (public) reçoit les installeurs et les pages web, copiés par les workflows `app.yml` et `pages.yml`. Ne jamais renommer `md-gco`, le rendre privé, ni y mettre du code ou un fichier à la main. Voir README.md.
+
 ## Où est quoi
 - `app/` : l'app Electron
   - `src/main` : processus principal (index, config, store, ipc, server, libs, transfer, import-format, updater, versions…)
@@ -13,7 +15,7 @@
 - `live/index.html` : page musiciens (GitHub Pages) https://joepolog40-sys.github.io/md-gco/live/ — mode répétition, repasse en live quand le MD lance la louange.
 - `server/worker.js` : serveur des bibliothèques (Cloudflare Worker `md-bibliotheques` + base D1, binding `DB`), URL `https://md-bibliotheques.jonathanmartin-prof.workers.dev` (`SRV` dans `app/src/main/config.js`). Tests : `server/worker.test.mjs`, `app/test/serveur-app.test.mjs`. Le Worker crée ses tables tout seul. Mise en ligne : tableau de bord Cloudflare (éditeur du Worker → Deploy) ; `serveur.yml` = lancement manuel seulement, aucun secret dans le dépôt.
 - `admin/index.html` : 🛡 page admin master de Jo (https://joepolog40-sys.github.io/md-gco/admin/), route serveur `admin` protégée par la clé master (seule son empreinte `MASTER_H` est dans worker.js ; la clé est chez Jo, hors du dépôt). Bloquer/débloquer un code, changer son rôle, donner un code, geler une bibliothèque (lecture seule / fermée), journal (`log`) et anciennes versions des chants (`hist`) avec ↩ Restaurer.
-- `bibliotheques/` (index.json, claims.json) et `bibliotheque/bibliotheque.json` : anciennes bibliothèques GitHub, reprises par le serveur à la première lecture.
+- `bibliotheques/` (index.json, claims.json) et `bibliotheque/bibliotheque.json` : anciennes bibliothèques GitHub, reprises par le serveur à la première lecture. Copiées dans `md-gco`, où les anciennes versions de l'app les lisent encore. Les demandes par issue GitHub ne sont plus traitées.
 
 ## Livrer une version (à chaque fois)
 1. Monter `version` dans `app/package.json`, `VER` dans `app/sheet/src/js/16-musicians-sync.js`, `TUTO_VERSION` dans `app/src/renderer/home/js/tuto.js` (= version de package.json, sinon le test échoue).
@@ -21,7 +23,7 @@
 3. **Mettre à jour le tutoriel** (`tuto.js`) dès qu'un bouton, une touche ou un écran change.
 4. Dans `app/` : `npm run build`, `npm run build:live` (sinon /live garde l'ancien VER), `npm test`.
 5. Commit, `git pull --rebase` (la bibliothèque bouge souvent), push sur `main`.
-6. Vérifier : workflow « Installeurs app MD » réussi ; Release `app-vN` avec les 3 fichiers (`MD.Setup.x.y.z.exe`, `MD-x.y.z-win.zip`, `MD-x.y.z-universal.dmg`) ; page /live en ligne avec le nouveau `VER`. Donner à Jo le numéro de version de l'app.
+6. Vérifier : workflow « Installeurs app MD » réussi ; Release `app-vN` dans `md-gco`, avec les 3 fichiers (`MD.Setup.x.y.z.exe`, `MD-x.y.z-win.zip`, `MD-x.y.z-universal.dmg`) ; workflow « Pages web » réussi et page /live en ligne avec le nouveau `VER`. Donner à Jo le numéro de version de l'app.
 
 ## Règles
 - **Aucun texte d'explication dans les écrans** (ni sous les boutons, ni dans les Réglages, ni liste de raccourcis) : la personne lit le 📖 Tutoriel. Libellés courts, icônes. Toute nouveauté s'explique dans `tuto.js`.

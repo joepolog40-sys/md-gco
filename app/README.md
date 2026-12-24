@@ -59,7 +59,7 @@ app/
 - **Feuille MD** : un seul code pour l'app et la page musiciens (`/live`). `const VER` (dans `16-musicians-sync.js`)
   augmente à chaque livraison : les pages musiciens ouvertes se rechargent seules.
 - **Livraison** : chaque envoi sur GitHub lance les tests, puis fabrique les installeurs et publie une Release ;
-  l'app la détecte (bouton ⟳ Mises à jour).
+  l'app la détecte (bouton ⟳ Mises à jour). La Release est créée dans le dépôt public `md-gco`, voir le README à la racine.
 
 ## Tests manuels avec un dossier jetable
 

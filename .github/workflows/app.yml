@@ -1,4 +1,5 @@
 name: Installeurs app MD
+# Le code reste privé. Les installeurs vont dans le dépôt public, où l'app cherche ses mises à jour.
 on:
   # Un envoi sur main publie une version. Une pull request teste et construit, sans rien publier.
   push:
@@ -17,7 +18,9 @@ on:
         type: string
         default: 'macos-26-intel'
 permissions:
-  contents: write
+  contents: read
+env:
+  DEPOT_PUBLIC: joepolog40-sys/md-gco
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -25,6 +28,14 @@ jobs:
       run:
         working-directory: app
     steps:
+      - name: Clé et dépôt public
+        if: github.ref == 'refs/heads/main'
+        working-directory: .
+        env:
+          JETON: ${{ secrets.PUBLICATION_JETON }}
+        run: |
+          [ "$GITHUB_REPOSITORY" != "$DEPOT_PUBLIC" ] || { echo "::error::Le code est encore à l'adresse publique : renommer d'abord ce dépôt."; exit 1; }
+          [ -n "$JETON" ] || { echo "::error::Le secret PUBLICATION_JETON manque : voir README.md."; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -69,6 +80,7 @@ jobs:
             app/dist/*.exe
             app/dist/*.zip
             app/dist/*.dmg
+          retention-days: 1
           if-no-files-found: error
   release:
     needs: [test, build]
@@ -96,10 +108,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: out
+      # Ce jeton ne donne accès qu'au dépôt public.
       - name: Publier la version
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: app-v${{ github.run_number }}
-          name: App MD (version ${{ github.run_number }})
-          body_path: release-body.md
-          files: out/**/*
+        env:
+          GH_TOKEN: ${{ secrets.PUBLICATION_JETON }}
+        run: |
+          find out -type f -print0 | xargs -0 gh release create "app-v$GITHUB_RUN_NUMBER" --repo "$DEPOT_PUBLIC" --latest \
+            --title "App MD (version $GITHUB_RUN_NUMBER)" --notes-file release-body.md
