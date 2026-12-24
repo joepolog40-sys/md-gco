@@ -13,9 +13,9 @@ on:
         type: boolean
         default: true
       macos:
-        description: 'Machine Mac de GitHub (macos-15-intel par défaut ; macos-latest = puce Apple, souvent en file)'
+        description: 'Machine Mac de GitHub (macos-26-intel par défaut ; macos-latest = puce Apple, souvent en file)'
         type: string
-        default: 'macos-15-intel'
+        default: 'macos-26-intel'
 permissions:
   contents: write
 jobs:
@@ -38,7 +38,7 @@ jobs:
       matrix:
         # Mac à chaque livraison, sur machine Intel (les Mac à puce Apple de GitHub restent en file) : le .dmg reste universel.
         # Lancement manuel : mac=false = Windows seul ; macos = autre machine Mac.
-        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && !inputs.mac) && '["windows-latest"]' || format('["windows-latest","{0}"]', inputs.macos || 'macos-15-intel')) }}
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && !inputs.mac) && '["windows-latest"]' || format('["windows-latest","{0}"]', inputs.macos || 'macos-26-intel')) }}
       fail-fast: false
     runs-on: ${{ matrix.os }}
     defaults:
